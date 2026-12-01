@@ -20,7 +20,7 @@ $$
 Use local weak varifold convergence in the first coordinate and the usual topology in the second. For a metric $d$ on $\mathcal K$, take the sum of $|m-m^\prime|$ and a metric for local weak convergence on measures of mass at most $C$. The latter is obtained by summing $2^{-i}\min(1,|(V-V^\prime)(f_i)|)$ over a countable dense family in the unit ball of $C_0(\mathrm{Gr}_n(M))$. Bounded-mass weak compactness and lower semicontinuity of total mass make $\mathcal K$ compact. A slice gives the pair $(V,\|V\|(M))$. The auxiliary coordinate records total mass even when mass escapes in the local limit. The set
 
 $$
-\mathcal{S}=\{(V,m)\in\mathcal{K}:m\leq 5P_U\text{ or }V\text{ is stationary with free boundary}\}
+\mathcal{S}=\{(V,m)\in\mathcal{K}:m\leq 5P_U\allowbreak\text{ or }V\text{ is stationary }\allowbreak\text{with free boundary}\}
 $$
 
 is closed. Write $\rho(q)=d(q,\mathcal{S})$.
@@ -254,13 +254,25 @@ By Lemma <a href="#/s/localization/lem-relative-local">7.4</a>, $W_\partial(U;h
 
 Proposition <a href="#/s/localization/prop-compact-detection">7.3</a> now supplies metrics $\widetilde h_j$ and connected properly embedded free boundary minimal hypersurfaces $\Sigma_j$ in $(X_j,\widetilde h_j)$ such that
 
+<div className="math-conditions">
+
 $$
-\begin{gathered}
-\widetilde h_j\longrightarrow g\quad\text{smoothly on compact subsets of }M,\qquad
-\mathcal H^n_{\widetilde h_j}(\Sigma_j)\leq H+o(1),\\
-\operatorname{index}(\Sigma_j)\leq1,\qquad \Sigma_j\cap\operatorname{spt}\psi_j\ne\varnothing .
-\end{gathered}
+\widetilde h_j\longrightarrow g\quad\allowbreak\text{smoothly on compact }\allowbreak\text{subsets of }M,
 $$
+
+$$
+\mathcal H^n_{\widetilde h_j}(\Sigma_j)\leq H+o(1),
+$$
+
+$$
+\operatorname{index}(\Sigma_j)\leq1,
+$$
+
+$$
+\Sigma_j\cap\operatorname{spt}\psi_j\ne\varnothing .
+$$
+
+</div>
 
 Indeed the background perturbation $b$ in the proposition can be taken arbitrarily close to $h_j$ after all strict width gaps have been fixed. Choose $p_j$ in the displayed intersection. A subsequence converges to $p\in\overline U$.
 

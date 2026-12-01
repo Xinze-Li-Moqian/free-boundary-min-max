@@ -80,14 +80,40 @@
   color: color-mix(in srgb, var(--card-tone) 72%, var(--paper));
 }
 .note-body .katex { font-size: 1.04em; }
+/* KaTeX keeps each math atom intact and offers breaks at operators. */
 .note-body .katex-display {
+  container-type: inline-size;
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
   padding: .28em 0;
 }
-.note-body .katex-display > .katex { min-width: max-content; }
-.note-body .katex-display > .katex:has(.tag) { padding-right: 3.2em; }
+.note-body .katex-display > .katex {
+  white-space: normal;
+  text-wrap: balance;
+}
+.note-body .katex-display .katex-html:has(> .tag) { padding-right: 3.2em; }
+.note-body .katex-display .katex-html > .tag { bottom: 0; }
+@container (max-width: 25em) {
+  .note-body .katex-display .katex-html:has(> .tag) { padding-right: 0; }
+  .note-body .katex-display .katex-html > .tag {
+    position: static;
+    display: block;
+    text-align: right;
+  }
+}
+.note-body .math-conditions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: .4em 2em;
+  margin: 1em 0;
+}
+.note-body .math-conditions > .katex-display {
+  container-type: normal;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
 .note-body .same-author { display: inline-block; width: 3em; border-top: 1px solid; vertical-align: middle; }
 .note-body .qed { white-space: nowrap; }
 .note-body figure { margin: 1.6em 0; }

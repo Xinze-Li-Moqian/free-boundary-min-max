@@ -2,7 +2,7 @@
 
 Xinze Li
 
-[Read the paper (PDF)](main.pdf) · [LaTeX source](main.tex) · [Web reader source](mdx/src/notes)
+[Read the paper (PDF)](tex/main.pdf) · [LaTeX source](main.tex) · [Web reader source](mdx/src/notes)
 
 To open the web reader locally, run:
 
@@ -11,4 +11,4 @@ npm ci
 npm start
 ```
 
-To compile the paper from its LaTeX source, run `latexmk -pdf main.tex`.
+The chapters, appendix, macros and bibliography are in [`tex/`](tex/). To compile the paper, run `latexmk -pdf main.tex`. The PDF is written to `tex/main.pdf`.
