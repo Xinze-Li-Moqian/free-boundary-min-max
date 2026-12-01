@@ -8,5 +8,7 @@
   "\\eps": "\\varepsilon",
   "\\llrr": "\\llbracket #1 \\rrbracket",
   "\\mass": "\\mathbf{M}",
-  "\\spt": "\\mathbf{spt}"
+  "\\spt": "\\mathbf{spt}",
+  "\\metric": "\\objref{riemannian-metric}{#1}",
+  "\\metricconv": "\\metric{#1}\\mathrel{\\objref{smooth-convergence-of-metrics}{#2}}\\metric{#3}"
 }

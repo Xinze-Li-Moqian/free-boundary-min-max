@@ -1,11 +1,17 @@
-export const meta = { kind: "Concept", label: "Smooth convergence of metrics", section: "localization" };
+import { smoothMetricConvergence } from '../../math-terms.js';
 
-Here $b\to h$ means convergence in $C^\infty$ on the fixed compact manifold $X$, up to its boundary. The metric coefficients and their derivatives of every order converge uniformly on compact coordinate patches, including boundary patches.
+export const notation = "metricTopology";
 
-Equivalently, a sequence $b_j$ converges to $h$ when, for every integer $r\ge 0$,
+export const meta = { kind: "Definition", role: "relation", label: "Smooth convergence of metrics", section: "localization", operandType: smoothMetricConvergence.operandType.card };
+
+For <Ref to={meta.operandType}>Riemannian metrics</Ref>, the arrow in $b_j\to h$ denotes smooth convergence when the space of metrics carries the $C^\infty$ topology. In each coordinate chart, including charts at the boundary, the metric coefficients and all their derivatives converge uniformly on compact subsets.
+
+Equivalently, for every compact set $K$ and integer $r\geq 0$,
 
 $$
-\sup_{x\in X}\bigl|\nabla_h^{\,r}(b_j-h)(x)\bigr|_h\longrightarrow 0 .
+\sup_{x\in K}\bigl|\nabla_{h}^{\,r}(b_j-h)(x)\bigr|_{h}\longrightarrow 0 .
 $$
 
-Here $\nabla_h$ is the Levi-Civita connection of $h$. The $o(1)$ in Proposition 7.3 tends to zero in this limit.
+Here $\nabla_{h}$ is the Levi-Civita connection of the limit metric. On an exhaustion, the comparison on $K$ uses the given identification for all sufficiently large $j$.
+
+In <Ref to="prop-compact-detection" />, $b$ and $h$ live on the same compact manifold $X$, so one may take $K=X$. The error $o(1)$ tends to zero as $b$ approaches $h$ in this topology.

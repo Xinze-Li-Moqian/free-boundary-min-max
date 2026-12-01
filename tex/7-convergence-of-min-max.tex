@@ -4,19 +4,19 @@ Proposition~\ref{prop:non-escape} localizes a slice of every good sweepout. On c
 
 \subsection{Pull-tight with possible loss of mass at infinity}\label{sec:pull-tight}
 
-Write $\omega=W_{\mathrm{good}}(U)$ and $P_U=\Per(U)$. Stationarity with free boundary is tested against compactly supported vector fields tangent to $\partial M$.
+Stationarity with free boundary is tested against compactly supported vector fields tangent to $\partial M$.
 
 \begin{proposition}[Tightening good sweepouts]\label{prop:pt-minimizing}
-If $5P_U<\omega<\infty$, there are good sweepouts of heights tending to $\omega$ such that every local varifold limit of slices whose total masses tend to $\omega$ is stationary with free boundary.
+If $5\Per(U)<W_{\mathrm{good}}(U)<\infty$, there is a sequence of good sweepouts of $U$ whose heights tend to $W_{\mathrm{good}}(U)$. Every local varifold limit of slices from this sequence whose total masses tend to this width is stationary with free boundary.
 \end{proposition}
 \begin{proof}
-Fix $C>\omega$ and consider
+Fix $C>W_{\mathrm{good}}(U)$ and consider
 \[
  \mathcal{K}=\{(V,m):0\leq \|V\|(M)\leq m\leq C\}.
 \]
 Use local weak varifold convergence in the first coordinate and the usual topology in the second. For a metric $d$ on $\mathcal K$, take the sum of $|m-m^\prime|$ and a metric for local weak convergence on measures of mass at most $C$. The latter is obtained by summing $2^{-i}\min(1,|(V-V^\prime)(f_i)|)$ over a countable dense family in the unit ball of $C_0(\mathrm{Gr}_n(M))$. Bounded-mass weak compactness and lower semicontinuity of total mass make $\mathcal K$ compact. A slice gives the pair $(V,\|V\|(M))$. The auxiliary coordinate records total mass even when mass escapes in the local limit. The set
 \[
- \mathcal{S}=\{(V,m)\in\mathcal{K}:m\leq 5P_U\text{ or }V\text{ is stationary with free boundary}\}
+ \mathcal{S}=\{(V,m)\in\mathcal{K}:m\leq 5\Per(U)\text{ or }V\text{ is stationary with free boundary}\}
 \]
 is closed. Write $\rho(q)=d(q,\mathcal{S})$.
 
@@ -28,9 +28,9 @@ Let $F^q_s$ be the flow of $X(q)$. The mass change is
 \]
 Its time derivative is continuous, by locally common compact support, and $\partial_sD(q,0)<0$. Thus on a neighborhood of each $q$ there is a common positive time up to which the mass decreases. A partition-of-unity average of these times gives a continuous $0<T(q)\leq1$ with $D(q,s)<0$ for $0<s\leq T(q)$: each contributing time is admissible at $q$. On each compact subset of the complement the loss $-D(q,T(q))$ has a positive minimum.
 
-Take good sweepouts with heights tending to $\omega$ and less than $C$. For family $j$ use a continuous cutoff $\chi_j$ equal to zero for $\rho\leq1/(2j)$ and one for $\rho\geq1/j$. Flow the slice and its filling for time $\chi_j(q)T(q)$, using the identity on the zero region. For fixed $j$ the active fields have common compact support by compactness of $\{\rho\geq1/(2j)\}$. The diffeomorphisms depend continuously in $C^1$ on the slice parameter. Pushforward thus preserves $L^1$ continuity of the fillings and varifold continuity of their interior boundaries. The low-mass endpoint intervals are fixed. The result is a good sweepout of no greater height.
+Take good sweepouts with heights tending to $W_{\mathrm{good}}(U)$ and less than $C$. For family $j$ use a continuous cutoff $\chi_j$ equal to zero for $\rho\leq1/(2j)$ and one for $\rho\geq1/j$. Flow the slice and its filling for time $\chi_j(q)T(q)$, using the identity on the zero region. For fixed $j$ the active fields have common compact support by compactness of $\{\rho\geq1/(2j)\}$. The diffeomorphisms depend continuously in $C^1$ on the slice parameter. Pushforward thus preserves $L^1$ continuity of the fillings and varifold continuity of their interior boundaries. The low-mass endpoint intervals are fixed. The result is a good sweepout of no greater height.
 
-If deformed slices have masses tending to $\omega$, so do the original slices, and the mass losses tend to zero. The original pairs must approach the closed set of inactive or stationary pairs, by uniform loss on each $\{\rho\geq a\}$, $a>0$. Since $\omega>5P_U$, every limit pair has stationary first coordinate. The fields tend to zero in $C^1$ on compact sets and uniformly in norm on $M$. The flows converge locally in $C^1$ to the identity and cannot bring distant mass into a fixed compact set. The original and deformed slices therefore have the same local limits.
+If deformed slices have masses tending to $W_{\mathrm{good}}(U)$, so do the original slices, and the mass losses tend to zero. The original pairs must approach the closed set of inactive or stationary pairs, by uniform loss on each $\{\rho\geq a\}$, $a>0$. Since $W_{\mathrm{good}}(U)>5\Per(U)$, every limit pair has stationary first coordinate. The fields tend to zero in $C^1$ on compact sets and uniformly in norm on $M$. The flows converge locally in $C^1$ to the identity and cannot bring distant mass into a fixed compact set. The original and deformed slices therefore have the same local limits.
 \end{proof}
 
 \subsection{Localization by a change of metric}\label{sec:compact-detection}

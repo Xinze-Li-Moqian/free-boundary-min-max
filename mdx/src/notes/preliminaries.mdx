@@ -1,3 +1,5 @@
+export const notation = "ambient";
+
 <span id="ch-preliminaries" />
 
 Let $(M^{n+1}, g)$ be a smooth, connected, complete Riemannian manifold with nonempty smooth boundary $\partial M$. We assume $2\le n\le6$ throughout. The main theorem concerns noncompact $M$. The sweepout arguments through Section <a href="#/s/no-escape-to-infinity/ch-no-escape-to-infinity">6</a> also apply on a compact ambient manifold for a nonempty proper smooth domain $U$. We fix once and for all a smooth $(n+1)$-dimensional Riemannian manifold $(M_{\mathrm{ext}},g_{\mathrm{ext}})$ without boundary which contains $M$ as a closed subset and satisfies $g_{\mathrm{ext}}|_M=g$ (for instance, $M$ with an open collar attached along $\partial M$). We write $\nu_{\partial M}$ for the inward unit normal to $\partial M$. For details on Fermi coordinates near $\partial M$, see [<Citation work="LZ17">LZ21</Citation>, Appendix A, Definition A.1 and Lemma A.2].
@@ -84,7 +86,7 @@ Finally, we recall the class of hypersurfaces produced by the min-max theorem, i
 
 <span id="sec-sweepouts" />
 
-We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers–Liokumovich [<Citation work="CL20">CL20</Citation>] and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>]. Their interior boundaries give relative cycles as in Proposition <Ref to="prop-sweepout-cycle">2.20</Ref>. The same topology on fillings and their interior boundary varifolds is used in Appendix <a href="#/s/appendix/app-realization">A</a>.
+We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers–Liokumovich [<Citation work="CL20">CL20</Citation>] and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>]. Their interior boundaries give relative cycles as in <Ref to="prop-sweepout-cycle" />. The same topology on fillings and their interior boundary varifolds is used in Appendix <a href="#/s/appendix/app-realization">A</a>.
 
 <Statement id="def-sweepout" />
 
@@ -99,7 +101,7 @@ $$
 \Gamma_t := \partial^*\Omega_t \cap \operatorname{int}(M)
 $$
 
-for its <em>slices</em>, so that $|\Gamma_t|=|\partial_I\Omega_t|$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by Proposition <Ref to="prop-cacc-cycle">2.4</Ref>; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $F(\{\Gamma_t\}) := F(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
+for its <em>slices</em>, so that $|\Gamma_t|=|\partial_I\Omega_t|$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by <Ref to="prop-cacc-cycle" />; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $F(\{\Gamma_t\}) := F(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
 
 The following proposition provides the bridge between the Caccioppoli sweepout framework and the mod-two cycle-valued maps of Guang–Li–Wang–Zhou [<Citation work="GLWZ20">GLWZ21</Citation>, §3.1].
 
@@ -117,7 +119,7 @@ The height defining $W_\partial(U)$ counts $\Per(\Omega_t,U)$ inside $U$. The he
 
 <Statement id="def-good-set" />
 
-Here connectedness is required so that the relative isoperimetric inequality (Lemma <Ref to="lem-relative-isoperimetric">2.11</Ref>) applies to $U$. Since $M$ is connected and noncompact, a bounded open set $U\neq\varnothing$ with smooth boundary has $\partial U\neq\varnothing$, hence $\mathbf{M}(\partial_IU)=\mathcal{H}^n(\partial U)>0$. By Proposition <Ref to="prop-width-inequalities">2.24</Ref>, every good set satisfies
+Here connectedness is required so that the relative isoperimetric inequality (<Ref to="lem-relative-isoperimetric" />) applies to $U$. Since $M$ is connected and noncompact, a bounded open set $U\neq\varnothing$ with smooth boundary has $\partial U\neq\varnothing$, hence $\mathbf{M}(\partial_IU)=\mathcal{H}^n(\partial U)>0$. By <Ref to="prop-width-inequalities" />, every good set satisfies
 
 $$
 0<10\,\mathbf{M}(\partial_IU)\leq W_\partial(U)\leq W(U)=W_{\mathrm{good}}(U)\leq W_\partial(U)+\mathbf{M}(\partial_IU)<\infty.

@@ -16,13 +16,16 @@ export function Ref({ to, children, place, diagram = false, symbol = false, equa
   const id = useId();
   const sourceId = useContentId(place);
   const { href, label, meta } = getObject(to);
+  const symbolLabel = typeof symbol === 'string' ? symbol + ', ' + label : label;
   const expanded = layers[depth]?.id === id;
   return <a id={sourceId} href={href} data-object={to} className={equation ? 'result-ref equation-ref' : 'result-ref'}
-    aria-label={diagram || symbol || equation ? label : undefined} aria-haspopup="dialog" aria-expanded={expanded}
+    data-object-role={symbol ? meta.role : undefined}
+    aria-label={diagram || symbol || equation ? symbolLabel : undefined} aria-haspopup="dialog" aria-expanded={expanded}
     aria-controls={expanded ? id : undefined}
     onFocus={e => {
       const anchor = e.currentTarget;
-      if ((equation || meta.kind === 'Concept') && anchor.matches(':focus-visible') && !anchor.hasAttribute('data-restoring')) {
+      const onDemandDefinition = meta.kind === 'Definition' && !meta.number;
+      if ((equation || meta.kind === 'Concept' || onDemandDefinition) && anchor.matches(':focus-visible') && !anchor.hasAttribute('data-restoring')) {
         request({ id, to, anchor }, depth, false, true);
       }
     }}

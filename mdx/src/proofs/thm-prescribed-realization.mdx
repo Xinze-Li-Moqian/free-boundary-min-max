@@ -1,5 +1,7 @@
+export const notation = "realization";
+
 <em>Endpoint fillings.</em>
-Fix the metric $k$. Write $P(E)=\Per_k(E)$, $|D|=\operatorname{Vol}_k(D)$,
+Fix the metric $k$. Write $P(E)=\Per_{k}(E)$, $|D|=\operatorname{Vol}_{k}(D)$,
 and $q(E)=[\partial\llrr{E}]$ for a finite-perimeter filling $E$, taken
 modulo volume zero. We use relative cycles with coefficients in $\mathbb Z_2$.
 For such a cycle $T$, write $|T|$ for the varifold of the unique
@@ -17,7 +19,7 @@ The map $q$ is a two-sheeted covering of the flat component of zero when
 fillings carry the $L^1$ topology. Indeed,
 $\mathcal F(q(E)-q(F))\le |E\triangle F|$. A top-dimensional mod-two
 integral chain in $X$ is a finite-perimeter set. If its boundary is
-supported on $\partial X$, its indicator has distributional derivative zero in every interior chart by Proposition <Ref to="prop-cacc-cycle">2.4</Ref>. The indicator is constant on the connected interior, so the chain is zero or $\llrr X$. Thus the two preimages of $q(E)$ are $E$ and
+supported on $\partial X$, its indicator has distributional derivative zero in every interior chart by <Ref to="prop-cacc-cycle" />. The indicator is constant on the connected interior, so the chain is zero or $\llrr X$. Thus the two preimages of $q(E)$ are $E$ and
 $X\setminus E$. By T. Wang, <em>Min-max theory for free boundary
 $G$-invariant minimal hypersurfaces</em>,
 [<Citation work="WangEquiv">Wan23</Citation>, Lemma 3.9 and its proof],
@@ -83,7 +85,7 @@ The lattice inequalities give finite perimeter, and the volume of the
 symmetric difference at two parameters is bounded by the sum of the
 three symmetric-difference volumes for $E$, $F$ and $D$. At $t=0,1$
 the filling is independent of $s$. Conversely, append the connectors
-of Lemma <Ref to="lem-endpoint-connector">5.3</Ref> to each path in a sequence in
+of <Ref to="lem-endpoint-connector" /> to each path in a sequence in
 $\Pi$. At end $j=0,1$ their heights are at most $P(E_j)+o(1)$.
 The limsup of the original heights is at least $\max_j P(E_j)$ by strong
 endpoint convergence. Appending preserves this limsup. Put
@@ -166,7 +168,7 @@ belongs to the critical set of that sequence.
 <em>Almost minimization with prescribed ends.</em>
 Start with <em>any</em> minimizing sequence. Make its ends exact as above.
 On the compact space of varifolds of mass at most $C>L$, apply the
-flow constructed in the proof of Proposition <Ref to="prop-pt-minimizing">7.1</Ref>,
+flow constructed in the proof of <Ref to="prop-pt-minimizing" />,
 with the inactive set comprising the stationary varifolds and those
 of mass at most $L-\gamma/2$. Discard finitely many paths to have
 heights below $C$. The flow fixes both ends. Its mass loss is bounded
@@ -423,15 +425,15 @@ at most one.
 For $H>0$ let $S_H$ consist of zero (the empty sum) and all numbers
 
 $$
-\sum_{\alpha=1}^q m_\alpha\mathcal H^n_k(S_\alpha)\le H,\qquad
+\sum_{\alpha=1}^q m_\alpha\mathcal H^n_{k}(S_\alpha)\le H,\qquad
 m_\alpha\in\mathbb N,\qquad
-\sum_{\alpha=1}^q\operatorname{index}_k(S_\alpha)\le1,
+\sum_{\alpha=1}^q\operatorname{index}_{k}(S_\alpha)\le1,
 $$
 
 where $S_\alpha$ are pairwise disjoint connected compact properly
 embedded free boundary minimal hypersurfaces. Countability follows from
 the fixed-metric count above. There is a common lower area bound
-$c_k>0$ for each nonempty sheet. If it has true boundary, use free
+$c_{k}>0$ for each nonempty sheet. If it has true boundary, use free
 boundary monotonicity [<Citation work="LZ17">LZ21</Citation>, Theorem 2.3] at a boundary point at
 a fixed small radius and the density $1/2$ there. A closed sheet is stationary in the fixed
 smooth extension, so ordinary interior monotonicity at fixed radius
@@ -441,7 +443,7 @@ applies there. These are the lower bounds used in
 Consider a convergent sequence of nonzero sums, written as the masses
 of $V_j=\sum_\alpha m_{j,\alpha}|S_{j,\alpha}|$, and let $T_j$ be
 the same unions with every weight equal to one. The number of sheets
-and all weights are bounded by $H/c_k$. Each unweighted union is an
+and all weights are bounded by $H/c_{k}$. Each unweighted union is an
 embedded free boundary minimal hypersurface of area $\le H$ and index
 $\le1$, its index form being the direct sum over its components.
 By [<Citation work="GWZ21">GWZ21</Citation>, Theorems 1.1 and 4.1], a subsequence converges smoothly
@@ -459,7 +461,7 @@ supported. This field is tangent to the straightened wall, its derivative
 at zero is the identity, and its covariant derivatives are uniformly
 bounded. The mass of the shrinking punctured balls tends to zero, giving
 $n\|T\|(\{p\})=0$. After further extraction $V_j\to V$, with
-$T\le V\le (H/c_k)T$ as varifold measures. On every small connected
+$T\le V\le (H/c_{k})T$ as varifold measures. On every small connected
 graphical patch in $S^\circ$ off the exceptional point the limiting
 weight of $V$ is a positive integer: each approximating graph carries
 a constant integer weight and their sums take only finitely many values.

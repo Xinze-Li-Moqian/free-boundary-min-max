@@ -1,3 +1,5 @@
+import termDefinitions from 'virtual:paper-term-cards';
+
 // A filename is the public object ID. Chapters, previews and diagram links
 // resolve it here, regardless of where the reader encountered the reference.
 const files = import.meta.glob(['./statements/*.mdx', './equations/*.mdx', './objects/*.mdx'], { eager: true });
@@ -7,7 +9,7 @@ const setups = import.meta.glob('./contexts/*.mdx', { eager: true, import: 'defa
 const parts = import.meta.glob('./parts/*/*.mdx', { eager: true });
 
 const objects = new Map();
-for (const [path, entry] of Object.entries(files)) {
+for (const [path, entry] of [...Object.entries(files), ...Object.entries(termDefinitions)]) {
   const [, directory, filename] = path.split('/');
   const id = filename.slice(0, -'.mdx'.length);
   if (objects.has(id)) throw Error('Duplicate paper object: ' + id);

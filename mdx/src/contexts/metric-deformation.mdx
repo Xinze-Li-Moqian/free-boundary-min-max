@@ -1,12 +1,14 @@
+export const notation = "deformation";
+
 We first prove the localization estimate on a compact manifold. In <a href="#/s/localization/sec-main-proof">§7.3</a> we apply it to compact models of $M$.
 
-Let $(X,h)$ be a smooth compact connected manifold with boundary and let $U\subset X$ be a good set with $\Per_h(U)>0$. Let $\eps(U)>0$ be the constant from Proposition <Ref to="prop-non-escape">6.1</Ref> for $(X,h)$. The sweepout estimates of Sections <a href="#/s/preliminaries/ch-preliminaries">2</a>–<a href="#/s/no-escape-to-infinity/ch-no-escape-to-infinity">6</a> apply on $X$. Since $X$ is compact, every filling has compact support. For a Morse function $f:X\to\mathbb R$, the sublevel set $\{f<t\}$ is empty when $t<\min_X f$ and equals $X$ when $t>\max_X f$. In particular,
+Let $(X,h)$ be a smooth compact connected manifold with boundary and let $U\subset X$ be a good set with $\Per_{h}(U)>0$. Let $\eps(U)>0$ be the constant from <Ref to="prop-non-escape" /> for $(X,h)$. The sweepout estimates of Sections <a href="#/s/preliminaries/ch-preliminaries">2</a>–<a href="#/s/no-escape-to-infinity/ch-no-escape-to-infinity">6</a> apply on $X$. Since $X$ is compact, every filling has compact support. For a Morse function $f:X\to\mathbb R$, the sublevel set $\{f<t\}$ is empty when $t<\min_X f$ and equals $X$ when $t>\max_X f$. In particular,
 
 $$
-10\Per_h(U)\leq W_{\mathrm{good}}(U;h)\leq W_\partial(U;h)+\Per_h(U) .
+10\Per_{h}(U)\leq W_{\mathrm{good}}(U;h)\leq W_\partial(U;h)+\Per_{h}(U) .
 $$
 
-Fix a smooth function $0\leq\psi\leq1$ equal to one on $\overline U$, and fix $0<a<1/4$. For any metric $b$ on $X$ set $b_s=(1+s\psi)^{2/n}b$ for $0\leq s\leq a$. This change of metric multiplies every $n$-dimensional area element by $1+s\psi$.
+<Place id="conformal-metric-deformation" />Fix a smooth function $0\leq\psi\leq1$ equal to one on $\overline U$, and fix $0<a<1/4$. For any metric $b$ on $X$ set $b_s=(1+s\psi)^{2/n}b$ for $0\leq s\leq a$. This change of metric multiplies every $n$-dimensional area element by $1+s\psi$.
 
 Choose $0<\eta<a\eps(U)/4$ and a good sweepout $\Phi_0$ of $U$ of $h$-height at most $W_{\mathrm{good}}(U;h)+\eta$. Here $\Phi_0(t)$ denotes the filling at time $t$. Use the following relative class $\Pi$ of $\Phi_0$ for the parameter pair $([0,1],\{0,1\})$. An element of $\Pi$ is a sequence of paths $\{\Phi_i\}$ of finite-perimeter sets. Each path is continuous in the topology of <Ref to="def-sweepout#statement.continuity">(sw2)</Ref>, namely $L^1$ convergence of the fillings and varifold convergence of their interior boundaries. The homotopies through fillings to $\Phi_0$ are continuous in $L^1$, and, at each endpoint, the entire homotopy track converges uniformly in this stronger topology to the prescribed filling as $i\to\infty$. On compact $X$ this topology is independent of the smooth metric. The width of this fixed class for the metric $b$ is
 

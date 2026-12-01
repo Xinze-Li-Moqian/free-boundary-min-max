@@ -22,7 +22,7 @@ A summary and the full statement are views of the same result. A change in hypot
 
 ## How a reader uses it
 
-The reader implements result and proof references with `Ref`. An available summary appears first, followed by the exact statement and proof on request. Numbered equations use `EquationRef`. Named estimates use the same reference component.
+The reader implements result and proof references with `Ref`. An available summary appears first, followed by the exact statement and proof on request. For a numbered result, write `<Ref to="prop-compact-detection" />`. The reader puts the kind and number in one link. When naming a subclause, put the whole label inside the link, as in `<Ref to="lem-extension">Lemma 4.1(I)</Ref>`. Numbered equations use `EquationRef`. Named estimates use the same reference component.
 
 ```mdx
 <Ref to="lem-metric-width-gap" />
@@ -64,7 +64,21 @@ The current manuscript provides concrete regression cases. Theorem 1.1 has its p
 
 ## Concept cards
 
-Use `kind: "Concept"` for a definition a reader may need in place. Put the explanation in one MDX file under `src/objects/` and give it a descriptive label. Link the author's chosen words with `<Ref to="free-boundary-morse-index">index</Ref>` or a mathematical expression with `$\objref{smooth-convergence-of-metrics}{b\to h}$`. The entire marked expression, including the arrow, opens the card. A concept can refer to another concept. Set its canonical anchor with `place` on a prose reference or with `<Place />` next to the formula.
+Use `kind: "Concept"` for a definition a reader may need in place. Put the explanation in one MDX file under `src/objects/` and give it a descriptive label. Link the author's chosen words with `<Ref to="free-boundary-morse-index">index</Ref>` or an individual mathematical symbol with `\objref{object-id}{symbol}`. A concept can refer to another concept. Set its canonical anchor with `place` on a prose reference or with `<Place />` next to the formula.
+
+An unnumbered definition lives in `src/objects/`. The paper uses one Riemannian metric card. Its terms are declared in `math-terms.js`. For example, `const perturbed = metric('X', 'b')` declares a particular metric on $X$. The shared type supplies its definition card. The `deformation` scope includes this term, the background metric $h$, and the smooth limit from the former to the latter.
+
+Select the scope once at the top of any chapter, statement, proof, equation, or card that uses it. Then write ordinary TeX.
+
+```mdx
+export const notation = "deformation";
+
+For $b\to h$ the error tends to zero.
+```
+
+Here $b$ and $h$ independently open the metric definition, and the arrow opens the smooth-convergence definition. A scope declares each such comparison, including the identification when the domains differ. A scalar limit such as $s\to0$ keeps its usual meaning. In a Morse-function proof the author can use the same letters with their local meanings. Reference previews use the scope of their source. Inline and displayed mathematics share this mechanism, and an explicit `\objref{object-id}{symbol}` can give a chosen expression its own reference.
+
+A term can supply its own definition card and inherit a type. In §7.2, `deformMetric(base, family, factor)` constructs a Riemannian metric on the domain of its base. Its `expansion` stores the factor and base as terms. Thus `$h_t$` opens the expansion for $h$ at $t$. The multiplier, cutoff, parameter, and parent metric type have their own references. The factor and metric cards are compiled from these declarations by `build/term-cards.js`. To use another parameter in this family, declare it in the parameter list in `math-terms.js`. Other notation scopes retain their own meanings for subscripts.
 
 ## Figures and notation
 
