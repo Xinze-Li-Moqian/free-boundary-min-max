@@ -94,7 +94,7 @@ function EquationPreview({ active, tooltipId, dismiss, keep, leave }) {
   }, [anchor, dismiss]);
 
   return createPortal(
-    <div ref={card} id={tooltipId} role="tooltip" className="equation-preview"
+    <div ref={card} id={tooltipId} role="tooltip" className="equation-preview" data-kind="Equation"
       onPointerEnter={keep}
       onPointerLeave={() => { if (!anchor.matches(':focus-visible')) leave(key); }}>
       <div className="equation-preview-surface">

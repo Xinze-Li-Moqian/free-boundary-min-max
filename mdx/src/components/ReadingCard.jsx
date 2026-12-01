@@ -27,7 +27,7 @@ export function Ref({ to, children }) {
 
 function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
   const { id, to, anchor, pinned, focusOnOpen } = layer;
-  const { label, href, part } = getResult(to);
+  const { label, href, part, meta } = getResult(to);
   const panel = useRef(null), closeButton = useRef(null);
   const content = useRef(null), toolbar = useRef(null);
   const resizeTimer = useRef(null);
@@ -120,7 +120,7 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
   };
   return <NextLayer.Provider value={depth + 1}>
     <aside ref={panel} id={id} role="dialog" aria-label={label} className="reading-card"
-      data-depth={depth} data-covered={covered || undefined}
+      data-kind={meta.kind} data-depth={depth} data-covered={covered || undefined}
       onClickCapture={prepareResize}
       onPointerDownCapture={() => pin(depth)}
       onKeyDown={e => { if (e.key === 'Tab') pin(depth); }}>

@@ -8,7 +8,7 @@
   --height-limit: min(70dvh, var(--anchor-room, 70dvh));
   width: min(var(--card-width), var(--anchor-width, 100vw), calc(100% - 1rem));
   max-height: var(--height-limit);
-  border: 1px solid #764451;
+  border: 1px solid var(--card-tone);
   border-radius: .3rem;
   background: #171315;
   box-shadow: 0 .4rem 1.4rem #0006;

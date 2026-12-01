@@ -60,21 +60,20 @@
 .note-body a { text-decoration-color: var(--wine); }
 .note-body a:hover { text-decoration-color: currentColor; }
 .note-body [id] { scroll-margin-top: 1.4rem; }
-.note-def {
-  --card-tone: #bd7383;
-  margin: 1.5em 0;
-}
+.note-def, .reading-card { --card-tone: #bd7383; }
+.note-def { margin: 1.5em 0; }
 .statement-body, .statement-proof > summary {
   border-left: 3px solid var(--card-tone);
   background-color: color-mix(in srgb, var(--card-tone) 10%, var(--ground));
 }
 .statement-body { padding: .82em 1.05em; }
-.note-def[data-kind="Theorem"]     { --card-tone: #f05a71; }
-.note-def[data-kind="Proposition"] { --card-tone: #d55978; }
-.note-def[data-kind="Lemma"]       { --card-tone: #bd7383; }
-.note-def[data-kind="Corollary"]   { --card-tone: #d675a0; }
-.note-def[data-kind="Definition"]  { --card-tone: #d68875; }
-.note-def[data-kind="Remark"]      { --card-tone: #80dca9; }
+[data-kind="Theorem"]     { --card-tone: #f05a71; }
+[data-kind="Proposition"] { --card-tone: #d55978; }
+[data-kind="Lemma"]       { --card-tone: #bd7383; }
+[data-kind="Corollary"]   { --card-tone: #d675a0; }
+[data-kind="Definition"]  { --card-tone: #d68875; }
+[data-kind="Remark"]      { --card-tone: #80dca9; }
+[data-kind="Equation"]    { --card-tone: #764451; }
 .statement-body > :last-child, .proof-body > :last-child { margin-bottom: 0; }
 .statement-proof > summary {
   padding: .38em 1.05em .48em;
