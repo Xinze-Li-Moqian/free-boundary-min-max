@@ -73,6 +73,8 @@
 [data-kind="Corollary"]   { --card-tone: #d675a0; }
 [data-kind="Definition"]  { --card-tone: #d68875; }
 [data-kind="Remark"]      { --card-tone: #80dca9; }
+[data-kind="Notation"]    { --card-tone: #bb936f; }
+[data-kind="Figure"]      { --card-tone: #ac8196; }
 [data-kind="Equation"]    { --card-tone: #764451; }
 .statement-body > :last-child, .proof-body > :last-child { margin-bottom: 0; }
 .statement-proof > summary {
@@ -132,7 +134,11 @@
 .note-body .same-author { display: inline-block; width: 3em; border-top: 1px solid; vertical-align: middle; }
 .note-body .qed { white-space: nowrap; }
 .note-body figure { margin: 1.6em 0; }
-.note-body figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; background: white; }
+.note-body figure img, .object-diagram { display: block; max-width: 100%; height: auto; margin: 0 auto; background: transparent; }
+.object-diagram .result-ref { cursor: pointer; }
+.object-diagram .result-ref:is(:hover, :focus-visible) { filter: brightness(1.25); }
+.object-diagram .diagram-hit { fill: none; stroke: transparent; stroke-width: 10; pointer-events: stroke; }
+.reading-content figure { margin: .25rem 0; }
 .note-body figcaption { margin-top: .65em; color: var(--muted); font-size: .92em; }
 .note-nav {
   display: flex;

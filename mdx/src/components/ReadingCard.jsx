@@ -1,33 +1,51 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { revealPlace } from '../pages/places.js';
-import { CopyContext } from './ContentScope.jsx';
-import { getResult, ResultContents } from './Results.jsx';
+import { CopyContext, useContentId } from './ContentScope.jsx';
+import { getObject } from '../paperObjects.js';
+import { ObjectContents } from './PaperObjects.jsx';
 import './reading-card.css';
+import './equation.css';
 
 const Reading = createContext(null);
 const NextLayer = createContext(0);
 
-export function Ref({ to, children }) {
+export function Ref({ to, children, place, diagram = false, symbol = false, equation = false }) {
   const { layers, request, cancelHover } = useContext(Reading);
   const depth = useContext(NextLayer);
   const id = useId();
-  const { href, label } = getResult(to);
+  const sourceId = useContentId(place);
+  const { href, label, meta } = getObject(to);
   const expanded = layers[depth]?.id === id;
-  return <a href={href} className="result-ref" aria-haspopup="dialog" aria-expanded={expanded}
+  return <a id={sourceId} href={href} data-object={to} className={equation ? 'result-ref equation-ref' : 'result-ref'}
+    aria-label={diagram || symbol || equation ? label : undefined} aria-haspopup="dialog" aria-expanded={expanded}
     aria-controls={expanded ? id : undefined}
+    onFocus={e => {
+      const anchor = e.currentTarget;
+      if (equation && anchor.matches(':focus-visible') && !anchor.hasAttribute('data-restoring')) {
+        request({ id, to, anchor }, depth, false, true);
+      }
+    }}
     onPointerEnter={e => { if (e.pointerType === 'mouse') request({ id, to, anchor: e.currentTarget }, depth, false); }}
     onPointerLeave={cancelHover}
     onClick={e => {
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       request({ id, to, anchor: e.currentTarget }, depth, true);
-    }}>{children ?? label}</a>;
+    }}>{children ?? (equation ? `(${meta.number})` : label)}</a>;
+}
+
+function restoreAnchor(anchor) {
+  if (!anchor.isConnected) return;
+  anchor.setAttribute('data-restoring', '');
+  anchor.focus({ preventScroll: true });
+  anchor.removeAttribute('data-restoring');
 }
 
 function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
   const { id, to, anchor, pinned, focusOnOpen } = layer;
-  const { label, href, part, meta } = getResult(to);
+  const object = getObject(to);
+  const { label, href, part, meta } = object;
   const panel = useRef(null), closeButton = useRef(null);
   const content = useRef(null), toolbar = useRef(null);
   const resizeTimer = useRef(null);
@@ -116,7 +134,7 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
 
   const close = () => {
     trim(depth);
-    requestAnimationFrame(() => { if (anchor.isConnected) anchor.focus({ preventScroll: true }); });
+    requestAnimationFrame(() => { restoreAnchor(anchor); });
   };
   return <NextLayer.Provider value={depth + 1}>
     <aside ref={panel} id={id} role="dialog" aria-label={label} className="reading-card"
@@ -130,7 +148,7 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
         <button ref={closeButton} type="button" className="reading-close" onClick={close} aria-label="Close reference">×</button>
       </div>
       <div className="reading-page note-body" data-part={part} tabIndex="0" aria-label={label}>
-        <div className="reading-content" ref={content}><ResultContents to={to} /></div>
+        <div className="reading-content" ref={content}><ObjectContents object={object} /></div>
       </div>
     </aside>
   </NextLayer.Provider>;
@@ -144,7 +162,7 @@ export function ReadingProvider({ children }) {
     cancelHover();
     setLayers(previous => previous.length > depth ? previous.slice(0, depth) : previous);
   }, [cancelHover]);
-  const request = (next, depth, activate) => {
+  const request = (next, depth, activate, focus = false) => {
     cancelHover();
     const ancestor = layers.slice(0, depth).findIndex(item => item.to === next.to);
     if (ancestor >= 0) {
@@ -155,16 +173,16 @@ export function ReadingProvider({ children }) {
       return;
     }
     const open = () => {
-      if (!next.anchor.isConnected || (!activate && !next.anchor.matches(':hover'))) return;
+      if (!next.anchor.isConnected || (!activate && !focus && !next.anchor.matches(':hover'))) return;
       setLayers(previous => {
         if (depth > previous.length) return previous;
         const current = previous[depth];
         if (current?.id === next.id && (!activate || current.focusOnOpen)) return previous;
         if (!activate && depth === 0 && current?.pinned) return previous;
-        return [...previous.slice(0, depth), { ...next, pinned: activate, focusOnOpen: activate }];
+        return [...previous.slice(0, depth), { ...next, pinned: activate, focusOnOpen: activate, focus }];
       });
     };
-    if (activate) open();
+    if (activate || focus) open();
     else hoverTimer.current = window.setTimeout(open, 200);
   };
   const pin = depth => setLayers(previous => previous[depth]?.pinned ? previous :
@@ -178,14 +196,12 @@ export function ReadingProvider({ children }) {
       if (e.pointerType !== 'mouse') return;
       window.clearTimeout(leaveTimer.current);
       leaveTimer.current = window.setTimeout(() => {
-        const formula = document.querySelector('.equation-preview:hover') &&
-          document.querySelector('.equation-ref[aria-describedby]');
         setLayers(previous => {
           for (let i = previous.length - 1; i >= 0; i--) {
             const { id, anchor, pinned } = previous[i];
             const panel = document.getElementById(id);
             if (pinned || anchor.matches(':hover') || panel?.matches(':hover') ||
-                panel?.contains(document.activeElement) || (formula && panel?.contains(formula))) {
+                panel?.contains(document.activeElement) || anchor.matches(':focus-visible')) {
               return i + 1 === previous.length ? previous : previous.slice(0, i + 1);
             }
           }
@@ -194,15 +210,24 @@ export function ReadingProvider({ children }) {
       }, 220);
     };
     const outside = e => {
-      if (!e.target.closest('.reading-card, .result-ref, .equation-preview')) trim(0);
+      if (!e.target.closest('.reading-card, .result-ref')) trim(0);
+    };
+    const focusChanged = () => {
+      setLayers(previous => {
+        const lost = previous.findIndex(item => item.focus && !item.pinned && !item.anchor.matches(':focus-visible') &&
+          !previous.some(layer => document.getElementById(layer.id)?.contains(document.activeElement)));
+        return lost < 0 ? previous : previous.slice(0, lost);
+      });
     };
     const navigate = () => trim(0);
+    document.addEventListener('focusin', focusChanged);
     document.addEventListener('pointerover', checkPointer, true);
     document.addEventListener('pointerout', checkPointer, true);
     document.addEventListener('pointerdown', outside, true);
     window.addEventListener('hashchange', navigate);
     return () => {
       window.clearTimeout(leaveTimer.current);
+      document.removeEventListener('focusin', focusChanged);
       document.removeEventListener('pointerover', checkPointer, true);
       document.removeEventListener('pointerout', checkPointer, true);
       document.removeEventListener('pointerdown', outside, true);
@@ -213,11 +238,11 @@ export function ReadingProvider({ children }) {
   useEffect(() => {
     if (!layers.length) return;
     const escape = e => {
-      if (e.key !== 'Escape' || document.querySelector('.equation-preview')) return;
+      if (e.key !== 'Escape') return;
       const last = layers.at(-1);
       const restore = document.getElementById(last.id)?.contains(document.activeElement);
       trim(layers.length - 1);
-      if (restore) requestAnimationFrame(() => last.anchor.focus({ preventScroll: true }));
+      if (restore) requestAnimationFrame(() => restoreAnchor(last.anchor));
     };
     document.addEventListener('keydown', escape, true);
     return () => document.removeEventListener('keydown', escape, true);

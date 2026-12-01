@@ -12,3 +12,15 @@ npm start
 ```
 
 The chapters, appendix, macros and bibliography are in [`tex/`](tex/). To compile the paper, run `latexmk -pdf main.tex`. The PDF is written to `tex/main.pdf`.
+
+## Editing the reader
+
+| To edit | Source |
+| --- | --- |
+| Chapter prose and order | [Chapters](mdx/src/notes) and [contents](mdx/src/notes/index.js) |
+| A statement and its proof | [Statements](mdx/src/statements) and [proofs](mdx/src/proofs), using the same filename |
+| A numbered formula | [Equations](mdx/src/equations) |
+| An interactive figure | [Figure 1.1 and its annotation cards](mdx/src/objects), [SVG artwork](mdx/src/figures), and [screen colors](mdx/build/figure-palette.js) |
+| What opens when following a label | [Object lookup](mdx/src/paperObjects.js) and [card interactions](mdx/src/components/ReadingCard.jsx) |
+
+The [reference guide](mdx/reference-model.md) includes the TikZ template and the syntax for linking words, formula tokens and curves. Run `npm run build` to regenerate the [offline reader](mdx/dist/index.html).

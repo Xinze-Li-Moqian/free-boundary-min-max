@@ -1,33 +1,7 @@
-.note-body .equation-ref { text-decoration-style: dotted; }
-.note-body .equation-ref:is(:hover, :focus-visible) { color: var(--link); }
-
-.equation-preview {
-  position: fixed;
-  z-index: 10;
-  width: max-content;
-  max-width: min(38rem, calc(100% - 1rem));
-  padding-block: .4rem;
-  color: var(--paper);
-  font: 1.08rem/1.5 var(--serif);
+.reading-card[data-kind="Equation"] { width: max-content; max-width: min(38rem, var(--anchor-width), calc(100% - 1rem)); }
+.reading-card[data-kind="Equation"] .reading-content { padding: .65rem 1rem .85rem; }
+.reading-card[data-kind="Equation"] .katex-display { margin: 0; container-type: normal; }
+.reading-card[data-kind="Equation"] .katex-display .katex-html > .tag { display: none; }
+@media (max-width: 34rem) {
+  .reading-card[data-kind="Equation"] { width: calc(100% - 1rem); }
 }
-.equation-preview-surface {
-  max-height: calc(100dvh - 1.8rem);
-  overflow-y: auto;
-  padding: .65rem 1rem .9rem;
-  border: 1px solid var(--card-tone);
-  border-radius: .3rem;
-  background: #191517;
-  box-shadow: 0 .4rem 1.4rem #0006;
-}
-.equation-preview-heading {
-  margin-bottom: .55rem;
-  color: var(--link);
-  font: .94rem/1.25 var(--caps);
-}
-.equation-preview .katex-display { margin: 0; }
-.equation-preview .katex-display > .katex {
-  font-size: 1.04em;
-  white-space: normal;
-  text-wrap: balance;
-}
-.equation-preview .katex-display .katex-html > .tag { display: none; }

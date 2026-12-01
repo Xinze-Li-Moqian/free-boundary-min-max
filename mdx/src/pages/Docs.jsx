@@ -1,6 +1,5 @@
 import { revealPlace } from './places.js';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { EquationPreviewProvider } from '../components/Equation.jsx';
 import { ReadingProvider } from '../components/ReadingCard.jsx';
 import { SECTIONS } from '../notes/index.js';
 import fontSource from '../fonts/cm-super-source.zip?url&inline';
@@ -143,7 +142,7 @@ export function Docs({ section, n, place }) {
               )}
             </h1>
             <div className="note-body" ref={body}>
-              <EquationPreviewProvider><ReadingProvider><section.Body /></ReadingProvider></EquationPreviewProvider>
+              <ReadingProvider><section.Body /></ReadingProvider>
             </div>
             <nav className="note-nav" aria-label="Adjacent chapters">
               {before ? <a href={`#/s/${before.id}`}>← {before.title}</a> : <span />}

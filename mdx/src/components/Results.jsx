@@ -1,43 +1,21 @@
 import { useState } from 'react';
 import { useContentId } from './ContentScope.jsx';
-
-const files = import.meta.glob('../statements/*.mdx', { eager: true });
-const proofs = import.meta.glob('../proofs/*.mdx', { eager: true, import: 'default' });
-const summaries = import.meta.glob('../summaries/*.mdx', { eager: true, import: 'default' });
-const setups = import.meta.glob('../contexts/*.mdx', { eager: true, import: 'default' });
-
-const parts = import.meta.glob('../parts/*/*.mdx', { eager: true });
+import { getObject, getSetup, getStatementPart } from '../paperObjects.js';
 
 export function Part({ of, name }) {
-  const content = parts[`../parts/${of}/${name}.mdx`];
+  const { default: Body } = getStatementPart(of, name);
   const id = useContentId(`part-${of}-${name}`);
-  if (!content) throw Error('Unknown statement part: ' + of + '/' + name);
-  return <div id={id}><content.default /></div>;
-}
-
-export function getResult(to) {
-  const [id, part = 'statement', extra] = to.split('#');
-  const entry = files[`../statements/${id}.mdx`];
-  const Proof = proofs[`../proofs/${id}.mdx`];
-  const name = part.startsWith('statement.') ? part.slice('statement.'.length) : null;
-  const piece = name && parts[`../parts/${id}/${name}.mdx`];
-  if (extra !== undefined || !entry || (!piece && !['statement', 'proof'].includes(part)) || (part === 'proof' && !Proof)) {
-    throw Error('Unknown reference: ' + to);
-  }
-  const anchor = piece ? `part-${id}-${name}` : (part === 'proof' ? 'proof-' + id : id);
-  const { meta, default: Body } = entry;
-  return { id, part, piece, meta, Body, Proof, Summary: summaries[`../summaries/${id}.mdx`],
-    label: `${meta.kind} ${meta.number}`, href: `#/s/${meta.section}/${anchor}` };
+  return <div id={id}><Body /></div>;
 }
 
 export function Setup({ id }) {
-  const Body = setups[`../contexts/${id}.mdx`];
-  if (!Body) throw Error('Unknown mathematical setup: ' + id);
+  const Body = getSetup(id);
   return <Body />;
 }
 
 export function Statement({ id }) {
-  const { Body, meta, Proof, label } = getResult(id);
+  const { Body, meta, Proof, label, part } = getObject(id);
+  if (part === 'body') throw Error('Expected a statement: ' + id);
   const place = useContentId(id), proofPlace = useContentId('proof-' + id);
   return (
     <section id={place} className="note-def" data-kind={meta.kind}>
@@ -60,8 +38,8 @@ function Disclosure({ label, children }) {
   </details>;
 }
 
-export function ResultContents({ to }) {
-  const { Body, Summary, Proof, meta, label, part, piece } = getResult(to);
+export function ResultContents({ object }) {
+  const { Body, Summary, Proof, meta, label, part, piece } = object;
   if (part === 'proof') return <>
     <strong className="note-def-title">Proof of {label}</strong>
     <Disclosure label="Statement"><Body /></Disclosure>

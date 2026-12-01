@@ -61,3 +61,56 @@ In particular, the summary makes no assertion of strict increase between every p
 The canonical occurrence owns the DOM anchors. A reading card renders the same source without those anchors. A reference inside a card can open a child card on hover or activation. Each parent stays mounted with its disclosures and scroll position intact. Back or Escape dismisses the current layer. On a narrow screen the top card occupies the reading surface. A reference back to an ancestor reuses that card on activation.
 
 The current manuscript provides concrete regression cases. Theorem 1.1 has its proof reached from §7.3. Lemma 6.4 occurs inside the proof of Proposition 6.1. Lemma 7.2 and Proposition 7.3 share chapter-level hypotheses. These cases exercise three different relationships: canonical location, containment and mathematical context.
+
+## Figures and notation
+
+Figure 1.1 is the working template. Its caption and drawing live together in
+`src/objects/fig-good-set-intro.mdx`. The chapter includes it with
+`<PaperObject id="fig-good-set-intro" />`. A reference from any other object
+can show the same drawing. Each copy receives private SVG IDs for glyphs,
+gradients and clipping paths.
+
+A word, a curve and a formula token can refer to the same mathematical object.
+Give that object a descriptive ID and an MDX body under `src/objects/`. Its
+`meta` supplies a `kind`, a label (or number), a section and, when needed, the
+canonical `place` in that section. Use a local ID such as
+`good-set-interior-face` when the meaning of a symbol depends on the context.
+On the single canonical SVG occurrence, add `data-place="object-id"` to the group to make the curve itself a link destination. An annotation may itself contain drawings, equations or references. For example,
+the card for the illustrated surface links to the theorem that describes its
+boundary behavior. Its identity is separate from the theorem's.
+
+| Occurrence | Author markup |
+| --- | --- |
+| A phrase in prose or a caption | `<Ref to="good-set-interior-face">the interior face</Ref>` |
+| A token inside a single TeX formula | `$\mathbf M_g(\objref{good-set-interior-face}{\partial_I U})$` |
+| Several paths or labels in one SVG | Surround them with `<g data-object="good-set-interior-face">…</g>`. |
+| A numbered equation or a statement | Use its existing label, e.g. `<Ref to="eq-gap-on-I" />` or `<Ref to="thm-main" />`. |
+
+For a new TikZ drawing, mark the curves or labels in its TeX source before
+exporting. With the native SVG driver selected before loading TikZ, this
+minimal web-export document preserves the group in the vector output.
+
+```tex
+\documentclass{article}
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\usepackage{tikz}
+\pagestyle{empty}
+\newcommand{\DiagramObject}[2]{%
+  \special{dvisvgm:raw <g data-object="#1">}#2%
+  \special{dvisvgm:raw </g>}}
+\begin{document}
+\begin{tikzpicture}
+  \DiagramObject{good-set-interior-face}{%
+    \draw (0,0) arc (0:180:1 and .2);}
+\end{tikzpicture}
+\end{document}
+```
+
+Run `latex figure.tex` and `dvisvgm --no-fonts --exact figure.dvi`.
+For a shared TikZ source the print wrapper defines
+`\newcommand{\DiagramObject}[2]{#2}`.
+Import the resulting SVG as `Drawing` with the suffix `?paper-diagram`, then
+use `<Drawing label="…"/>` in MDX. The reader supplies pointer targets,
+keyboard links, and the same nested cards used in the text. Ordinary unmarked
+artwork stays inert. Static figures use `?paper-image` with the same screen
+palette. The canvas stays transparent on both chapter and card backgrounds.

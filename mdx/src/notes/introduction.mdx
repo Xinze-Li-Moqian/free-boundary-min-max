@@ -1,12 +1,10 @@
-import figure1 from '../figures/fig-good-set-intro.svg?inline';
-
 <span id="ch-intro" />
 
 Almgren–Pitts min-max theory [<Citation work="Alm65">Alm65</Citation>][<Citation work="Pit81">Pit81</Citation>, Theorems 7.2 and 7.13], together with the regularity theorem of Schoen–Simon [<Citation work="SS81">SS81</Citation>, §6, Theorems 2–3], gives a smooth closed embedded minimal hypersurface in every closed Riemannian manifold of dimension three through seven (see also De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>, Theorem 0.1]). Applications include the Willmore conjecture [<Citation work="MN14">MN14</Citation>, Theorem A], the existence of infinitely many closed minimal hypersurfaces [<Citation work="MN17">MN17</Citation>, Corollary 1.5][<Citation work="Song18">Son23</Citation>, Theorem 1], and the Weyl law for the volume spectrum [<Citation work="LMN18">LMN18</Citation>, Theorem 1.1].
 
 On a compact manifold with smooth boundary, Li–Zhou [<Citation work="LZ17">LZ21</Citation>, Theorem 1.1] obtain an almost properly embedded minimal hypersurface that meets the ambient boundary orthogonally along its own boundary. A mod-two formulation is given by Guang–Li–Wang–Zhou [<Citation work="GLWZ20">GLWZ21</Citation>, Proposition 7.3]. On a complete noncompact manifold without boundary, Chambers–Liokumovich [<Citation work="CL20">CL20</Citation>, Theorem 1.1 and Corollary 1.3] use a bounded domain of small boundary area relative to its sweepout width to produce a finite-area minimal hypersurface. Such domains exist under sublinear volume growth, in particular when the manifold has finite volume.
 
-We extend this good-set argument to manifolds with boundary. Let $U$ be a bounded, connected, relatively open set with smooth boundary. Its interior face is $\partial_I U=\partial U\cap\operatorname{int}(M)$, where $\partial U$ is the topological boundary in $M$. We write $\partial_F U=\overline U\cap\partial M$ for its closed wall face (Figure <a href="#/s/introduction/fig-good-set-intro">1.1</a>). This face agrees with the trace-one set up to its $\mathcal H^n$-null edge. Cutting a sweepout along $U$ adds area only on $\partial_I U$. The relative width $W_\partial(U)$ measures the largest slice area inside $U$, minimized over nested sweepouts in general position. We call $U$ a <em>good set</em> when $10\,\mathbf M(\partial_I U)\leq W_\partial(U)$.
+We extend this good-set argument to manifolds with boundary. Let $U$ be a bounded, connected, relatively open set with smooth boundary. Its <Place id="good-set-interior-face" /><Ref to="good-set-interior-face">interior face</Ref> is $\objref{good-set-interior-face}{\partial_I U}=\partial U\cap\operatorname{int}(M)$, where $\partial U$ is the topological boundary in $M$. We write <Place id="good-set-wall-face" />$\objref{good-set-wall-face}{\partial_F U}=\overline U\cap\partial M$ for its <Ref to="good-set-wall-face">closed wall face</Ref> (Figure <Ref to="fig-good-set-intro">1.1</Ref>). This face agrees with the trace-one set up to its $\mathcal H^n$-null edge. Cutting a sweepout along $U$ adds area only on $\partial_I U$. The relative width $W_\partial(U)$ measures the largest slice area inside $U$, minimized over nested sweepouts in general position. We call $U$ a <em>good set</em> when $10\,\mathbf M(\partial_I U)\leq W_\partial(U)$.
 
 <Statement id="thm-main" />
 
@@ -14,14 +12,7 @@ In particular every such manifold of sublinear volume growth, including every on
 
 Proposition <Ref to="prop-non-escape">6.1</Ref> gives a slice in every good sweepout whose total area is at least the good width of $U$ and whose area in $\overline U$ is bounded below by a positive constant. On compact exhaustion models this estimate forces the width of a fixed one-parameter homotopy class to increase when we enlarge the metric near $\overline U$. Appendix <a href="#/s/appendix/app-realization">A</a> realizes this width with the prescribed endpoint fillings, using relative cycles modulo two. If all realizing components missed the perturbation, the widths on a dense set of parameters would belong to a single closed countable set of areas for the original metric. Continuity would force the width to be constant. We thus obtain an intersecting component with uniform area and index bounds. As that region shrinks to $\overline U$ and the domains exhaust $M$, compactness gives a limiting hypersurface and boundary monotonicity preserves the intersection in (iii).
 
-<figure id="fig-good-set-intro">
-<img src={figure1} alt="Figure 1.1" />
-<figcaption>
-
-**Figure 1.1.** Two model geometries for a good set $U$. Blue marks the interior face at the neck and light blue marks the trace of $U$ on the physical boundary. In (a) the illustrated surface meets the wall orthogonally along its boundary. In (b) the illustrated surface is closed and lies in the interior.
-
-</figcaption>
-</figure>
+<PaperObject id="fig-good-set-intro" />
 
 Chambers–Liokumovich prove a quantitative neighborhood estimate in the boundaryless setting [<Citation work="CL20">CL20</Citation>, Theorem 8.2]. Stryker obtains intersection with the compact span of a prescribed family and an index bound in that setting [<Citation work="Stryker23">Str23</Citation>, Theorems 1.1 and 4.1]. His area estimate uses the width of that family on its span. Here cutting a sweepout along $U$ creates an interior face of area at most $\mathbf M_g(\partial_IU)$, and the trace on $\partial M$ has zero relative perimeter. This accounts for the upper bound in (ii), which for a good set is at most $11W_\partial(U)/10$.
 

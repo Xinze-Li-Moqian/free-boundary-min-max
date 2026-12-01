@@ -1,3 +1,5 @@
+import { paperFigures } from './build/figures.js';
+import { allowMathObject, mathObjects } from './build/math-objects.js';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import mdx from '@mdx-js/rollup';
@@ -13,9 +15,10 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 // opens offline.
 export default defineConfig({
   plugins: [
+    paperFigures(),
     {
       enforce: 'pre',
-      ...mdx({ remarkPlugins: [remarkGfm, remarkMath], rehypePlugins: [[rehypeKatex, { macros }]], providerImportSource: '@mdx-js/react' }),
+      ...mdx({ remarkPlugins: [remarkGfm, remarkMath], rehypePlugins: [[rehypeKatex, { macros: { ...macros, '\\objref': '\\href{paper-object:#1}{#2}' }, trust: allowMathObject }], mathObjects], providerImportSource: '@mdx-js/react' }),
     },
     react(),
     viteSingleFile(),
