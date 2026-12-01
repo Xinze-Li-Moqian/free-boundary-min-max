@@ -1,0 +1,12 @@
+{
+  "\\Per": "\\operatorname{Per}",
+  "\\R": "\\mathbb{R}",
+  "\\Z": "\\mathbb{Z}",
+  "\\abs": "\\left| #1 \\right|",
+  "\\br": "\\left\\{#1\\right\\}",
+  "\\dist": "\\mathbf{dist}",
+  "\\eps": "\\varepsilon",
+  "\\llrr": "\\llbracket #1 \\rrbracket",
+  "\\mass": "\\mathbf{M}",
+  "\\spt": "\\mathbf{spt}"
+}

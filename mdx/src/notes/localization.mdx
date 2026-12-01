@@ -1,0 +1,274 @@
+<span id="ch-convergence-of-min-max" />
+
+Proposition <a href="#/s/no-escape-to-infinity/prop-non-escape">6.1</a> localizes a slice of every good sweepout. On compact exhaustion models this estimate detects a change in width under a perturbation of the metric near $\overline U$. We first give the tightening used for compact realization in Appendix <a href="#/s/appendix/app-realization">A</a>.
+
+## 7.1. Pull-tight with possible loss of mass at infinity.
+
+<span id="sec-pull-tight" />
+
+Write $\omega=W_{\mathrm{good}}(U)$ and $P_U=\Per(U)$. Stationarity with free boundary is tested against compactly supported vector fields tangent to $\partial M$.
+
+<Statement id="prop-pt-minimizing" />
+
+<em>Proof.</em>
+Fix $C>\omega$ and consider
+
+$$
+\mathcal{K}=\{(V,m):0\leq \|V\|(M)\leq m\leq C\}.
+$$
+
+Use local weak varifold convergence in the first coordinate and the usual topology in the second. For a metric $d$ on $\mathcal K$, take the sum of $|m-m^\prime|$ and a metric for local weak convergence on measures of mass at most $C$. The latter is obtained by summing $2^{-i}\min(1,|(V-V^\prime)(f_i)|)$ over a countable dense family in the unit ball of $C_0(\mathrm{Gr}_n(M))$. Bounded-mass weak compactness and lower semicontinuity of total mass make $\mathcal K$ compact. A slice gives the pair $(V,\|V\|(M))$. The auxiliary coordinate records total mass even when mass escapes in the local limit. The set
+
+$$
+\mathcal{S}=\{(V,m)\in\mathcal{K}:m\leq 5P_U\text{ or }V\text{ is stationary with free boundary}\}
+$$
+
+is closed. Write $\rho(q)=d(q,\mathcal{S})$.
+
+For each $q=(V,m)\notin\mathcal{S}$ choose a smooth compactly supported field tangent to $\partial M$ with negative first variation at $V$. Its first variation remains negative on a neighborhood of $q$, since its tangential divergence is a continuous test of compact support. A locally finite partition of unity on the complement of the closed set gives a convex combination $X(q)$ of such fields. Near each $q$ they have common compact support. Rescale by a positive continuous factor so that $\sup_M(|X(q)|+|\nabla X(q)|)\leq\min(1,\rho(q))$. The first variation remains negative.
+
+Let $F^q_s$ be the flow of $X(q)$. The mass change is
+
+$$
+D(q,s)=\int_{\mathrm{Gr}_n(M)}(J_S F^q_s(x)-1)\,dV(x,S).
+$$
+
+Its time derivative is continuous, by locally common compact support, and $\partial_sD(q,0)<0$. Thus on a neighborhood of each $q$ there is a common positive time up to which the mass decreases. A partition-of-unity average of these times gives a continuous $0<T(q)\leq1$ with $D(q,s)<0$ for $0<s\leq T(q)$: each contributing time is admissible at $q$. On each compact subset of the complement the loss $-D(q,T(q))$ has a positive minimum.
+
+Take good sweepouts with heights tending to $\omega$ and less than $C$. For family $j$ use a continuous cutoff $\chi_j$ equal to zero for $\rho\leq1/(2j)$ and one for $\rho\geq1/j$. Flow the slice and its filling for time $\chi_j(q)T(q)$, using the identity on the zero region. For fixed $j$ the active fields have common compact support by compactness of $\{\rho\geq1/(2j)\}$. The diffeomorphisms depend continuously in $C^1$ on the slice parameter. Pushforward thus preserves $L^1$ continuity of the fillings and varifold continuity of their interior boundaries. The low-mass endpoint intervals are fixed. The result is a good sweepout of no greater height.
+
+If deformed slices have masses tending to $\omega$, so do the original slices, and the mass losses tend to zero. The original pairs must approach the closed set of inactive or stationary pairs, by uniform loss on each $\{\rho\geq a\}$, $a>0$. Since $\omega>5P_U$, every limit pair has stationary first coordinate. The fields tend to zero in $C^1$ on compact sets and uniformly in norm on $M$. The flows converge locally in $C^1$ to the identity and cannot bring distant mass into a fixed compact set. The original and deformed slices therefore have the same local limits.
+<span className="qed">□</span>
+
+## 7.2. Localization by a change of metric.
+
+<span id="sec-compact-detection" />
+
+Let $(X,h)$ be a smooth compact connected manifold with boundary and let $U\subset X$ be a good set with $P_U=\Per_h(U)>0$. Write $\omega=W_{\mathrm{good}}(U;h)$ and let $\eps(U)>0$ be the constant from Proposition <a href="#/s/no-escape-to-infinity/prop-non-escape">6.1</a> for $(X,h)$. The sweepout estimates of Sections <a href="#/s/preliminaries/ch-preliminaries">2</a>–<a href="#/s/no-escape-to-infinity/ch-no-escape-to-infinity">6</a> apply on $X$. All fillings are compactly supported, and sublevels below the minimum or above the maximum of a Morse function give the empty or full filling. In particular,
+
+$$
+10P_U\leq\omega\leq W_\partial(U;h)+P_U .
+$$
+
+Fix a smooth function $0\leq\psi\leq1$ equal to one on $\overline U$, and fix $0<a<1/4$. For any metric $b$ on $X$ set $b_s=(1+s\psi)^{2/n}b$ for $0\leq s\leq a$. This change of metric multiplies every $n$-dimensional area element by $1+s\psi$.
+
+Choose $0<\eta<a\eps(U)/4$ and a good sweepout $\Phi_0$ of $U$ of $h$-height at most $\omega+\eta$. Here $\Phi_0(t)$ denotes the filling at time $t$. Use the following relative class $\Pi$ of $\Phi_0$ for the parameter pair $([0,1],\{0,1\})$. An element of $\Pi$ is a sequence of paths $\{\Phi_i\}$ of finite-perimeter sets. Each path is continuous in the topology of <a href="#/s/preliminaries/sw-continuity">(sw2)</a>, namely $L^1$ convergence of the fillings and varifold convergence of their interior boundaries. The homotopies through fillings to $\Phi_0$ are continuous in $L^1$, and, at each endpoint, the entire homotopy track converges uniformly in this stronger topology to the prescribed filling as $i\to\infty$. On compact $X$ this topology is independent of the smooth metric. The width of this fixed class for the metric $b$ is
+
+<span id="eq-fixed-class-width" />
+
+$$
+\mathbf L(\Pi;b)=
+\inf_{\{\Phi_i\}\in\Pi}\ \limsup_{i\to\infty}\ \max_{t\in[0,1]}\Per_b(\Phi_i(t)).\tag{7.1}
+$$
+
+In <a href="#/s/localization/eq-fixed-class-width">(7.1)</a> the competitors stay fixed as $b$ varies. In the definition of $\omega$ the metric is $h$ and the competitors range over all good sweepouts of $U$.
+
+<Statement id="lem-metric-width-gap" />
+
+<em>Proof.</em>
+The constant sequence of paths $\Phi_0$ gives the upper bound. For the lower bound take any $\{\Phi_i\}\in\Pi$. Its two endpoint fillings converge to the corresponding endpoints of $\Phi_0$. By Lemma <a href="#/s/nested-sweepouts/lem-endpoint-connector">5.3</a> we can join them to those endpoints by paths of $h$-height at most $5P_U+o(1)$. Append these paths to $\Phi_i$ and insert constant intervals at the endpoints of $\Phi_0$. The resulting path is a good sweepout for $h$.
+
+Proposition <a href="#/s/no-escape-to-infinity/prop-non-escape">6.1</a> gives a slice of this path of $h$-area at least $\omega$ with at least $\eps(U)$ of that area in $\overline U$. Since $5P_U<\omega$, for all large $i$ this slice comes from $\Phi_i$ itself. Its $h_s$-area is at least $\omega+s\eps(U)$, because $\psi=1$ on $\overline U$ and $\psi\geq0$ elsewhere. Taking the limsup and then the infimum in <a href="#/s/localization/eq-fixed-class-width">(7.1)</a> proves the lower bound. At $s=a$ it gives $\mathbf L(\Pi;h_a)\geq\omega+a\eps(U)>\omega+\eta\geq\mathbf L(\Pi;h)$. The $h_s$-perimeter of each prescribed endpoint is at most $(1+a)5P_U<\omega$.
+<span className="qed">□</span>
+
+<Statement id="prop-compact-detection" />
+
+<em>Proof.</em>
+We vary the metric locally, as in Wang [<Citation work="WangFB22">Wan22</Citation>, Theorem 1.2]. Uniform comparison of the area elements of two metrics gives the same multiplicative comparison of the widths of $\Pi$, by taking first the supremum on a path and then the defining infimum. Consequently $\mathbf L(\Pi;b_s)$ is continuous in $s$ and converges uniformly to $\mathbf L(\Pi;h_s)$ as $b\to h$. The strict endpoint gap and the strict inequality $\mathbf L(\Pi;b_a)>\mathbf L(\Pi;b)$ therefore persist for sufficiently close $b$.
+
+Let $D\subset[0,a]$ be countable and dense and contain $0,a$. For each $s\in D$ the operation $b\mapsto b_s$ is a homeomorphism of the space of smooth metrics on $X$. Intersect the inverse images of the residual set in Theorem <a href="#/s/appendix/thm-prescribed-realization">A.1</a> over $s\in D$. This intersection is dense, so we can take $b$ in it as close to $h$ as needed for both strict gaps. For each $s\in D$ the theorem gives a realization of $\mathbf L(\Pi;b_s)$ by a finite sum of component areas with positive integer multiplicities and total support index at most one.
+
+Suppose each chosen collection misses $\operatorname{spt}\psi$. Then $b_s=b$ near every component of that collection, preserving its area, minimality, boundary condition and index. Choose $H$ larger than the uniform upper bound on $\mathbf L(\Pi;b_s)$. All the widths for $s\in D$ belong to the closed countable set $S_H$ for $b$ in Theorem <a href="#/s/appendix/thm-prescribed-realization">A.1</a>. By continuity the whole image of $[0,a]$ lies in $S_H$. A connected countable subset of $\mathbb R$ is a singleton, contradicting $\mathbf L(\Pi;b_a)>\mathbf L(\Pi;b)$. An intersecting component therefore exists. Its area is at most $\mathbf L(\Pi;b_s)\le (1+a)(\omega+\eta)+o(1)$ and its index is at most one.
+<span className="qed">□</span>
+
+## 7.3. Passage to the complete manifold.
+
+<span id="sec-main-proof" />
+
+<Statement id="lem-relative-local" />
+
+<em>Proof.</em>
+Take a defining Morse function from either ambient manifold in general position. Extend its restriction near $\overline U$ to the other manifold, agreeing on a smaller neighborhood: apply a cutoff to join it to a proper, bounded-below exhaustion, then perturb off that neighborhood to make it Morse on both strata. Choose endpoints strictly outside the range of the function on $\overline U$, regular on both strata. Moving the endpoints this way adds no area inside $U$ since the original sweepout starts outside $U$ and ends containing $U$. The restricted levels and their areas are identical. Applying this operation in both directions and taking infima proves the lemma.
+<span className="qed">□</span>
+
+On the compact models, Proposition <a href="#/s/localization/prop-compact-detection">7.3</a> gives
+hypersurfaces meeting successively smaller neighborhoods of $\overline U$.
+To pass to $M$, we need the limit of these intersection points to lie
+on the limiting hypersurface.
+
+For the next lemma, let $(M^{n+1},g)$ be complete with smooth boundary,
+$2\le n\le6$. Let $O_j\subset M$ be relatively open, with each compact
+subset of $M$ contained in $O_j$ for all large $j$. Identify each $O_j$
+with a relatively open subset of a smooth Riemannian manifold $(X_j,g_j)$
+with boundary, so that the physical boundaries agree on $O_j$.
+Assume $g_j\to g$ smoothly on compact subsets of $M$, up to the boundary.
+
+<Statement id="lem-local-compactness" />
+
+<em>Proof.</em>
+<em>The limit contains $x$.</em>
+Fix relatively compact open sets $K\Subset K'$ in $M$. For large $j$,
+$O_j$ contains $\overline{K'}$. Cover $\overline K$ by finitely many
+coordinate balls in $K'$, using half-balls along $\partial M$. In these
+charts smooth convergence gives uniform ellipticity and uniform bounds
+on all derivatives of $g_j$. The area bound gives weak compactness of
+the varifolds on each compact set. A diagonal subsequence thus converges
+locally on $M$ to a varifold $V$. For any compactly supported vector
+field tangent to $\partial M$, the tangential divergences and area factors
+for $g_j$ converge uniformly over its support. Passing to the limit in
+the first variation shows that $V$ is stationary with free boundary.
+
+We use interior monotonicity at interior centers and the boundary
+monotonicity theorem of Li–Zhou [<Citation work="LZ17">LZ21</Citation>, Theorem 2.3] at wall centers.
+To see why the constants are uniform on $K$, take normalized interior
+coordinates or Fermi coordinates at the wall. The radial field $Y(y)=y$
+has $n$-plane divergence $n+O(|y|)$,
+and $\langle\nabla^P |y|,Y\rangle\le(1+C|y|)|y|$ for every $n$-plane
+$P$, with tangential projection of $Y$ understood. At the wall $Y$ is
+tangent to it. Write $\mu_j(A)=\mathcal H^n_{g_j}(S_j\cap A)$.
+Testing with decreasing radial cutoffs on concentric coordinate balls gives
+
+$$
+\frac{\mu_j(B_r)}{r^n}\le e^{C(R-r)}\frac{\mu_j(B_R)}{R^n},
+\qquad 0<r<R .
+$$
+
+For balls centered in the interior use this estimate up to the wall
+distance. The chart radii and the comparison constants can be chosen
+uniformly on $K$.
+
+Fix a small $r>0$. At a point $x_j$ on the wall the density is $1/2$,
+so boundary monotonicity gives a lower area bound of order $r^n$.
+If $x_j$ is interior and its wall distance $d_j$ is at least $r/16$,
+interior monotonicity on a ball of radius $r/32$ gives the same bound.
+If $0<d_j<r/16$, the mass of the interior ball of radius $d_j/2$ is at
+least $c d_j^n$. A ball of radius comparable to $d_j$ about a nearest wall
+point contains it. Wall-centered monotonicity propagates this bound to a
+fixed multiple of $r$. Taking the charts sufficiently small and $j$
+large yields $\mu_j(\overline B_r^g(x))\ge c' r^n$ for every sufficiently
+small fixed $r$. Weak convergence on compact closed balls gives
+$\|V\|(\overline B_r^g(x))\ge\limsup_j\mu_j(\overline B_r^g(x))$.
+Thus every neighborhood of $x$ has positive limiting mass.
+
+The upper ratio bound also gives $\mu_j(B_r(y))\le C_K r^n$ uniformly at
+centers $y\in K$. At an interior center near the wall, first bound the
+ratio at its wall-distance scale by inclusion in a comparable wall ball,
+then use interior monotonicity at smaller scales. At larger scales use
+the wall ball directly. The upper bound passes to the limit on open balls.
+
+<em>Graphical convergence away from at most one point.</em>
+Pass to a further subsequence so that on each ball of a countable basis
+the hypersurfaces are either eventually stable or eventually unstable.
+If two distinct points had no eventually stable neighborhood, we could
+choose disjoint eventually unstable balls about them. For all large $j$,
+a negative variation in each ball would give two independent negative
+directions on $S_j$, contrary to the index bound.
+
+On the stable balls we use the local curvature estimates of
+Guang–Wang–Zhou [<Citation work="GWZ21">GWZ21</Citation>, Theorem 1.4 and proof of Theorem 4.1]
+and Ambrozio–Carlotto–Sharp, <em>Compactness analysis for free boundary
+minimal hypersurfaces</em>, [<Citation work="ACS18">ACS18</Citation>, Theorems 18–19].
+If curvature were unbounded on a smaller ball, the product of curvature
+and distance to the relative boundary of the larger ball would tend to
+infinity along a sequence of points. Point selection and dilation by the curvature there,
+as in [<Citation work="GWZ21">GWZ21</Citation>, §3], give metrics converging smoothly on bounded
+sets to the Euclidean metric, with the wall absent or converging to a
+plane. Monotonicity in the larger chart gives uniform Euclidean area
+growth after dilation. The stable full-space or reflected half-space
+limit is flat by the curvature argument in the cited proofs, contrary
+to the normalized curvature one.
+
+With bounded curvature the sheets
+are graphs on interior disks or half-disks of uniform size. The area
+bound controls their number. The minimal graph equation and its
+orthogonality condition in Fermi coordinates have uniformly controlled
+coefficients, giving smooth subsequential convergence on smaller disks.
+
+The limiting support off the exceptional point is embedded.
+A transverse crossing of two interior sheets would persist for large
+$j$, and ordered tangent sheets agree by the maximum principle. At a
+common true boundary the boundary point lemma gives the same conclusion
+for ordered free boundary graphs. A true-boundary sheet cannot meet a
+sheet tangent to the wall. In wall coordinates $z\ge0$ the latter is
+a graph $z=u(y)$ with $u\ge0$ and $Du=0$ at contact. On the approximating
+true-boundary sheet the difference $z-u_j(y)$ is nonpositive at the edge,
+positive a fixed small distance inward and has strictly positive inward
+derivative nearby. Its zero would be a transverse intersection of the
+approximants. A sheet tangent to the wall is consequently a smooth
+interior minimal sheet in a local extension of the metric.
+
+<em>Regularity at the exceptional point.</em>
+Suppose the exceptional point $p$ lies in the support. The upper mass
+ratio bound excludes an atom there, so the punctured support accumulates
+at $p$. In some punctured ball about $p$ the unweighted support is
+stable for the full normal index form, with the free boundary term on
+its true edge. Indeed, a compactly supported negative normal section
+on one component lifts to all converging sheets by graphical projection.
+Its quadratic form tends to the form on the component times its positive
+sheet number. This works for normal bundles without choosing a global
+unit normal. At a false contact the approximants have no true edge on a
+smaller chart, since their tangent planes at an edge contain the wall
+normal. At a true edge the free boundary index forms converge, including
+the wall second fundamental form. Properness of the approximants makes
+these variations admissible. Negative tests in arbitrarily small
+punctured balls would give two with disjoint supports and hence two
+negative variations of the same $S_j$.
+
+Choose a small outer sphere transverse to the punctured support and its
+true edge. If $p$ is interior, or no true edge accumulates at $p$, apply
+[<Citation work="ACS18">ACS18</Citation>, Theorem 28] in the smooth local extension. Its finite-area
+and first-eigenvalue hypotheses hold by the preceding paragraph, also
+when $n=2$ (see also Sharp [<Citation work="Sharp17">Sha17</Citation>, Theorem 2.1 and Remark 2.2]).
+
+If true edges accumulate at $p\in\partial M$, use collar
+coordinates $z\ge0$. Let $F$ be the relative closure in the wall of
+these edges, together with $p$, on the working chart. Off $p$ an interior
+contact is disjoint from $F$ by local embeddedness. Enlarge the chart
+across the wall to $z\ge-b(y)$, with $b\ge0$ smooth, positive on the
+complement of $F$ and flat on $F$. Such a function is a sum of bumps
+supported in the complement with coefficients chosen for convergence in
+every $C^k$. The punctured support is now proper relative to this wall.
+The tangent space and second fundamental form of the wall are unchanged
+along the true edge, so orthogonality and the index form are preserved.
+Take a smaller transverse outer cut in the new half-chart. The finite
+area bound, stability and accumulation of the true edge give the
+hypotheses of [<Citation work="ACS18">ACS18</Citation>, Theorem 27]. It extends the support smoothly
+across $p$, meeting the original wall orthogonally there. Both local
+removal theorems concern the unweighted embedded hypersurface.
+The punctured disk or half-disk is connected for $n\ge2$, so the
+positive integer graphical multiplicity extends across $p$ as well.
+
+For each relatively compact open $D\subset M$, lower semicontinuity
+gives $\|V\|(D)\le\liminf_j\mu_j(D)\le H$. Exhaustion gives
+$\|V\|(M)\le H$. The component through $x$ has area at most this mass.
+It is closed in $M$ as a component of a closed support. An intrinsic
+Cauchy sequence converges in the ambient complete metric to a point of
+the component, and a smooth embedded disk or half-disk there gives
+convergence in the induced length metric.
+<span className="qed">□</span>
+
+<em>Proof of Theorem <a href="#/s/introduction/thm-main">1.1</a>.</em>
+Choose compact domains exhausting $M$, cut out by successively larger values of a proper smooth exhaustion regular on $M$ and on $\partial M$. Take two copies of each domain and glue along the artificial level face only. A collar of this face generated by a transverse field tangent to $\partial M$ gives smooth charts for the double, including at its edge: doubling the collar parameter leaves a half-space chart with the physical boundary as its face. Make the metric a product in a smaller outer collar and reflect it across the seam. Taking the component containing $U$ yields smooth compact manifolds with boundary $(X_j,h_j)$ containing progressively larger relatively open regions of $(M,g)$ isometrically, with their physical boundary; for connected $M$ the components containing $U$ exhaust $M$. The collar and the gluing are outside these isometric regions. Discard initial terms so a fixed compact neighborhood of $\overline U$ is in every such region.
+
+By Lemma <a href="#/s/localization/lem-relative-local">7.4</a>, $W_\partial(U;h_j)=W_\partial(U;g)$ and $\Per_{h_j}(U)=\Per_g(U)$, so $U$ is good in every $(X_j,h_j)$. By <a href="#/s/preliminaries/eq-direct-good-upper">(2.2)</a> the good widths $\omega_j=W_{\mathrm{good}}(U;h_j)$ have the common upper bound $H=W_\partial(U;g)+\Per_g(U)$. Choose $0\leq\psi_j\leq1$ equal to one on $\overline U$ with compact support in $N_{1/j}(U)$, using the original metric on the fixed neighborhood. Choose $a_j\in(0,\min\{1/4,1/j\})$ so small that the factors $(1+s\psi_j)^{2/n}$ for $0\leq s\leq a_j$ approach one in $C^\infty$ on each compact set (for instance control the first $j$ derivatives by $1/j$). With $\varepsilon_j$ from Proposition <a href="#/s/no-escape-to-infinity/prop-non-escape">6.1</a> on $X_j$, choose $\eta_j<\min(1/j,a_j\varepsilon_j/4)$. No uniform lower bound for $\varepsilon_j$ is required.
+
+Proposition <a href="#/s/localization/prop-compact-detection">7.3</a> now supplies metrics $\widetilde h_j$ and connected properly embedded free boundary minimal hypersurfaces $\Sigma_j$ in $(X_j,\widetilde h_j)$ such that
+
+$$
+\begin{gathered}
+\widetilde h_j\longrightarrow g\quad\text{smoothly on compact subsets of }M,\qquad
+\mathcal H^n_{\widetilde h_j}(\Sigma_j)\leq H+o(1),\\
+\operatorname{index}(\Sigma_j)\leq1,\qquad \Sigma_j\cap\operatorname{spt}\psi_j\ne\varnothing .
+\end{gathered}
+$$
+
+Indeed the background perturbation $b$ in the proposition can be taken arbitrarily close to $h_j$ after all strict width gaps have been fixed. Choose $p_j$ in the displayed intersection. A subsequence converges to $p\in\overline U$.
+
+Apply Lemma <a href="#/s/localization/lem-local-compactness">7.5</a> to the isometric cores with the restricted metrics $\widetilde h_j$ and the points $p_j\to p$. The component of the limiting support through $p$ is smooth, almost properly embedded and complete. It meets the physical boundary orthogonally along its own boundary and has area at most $H=W_\partial(U;g)+\Per_g(U)$. Since $p\in\overline U$, this proves all three assertions.
+<span className="qed">□</span>
+
+<Statement id="cor-sublinear-existence" />
+
+<em>Proof.</em>
+Apply Theorem <a href="#/s/introduction/thm-main">1.1</a> to the good set supplied by Lemma <a href="#/s/preliminaries/lem-good-set-existence">2.26</a>.
+<span className="qed">□</span>

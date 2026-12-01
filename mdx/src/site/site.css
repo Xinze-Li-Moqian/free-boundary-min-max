@@ -1,0 +1,95 @@
+.docs {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr) 12rem;
+  gap: clamp(1.25rem, 3.2vw, 3.5rem);
+  max-width: 92rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 3vw, 3rem);
+}
+
+.docs-side, .docs-toc {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: 3.25rem .25rem 2rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.docs-home, .docs-side li a, .docs-toc a { text-decoration: none; }
+.docs-home {
+  display: inline-block;
+  margin: 0 0 1.75rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+.nav-label {
+  display: block;
+  margin: 0 0 .85rem;
+  color: var(--muted);
+  font: 1rem/1.25 var(--caps);
+}
+.docs-side ol { margin: 0; padding: 0; list-style: none; }
+.docs-side li a {
+  display: grid;
+  grid-template-columns: 1.5em 1fr;
+  padding: .44rem .65rem;
+  border-left: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .99rem;
+  line-height: 1.32;
+}
+.docs-side li a:hover, .docs-toc a:hover { color: var(--paper); }
+.docs-side a[aria-current="page"] {
+  border-left: 2px solid var(--wine);
+  padding-left: calc(.65rem - 1px);
+  background: var(--wash);
+  color: var(--link);
+}
+.docs-side select { display: none; }
+.docs-toc { display: grid; }
+.docs-toc a {
+  padding: .3rem .6rem;
+  border-left: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .92rem;
+  line-height: 1.34;
+}
+.docs-toc a.h2 { color: var(--ink); }
+.docs-toc a.h3, .docs-toc a.st { padding-left: 1rem; }
+.docs-toc a.on { border-color: var(--wine); color: var(--link); }
+
+@media (max-width: 1180px) {
+  .docs { grid-template-columns: 13rem minmax(0, 1fr); }
+  .docs-toc { display: none; }
+}
+@media (max-width: 760px) {
+  .docs { display: block; padding: 0 1.15rem; }
+  .docs-side {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    height: auto;
+    padding: 1rem 0;
+    overflow: visible;
+    border-bottom: 1px solid var(--rule);
+  }
+  .docs-home, .docs-side .nav-label { margin: 0; }
+  .docs-side .docs-home + .nav-label, .docs-side ol { display: none; }
+  .docs-side select {
+    display: block;
+    min-width: 0;
+    max-width: 65%;
+    border: 1px solid var(--wine);
+    border-radius: 3px;
+    padding: .3rem .35rem;
+    background: var(--wash);
+    color: var(--paper);
+    font: inherit;
+    text-overflow: ellipsis;
+  }
+}

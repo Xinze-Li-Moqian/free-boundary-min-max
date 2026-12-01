@@ -1,0 +1,27 @@
+{
+  "name": "free-boundary-min-max",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite mdx --open",
+    "dev": "vite mdx",
+    "build": "vite build mdx",
+    "preview": "vite preview mdx"
+  },
+  "dependencies": {
+    "@mdx-js/react": "^3.1.1",
+    "katex": "^0.16.47",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.6.0"
+  },
+  "devDependencies": {
+    "@mdx-js/rollup": "^3.1.1",
+    "@vitejs/plugin-react": "^6.3.0",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.0",
+    "remark-math": "^6.0.0",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

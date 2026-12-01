@@ -1,0 +1,43 @@
+export const meta = {"kind": "Definition", "number": "2.17"};
+
+<b className="note-def-title">Definition 2.17 (Sweepout).</b>
+
+Let $U \subset M$ be a bounded open set. A <em>sweepout of $U$</em> (more precisely, of the pair $(U, \partial_F U)$) is a family $\{\Omega_t\}_{t \in [0,1]}$ of Caccioppoli sets, all contained in a fixed compact subset of $M$, satisfying:
+
+<div className="paper-list" role="list">
+
+<div role="listitem">
+
+<span className="item-label">(sw1)</span> <span id="sw-boundary" /> <strong>Boundary condition</strong>: $\Omega_0$ and $\Omega_1$ are open sets with smooth boundary (possibly empty), $\Omega_0 \cap U = \varnothing$ and $U \subset \Omega_1$;
+
+</div>
+
+<div role="listitem">
+
+<span className="item-label">(sw2)</span> <span id="sw-continuity" /> <strong>Continuity</strong>: the map $t \mapsto \mathbf{1}_{\Omega_t}$ is continuous in $L^1(M)$, and the map $t\mapsto|\partial_I\Omega_t|\in\mathcal{V}_n(M)$ is continuous with respect to the $\mathbf{F}$-metric.
+
+</div>
+</div>
+
+By Lemma <a href="#/s/preliminaries/lem-sweepout-consequences">2.18</a> below, every sweepout also has the following two properties:
+
+<div className="paper-list" role="list">
+
+<div role="listitem">
+
+<span className="item-label">(sw3)</span> <span id="sw-finite-mass" /> <strong>Continuity of mass</strong>: $t\mapsto\Per(\Omega_t)$ is continuous; in particular $\max_{t \in [0,1]} \Per(\Omega_t) < \infty$;
+
+</div>
+
+<div role="listitem">
+
+<span className="item-label">(sw4)</span> <span id="sw-no-concentration" /> <strong>No mass concentration</strong>: for every $x \in M$,
+
+$$
+\lim_{r \to 0} \sup_{t \in [0,1]} \Per(\Omega_t, B_r(x)) = 0.
+$$
+
+</div>
+</div>
+
+The <em>height</em> of the sweepout is $F(\{\Omega_t\}) := \max_{t \in [0,1]} \Per(\Omega_t)$.

@@ -1,0 +1,149 @@
+% =========================
+% Math macros (extracted from thesisconfig.tex)
+% =========================
+
+% closure helper
+\newcommand{\closure}[1]{\overline{#1}}
+
+% Volume command
+\newcommand{\Vol}{\mathrm{Vol}}
+
+\newcommand{\cut}{\mathbf{Cut}}
+\newcommand{\mres}{\mathbin{\vrule height 1.6ex depth 0pt width
+0.13ex\vrule height 0.13ex depth 0pt width 1.3ex}}
+\newcommand{\dga}{\dot{\gamma}}
+\newcommand{\ddga}{\ddot{\gamma}}
+\newcommand{\dddga}{\dddot{\gamma}}
+\newcommand{\sss}{\sum_{i=1}^{n}}
+\newcommand{\nvec}{\Vec{\mathbf{n}}}
+\newcommand{\tvec}{\Vec{\mathbf{t}}}
+\newcommand{\bvec}{\Vec{\mathbf{b}}}
+\newcommand{\nvecs}{\Vec{\mathbf{n}}_s}
+\newcommand{\tvecs}{\Vec{\mathbf{t}}_s}
+\newcommand{\bvecs}{\Vec{\mathbf{b}}_s}
+\newcommand{\arccur}{\gamma(s)}
+\newcommand{\ds}[1]{\frac{d#1}{ds}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\diff}[2]{\frac{d #1}{d #2}}
+\newcommand{\ddiff}[2]{\frac{d^2 #1}{{d #2}^2}}
+\newcommand{\sgn}{\mathbf{sgn}}
+\newcommand{\emb}{\mathbf{Emb}}
+\newcommand{\re}{\mathfrak{Re}}
+\newcommand{\im}{\mathfrak{Im}}
+\newcommand{\spn}{\mathbf{span}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Si}{\Sigma}
+\newcommand{\G}{\Gamma}
+\newcommand{\haus}{\mathcal{H}}
+\DeclareMathOperator{\diam}{\textbf{diam}}
+\DeclareMathOperator{\rad}{\textbf{rad}}
+\newcommand{\supp}{\mathbf{supp}\,}
+\newcommand{\ind}{\mathbf{index}}
+\newcommand{\br}[1]{\left\{#1\right\}}
+\newcommand{\inp}[1]{\langle #1 \rangle}
+\newcommand{\brac}[1]{\left(#1\right)}
+\newcommand{\rms}[1]{\mathcal{M}^{k}}
+\newcommand{\edge}{\mathscr{E}}
+\newcommand{\vertex}{\mathscr{V}}
+\newcommand{\eprod}[2]{\langle #1, #2\rangle}
+\newcommand{\length}{\mathbf{Length}}
+\newcommand{\grad}{\mathbf{grad}}
+\newcommand{\id}{\mathbf{Id}}
+\newcommand{\dive}{\mathbf{div}}
+\newcommand{\bdy}{\partial^*}      % unified boundary notation (reduced boundary)
+\DeclareMathOperator{\per}{per}    % perimeter operator for Caccioppoli sets
+\newcommand{\hess}{\mathbf{Hess}}
+\newcommand{\Hess}{\mathbf{Hess}}  % Alias for \hess
+\newcommand{\ric}{\mathbf{Ric}}
+\newcommand{\sect}{\mathbf{Sec}}
+\newcommand{\scal}{\mathbf{Scal}}
+\newcommand{\tr}{\mathbf{Trace}}
+\renewcommand{\det}[1]{\mathbf{det}{(#1})}
+\newcommand{\vol}{\mathbf{Vol}}
+\newcommand{\dist}{\mathbf{dist}}
+\newcommand{\graph}[1]{\mathbf{graph}({#1})}
+\newcommand\numberthis{\addtocounter{equation}{1}\tag{\theequation}}
+\newcommand{\dat}[2]{\frac{d}{d{#1}}\Bigr|_{{#1} = {#2}}}
+\newcommand{\ddat}[2]{\frac{d^2}{d{#1}^2}\Bigr|_{{#1} = {#2}}}
+\newcommand{\pik}{\varpi^\kappa}
+\newcommand{\Zk}{Z_k(M, \partial M; G)}
+\newcommand{\Ztworel}{Z_2(\Omega, \partial \Omega; \mathbb{Z}_2)}
+\newcommand{\Ztwo}{Z_2(\Omega; \mathbb{Z}_2)}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\modsp}[1]{\mathbb{M}_{#1}^n}
+\newcommand{\mdk}{\mathbf{md}_\kappa}
+\newcommand{\snk}{\mathbf{sn}_\kappa}
+\newcommand{\csk}{\mathbf{cs}_\kappa}
+\newcommand{\cs}{\mathbf{cs}}
+\newcommand{\ctk}{\mathbf{ct}_\kappa}
+\newcommand{\tnk}{\mathbf{tan}_\kappa}
+\newcommand{\an}{An}
+\newcommand{\ans}{\mathcal{AN}}
+\newcommand{\met}{\mathrm{Met}}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+% Brackets and notation
+\newcommand{\llrr}[1]{\llbracket #1 \rrbracket}
+\newcommand{\op}{\mathbf{Op}}
+\newcommand{\sing}{\mathbf{sing}}
+\newcommand{\reg}{\mathbf{reg}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\fo}{\mathscr{F}}
+\newcommand{\splm}{\mathcal{L}}
+\newcommand{\spdo}{\mathbf{Diff}}
+\newcommand{\sh}{\mathfrak{Sh}}
+\newcommand{\inj}{\mathbf{Injrad}}
+\newcommand{\ghto}{\xrightarrow{\mathbf{G-H}}}
+\newcommand{\pghto}{\xrightarrow{\text{pointed $\mathbf{G-H}$}}}
+\newcommand{\spa}{\mathbf{Span}}
+\newcommand{\radg}{\mathfrak{R}}
+\newcommand{\modangle}{\Tilde{\measuredangle}}
+\newcommand{\modtriangle}{\Tilde{\triangle}}
+\newcommand{\mtr}[3]{[\Tilde{#1}\Tilde{#2}\Tilde{#3}]}
+\newcommand{\modcvee}{\Tilde{\curlyvee}}
+\newcommand{\mangle}{\measuredangle}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\rank}{\mathbf{rank}}
+\newcommand{\h}{\mathbb{H}}
+\newcommand{\alex}{\mathfrak{Alex}}
+\newcommand{\area}{\mathbf{Area}}
+\newcommand{\gmh}{\underline{H}}
+\newcommand{\sn}{\mathbf{sn}}
+\newcommand{\md}{\mathbf{md}}
+\newcommand{\modspace}[1]{\mathbb{M}^2\brac{#1}}
+\newcommand{\bigzero}{\mbox{\normalfont\Large\bfseries 0}}
+\newcommand{\rvline}{\hspace*{-\arraycolsep}\vline\hspace*{-\arraycolsep}}
+\newcommand{\isom}{\textbf{Isom}}
+\newcommand{\spt}{\mathbf{spt}}
+\newcommand{\lip}[1]{\mathbf{Lip}({#1})}
+\newcommand{\CR}{\mathfrak{CompRad}}
+\newcommand{\curv}{curv}
+\newcommand{\leb}{\mathbf{L}}
+\newcommand{\vbar}{\underline{v}}
+\newcommand{\aut}{\mathbf{Aut}}
+\newcommand{\M}{\mathbb{M}}  % Model space symbol
+\newcommand{\cptsub}{\subset\subset}
+\newcommand{\fcy}{\mathcal{Z}}
+\newcommand{\fltnorm}{\mathscr{F}}
+\DeclareMathOperator{\Per}{Per}
+\newcommand{\mass}{\mathbf{M}}
+\newcommand{\vfd}{\mathscr{V}}
+\newcommand{\swp}{\mathscr{S}}
+\newcommand{\cridom}{\mathbf{m}}
+\newcommand{\criset}{\mathbf{C}}
+\newcommand{\inner}{\mathscr{I}}
+\newcommand{\outerop}{\mathscr{O}}
+\newcommand{\weakstar}{\overset{\ast}{\rightharpoonup}}
+\newcommand{\weak}{{\rightharpoonup}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+\DeclareMathOperator*{\limessinf}{\lim\,ess\,inf}
+\DeclareMathOperator*{\limesssup}{\lim\,ess\,sup}
+\DeclareMathOperator*{\ess}{ess}

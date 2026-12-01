@@ -1,0 +1,88 @@
+.note-page { min-width: 0; }
+.note {
+  max-width: 72ch;
+  margin: 0 auto;
+  padding: 3.25rem 0 4rem;
+  font-size: clamp(1.07rem, .99rem + .24vw, 1.21rem);
+  line-height: 1.62;
+}
+.note h1 {
+  margin: 0 0 1.55rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--wine);
+  color: var(--paper);
+  font-size: clamp(2rem, 3.15vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.title-term { white-space: nowrap; }
+.note[data-section="abstract"] .note-body > p:first-child {
+  font-family: var(--caps);
+  font-size: 1.18em;
+  margin-bottom: 2rem;
+}
+.note-body h2, .note-body h3 {
+  margin: 2.2rem 0 .8rem;
+  color: var(--paper);
+  font-size: 1.3em;
+  line-height: 1.22;
+}
+.note-body h3 { font-size: 1.12em; }
+.note-body p, .note-body ul, .note-body ol { margin: 0 0 1em; }
+.note-body ul, .note-body ol, .note-body .paper-list { padding-left: 1.25em; }
+.note-body li, .paper-list > [role="listitem"] { margin: .3em 0; }
+.note-body .item-label { margin-right: .3em; }
+.note-body a { text-decoration-color: var(--wine); }
+.note-body a:hover { text-decoration-color: currentColor; }
+.note-body [id] { scroll-margin-top: 1.4rem; }
+.note-def {
+  --card-tone: #bd7383;
+  margin: 1.5em 0;
+  padding: .82em 1.05em;
+  border-left: 3px solid var(--card-tone);
+  background-color: color-mix(in srgb, var(--card-tone) 10%, var(--ground));
+}
+.note-def[data-kind="Theorem"]     { --card-tone: #f05a71; }
+.note-def[data-kind="Proposition"] { --card-tone: #d55978; }
+.note-def[data-kind="Lemma"]       { --card-tone: #bd7383; }
+.note-def[data-kind="Corollary"]   { --card-tone: #d675a0; }
+.note-def[data-kind="Definition"]  { --card-tone: #d68875; }
+.note-def[data-kind="Remark"]      { --card-tone: #80dca9; }
+.note-def p:last-child, .note-def > :last-child { margin-bottom: 0; }
+.note-def-title {
+  display: block;
+  margin-bottom: .45em;
+  color: color-mix(in srgb, var(--card-tone) 72%, var(--paper));
+}
+.note-body .katex { font-size: 1.04em; }
+.note-body .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .28em 0;
+}
+.note-body .katex-display > .katex { min-width: max-content; }
+.note-body .katex-display > .katex:has(.tag) { padding-right: 3.2em; }
+.note-body .same-author { display: inline-block; width: 3em; border-top: 1px solid; vertical-align: middle; }
+.note-body .qed { white-space: nowrap; }
+.note-body figure { margin: 1.6em 0; }
+.note-body figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; background: white; }
+.note-body figcaption { margin-top: .65em; color: var(--muted); font-size: .92em; }
+.note-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.3rem;
+  margin-top: 2.5rem;
+  padding: 1rem 0 .75rem;
+  border-top: 1px solid var(--rule);
+  font-size: .95em;
+  line-height: 1.36;
+}
+.note-nav a:last-child { text-align: right; }
+.font-source { color: var(--muted); font-size: .75em; text-decoration-color: var(--rule); }
+@media (max-width: 760px) {
+  .note { padding: 1.65rem 0 2.5rem; }
+  .note h1 { border-top: 0; padding-top: 0; }
+  .note-def { padding: .7em .75em; }
+}

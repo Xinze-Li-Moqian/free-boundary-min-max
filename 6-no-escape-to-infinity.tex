@@ -1,0 +1,401 @@
+\section{No Escape to Infinity}\label{ch:no-escape-to-infinity}
+
+A good sweepout must reach the good width of $U$, and a slice that bisects $U$ must have positive relative perimeter in $U$. These observations can give different parameter values. Following Chambers--Liokumovich~\cite[\S7]{CL20}, we show that one slice satisfies both a width bound and a local area bound. The argument counts only the interior faces created by cutting and pasting.
+
+\begin{proposition}\label{prop:non-escape}
+    For every good set $U$ there exists a constant $\eps(U) > 0$, depending only on $U$, such that every good sweepout $\br{\Omega_t}$ of $U$ has a slice $\Gamma_{t'}$, $t' \in [0, 1]$, with
+    \begin{equation*}
+        \mathcal{H}^n(\Gamma_{t'}) \geq W_{\mathrm{good}}(U)
+        \qquad\text{and}\qquad
+        \mathcal{H}^n(\Gamma_{t'}\cap \overline{U}) \geq \eps(U).
+    \end{equation*}
+\end{proposition}
+
+Throughout this section, fix a good set $U$ and write $P_U=\Per(U)=\mathbf M(\partial_I U)>0$ and $\omega=W_{\mathrm{good}}(U)$. Proposition~\ref{prop:width-inequalities} and Definition~\ref{def:good-set} give
+\begin{equation}\label{eq:width-chain}
+    \omega = W(U) \geq W_\partial(U) \geq 10\,P_U.
+\end{equation}
+The proof of Proposition~\ref{prop:non-escape} is by contradiction: assuming that every slice of area at least $\omega$ has little area in $\overline{U}$, we use the nested sweepouts of Section~\ref{ch:nested-sweepout} to construct a good sweepout of $U$ all of whose slices have area strictly less than $\omega$.
+
+\subsection{Constants attached to a good set}
+
+The first ingredient provides the constant $\eps(U)$ together with two auxiliary constants, and allows us to push a set which occupies very little (or almost all) of the volume of $U$ entirely out of (respectively, over) $U$, with controlled area.
+
+\begin{lemma}\label{lem:nested-sweepout-small-intersection}
+    There exist constants $\eps = \eps(U) > 0$, $\eps_0 = \eps_0(U) > 0$ and $\eps_1 = \eps_1(U) > 0$, with $\eps_0 < \frac14\mathcal{H}^{n+1}(U)$, such that the following holds.
+    \begin{enumerate}
+        \item[(1)] $\max\br{\eps, \eps_1} < P_U/10$.
+        \item[(2)] If $\Omega' \subset M$ is a Caccioppoli set with $\eps_0 \leq \mathcal{H}^{n+1}(\Omega'\cap U) \leq \mathcal{H}^{n+1}(U) - \eps_0$, then $\mathbf{M}(\partial_I\Omega'\llcorner U) > 2\eps$.
+        \item[(3)] Let $\Omega'$ be a bounded open set with smooth boundary.
+        \begin{enumerate}
+            \item[(A)] If $\mathcal{H}^{n+1}(\Omega'\cap U) < 2\eps_0$, then there exists a family of open sets $\br{\Xi_t}_{t\in[0,1]}$, continuous in the sense of~\ref{sw:continuity}, such that $\Xi_0 = \Omega'$, $\Xi_1$ has smooth boundary, $\Xi_1\cap U = \varnothing$, and for all $t\in[0,1]$
+            \begin{equation*}
+                \Xi_t\,\triangle\,\Omega' \subset N_{\eps_1}(U),
+                \qquad
+                \mathbf{M}(\partial_I\Xi_t) < \mathbf{M}(\partial_I\Omega') + P_U + \eps_1.
+            \end{equation*}
+            \item[(B)] If $\mathcal{H}^{n+1}(\Omega'\cap U) > \mathcal{H}^{n+1}(U) - 2\eps_0$, then there exists a family $\br{\Xi_t}_{t\in[0,1]}$ with the same properties, except that $\Xi_1\cap U = \varnothing$ is replaced by $U \subset \Xi_1$.
+        \end{enumerate}
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    We choose the constants in the order $\eps_1$, $\eps_0$, $\eps$. Fix any $\eps_1 \in (0, P_U/10)$.
+
+    \smallskip\noindent\emph{Choice of the cover and of $\eps_0$.} Cover a fixed compact neighborhood of $\overline U$ by smaller concentric halves of finitely many coordinate balls $B_i$ of radii $r_i$ in interior charts or boundary-centered half-balls in boundary charts. Use charts with bilipschitz constants at most two. Take the radii small enough that every affine hyperplane cuts each chart ball in $n$-area less than $\eps_1/10$ in the Riemannian metric. Let $k$ be the number of balls and choose
+    \begin{equation}\label{eq:value-of-eps0}
+       0<\eps_0<\min\{\mathcal H^{n+1}(U)/8,\ \eps_1\min_i r_i/(100k)\}.
+    \end{equation}
+
+    \smallskip\noindent\emph{Choice of $\eps$ and proof of \textup{(1)} and \textup{(2)}.} Since $U$ is bounded and connected with smooth boundary, the relative isoperimetric inequality (Lemma~\ref{lem:relative-isoperimetric}) applies to $U$. Set
+    \[
+    \eps := \min\Bigl\{ \tfrac{1}{4}\, c(U)^{-1} \eps_0^{\frac{n}{n+1}},\ \tfrac{1}{20}\,P_U \Bigr\}.
+    \]
+    Then (1) holds. If $\eps_0 \leq \mathcal{H}^{n+1}(\Omega'\cap U) \leq \mathcal{H}^{n+1}(U) - \eps_0$, then $\min\bigl\{\mathcal{H}^{n+1}(\Omega'\cap U),\ \mathcal{H}^{n+1}(U\setminus\Omega')\bigr\} \geq \eps_0$, and Lemma~\ref{lem:relative-isoperimetric} gives
+    \[
+    \mathbf{M}(\partial_I\Omega'\llcorner U) \;\geq\; c(U)^{-1} \eps_0^{\frac{n}{n+1}} \;\geq\; 4\eps \;>\; 2\eps,
+    \]
+    which is (2).
+
+    \smallskip\noindent\emph{Proof of (3).} Use the adapted collar to take a slightly larger smooth set $U^+$ containing $\overline U$ and contained in $N_{\eps_1/2}(U)$ and in the covered neighborhood. Choose its boundary transverse to $\partial\Omega'$ on both strata, with $\Per(U^+)<\Per(U)+\eps_1/10$. The enlargement can be small enough that $D=\Omega'\cap U^+$ in case (A), or $D=U^+\setminus\overline{\Omega'}$ in case (B), still has volume less than $2\eps_0$. By coarea for the coordinate radius (of Lipschitz constant at most two), there are radii $\rho_i\in(r_i/2,r_i)$ such that the smaller balls $B_i'$ cover $\overline{U^+}$ and
+\begin{equation}\label{eq:area-of-Bi}
+ \sum_{i=1}^k\mathcal H^n(\partial B_i'\cap D\cap\operatorname{int}(M))<\eps_1/10 .
+\end{equation}
+Choose regular radii successively on the finitely many smooth strata already present. Put $W_i=\bigcup_{l\leq i}B_l'$ and $W_0=\varnothing$.
+    During stage $i$ sweep $B_i'$ by parallel coordinate hyperplanes $\{h_i=t\}$. In the formula below the sublevel ranges from the empty set to all of $B_i'$. Set
+\[
+ Q_{i,t}=U^+\cap\bigl(W_{i-1}\cup(B_i'\cap\{h_i<t\})\bigr).
+\]
+Use $\Omega'\setminus Q_{i,t}$ in case (A) and $\Omega'\cup Q_{i,t}$ in case (B), up to null sets. All their interior boundary faces are portions of $\partial\Omega'$, $\partial U^+$, the cutting spheres inside $D$, or the one moving plane inside $B_i'$. Their total area is therefore at most $\Per(\Omega')+\Per(U)+3\eps_1/10$. Choose the direction of each plane so that its restrictions to the fixed faces have no level of positive $n$-measure. The indicator functions vary in $L^1$. The varifolds of the fixed faces vary continuously by dominated convergence. For the moving plane use translation in its coordinate chart and dominated convergence: its intersections with the boundaries of its truncating regions have zero $n$-measure at every level. Thus the stages join with continuity in the sense of~\ref{sw:continuity}. Figure~\ref{fig:2675} shows one of the cuts.
+
+        \begin{figure}[tbp]
+            \centering
+            \begin{tikzpicture}[scale=0.7]
+              % U region (pink/salmon, hill shape on the right)
+              \fill[fillA]
+                (2,0) .. controls (2,1.5) and (3,2.5) .. (4,3)
+                .. controls (6,4) and (8,5) .. (10,4)
+                .. controls (11,3.5) and (11,1) .. (11,0) -- cycle;
+
+              % Omega' region (sage green, left block, semi-transparent so red shows through)
+              \fill[fillB, fill opacity=0.5]
+                (-1,0) -- (-1,6) -- (3,6)
+                .. controls (3,5) and (3.5,4) .. (4,3)
+                .. controls (4.5,2) and (5,1) .. (5,0) -- cycle;
+
+              % Hatching: Omega' outside circle (left side of blue line)
+              \begin{scope}
+                \clip (-1,0) -- (-1,6) -- (3,6)
+                  .. controls (3,5) and (3.5,4) .. (4,3)
+                  .. controls (4.5,2) and (5,1) .. (5,0) -- cycle;
+                \begin{scope}
+                  \pgfseteorule
+                  \clip (-2,-1) rectangle (12,7) (4,3) circle (1.2);
+                  \fill[pattern=north east lines, pattern color=hatchcol]
+                    (-2,-1) rectangle (12,7);
+                \end{scope}
+              \end{scope}
+
+              % Hatching: inside circle, inside Omega', outside U
+              \begin{scope}
+                \clip (4,3) circle (1.2);
+                \clip (-1,0) -- (-1,6) -- (3,6)
+                  .. controls (3,5) and (3.5,4) .. (4,3)
+                  .. controls (4.5,2) and (5,1) .. (5,0) -- cycle;
+                \begin{scope}
+                  \pgfseteorule
+                  \clip (-2,-1) rectangle (12,7)
+                    (2,0) .. controls (2,1.5) and (3,2.5) .. (4,3)
+                    .. controls (6,4) and (8,5) .. (10,4)
+                    .. controls (11,3.5) and (11,1) .. (11,0) -- cycle;
+                  \fill[pattern=north east lines, pattern color=hatchcol]
+                    (-2,-1) rectangle (12,7);
+                \end{scope}
+              \end{scope}
+
+              % Boundary of U (red)
+              \draw[very thick, bindA]
+                (2,0) .. controls (2,1.5) and (3,2.5) .. (4,3)
+                .. controls (6,4) and (8,5) .. (10,4)
+                .. controls (11,3.5) and (11,1) .. (11,0);
+
+              % Boundary of Omega' - lower part (green)
+              \draw[very thick, bindB]
+                (4,3) .. controls (4.5,2) and (5,1) .. (5,0);
+
+              % Boundary of Omega' - upper part (blue, to intersection point)
+              \draw[ultra thick, hlcol]
+                (3,6) .. controls (3,5) and (3.5,4) .. (4,3);
+
+              % Omega' lower part outside circle (blue overdraw)
+              \begin{scope}
+                \pgfseteorule
+                \clip (-2,-1) rectangle (12,7) (4,3) circle (1.2);
+                \draw[ultra thick, hlcol]
+                  (4,3) .. controls (4.5,2) and (5,1) .. (5,0);
+              \end{scope}
+
+              % U boundary left part inside circle (blue)
+              \begin{scope}
+                \clip (4,3) circle (1.2);
+                \draw[ultra thick, hlcol]
+                  (2,0) .. controls (2,1.5) and (3,2.5) .. (4,3);
+              \end{scope}
+
+
+
+              % Circle B_1' (brown)
+              \draw[thick, black] (4,3) circle (1.2);
+
+              % Circle arc inside intersection of Omega' and U (blue)
+              \begin{scope}
+                \clip (2,0) .. controls (2,1.5) and (3,2.5) .. (4,3)
+                  .. controls (6,4) and (8,5) .. (10,4)
+                  .. controls (11,3.5) and (11,1) .. (11,0) -- cycle;
+                \clip (-1,0) -- (-1,6) -- (3,6)
+                  .. controls (3,5) and (3.5,4) .. (4,3)
+                  .. controls (4.5,2) and (5,1) .. (5,0) -- cycle;
+                \draw[ultra thick, hlcol] (4,3) circle (1.2);
+              \end{scope}
+              \node[black, above right] at (4.8,3.8) {$B_1'$};
+
+              % Bottom line (partial M)
+              \draw[very thick, black] (-1,0) -- (11,0);
+
+              % Labels
+              \node[bindB, font=\large] at (1.5,3.5) {$\Omega'$};
+              \node[bindA, font=\large] at (7.5,3) {$U^+$};
+              \node[hlcol, above] at (1.5,6) {$\Omega'\setminus(B_1'\cap U^+)$};
+              \node[black, right] at (11,-0.4) {\color{black}$\partial M$};
+            \end{tikzpicture}
+            \caption{The first cut in case (A). Sweeping the ball $B_1'$ removes $\Omega'\cap B_1'\cap U^+$ from the filling. The new interior faces lie on the sphere and on the interior face of $U^+$.}
+            \label{fig:2675}
+        \end{figure}
+
+The terminal set is $\Omega'\setminus\overline{U^+}$ or $\Omega'\cup U^+$ up to null sets. Its only possible corners are transverse intersections of $\partial\Omega'$ with $\partial U^+$. Round these inward in (A) or outward in (B), in an arbitrarily small neighborhood of the intersection. In local coordinates for the two transverse defining functions this replaces a planar right angle by a smooth arc of length $O(\lambda)$ at scale $\lambda$. The edge is compact of codimension two, including in half-charts at the physical boundary. The changed area is $O(\lambda)$ and the changed volume tends to zero. Varying the rounding scale from zero gives the required continuous last segment. It ends outside $U$ in (A) and contains $U$ in (B). The entire change of filling is supported in $N_{\eps_1}(U)$ and the remaining perimeter slack absorbs the rounding.
+\end{proof}
+
+\subsection{Regularization of a good sweepout}
+
+For a sweepout $\br{\Omega_t}$ of $U$ we consider the two functions
+\begin{equation*}
+    a_U(t) := \mathcal{H}^n(\Gamma_t\cap U) = \Per(\Omega_t,U),
+    \qquad
+    v_U(t) := \mathcal{H}^{n+1}(\Omega_t\cap U),\qquad t\in[0,1].
+\end{equation*}
+By~\ref{sw:continuity}, $v_U$ is continuous with $v_U(0)=0$ and $v_U(1)=\mathcal{H}^{n+1}(U)$, while $a_U$ is lower semicontinuous (because $U$ is open) and is continuous at every $t$ with $\mathcal{H}^n(\Gamma_t\cap\partial U)=0$. Moreover $a_U(0)=a_U(1)=0$, since $\Omega_0$ and $\Omega_1$ are open with $\Omega_0\cap U=\varnothing$ and $U\subset\Omega_1$. The fillings $\Omega_t$ are Caccioppoli sets and the slices $\Gamma_t$ are their reduced interior boundaries. The next lemma replaces the middle of the sweepout by finitely many Morse pieces, with smooth slices at regular times. Its area estimates allow an additive $\eta$ and compare the new area in $\overline U$ with the old area in $N_\sigma(U)$ at the same comparison time.
+
+\begin{lemma}[Regularization]\label{lem:regularized-sweepout}
+    Let $\br{\Omega_t}$ be a good sweepout of $U$ and let $\eta>0$, $\sigma>0$. Then there exist a good sweepout $\br{\Omega_t'}$ of $U$ and $\theta\in(0,\frac12)$ such that:
+    \begin{enumerate}
+        \item[(a)] $\Omega_t'=\Omega_0$ for $t\in[0,\theta]$ and $\Omega_t'=\Omega_1$ for $t\in[1-\theta,1]$; on $[\theta,1-\theta]$ the family is piecewise nested, i.e.\ there is a partition of $[\theta,1-\theta]$ on each interval of which $\br{\Omega_t'}$ or its time reversal is a nested family; and $\mathcal{H}^n(\Gamma_t'\cap\partial U)=0$ for all $t\in(\theta,1-\theta)$;
+        \item[(b)] for every $t\in[0,1]$ there exists $s\in[0,1]$ such that
+        \begin{equation*}
+            \mathcal{H}^n(\Gamma_t') \leq \mathcal{H}^n(\Gamma_s)+\eta
+            \qquad\text{and}\qquad
+            \mathcal{H}^n(\Gamma_t'\cap\overline U) \leq \mathcal{H}^n\bigl(\Gamma_s\cap N_\sigma(U)\bigr)+\eta.
+        \end{equation*}
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    Apply Lemma~\ref{lem:preliminary-modification} to $\br{\Omega_t}$ with tolerance $\eta$, $C=\overline U$, the given $\sigma$, and $S=\partial U$, and denote the resulting family by $\br{\Omega_t''}_{t\in[0,1]}$. It is piecewise nested, $\Omega_0''=\Omega_0$, $\Omega_1''=\Omega_1$, its two estimates give (b), and $\mathcal{H}^n(\Gamma_t''\cap\partial U)=0$ for $t\in(0,1)$. Fix $\theta\in(0,\frac12)$ and let $\Omega_t':=\Omega_0$ on $[0,\theta]$, $\Omega_t':=\Omega_1$ on $[1-\theta,1]$, and $\Omega'_t:=\Omega''_{(t-\theta)/(1-2\theta)}$ on $[\theta,1-\theta]$. This is a sweepout of $U$, and it is good because it is constant near $t=0$ and $t=1$ and $\Per(\Omega_0),\Per(\Omega_1)\leq 5\,P_U$. Property~(b) holds on the two constant intervals with $s=0$ and $s=1$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:non-escape}}
+
+Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of Lemma~\ref{lem:nested-sweepout-small-intersection}, and suppose that Proposition~\ref{prop:non-escape} fails for this $\eps$: there is a good sweepout $\br{\Omega_t^\flat}$ of $U$, with slices $\Gamma_t^\flat$, such that
+\begin{equation}\label{eq:contradiction-hyp}
+    \mathcal{H}^n(\Gamma_t^\flat) \geq \omega \quad\Longrightarrow\quad \mathcal{H}^n(\Gamma_t^\flat\cap \overline{U}) < \eps .
+\end{equation}
+We shall construct a good sweepout of $U$ whose slices all have area at most $\omega-\delta$ for some $\delta>0$, contradicting the definition of $\omega$. The construction occupies Steps~0--6 below.
+
+\medskip\noindent\textbf{Step 0: a tolerance version of~\eqref{eq:contradiction-hyp}.}
+We claim that there exist $\delta_0>0$ and $\sigma_0>0$ such that
+\begin{equation}\label{eq:contradiction-hyp-tol}
+    \mathcal{H}^n(\Gamma_t^\flat) \geq \omega-2\delta_0 \quad\Longrightarrow\quad \mathcal{H}^n\bigl(\Gamma_t^\flat\cap N_{\sigma_0}(U)\bigr) < \eps-2\delta_0 .
+\end{equation}
+Otherwise there are $t_k\in[0,1]$ with $\mathcal{H}^n(\Gamma_{t_k}^\flat)\geq \omega-\frac1k$ and $\mathcal{H}^n(\Gamma_{t_k}^\flat\cap N_{1/k}(U))\geq\eps-\frac1k$. Passing to a subsequence, $t_k\to t$. By~\ref{sw:continuity} the varifolds $|\Gamma^\flat_{t_k}|$ converge to $|\Gamma_t^\flat|$ and the masses converge, so $\mathcal{H}^n(\Gamma_t^\flat)\geq \omega$; and since mass is upper semicontinuous on compact sets under varifold convergence, for every $\rho>0$
+\[
+\mathcal{H}^n\bigl(\Gamma_t^\flat\cap\overline{N_\rho(U)}\bigr) \geq \limsup_{k\to\infty}\mathcal{H}^n\bigl(\Gamma_{t_k}^\flat\cap\overline{N_\rho(U)}\bigr)\geq\eps .
+\]
+Letting $\rho\to0$ gives $\mathcal{H}^n(\Gamma_t^\flat\cap\overline U)\geq\eps$, contradicting~\eqref{eq:contradiction-hyp}.
+
+Now apply Lemma~\ref{lem:regularized-sweepout} to $\br{\Omega_t^\flat}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\br{\Omega_t}$, with slices $\Gamma_t$. If $\mathcal{H}^n(\Gamma_t)\geq \omega-\delta_0$, then the parameter $s$ of Lemma~\ref{lem:regularized-sweepout}(b) satisfies $\mathcal{H}^n(\Gamma_s^\flat)\geq \omega-2\delta_0$, and~\eqref{eq:contradiction-hyp-tol} gives
+\begin{equation}\label{eq:large-slices-small-inside}
+    \mathcal{H}^n(\Gamma_t) \geq \omega-\delta_0 \quad\Longrightarrow\quad a_U(t)\leq\mathcal{H}^n(\Gamma_t\cap\overline U) < \eps .
+\end{equation}
+
+\medskip\noindent\textbf{Step 1: choice of the interval $[t_0,t_1]$.}
+Consider the set of times at which the slice has little area inside $U$,
+\[
+S := \bigl\{t\in[0,1] : a_U(t) < \tfrac32\eps\bigr\}\ni 0,1 .
+\]
+By the contrapositive of Lemma~\ref{lem:nested-sweepout-small-intersection}(2), applied to $\Omega'=\Omega_t$, for $t\in S$ the volume $v_U(t)$ does not lie in $[\eps_0,\mathcal{H}^{n+1}(U)-\eps_0]$. Hence $S=S_-\sqcup S_+$, where
+\[
+S_- := \br{t\in S : v_U(t)<\eps_0}\ni 0,
+\qquad
+S_+ := \br{t\in S : v_U(t)>\mathcal{H}^{n+1}(U)-\eps_0}\ni 1 .
+\]
+Let
+\[
+t_1 := \inf S_+,\qquad t_0 := \sup\bigl(S_-\cap[0,t_1]\bigr).
+\]
+Since $t_0\in\overline{S_-}$ and $t_1\in\overline{S_+}$, continuity of $v_U$ and lower semicontinuity of $a_U$ give
+\begin{equation}\label{eq:end-of-gt-i}
+    v_U(t_0)\le \eps_0,\qquad v_U(t_1)\ge \mathcal{H}^{n+1}(U)-\eps_0,\qquad a_U(t_0),\,a_U(t_1)\leq\tfrac32\eps .
+\end{equation}
+In particular $t_0<t_1$, because $\eps_0<\frac12\mathcal{H}^{n+1}(U)$. By construction the open interval $(t_0,t_1)$ contains no point of $S$, that is, $a_U\geq\frac32\eps$ on $(t_0,t_1)$; by~\eqref{eq:large-slices-small-inside} this forces $\mathcal{H}^n(\Gamma_t)<\omega-\delta_0$ for $t\in(t_0,t_1)$, and by continuity of $t\mapsto\mathcal{H}^n(\Gamma_t)$,
+\begin{equation}\label{eq:gap-on-I}
+    \max_{t\in[t_0,t_1]}\mathcal{H}^n(\Gamma_t)\leq \omega-\delta_0 .
+\end{equation}
+See Figure~\ref{fig:time-axis-schematic}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[y=1cm]
+    % --- Background bands (below axis) ---
+    % B bands (green, matching Omega' color scheme)
+    \fill[fillB] (0.3,-0.4) rectangle (1.2,0.4);
+    \fill[fillB] (2.0,-0.4) rectangle (3.2,0.4);
+    \fill[fillB] (5.5,-0.4) rectangle (8.5,0.4);
+
+    % A band (red, matching U color scheme)
+    \fill[fillA] (3.8,-0.4) rectangle (4.8,0.4);
+
+    % --- Axis ---
+    \draw[-{Stealth}] (-0.3,0) -- (10.5,0) node[below=3pt] {$t$};
+    \draw (0,0.1) -- (0,-0.1) node[below=4pt] {$0$};
+    \draw (10,0.1) -- (10,-0.1) node[below=4pt] {$1$};
+    \draw (5.0,0.1) -- (5.0,-0.1) node[below=4pt] {$t_0$};
+    \draw (9.0,0.1) -- (9.0,-0.1) node[below=4pt] {$t_1$};
+
+    % --- I = [t0,t1] ---
+    \draw[line width=2.5pt, hlcol, opacity=0.5] (5.0,0) -- (9.0,0);
+    % Dashed lines from t0, t1 down to brace
+    \draw[dashed, gray] (5.0,-0.1) -- (5.0,-1.0);
+    \draw[dashed, gray] (9.0,-0.1) -- (9.0,-1.0);
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}]
+      (5.0,-1.1) -- (9.0,-1.1) node[midway, below=6pt] {$I=[t_0,t_1]$};
+
+    % --- I' (connected component of B inside I) ---
+    \draw[line width=2pt, hlcol] (5.5,0) -- (8.5,0);
+    \node[hlcol] at (7.0,0.55) {$I'$};
+
+    % --- Conditions with arrows ---
+    \node at (3.0,1.6) {$v_U(t_0)\le \varepsilon_0$};
+    \draw[-{Stealth}, thick] (4.0,1.4) -- (5.0,0.15);
+
+    \node at (9.0,1.6) {$v_U(t_1)\ge \mathcal{H}^{n+1}(U)-\varepsilon_0$};
+    \draw[-{Stealth}, thick] (9.0,1.3) -- (9.0,0.15);
+
+    % --- Legend ---
+    \fill[fillB] (0.3,-2.5) rectangle (0.7,-2.2);
+    \node[anchor=west, bindB, font=\small] at (0.8,-2.35)
+      {$B=\{t: v_U(t)\in[\varepsilon_0,\,\mathcal{H}^{n+1}(U)-\varepsilon_0]\}$};
+    \fill[fillA] (7.3,-2.5) rectangle (7.7,-2.2);
+    \node[anchor=west, bindA, font=\small] at (7.8,-2.35)
+      {$A=\{\mathcal{H}^n(\Gamma_t)\ge \omega-\delta_0\}$};
+  \end{tikzpicture}
+  \caption{Time-axis schematic for Step~1. The blue bands show $B=\{t:\ v_U(t)\in[\varepsilon_0,\ \mathcal{H}^{n+1}(U)-\varepsilon_0]\}$, on which $a_U>2\varepsilon$; the red band shows $A=\{t:\ \mathcal{H}^n(\Gamma_t)\ge \omega-\delta_0\}$, on which $a_U<\varepsilon$, so that $A\cap B=\varnothing$. The interval $I=[t_0,t_1]$ satisfies $v_U(t_0)\le\varepsilon_0$, $v_U(t_1)\ge \mathcal{H}^{n+1}(U)-\varepsilon_0$ and $a_U\geq\frac32\varepsilon$ in its interior; it contains a component $I'$ of $B$ along which $v_U$ crosses from $\varepsilon_0$ to $\mathcal{H}^{n+1}(U)-\varepsilon_0$, and its interior is disjoint from $A$.}
+  \label{fig:time-axis-schematic}
+\end{figure}
+
+The two endpoint cuts can be taken in transverse position. Let $\theta$ be as in Lemma~\ref{lem:regularized-sweepout}. If $t_0\leq\theta$, keep the initial filling, which is disjoint from $U$. Otherwise $a_U$ is continuous at $t_0$, and \eqref{eq:end-of-gt-i} and Lemma~\ref{lem:nested-sweepout-small-intersection}(2) imply $v_U(t_0)<\eps_0$. Move $t_0$ slightly to the right inside the interval, retaining $v_U<\eps_0$ and $a_U<2\eps$, and choose a regular level transverse to the relative face of $U$ and its edge. At the other end retain the final filling if $t_1\geq1-\theta$. Otherwise move $t_1$ slightly to the left in the same way. Sard's theorem applied also to the restrictions of the second defining function to all strata of the first cut and the face of $U$ makes all active cuts mutually transverse, including on the physical wall. A cut from a constant endpoint is redundant inside $U$ and is omitted there. Thus \eqref{eq:gap-on-I} still holds and
+\begin{equation}\label{eq:endpoints-final}
+    v_U(t_0)<\eps_0,\qquad v_U(t_1)>\mathcal{H}^{n+1}(U)-\eps_0,\qquad a_U(t_0),\,a_U(t_1)<2\eps .
+\end{equation}
+
+\medskip\noindent\textbf{Step 2: nested replacement.}
+Fix
+\begin{equation}\label{eq:choice-of-delta}
+    0<\delta<\min\br{\tfrac14\delta_0,\ \tfrac1{10}P_U} .
+\end{equation}
+Applying Proposition~\ref{prop:nested-sweepout} to the family $\br{\Omega_t}_{t\in[t_0,t_1]}$ (reparametrized by $[0,1]$), whose endpoints have smooth boundary, with error $\delta$, and using~\eqref{eq:gap-on-I}, we obtain a nested family $\{\widehat{\Omega}_t\}_{t\in[0,1]}$, $\widehat\Omega_t=\{\hat f<t\}$, with slices $\widehat\Gamma_t$, such that
+\begin{equation}\label{eq:nested-replacement}
+  \max_{t\in[0,1]}\mathcal{H}^n(\widehat{\Gamma}_t)\ \le\ \omega-3\delta,
+  \qquad
+  \widehat{\Omega}_0\subset \Omega_{t_0},\qquad \Omega_{t_1}\subset \widehat{\Omega}_1 .
+\end{equation}
+
+\medskip\noindent\textbf{Step 3: the shrunken set $\widehat U$.}
+Set $D=(U\cap\Omega_{t_1})\setminus\overline{\Omega_{t_0}}$. If an endpoint cut is redundant, its omission gives the same open set inside $U$. By \eqref{eq:endpoints-final}, $|U\setminus D|<2\eps_0$. The relative faces of $D$ lie on those of $U$ or on one of the two cuts in $U$, so $\Per(D)\leq \Per(U)+a_U(t_0)+a_U(t_1)<\Per(U)+4\eps$. Round the transverse corners inward, including in half-charts at the physical wall, to obtain $\overline{\widehat U}\subset D$. Choose this approximation close in volume and perimeter, and in general position for $\hat f$ on its relative face and edge. Then
+\begin{enumerate}
+  \item[(U1)] $\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$;
+  \item[(U2)] $\mathbf{M}(\partial_I\widehat U)\leq P_U+4\eps+\delta\leq\frac32\,P_U$, by Lemma~\ref{lem:nested-sweepout-small-intersection}(1) and~\eqref{eq:choice-of-delta};
+  \item[(U3)] $\overline{\widehat\Omega_0}\cap\overline{\widehat U}=\varnothing$ and $\overline{\widehat U}\subset\widehat\Omega_1$.
+\end{enumerate}
+Indeed $\overline{\widehat\Omega_0}\subset\overline{\Omega_{t_0}}$ and $\overline{\widehat U}\subset D\subset\Omega_{t_1}\subset\widehat\Omega_1$. Hence $\{\widehat\Omega_t\}$ sweeps out $\widehat U$.
+
+\medskip\noindent\textbf{Step 4: a slice with little area outside $\widehat U$.}
+
+\begin{lemma}[cf.\ {\cite[Lemma~7.4]{CL20}}]\label{lem:barU-slice-outside}
+There exists $t_*\in(0,1)$, which is not a singular time of $\hat f$ and is a regular value of $\hat f|_{\partial\widehat U}$, such that
+\begin{equation*}
+  \mathcal{H}^n(\widehat{\Gamma}_{t_*}\setminus \widehat U)\leq 2\,P_U.
+\end{equation*}
+\end{lemma}
+\begin{proof}
+    Let $A_{\widehat U}:=\sup_{t\in[0,1]}\mathcal{H}^n(\widehat{\Gamma}_t\cap \widehat U)$. We first show that
+    \begin{equation}\label{eq:Wg-vs-L}
+        \omega\leq A_{\widehat U}+\tfrac32\,P_U+\delta .
+    \end{equation}
+    Use the clipped family $\widehat U\cap\{\hat f<t\}$. By (U3) it goes from the empty set to $\widehat U$. The argument of \eqref{eq:direct-good-upper} gives continuity of the fillings and boundary varifolds and bounds every perimeter by $A_{\widehat U}+\Per(\widehat U)\leq A_{\widehat U}+3P_U/2$. By (U1) we may apply Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(B) to $\Omega'=\widehat U$: there is a continuous family from $\widehat U$ to a set $\Xi_1\supset U$ with smooth boundary, through sets of relative perimeter less than
+    \[
+    \mathbf{M}(\partial_I\widehat U)+P_U+\eps_1\leq\tfrac{13}{5}\,P_U.
+    \]
+    Concatenating the two families, and making the result constant near the two endpoints, we obtain a sweepout of $U$ from $\varnothing$ to $\Xi_1$. It is good, since $\Per(\varnothing)=0$ and $\Per(\Xi_1)<5\,P_U$. Therefore
+    \[
+    \omega\leq\max\bigl\{A_{\widehat U}+\tfrac32\,P_U+\delta,\ \tfrac{13}{5}\,P_U\bigr\},
+    \]
+    and since $\omega\geq10\,P_U$ by~\eqref{eq:width-chain}, the maximum must be the first term. This proves~\eqref{eq:Wg-vs-L}.
+
+    The function $t\mapsto\mathcal{H}^n(\widehat\Gamma_t\cap\widehat U)$ is lower semicontinuous, so $\{t : \mathcal{H}^n(\widehat\Gamma_t\cap\widehat U)>A_{\widehat U}-\delta\}$ is a nonempty relatively open subset of $[0,1]$, and we may choose in it a time $t_*\in(0,1)$ which is not singular and is a regular value of $\hat f|_{\partial\widehat U}$ and of its restriction to the edge (Sard's theorem on each stratum). By~\eqref{eq:nested-replacement} and~\eqref{eq:Wg-vs-L},
+    \[
+    \mathcal{H}^n(\widehat\Gamma_{t_*}\setminus\widehat U)
+    =\mathcal{H}^n(\widehat\Gamma_{t_*})-\mathcal{H}^n(\widehat\Gamma_{t_*}\cap\widehat U)
+    <\bigl(\omega-3\delta\bigr)-(A_{\widehat U}-\delta)\leq\tfrac32\,P_U-\delta ,
+    \]
+    which is stronger than the claim.
+\end{proof}
+
+\medskip\noindent\textbf{Step 5: caps of small area.}
+Let $t_*$ be as in Lemma~\ref{lem:barU-slice-outside}, and consider the two classes of finite-perimeter competitors below. Inclusions in these classes are understood up to volume zero.
+\begin{equation*}
+    \begin{split}
+        &\mathcal{O}_0:=\br{\Omega': \widehat{\Omega}_0\subset \Omega'\subset \widehat{\Omega}_{t_*}\setminus \overline{\widehat{U}}},\\
+        &\mathcal{O}_1:=\br{\Omega': \widehat{\Omega}_{t_*}\cup \widehat{U}\subset \Omega'\subset \widehat{\Omega}_1},
+    \end{split}
+    \qquad
+    A_i:=\inf\br{\mathbf{M}(\partial_I\Omega') : \Omega'\in\mathcal{O}_i},\quad i=0,1.
+\end{equation*}
+By (U3) and nestedness, $X_0:=\widehat\Omega_{t_*}\setminus\overline{\widehat U}$ belongs to $\mathcal{O}_0$ and $X_1:=\widehat\Omega_{t_*}\cup\widehat U$ belongs to $\mathcal{O}_1$. The interior boundary of either obstacle is carried, up to $\mathcal H^n$-null sets, by $(\widehat\Gamma_{t_*}\setminus\widehat U)\cup\partial_I\widehat U$. The true wall edges have zero $n$-area, so by Lemma~\ref{lem:barU-slice-outside} and (U2),
+\begin{equation*}
+  A_i\ \le\ 2\,P_U+\tfrac32\,P_U=\tfrac72\,P_U,\qquad i=0,1.
+\end{equation*}
+The lower obstacle in each class has closure in the upper obstacle, by (U3) and the strict ordering of the regular levels $0,t_*,1$. The obstacles have transverse corner faces also on the wall. Lemma~\ref{lem:smooth-obstacles} therefore supplies $\Xi_i$ strictly between the corresponding obstacles with smooth boundary $\Sigma_i=\partial\Xi_i$ such that
+\begin{equation}\label{eq:caps}
+  \mathcal{H}^n(\Sigma_i)\ <\ A_i+\delta/4,\qquad i=0,1.
+\end{equation}
+Note that $\Xi_0\subset\Xi_1$, that $\Xi_0\cap\overline{\widehat U}=\varnothing$ and $\widehat U\subset\Xi_1$, and that $\overline{\Xi_0}\subset\{\hat f\leq t_*\}\subset\widehat\Omega_1$ because $t_*<1$.
+
+\medskip\noindent\textbf{Step 6: a good sweepout of small height.}
+We apply the extension lemma (Lemma~\ref{lem:extension}) twice, with $\eps=\delta$.
+
+First, part~II applies to the nested family $\{\widehat\Omega_t\}$ and $\Omega=\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $\Omega'$ with $\widehat\Omega_0\subset\Omega'\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I\Omega')+\delta/4$ by~\eqref{eq:caps}. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\widetilde\Omega_t\}_{t\in[0,1]}$ with
+\[
+\widetilde\Omega_0=\Xi_0,\qquad\widetilde\Omega_1=\widehat\Omega_1,\qquad\max_t\mathcal{H}^n(\widetilde\Gamma_t)\leq \omega-2\delta .
+\]
+Second, part~I applies to $\{\widetilde\Omega_t\}$ and $\Omega=\Xi_1$: indeed $\Xi_1\subset\widehat\Omega_1=\widetilde\Omega_1$, and every $\Omega'$ with $\Xi_1\subset\Omega'\subset\widehat\Omega_1$ belongs to $\mathcal{O}_1$. Since moreover $\widetilde\Omega_0=\Xi_0\subset\Xi_1$, we obtain a nested family $\{\check\Omega_t\}_{t\in[0,1]}$ with
+\[
+\check\Omega_0\subset\Xi_0,\qquad\check\Omega_1=\Xi_1,\qquad\max_t\mathcal{H}^n(\check\Gamma_t)\leq \omega-\delta,\qquad\mathcal{H}^n(\check\Gamma_0)\leq\mathcal{H}^n(\Sigma_0)+\delta .
+\]
+In particular $\check\Omega_0\cap\widehat U=\varnothing$ and $\widehat U\subset\check\Omega_1$, and by~\eqref{eq:caps} both $\mathcal{H}^n(\check\Gamma_0)$ and $\mathcal{H}^n(\check\Gamma_1)$ are at most $\frac72\,P_U+2\delta$.
+
+It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(A), applied to $\Omega'=\check\Omega_0$, gives a continuous family from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(B), applied to $\Omega'=\check\Omega_1$, gives a continuous family from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by Lemma~\ref{lem:nested-sweepout-small-intersection}(1) and~\eqref{eq:choice-of-delta}, all the sets in these two families have relative perimeter less than
+\[
+\tfrac72\,P_U+2\delta+P_U+\eps_1<5\,P_U.
+\]
+Running the first family backwards, then $\{\check\Omega_t\}$, then the second family, and making the result constant near the two endpoints, we obtain a sweepout of $U$ from $\Xi^-$ to $\Xi^+$. It is a good sweepout, and all of its slices have area at most
+\[
+\max\bigl\{\omega-\delta,\ 5\,P_U\bigr\}=\omega-\delta ,
+\]
+where we used $\omega\geq10\,P_U$ from~\eqref{eq:width-chain} and~\eqref{eq:choice-of-delta}. This contradicts the definition of $\omega$ and completes the proof of Proposition~\ref{prop:non-escape}. \qed

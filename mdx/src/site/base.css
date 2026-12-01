@@ -1,0 +1,51 @@
+@font-face {
+  font-family: "Manuscript CM";
+  src: url("../fonts/sfrm1095.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manuscript CM";
+  src: url("../fonts/sfti1095.woff") format("woff");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manuscript CM";
+  src: url("../fonts/sfbx1095.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manuscript CM";
+  src: url("../fonts/sfbi1095.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manuscript CM Caps";
+  src: url("../fonts/sfcc1095.woff") format("woff");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --ground: #080708;
+  --paper: #f4eeea;
+  --ink: #dcd5d1;
+  --muted: #aaa09d;
+  --rule: #342c2e;
+  --wine: #803246;
+  --wash: #211318;
+  --link: #e1a9b4;
+  --serif: "Manuscript CM", "Times New Roman", serif;
+  --caps: "Manuscript CM Caps", var(--serif);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--ground); color: var(--ink); font-family: var(--serif); }
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { color: var(--paper); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+::selection { background: #692b3c; color: #fff; }

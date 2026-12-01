@@ -1,0 +1,17 @@
+export const meta = {"kind": "Definition", "number": "2.3"};
+
+<b className="note-def-title">Definition 2.3 (Relative cycles and equivalence classes).</b>
+
+For subsets $A \supset B$ of $M$, the space of <em>relative cycles</em> is
+
+$$
+\mathcal{Z}_n(A, B;\mathbb{Z}_2) := \{T \in \mathcal{R}_n(M;\mathbb{Z}_2) : \operatorname{spt}(T) \subset A, \ \operatorname{spt}(\partial T) \subset B\},
+$$
+
+equipped with the flat topology. The <em>space of equivalence classes of relative cycles</em> is the quotient
+
+$$
+\mathbf{Z}_n(A, B;\mathbb{Z}_2) := \mathcal{Z}_n(A, B;\mathbb{Z}_2) / \mathcal{Z}_n(B, B;\mathbb{Z}_2).
+$$
+
+Two cycles $T_1, T_2 \in \mathcal{Z}_n(A, B;\mathbb{Z}_2)$ represent the same class $\tau \in \mathbf{Z}_n(A, B;\mathbb{Z}_2)$ if and only if $T_1 - T_2 \in \mathcal{Z}_n(B, B;\mathbb{Z}_2)$, i.e., $T_1 - T_2$ is supported in $B$.

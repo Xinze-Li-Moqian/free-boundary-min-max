@@ -1,0 +1,101 @@
+<span id="ch-morse-foliation" />
+
+To replace a sweepout by a nested family, we need Morse levels that end on a prescribed face and have controlled area. We adapt the collar constructions of Chambers–Liokumovich [<Citation work="CL20">CL20</Citation>, §4] by choosing collar flows tangent to the physical boundary. The boundary of each moving face can then slide along $\partial M$.
+
+## 3.1. Morse functions on manifolds with boundary.
+
+<Statement id="def-boundary-transverse" />
+
+The $\partial$-transverse Morse functions form an open dense set in the strong Whitney topology. Apply Hirsch’s jet transversality theorem and Morse density theorem [<Citation work="Hir76">Hir76</Citation>, Ch. 3, §2, Theorem 2.8 and Ch. 6, §1, Theorem 1.2] on the interior and on the wall, extending wall perturbations through a collar. Vanishing of the full differential along the wall has codimension $n+1$ over an $n$-dimensional stratum, so a transverse jet avoids it. On each fixed compact support the conditions persist under sufficiently small $C^2$ perturbations. Wall critical points are precisely the tangencies of the ambient levels to $\partial M$. They occur on every compact wall component by the extreme value theorem.
+
+<div className="paper-list" role="list">
+
+<div role="listitem">
+
+<span className="item-label">(i)</span>  Away from the critical points of both strata, $f^{-1}(t)$ is a smooth hypersurface in $M$ transverse to the wall. The exceptional points are discrete, and $\mathcal H^n(f^{-1}(t)\cap\partial M)=0$. In the interior the reduced boundary of $\Omega_t=\{f<t\}$ agrees with the level away from the critical points of $f$, hence up to an $\mathcal H^n$-null set. Thus $\mathcal H^n(\Gamma_t)=\mathcal H^n(f^{-1}(t))$. If $t$ is nonsingular and $\{f\le t\}$ is compact, $\Omega_t$ has smooth boundary.
+
+</div>
+
+<div role="listitem">
+
+<span className="item-label">(ii)</span>  If $f$ is proper and bounded below, its strict sublevels vary continuously in the sense of <a href="#/s/preliminaries/sw-continuity">(sw2)</a>. On a compact band, level sets have zero volume, giving $L^1$ continuity. Near an interior Morse critical point diagonalize the Hessian at its center. In a small chart each pure second derivative has a fixed strict sign, so each coordinate line meets a level in at most two points. Partition the regular part of a level by the largest component of its unit normal and project along that coordinate. In a ball of radius $r$ this bounds the area by $Cr^n$, uniformly in the level and under small $C^2$ perturbations. Outside these balls the level graphs converge smoothly for fixed $f$, and in $C^1$ for $C^2$-convergent defining functions. At the wall use regular ambient graphs in an extended chart and restrict to $M$: their limit meets the wall in zero $n$-area. Letting $r$ decrease to zero gives varifold convergence on the band.
+
+</div>
+
+<div role="listitem">
+
+<span className="item-label">(iii)</span>  If $h$ is a $C^2$-small function supported in a fixed compact set, then the areas of the level sets of $f+h$ are uniformly close to those of $f$; more precisely, $\sup_t\bigl|\mathcal{H}^n((f+h)^{-1}(t)\cap A)-\mathcal{H}^n(f^{-1}(t)\cap A)\bigr|\to0$ as $h\to0$ in $C^2$, for every bounded open set $A$ such that $\mathcal{H}^n(f^{-1}(t)\cap\partial A)=0$ for all $t$.
+
+</div>
+
+<div role="listitem">
+
+<span className="item-label">(iv)</span>  If $S\subset M$ is a compact hypersurface with $\partial S = S\cap\partial M$ and $f|_S$ is a Morse function, then $\mathcal{H}^n(f^{-1}(t)\cap S)=0$ for every $t$, and $t\mapsto\mathcal{H}^n(S\cap\{f\leq t\})$ is continuous. For a given $S$, this holds for a generic $f$.
+
+</div>
+</div>
+
+<strong>Collars adapted to $\partial M$.</strong>
+Let $\Sigma\subset M$ be a compact, two-sided hypersurface with boundary $\partial\Sigma=\Sigma\cap\partial M$, meeting $\partial M$ transversally. Then there is a vector field $X\in\mathfrak{X}_{\mathrm{tan}}(M)$ which is transverse to $\Sigma$, and its flow defines an embedding
+
+$$
+\Psi_\Sigma\colon\Sigma\times(-s_0,s_0)\to M,\qquad \Psi_\Sigma(y,0)=y,
+$$
+
+which maps $(\Sigma\cap\partial M)\times(-s_0,s_0)$ into $\partial M$. We call $\Psi_\Sigma$ a <em>collar</em> of $\Sigma$ and the second coordinate $s$ the <em>collar coordinate</em>. We call the curves $s\mapsto\Psi_\Sigma(y,s)$ the <em>fibers</em> of the collar and $\pi_\Sigma\colon\Psi_\Sigma(y,s)\mapsto y$ its projection. The hypersurfaces $\Sigma^s:=\Psi_\Sigma(\Sigma\times\{s\})$ meet $\partial M$ transversally. Away from $\partial M$ we take $X$ to be the unit normal field of $\Sigma$; near $\Sigma\cap\partial M$ this is in general impossible, because $X$ must be tangent to $\partial M$, but the region where $X$ is not normal can be confined to an arbitrarily small neighborhood of $\Sigma\cap\partial M$. Consequently, for every $\eps'>0$ the collar can be chosen so that, for all $|s|<s_0$,
+
+<span id="eq-collar-distortion" />
+
+$$
+(1+\eps')^{-1}\mathcal{H}^n(E)\leq\mathcal{H}^n\bigl(\Psi_\Sigma(E\times\{s\})\bigr)\leq(1+\eps')\,\mathcal{H}^n(E)
+\qquad\text{for all Borel sets } E\subset\Sigma,\tag{3.1}
+$$
+
+and so that the projection does not increase areas by more than a small error:
+
+<span id="eq-collar-projection" />
+
+$$
+\mathcal{H}^n\bigl(\pi_\Sigma(E)\bigr)\leq(1+\eps')\,\mathcal{H}^n(E)+\eps'
+\qquad\text{for all $\mathcal{H}^n$-rectifiable sets $E$ in the image of $\Psi_\Sigma$}.\tag{3.2}
+$$
+
+Indeed, take an edge strip of base area less than $\eps'/2$. Outside that strip use the normal collar, whose projection has $n$-Jacobian at most $1+\eps'$ after shortening the collar. The image of the exceptional fibers lies in the edge strip, so its area is at most $\eps'/2$ independently of the area or multiplicity in those fibers. The parallel maps in <a href="#/s/morse-foliations/eq-collar-distortion">(3.1)</a> converge to the identity in $C^1$ on the compact base. We call these the collar distortion bounds. When $\Sigma=\partial\Omega$ for a bounded open set $\Omega$ with smooth boundary, we orient the collar so that $s>0$ inside $\Omega$. All “parallel hypersurfaces” and “tubular neighborhoods” below are understood in terms of such collars; this replaces the normal exponential map used in [<Citation work="CL20">CL20</Citation>], which is not compatible with $\partial M$.
+
+## 3.2. Pulling a foliation onto a boundary hypersurface.
+
+<Statement id="lem-morse-foliation-1" />
+
+The construction removes a collar from each sublevel of $f$. Its width decreases as the parameter increases until the last level coincides with $\Sigma$. The second area term in (3) counts the portion of $\Sigma$ reached by the original sublevel.
+
+<em>Proof.</em>
+Let $\Psi=\Psi_\Sigma$ be a collar of $\Sigma$ with $s\geq0$ in $N$, and let $s\colon\Psi(\Sigma\times[0,s_0))\to[0,s_0)$ be the collar coordinate. Since $f|_\Sigma$ is a Morse function, $t\mapsto\mathcal{H}^n(\Sigma\cap\{f\leq t\})$ is continuous, hence uniformly continuous, and there is $\theta>0$ such that $\mathcal{H}^n(\Sigma\cap\{t<f\leq t+\theta\})<\eps/8$ for all $t$. Choose $s_0$ so small that the collar is contained in $N_\eps(\Sigma)$ and is disjoint from the other components of $\partial\Omega$, that $|f(\Psi(y,s))-f(y)|<\theta$ on the collar, and that the distortion $\eps'$ of the collar satisfies $\eps'\,(\mathcal{H}^n(\Sigma)+1)<\eps/8$.
+
+Fix a smooth function $\varphi\colon[0,s_0]\to\mathbb{R}$ with $\varphi(0)=b$, $\varphi'<0$ and $\varphi(s)<a-1$ for $s\geq s_0/2$, and define
+
+$$
+g_0:=\max\{f,\ \varphi\circ s\}\ \text{ on the collar},\qquad g_0:=f\ \text{ elsewhere on } N .
+$$
+
+Then $g_0$ is continuous, $g_0\geq f$, $g_0=f$ outside the collar, and
+
+$$
+\{g_0<t\}=\{f<t\}\setminus\{s\leq\varphi^{-1}(t)\},
+$$
+
+so $g_0$ satisfies (2) and (4); moreover $g_0^{-1}(b)=\Sigma$ because $f<b$. The level set $g_0^{-1}(t)$ is contained in the union of $f^{-1}(t)$ and of the part of the parallel hypersurface $\Sigma^{\varphi^{-1}(t)}$ on which $f\leq t$. By the choice of $s_0$, the latter is contained in $\Psi\bigl((\Sigma\cap\{f\leq t+\theta\})\times\{\varphi^{-1}(t)\}\bigr)$, whose area is at most $(1+\eps')\bigl(\mathcal{H}^n(\Sigma\cap\{f\leq t\})+\eps/8\bigr)$. Hence $g_0$ satisfies (3) with $\eps/2$ in place of $\eps$.
+
+We give the uniform area estimate for smoothing the maximum. We may first replace $f$ by a function $u\geq f$ which agrees with $f$ off a thin collar of $\Sigma$, for which both $u$ and $u|_{\partial M}$ are submersions near $\Sigma$ on their respective strata, and $u|_\Sigma$ is Morse with no critical point on its edge and with Morse restriction to the edge. Indeed there are finitely many critical points on each compact band, and transversality gives these conditions by an arbitrarily small $C^2$ perturbation after adding a positive bump in the smaller collar. The transition of the bump is also taken $C^2$-small. This costs arbitrarily little in the level-area estimate: the full Morse levels of $f$ vary continuously as varifolds and give zero measure to $\Sigma$, so their areas in a shrinking closed collar tend uniformly to zero. This remains true, to any fixed tolerance, for sufficiently $C^2$-close functions by the Morse lemma in neighborhoods of the finitely many critical points and smooth convergence off them. Work locally in an extension across the artificial face for this estimate. Uniform continuity of the distribution function of $f|_\Sigma$ controls the change in the fixed-face term. Take all these errors below $\eps/16$ each. If the edge is empty omit its stratum.
+
+Choose the thinner collar so that the unsmoothed estimate above holds for $u$, using its distribution on $\Sigma$ and the remaining error budget. Keep $\sup_N u<b$. Use $\varphi(s)=b-Ds$ on the entire transition range, with $D$ large. Write $z=u(y,s)-\varphi(s)$. Then $\partial_s z=D+\partial_su>0$. For $|z|$ small the coordinates $(y,z)$ cover a neighborhood of the joining hypersurface. Set $h(y,z)=\varphi(s(y,z))$. As $D$ increases, $h(\cdot,0)$ tends in $C^2(\Sigma)$ to $u|_\Sigma$, by implicit differentiation of $Ds=b-u(y,s)$; the same Morse conditions hold for all sufficiently small $|z|$. Keep $D$ fixed henceforth. Let $q$ be a smooth convex regularization of $v\mapsto\max(v,0)$, equal to it off $(-1,1)$, above it everywhere, with $q''>0$ on $(-1,1)$. Such a $q$ is obtained by convolution with an even positive mollifier. In the joining region use
+
+$$
+g_\kappa(y,z)=h(y,z)+\kappa q(z/\kappa).
+$$
+
+It agrees to all orders with the original maximum outside $|z|<\kappa$, equals $b-Ds$ near $\Sigma$, and dominates $u$.
+
+We claim the area of the part of any level in $|z|<\kappa$ tends to zero uniformly in its value $t$. Off fixed small neighborhoods of the critical points of $h(\cdot,0)$, a tangential coordinate derivative of $h$ is bounded away from zero in each of finitely many charts. The level is a graph in that coordinate over the remaining coordinates and $z$, with bounded derivatives since $0\le q'\le1$. Its area there is $O(\kappa)$. At a critical point of $h(\cdot,0)$, $\partial_su\ne0$ since $u$ is a submersion. In a smaller chart $h_z=-D/(D+\partial_su)$ is therefore bounded away from $-1$ and from $0$. For fixed $y$, every zero of $(g_\kappa)_z$ in that chart either does not occur or has $q'(z/\kappa)$ in a fixed compact subinterval of $(0,1)$. At each such zero $(g_\kappa)_{zz}=h_{zz}+q''(z/\kappa)/\kappa>0$ for small $\kappa$. Thus each vertical line meets a level at most twice. Its projection to $\Sigma$ lies in $\{|h(y,0)-t|\le C\kappa\}$, whose area tends uniformly to zero since $h(\cdot,0)$ has no level of positive measure. The horizontal slices at fixed $z$ have uniformly bounded $(n-1)$-area by the Morse lemma with parameter applied to $h(\cdot,z)$ (in a Morse chart, a quadric in a fixed ball has uniformly bounded area, by coordinate projection). The area formula for projection to $\Sigma$ and coarea for $z$ now bound the area of the level in the product chart by a constant times the sum of twice this projected area and the integral of the horizontal slice areas over $|z|<\kappa$. Indeed the horizontal Jacobian and the length of the tangential gradient of $z$ have sum at least one in the product metric. The smooth collar metric is uniformly equivalent to that metric. This proves the claim.
+
+At a critical point of $g_\kappa$ the tangential Hessian $h_{yy}$ is nondegenerate, the mixed derivatives are bounded, and $(g_\kappa)_{zz}$ tends uniformly to $+\infty$ at possible normal critical points. The block Hessian is therefore nonsingular. The same argument applies to the restriction to the physical boundary: there one uses $y\in\partial\Sigma$ and the submersion property of $u|_{\partial M}$. The full tangential $y$-differential does not vanish at the edge at these restricted critical points. Thus no full critical point lies on the physical boundary. Outside the joining strip the two functions are already Morse on the required strata. The fixed-face estimate for the unsmoothed maximum, the uniform strip estimate, and the initial choice of perturbation give (3). Domination and agreement off the collar give (1), (2) and (4).
+<span className="qed">□</span>

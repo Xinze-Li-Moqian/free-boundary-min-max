@@ -1,0 +1,176 @@
+\section{Introduction}
+\label{ch:intro}
+
+Almgren--Pitts min-max theory~\cite{Alm65}\cite[Theorems~7.2 and~7.13]{Pit81}, together with the regularity theorem of Schoen--Simon~\cite[\S6, Theorems~2--3]{SS81}, gives a smooth closed embedded minimal hypersurface in every closed Riemannian manifold of dimension three through seven (see also De Lellis--Tasnady~\cite[Theorem~0.1]{DLT13}). Applications include the Willmore conjecture~\cite[Theorem~A]{MN14}, the existence of infinitely many closed minimal hypersurfaces~\cite[Corollary~1.5]{MN17}\cite[Theorem~1]{Song18}, and the Weyl law for the volume spectrum~\cite[Theorem~1.1]{LMN18}.
+
+On a compact manifold with smooth boundary, Li--Zhou~\cite[Theorem~1.1]{LZ17} obtain an almost properly embedded minimal hypersurface that meets the ambient boundary orthogonally along its own boundary. A mod-two formulation is given by Guang--Li--Wang--Zhou~\cite[Proposition~7.3]{GLWZ20}. On a complete noncompact manifold without boundary, Chambers--Liokumovich~\cite[Theorem~1.1 and Corollary~1.3]{CL20} use a bounded domain of small boundary area relative to its sweepout width to produce a finite-area minimal hypersurface. Such domains exist under sublinear volume growth, in particular when the manifold has finite volume.
+
+We extend this good-set argument to manifolds with boundary. Let $U$ be a bounded, connected, relatively open set with smooth boundary. Its interior face is $\partial_I U=\partial U\cap\operatorname{int}(M)$, where $\partial U$ is the topological boundary in $M$. We write $\partial_F U=\overline U\cap\partial M$ for its closed wall face (Figure~\ref{fig:good-set-intro}). This face agrees with the trace-one set up to its $\mathcal H^n$-null edge. Cutting a sweepout along $U$ adds area only on $\partial_I U$. The relative width $W_\partial(U)$ measures the largest slice area inside $U$, minimized over nested sweepouts in general position. We call $U$ a \emph{good set} when $10\,\mathbf M(\partial_I U)\leq W_\partial(U)$.
+
+\begin{samepage}
+\begin{theorem}\label{thm:main}
+Let $(M^{n+1},g)$ be connected, complete and noncompact, with smooth nonempty boundary and $2\le n\le6$. Let $U$ be a good set with $\overline U\cap\partial M\ne\varnothing$. There exists a complete, connected, smooth, almost properly embedded minimal hypersurface $(\Sigma,\partial\Sigma)\subset(M,\partial M)$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Sigma$ meets $\partial M$ orthogonally along its possibly empty boundary;
+\item $\mathcal H^n_g(\Sigma)\le W_\partial(U)+\mathbf M_g(\partial_I U)$;
+\item $\Sigma\cap\overline U\ne\varnothing$.
+\end{enumerate}
+\end{theorem}
+\end{samepage}
+
+In particular every such manifold of sublinear volume growth, including every one of finite volume, contains a complete finite-area free boundary minimal hypersurface (Corollary~\ref{cor:sublinear-existence}). The conclusion allows interior tangencies to the physical boundary in the sense of Definition~\ref{def:almost-proper}.
+
+Proposition~\ref{prop:non-escape} gives a slice in every good sweepout whose total area is at least the good width of $U$ and whose area in $\overline U$ is bounded below by a positive constant. On compact exhaustion models this estimate forces the width of a fixed one-parameter homotopy class to increase when we enlarge the metric near $\overline U$. Appendix~\ref{app:realization} realizes this width with the prescribed endpoint fillings, using relative cycles modulo two. If all realizing components missed the perturbation, the widths on a dense set of parameters would belong to a single closed countable set of areas for the original metric. Continuity would force the width to be constant. We thus obtain an intersecting component with uniform area and index bounds. As that region shrinks to $\overline U$ and the domains exhaust $M$, compactness gives a limiting hypersurface and boundary monotonicity preserves the intersection in (iii).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  %% (b) 3D symmetric bottle — dM transverse to neck
+  \begin{scope}[xshift=3.5cm]
+    % Fill body only (no tube fill above ∂_I U)
+    \shade[left color=fillB!60, right color=fillB!15]
+      (-1.5,0)
+      .. controls (-1.5,0.3) and (-2,0.7) .. (-2,1.5)
+      .. controls (-2,2.8) and (-0.5,3.2) .. (-0.5,3.5)
+      arc (180:360:0.5 and 0.13)
+      .. controls (0.5,3.2) and (2,2.8) .. (2,1.5)
+      .. controls (2,0.7) and (1.5,0.3) .. (1.5,0)
+      arc (0:-180:1.5 and 0.4);
+
+    % Left profile
+    \draw[thick] (-1.5,0)
+      .. controls (-1.5,0.3) and (-2,0.7) .. (-2,1.5)
+      .. controls (-2,2.8) and (-0.5,3.2) .. (-0.5,3.5)
+      -- (-0.3,5.5);
+    % Right profile
+    \draw[thick] (1.5,0)
+      .. controls (1.5,0.3) and (2,0.7) .. (2,1.5)
+      .. controls (2,2.8) and (0.5,3.2) .. (0.5,3.5)
+      -- (0.3,5.5);
+
+    % Base ellipse — front half (solid, ∂M)
+    \draw[very thick] (1.5,0) arc (0:-180:1.5 and 0.4);
+    % Base ellipse — back half (dashed, light blue = ∂_F U)
+    \draw[thick, dashed, bindB!40] (1.5,0) arc (0:180:1.5 and 0.4);
+    \node[below] at (0,-0.55) {$\textcolor{bindB!40}{\partial_F U}\subset\partial M$};
+
+    % Neck ellipse (∂_I U) — front half
+    \draw[thick, bindB] (0.5,3.5) arc (0:-180:0.5 and 0.13);
+    % Neck ellipse — back half (dashed)
+    \draw[thick, bindB, dashed] (0.5,3.5) arc (0:180:0.5 and 0.13);
+    \node[bindB, right] at (0.65,3.5) {$\partial_I U$};
+
+    % Label U
+    \node[bindB] at (0,1.3) {\large $U$};
+
+    % Dots for noncompactness
+    \node at (-0.3,5.8) {$\vdots$};
+    \node at (0.3,5.8) {$\vdots$};
+    \node[above, font=\small] at (0,6.0) {$\to \infty$};
+
+    % Narrow neck annotation
+    \draw[<-, >=stealth, thin] (0.5,3.9) -- (1.8,4.5)
+      node[right, font=\small] {narrow neck};
+
+    % Closed minimal hypersurface (red ellipse at widest point)
+    \draw[thick, bindA] (2,1.5) arc (0:-180:2 and 0.5);
+    \draw[thick, bindA, dashed] (2,1.5) arc (0:180:2 and 0.5);
+    \node[bindA, right, font=\small] at (2.1,1.5) {$\Sigma$};
+
+    % ∂_F U overlay on front arc (topmost layer, light blue)
+    \draw[very thick, bindB!40] (1.5,0) arc (0:-180:1.5 and 0.4);
+
+    % Subcaption
+    \node[below, font=\small] at (0,-1.3) {(b)};
+  \end{scope}
+
+  %% (a) 3D half-bottle — dM = cut face, parallel to neck
+  \begin{scope}[xshift=-3.5cm]
+    % Fill body (full cross-section: right profile → neck back arc → back cut face)
+    \shade[left color=fillB!60, right color=fillB!15]
+      (0,-0.65)
+      .. controls (1.5,-0.65) and (2,0.3) .. (2,1.5)
+      .. controls (2,2.8) and (0.5,3.2) .. (0.5,3.5)
+      arc (0:100:0.5 and 0.13)
+      .. controls (-0.087,3.0) and (-0.35,2.2) .. (-0.35,1.523)
+      arc (-180:-90:0.35 and 2.173) -- cycle;
+
+    % Right profile (outer surface, from bottom vertex up)
+    \draw[thick] (0,-0.65)
+      .. controls (1.5,-0.65) and (2,0.3) .. (2,1.5)
+      .. controls (2,2.8) and (0.5,3.2) .. (0.5,3.5)
+      -- (0.35,5.5);
+
+
+    % Tube of cut face — front line (from front edge top to infinity)
+    \draw[thick] (0.087,3.372) -- (0.06,5.5);
+    % Tube of cut face — back line (from back edge top to infinity)
+    \draw[thick] (-0.087,3.628) -- (-0.06,5.5);
+
+    % Cut face — front side: bottom arc + top bezier
+    \draw[thick] (0,-0.65) arc (-90:0:0.35 and 2.043)
+      .. controls (0.35,2.5) and (0.087,3.1) .. (0.087,3.372);
+
+    % Cut face — back side: bottom arc + top bezier
+    \draw[thick] (0,-0.65) arc (-90:-180:0.35 and 2.173)
+      .. controls (-0.35,2.2) and (-0.087,3.0) .. (-0.087,3.628);
+
+    % Neck (∂_I U) — front arc (solid, slightly shortened)
+    \draw[thick, bindB] (0.087,3.372) arc (-80:0:0.5 and 0.13);
+    % Neck — back arc (dashed, slightly extended)
+    \draw[thick, bindB, dashed] (0.5,3.5) arc (0:100:0.5 and 0.13);
+    \node[bindB, right] at (0.65,3.5) {$\partial_I U$};
+
+    % Label U
+    \node[bindB] at (1.2,2.3) {\large $U$};
+
+    % Labels for ∂M and ∂_F U
+    \node[left, font=\small] at (-0.15,4.8) {$\partial M$};
+    \node[bindB!40, below left, font=\small] at (-0.3,-0.65) {$\partial_F U$};
+
+    % Dots for noncompactness (one above each vertical line)
+    \node at (-0.06,5.8) {$\vdots$};
+    \node at (0.06,5.8) {$\vdots$};
+    \node at (0.35,5.8) {$\vdots$};
+    \node[above, font=\small] at (0.15,6.0) {$\to \infty$};
+
+    % Narrow neck annotation
+    \draw[<-, >=stealth, thin] (-0.5,3.9) -- (-1.8,4.5)
+      node[left, font=\small] {narrow neck};
+
+    % Free boundary minimal hypersurface (red ellipse, same size as figure (b))
+    % Front solid arc: stop at cut face front surface (θ=-80°, x≈0.35)
+    \draw[thick, bindA] (2,1.5) arc (0:-80:2 and 0.5);
+    % Back dashed arc: stop at cut face back surface (θ=100°, x≈-0.35)
+    \draw[thick, bindA, dashed] (2,1.5) arc (0:100:2 and 0.5);
+    \node[bindA, right, font=\small] at (2.1,1.5) {$\Sigma$};
+
+    % ∂_F U overlay on front cut face (topmost layer, light blue)
+    \draw[very thick, bindB!40] (0,-0.65) arc (-90:0:0.35 and 2.043)
+      .. controls (0.35,2.5) and (0.087,3.1) .. (0.087,3.372);
+    % ∂_F U overlay on back cut face (topmost layer, light blue)
+    \draw[very thick, bindB!40] (0,-0.65) arc (-90:-180:0.35 and 2.173)
+      .. controls (-0.35,2.2) and (-0.087,3.0) .. (-0.087,3.628);
+
+    % Intersection dots with ∂_F U (topmost layer)
+    \fill[bindA] ({2*cos(-80)},{1.5+0.5*sin(-80)}) circle (2.5pt);
+    \fill[bindA] ({2*cos(100)},{1.5+0.5*sin(100)}) circle (2.5pt);
+    % ∂Σ label with arrows to both dots
+    \node[bindA, left, font=\small] (dSigma) at (-1.2,1.5) {$\partial\Sigma$};
+    \draw[->, >=stealth, bindA, thin, shorten >=4pt] (dSigma) -- ({2*cos(-80)},{1.5+0.5*sin(-80)});
+    \draw[->, >=stealth, bindA, thin, shorten >=4pt] (dSigma) -- ({2*cos(100)},{1.5+0.5*sin(100)});
+
+    % Subcaption
+    \node[below, font=\small] at (0.5,-1.0) {(a)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two model geometries for a good set $U$. Blue marks the interior face at the neck and light blue marks the trace of $U$ on the physical boundary. In (a) the illustrated surface meets the wall orthogonally along its boundary. In (b) the illustrated surface is closed and lies in the interior.}
+\label{fig:good-set-intro}
+\end{figure}
+
+Chambers--Liokumovich prove a quantitative neighborhood estimate in the boundaryless setting \cite[Theorem~8.2]{CL20}. Stryker obtains intersection with the compact span of a prescribed family and an index bound in that setting \cite[Theorems~1.1 and~4.1]{Stryker23}. His area estimate uses the width of that family on its span. Here cutting a sweepout along $U$ creates an interior face of area at most $\mathbf M_g(\partial_IU)$, and the trace on $\partial M$ has zero relative perimeter. This accounts for the upper bound in (ii), which for a good set is at most $11W_\partial(U)/10$.
+
+Sections~\ref{ch:morse-foliation}--\ref{ch:nested-sweepout} establish the interpolation and nested replacement estimates for relative perimeters. Section~\ref{ch:no-escape-to-infinity} uses them to localize a slice of each good sweepout. Section~\ref{ch:convergence-of-min-max} proves Theorem~\ref{thm:main} by applying compact min-max theory on smooth doubles of an exhaustion.
+
+\subsection*{Acknowledgments}
+I am grateful to my advisor Yevgeny Liokumovich for introducing me to this problem and for helpful discussions.

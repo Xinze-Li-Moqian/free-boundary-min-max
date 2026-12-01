@@ -1,0 +1,11 @@
+export const meta = {"kind": "Definition", "number": "2.15"};
+
+<b className="note-def-title">Definition 2.15 (Bounded Lipschitz distance on compact supports).</b>
+
+For $V,V'\in\mathcal V_n(M)$ set
+
+$$
+\mathbf{F}(V, V') := \sup\biggl\{\int f \, dV - \int f \, dV' : f \in C_c(\mathrm{Gr}_n(M)),\ |f| \leq 1,\ \operatorname{Lip}(f) \leq 1\biggr\}.
+$$
+
+This quantity can be infinite on $\mathcal V_n(M)$. On sets of varifolds of uniformly bounded mass supported in a fixed compact set, $\mathbf{F}$ metrizes the weak-$*$ topology [<Citation work="Pit81">Pit81</Citation>, 2.1(19)]. For an open set $A \subset M$, the <em>localized quantity</em> $\mathbf{F}_A(V, V')$ is defined by the same formula, with the supremum restricted to functions $f\in C_c(\mathrm{Gr}_n(A))$; it depends only on $V\llcorner A$ and $V'\llcorner A$, and $\mathbf{F}_A\leq\mathbf{F}$. For a set $\mathcal{K}\subset\mathcal{V}_n(M)$ we write $\mathbf{F}_A(V,\mathcal{K}):=\inf_{V'\in\mathcal{K}}\mathbf{F}_A(V,V')$. See [<Citation work="LZ17">LZ21</Citation>, Section 2].

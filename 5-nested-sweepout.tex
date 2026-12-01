@@ -1,0 +1,289 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Nested Sweepouts}\label{ch:nested-sweepout}
+
+We first replace the continuous path of fillings by finitely many monotone pieces, controlling both total area and area near a prescribed compact set. The extension lemma then permits us to join increasing pieces at common smooth fillings. This gives the following relative version of the nested replacement of Chambers--Liokumovich~\cite[\S6]{CL20}.
+
+\begin{proposition}\label{prop:nested-sweepout}
+Let $\{\Omega_t\}_{0\leq t\leq1}$ be a family of fillings supported in a common compact set and continuous in the sense of~\ref{sw:continuity}. Suppose its endpoints are open sets with smooth boundary and its height is $A$. For each $\eps>0$ there is a nested family $\{\widetilde\Omega_t\}_{0\leq t\leq1}$ of height at most $A+\eps$ with $\widetilde\Omega_0\subset\Omega_0$ and $\Omega_1\subset\widetilde\Omega_1$. In particular $W_{\mathrm{nest}}(U)=W(U)$.
+\end{proposition}
+
+\subsection{Preliminary modification}
+
+\begin{lemma}[Preliminary modification]\label{lem:preliminary-modification}
+Given a family as in Proposition~\ref{prop:nested-sweepout}, let $C$ be compact, $\sigma,\eta>0$, and $S$ be a compact smooth relative hypersurface. There is a family with the same endpoint fillings, consisting of finitely many nested pieces run forwards or backwards. For each new slice $\Gamma'$ there is a single original parameter $s$ with
+\[
+ \mathcal H^n(\Gamma')\leq \mathcal H^n(\Gamma_s)+\eta,\qquad
+ \mathcal H^n(\Gamma'\cap C)\leq\mathcal H^n(\Gamma_s\cap N_\sigma(C))+\eta .
+\]
+The interior junctions may be taken transverse to $S$. On the open parameter interval every slice gives $S$ zero $n$-area, and regular times transverse to $S$ are dense on each nonconstant piece.
+\end{lemma}
+\begin{proof}
+Choose a smooth cutoff $0\leq\psi\leq1$ equal to one on $C$ and supported in $N_\sigma(C)$. Write $\mu_t=\|\partial_I\Omega_t\|$. We control the integrals against both $1$ and $\psi$. Fix $\beta>0$, to be taken below $\eta/100$. Cover a compact neighborhood of all fillings by the concentric half-radius subballs of finitely many coordinate balls $B_i$, $1\leq i\leq k$, in interior charts or boundary-centered half-charts. The charts can be taken with distortion at most two. Choose their radii so small that every $\mu_t$ assigns less than $\beta$ to each doubled ball, and the $n$-area of any coordinate plane in a doubled ball is less than $\beta$. Uniform smallness follows from compactness of the support and parameter interval and the absence of atoms, as in Lemma~\ref{lem:sweepout-consequences}.
+
+Fix a reference time $s$. In each ball choose an intermediate radius between half and full radius whose coordinate sphere is $\mu_s$-null. Around the chosen radii take small open bands such that the union of their closed spherical shells has $\mu_s$-mass less than $\beta/(10k)$. The ordered balls at the reference radii partition the covered region into the disjoint cells assigned to the first ball containing each point. Their boundaries are $\mu_s$-null. By weak continuity and compact-set upper semicontinuity, for all times sufficiently close to $s$ and both weights, integrals over each reference cell differ from those at $s$ by less than $\beta/(10k)$, and the total shell mass is less than $\beta/(5k)$. Varying any radii within the bands changes a cell only in the shells. Thus for either weight the sum of the errors over all cells is less than $\beta$. These strict estimates persist for sufficiently close smooth approximations of the time slices.
+
+Choose a finite parameter subdivision fine enough that each pair of adjacent samples lies in one such time neighborhood. This is possible by a Lebesgue number after taking a finite subcover. By further subdividing and using $L^1$ continuity, the volume difference of each adjacent pair can be made arbitrarily small relative to the least band width and $1/k$ for this finite subcover. Replace the finitely many interior samples by smooth domains strictly approximating them in relative BV, keeping the endpoint sets fixed. The construction in Lemma~\ref{lem:smooth-obstacles} without obstacles gives such domains. Strict BV convergence gives weak convergence of the perimeter measures by lower semicontinuity and convergence of total mass. A small ambient perturbation puts successive smooth faces in transverse position on both strata and puts each interior sample in general position with respect to $S$. Use at least one interior sample between the prescribed endpoints. All the strict bounds above persist.
+
+Denote an adjacent pair of smooth samples by $E,F$. By coarea applied to $E\triangle F$, choose one radius in each prescribed band so that the total $n$-area of the cutting spheres inside $E\triangle F$ is less than $\beta$. Here the coordinate radius has Lipschitz constant at most two and the volume tolerance was chosen before sampling. The radii may also be chosen transverse to all earlier faces and their intersections. Let $G_i$ agree with $F$ on the first $i$ balls and with $E$ elsewhere, as sets up to volume zero. Then $G_0=E$ and $G_k=F$. Insert $H_i=G_{i-1}\cap G_i$ between consecutive sets. Write $B_i'$ for the ball with the selected radius. Both changes are confined to $B_i'$ (Figure~\ref{fig:2670}). For either weight $w=1,\psi$,
+\[
+ \int w\,d\|\partial_I G_i\|\leq\int w\,d\mu_s+3\beta .
+\]
+Indeed the open cells contribute the appropriate samples' boundary measures and the new faces on the cutting spheres contribute at most $\beta$. The two sample measures in any active ball are each at most $2\beta$ after approximation. Each of the three boundaries of $G_{i-1},H_i,G_i$ in that ball therefore has area at most $5\beta$: its faces lie in the two sample faces or in the cutting spheres on the symmetric difference.
+
+        \begin{figure}[htbp]
+            \centering
+            \begin{tikzpicture}[scale=0.5]
+              % Curve definitions (shared across panels):
+              % Gamma_sj upper: (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+              % Gamma_sj lower: (2.5,4.5) .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0)
+              % Gamma_sj+1 upper: (3.5,9) .. controls (3.2,7) and (3,5.5) .. (2.5,4.5)
+              % Gamma_sj+1 lower: (2.5,4.5) .. controls (1.8,3.5) and (0.2,1.5) .. (0.5,0)
+              % B_1': circle at (2.5,4.5), radius 1.3
+
+              % === PANEL 1: Omega_{s_j^0}' ===
+
+              % Fill E{\setminus}F (peach)
+              \fill[fillA]
+                (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                .. controls (3,5.5) and (3.2,7) .. (3.5,9) -- cycle;
+
+              % Fill F{\setminus}E (sage green)
+              \fill[fillB]
+                (2.5,4.5) .. controls (1.8,3.5) and (0.2,1.5) .. (0.5,0)
+                -- (3.5,0) .. controls (3.8,1.5) and (3.2,3.5) .. (2.5,4.5) -- cycle;
+
+              % Hatching for interior of Omega_{s_j^0}'
+              \fill[pattern=north east lines, pattern color=hatchcol]
+                (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0)
+                -- (5,0) -- (5,9) -- cycle;
+
+              % Draw Gamma_sj (red)
+              \draw[very thick, bindA]
+                (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0);
+
+              % Draw Gamma_sj+1 (dark green)
+              \draw[very thick, bindB]
+                (3.5,9) .. controls (3.2,7) and (3,5.5) .. (2.5,4.5)
+                .. controls (1.8,3.5) and (0.2,1.5) .. (0.5,0);
+
+              % Circle B_1'
+              \draw[thick, black] (2.5,4.5) circle (1.3);
+
+              % Blue highlight on Gamma_sj (top layer)
+              \draw[line width=2pt, hlcol]
+                (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0);
+
+              % Labels
+              \node[bindA] at (1.8,7) {\large $E{\setminus}F$};
+              \node[bindB] at (2,2) {\large $F{\setminus}E$};
+              \node[bindA, left] at (0.3,8.5) {$\partial E$};
+              \node[bindB, left] at (0.3,0.5) {$\partial F$};
+              \node[black, left] at (1.2,5) {$B_1'$};
+              \node[hlcol, below] at (2,-0.3) {\large $G_0$};
+
+              % === PANEL 2: Omega_{s_j^1}' (remove B_1' cap E{\setminus}F) ===
+              \begin{scope}[xshift=7cm]
+
+              % Fill E{\setminus}F (peach)
+              \fill[fillA]
+                (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                .. controls (3,5.5) and (3.2,7) .. (3.5,9) -- cycle;
+
+              % Fill F{\setminus}E (sage green)
+              \fill[fillB]
+                (2.5,4.5) .. controls (1.8,3.5) and (0.2,1.5) .. (0.5,0)
+                -- (3.5,0) .. controls (3.8,1.5) and (3.2,3.5) .. (2.5,4.5) -- cycle;
+
+              % Hatching for interior of Omega_{s_j^1}' (right of Gamma_sj)
+              \fill[pattern=north east lines, pattern color=hatchcol]
+                (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0)
+                -- (5,0) -- (5,9) -- cycle;
+              % Remove hatching from B_1' cap E{\setminus}F
+              \begin{scope}
+                \clip (2.5,4.5) circle (1.3);
+                \fill[white]
+                  (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                  .. controls (3,5.5) and (3.2,7) .. (3.5,9) -- cycle;
+                \fill[fillA]
+                  (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                  .. controls (3,5.5) and (3.2,7) .. (3.5,9) -- cycle;
+              \end{scope}
+
+              % Draw Gamma_sj (red)
+              \draw[very thick, bindA]
+                (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0);
+
+              % Draw Gamma_sj+1 (dark green)
+              \draw[very thick, bindB]
+                (3.5,9) .. controls (3.2,7) and (3,5.5) .. (2.5,4.5)
+                .. controls (1.8,3.5) and (0.2,1.5) .. (0.5,0);
+
+              % Circle B_1'
+              \draw[thick, black] (2.5,4.5) circle (1.3);
+
+              % Blue highlights (top layer)
+              % Gamma_sj outside circle
+              \begin{scope}
+                \pgfseteorule
+                \clip (-1,-1) rectangle (5,10) (2.5,4.5) circle (1.3);
+                \draw[line width=2pt, hlcol]
+                  (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                  .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0);
+              \end{scope}
+              % Arc of B_1' inside E{\setminus}F
+              \draw[line width=2pt, hlcol]
+                (2.92,5.73) arc (71:123:1.3);
+              % Upper green curve inside circle
+              \begin{scope}
+                \clip (2.5,4.5) circle (1.3);
+                \draw[line width=2pt, hlcol]
+                  (3.5,9) .. controls (3.2,7) and (3,5.5) .. (2.5,4.5);
+              \end{scope}
+              % Lower red curve inside circle
+              \begin{scope}
+                \clip (2.5,4.5) circle (1.3);
+                \draw[line width=2pt, hlcol]
+                  (2.5,4.5) .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0);
+              \end{scope}
+
+              % Labels
+              \node[bindA] at (1.8,7) {\large $E{\setminus}F$};
+              \node[bindB] at (2,2) {\large $F{\setminus}E$};
+              \node[bindA, left] at (0.3,8.5) {$\partial E$};
+              \node[bindB, left] at (0.3,0.5) {$\partial F$};
+              \node[black, left] at (1.2,5) {$B_1'$};
+              \node[hlcol, below] at (2,-0.3) {\large $H_1$};
+
+              \end{scope}
+
+              % === PANEL 3: Omega_{s_j^2}' (add B_1' cap F{\setminus}E) ===
+              \begin{scope}[xshift=14cm]
+
+              % Fill E{\setminus}F (peach)
+              \fill[fillA]
+                (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                .. controls (3,5.5) and (3.2,7) .. (3.5,9) -- cycle;
+
+              % Fill F{\setminus}E (sage green)
+              \fill[fillB]
+                (2.5,4.5) .. controls (1.8,3.5) and (0.2,1.5) .. (0.5,0)
+                -- (3.5,0) .. controls (3.8,1.5) and (3.2,3.5) .. (2.5,4.5) -- cycle;
+
+              % Hatching for interior of Omega_{s_j^2}' (right of Gamma_sj)
+              \fill[pattern=north east lines, pattern color=hatchcol]
+                (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0)
+                -- (5,0) -- (5,9) -- cycle;
+              % Remove hatching from B_1' cap E{\setminus}F
+              \begin{scope}
+                \clip (2.5,4.5) circle (1.3);
+                \fill[white]
+                  (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                  .. controls (3,5.5) and (3.2,7) .. (3.5,9) -- cycle;
+                \fill[fillA]
+                  (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                  .. controls (3,5.5) and (3.2,7) .. (3.5,9) -- cycle;
+              \end{scope}
+              % Add hatching in B_1' cap F{\setminus}E
+              \begin{scope}
+                \clip (2.5,4.5) circle (1.3);
+                \fill[pattern=north east lines, pattern color=hatchcol]
+                  (2.5,4.5) .. controls (1.8,3.5) and (0.2,1.5) .. (0.5,0)
+                  -- (3.5,0) .. controls (3.8,1.5) and (3.2,3.5) .. (2.5,4.5) -- cycle;
+              \end{scope}
+
+              % Draw Gamma_sj (red)
+              \draw[very thick, bindA]
+                (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0);
+
+              % Draw Gamma_sj+1 (dark green)
+              \draw[very thick, bindB]
+                (3.5,9) .. controls (3.2,7) and (3,5.5) .. (2.5,4.5)
+                .. controls (1.8,3.5) and (0.2,1.5) .. (0.5,0);
+
+              % Circle B_1'
+              \draw[thick, black] (2.5,4.5) circle (1.3);
+
+              % Blue highlights (top layer)
+              % Gamma_sj outside circle
+              \begin{scope}
+                \pgfseteorule
+                \clip (-1,-1) rectangle (5,10) (2.5,4.5) circle (1.3);
+                \draw[line width=2pt, hlcol]
+                  (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
+                  .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0);
+              \end{scope}
+              % Arc of B_1' inside E{\setminus}F
+              \draw[line width=2pt, hlcol]
+                (2.92,5.73) arc (71:123:1.3);
+              % Upper green curve inside circle
+              \begin{scope}
+                \clip (2.5,4.5) circle (1.3);
+                \draw[line width=2pt, hlcol]
+                  (3.5,9) .. controls (3.2,7) and (3,5.5) .. (2.5,4.5);
+              \end{scope}
+              % Lower green curve inside circle
+              \begin{scope}
+                \clip (2.5,4.5) circle (1.3);
+                \draw[line width=2pt, hlcol]
+                  (2.5,4.5) .. controls (1.8,3.5) and (0.2,1.5) .. (0.5,0);
+              \end{scope}
+              % Arc of B_1' inside F{\setminus}E
+              \draw[line width=2pt, hlcol]
+                (1.75,3.44) arc (235:297:1.3);
+
+              % Labels
+              \node[bindA] at (1.8,7) {\large $E{\setminus}F$};
+              \node[bindB] at (2,2) {\large $F{\setminus}E$};
+              \node[bindA, left] at (0.3,8.5) {$\partial E$};
+              \node[bindB, left] at (0.3,0.5) {$\partial F$};
+              \node[black, left] at (1.2,5) {$B_1'$};
+              \node[hlcol, below] at (2,-0.3) {\large $G_1$};
+
+              \end{scope}
+            \end{tikzpicture}
+            \caption{The first ball replacement for two successive smooth fillings $E$ and $F$. Starting from $G_0=E$ (left), remove $B_1'\cap(E\setminus F)$ to obtain $H_1$ (middle), then add $B_1'\cap(F\setminus E)$ to obtain $G_1$ (right). Thus $G_1$ agrees with $F$ in $B_1'$ and with $E$ outside.}
+            \label{fig:2670}
+        \end{figure}
+
+
+Approximate each $H_i$ from the inside and each intermediate $G_i$ from the outside by smooth sets. Keep $E$ and $F$ fixed and use the same approximation on both sides of each junction. The smoothed lower set has closure in each neighboring upper set. We choose these approximations to converge in volume and relative perimeter and to agree with the original sets outside shrinking neighborhoods of their faces.
+
+To see that these choices are possible, use regular open representatives for the finite unions and intersections defining the sets. Away from the edges their faces admit smooth parallel approximations. In a transverse corner chart, rounding at scale $r$ over a stratum of codimension $d\geq 2$ contributes $O(r^{d-1})$ area per unit stratum area. The same estimate holds in a half-chart at the physical boundary. At multiple crossings take $K$ to be the region being approximated. For an outer approximation use the distance to $\overline K$, and for an inner one the distance to its complement. On either side the layer of thickness $r$ has volume $r\Per(K)+O(r^2)$. Normal coordinates give the leading term along the faces, and transversality bounds the volume within distance $O(r)$ of the edges by $O(r^2)$. Smooth the distance on a compact collar to uniform error $o(r^2)$ with gradient bound $1+o(1)$ in charts of shrinking distortion. Coarea on $(r^2,r)$ and lower semicontinuity give regular levels on the required side with perimeter tending to $\Per(K)$. Choose values regular on the wall as well. Small perturbations within the strict inclusions put the interior junctions in transverse position with respect to $S$.
+
+For one transition write $H\subset G$ for the two sets before smoothing. Choose $h$ to agree with a generic linear coordinate on the active ball $B_i'$ and extend it over the common compact support. Perturb it to be Morse and in general position on the faces. On the ball the perturbed levels are graphs of area at most $2\beta$. Every level of $h$ has zero $n$-area on the original faces. By countable transversality we can also impose general position on a sequence of approximating faces.
+
+Apply Lemma~\ref{lem:ring-interpolation} to the smoothed sets, reversing the parameter on a decreasing piece. For $w=1$ or $w=\psi$, the two weighted face integrals converge uniformly in the level parameter to those on the original faces. Indeed the weighted perimeter measures converge weakly, and their limiting distributions under $h$ have no atoms. Outside $\overline{B_i'}$ the faces of $H$ and $G$ coincide, so their complementary truncated portions contribute exactly the weighted perimeter of $G$ there. Inside $\overline{B_i'}$ the two faces together contribute at most $10\beta$, including the cuts on the sphere. The moving level contributes at most $2\beta$ in $B_i'$. Outside this ball it lies in a shrinking neighborhood of the original faces. Its area there tends uniformly to zero by varifold continuity of the levels on a compact band, since each level gives the faces zero area.
+
+The bound for $G$ was $\int w\,d\mu_s+3\beta$. Taking the smoothing and interpolation errors below $\beta$ each therefore bounds every new slice in this transition by $\int w\,d\mu_s+20\beta$ for each of the two weights. Both estimates use the original parameter $s$ chosen before the balls were cut.
+
+Finally perturb the defining function of each piece in the open band between its endpoint levels so its restriction to $S$ is Morse there. Relative transversality gives such perturbations with arbitrarily small $C^2$ norm, flat at the two endpoint faces. The global bound for each of the two weights persists by uniform Morse-level area continuity. Thus every non-endpoint level in the band gives $S$ zero area, including critical levels. Sard's theorem on the strata gives the density assertion. All junction fillings match exactly. Taking $21\beta<\eta$ proves both estimates.
+\end{proof}
+
+\begin{lemma}[Connecting nearby endpoint fillings]\label{lem:endpoint-connector}
+Let $X$ be a compact smooth manifold with boundary. If $E_i\to E$ in the topology of $L^1$ convergence of the fillings and varifold convergence of their relative boundaries, then there are continuous paths in that topology from $E$ to $E_i$ of maximal perimeter at most $\Per(E)+o(1)$.
+\end{lemma}
+\begin{proof}
+For two smooth samples tending to the same $E$, use the two-sample construction in the preceding proof with reference measure $|\partial_I E|$ and weight one. For a fixed tolerance the cover, the null spheres and the bands are chosen for $E$ first. The volume and measure estimates then hold for any two sufficiently close samples. No preexisting path between the samples is used. A small preliminary isotopy of one sample, joined back by its inverse, gives the required transverse position. The paths can also be kept arbitrarily close in $L^1$ to $E$: the raw intermediate fillings lie between the intersection and the union of the samples, the finitely many approximating domains can be taken arbitrarily close in volume, and each interpolation lies between its two endpoints.
+
+For a nonsmooth endpoint take smooth strict BV approximations by the reflection and coarea construction in Lemma~\ref{lem:smooth-obstacles}. They converge also as boundary varifolds: the distributional derivatives converge weakly with convergence of their total variations, hence their unoriented tangent-plane measures converge by the continuity theorem for strict BV convergence (in charts apply it to continuous even functions of the unit polar vector). No boundary mass is lost because the relative total masses converge to the interior perimeter. Join consecutive approximations on intervals accumulating at the endpoint, choosing the approximations sufficiently close at each step for tolerances tending to zero. Their maximal excesses tend to zero and their fillings converge uniformly in $L^1$ to that endpoint. Lower semicontinuity then gives strict BV convergence for every sequence of such intermediate slices approaching the endpoint, hence varifold continuity there as well. Use this construction at both ends of the first smooth two-sample path. For each tolerance it applies to all sufficiently large $i$; decreasing the tolerances diagonally gives the assertion.
+\end{proof}
+
+\subsection{Local monotonization}\label{sec:local-monotonization}
+Apply the preliminary modification with a fraction of the allowed height error. On an increasing piece take the piece itself. On a decreasing piece from $E$ to $F\subset E$, use an increasing thin adapted collar ending at $F$ and starting strictly inside it; if $F$ is empty or is the entire compact ambient manifold use the constant family given by levels outside the range of an exhaustion. Its height is at most $\Per(F)$ plus an arbitrarily small error. Each increasing family so obtained starts in the original initial filling on its piece and ends in a superset of the original final filling. Slightly extend each regular parameter interval at both ends. Sublevels at the new initial time are compactly contained in the old initial filling, and the new final filling contains the closure of the old final one. Heights change by arbitrarily little. In particular, for successive families $a,b$ we have $\overline{\Omega_0^b}\subset\Omega_1^a$.
+
+\subsection{Gluing nested families}
+\begin{proposition}\label{prop:gluing-two-nested}
+If two nested families $a,b$ have heights at most $A$ and $\overline{\Omega_0^b}\subset\Omega_1^a$, then for every $\eta>0$ a nested family of height at most $A+\eta$ starts in $\Omega_0^a$ and ends in a superset of $\Omega_1^b$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:smooth-obstacles}, choose a smooth $G$ between these obstacles with perimeter within $\eta/8$ of their finite-perimeter infimum. Every competitor between $G$ and $\Omega_1^a$, and every competitor between $\Omega_0^b$ and $G$, belongs to this same obstacle class. Apply Lemma~\ref{lem:extension} I to $a$ and II to $b$, each with tolerance $\eta/2$. Their new filling at the common endpoint is exactly $G$. If $G$ is empty or full, the piece on the empty or full side is constant and can be dropped. Glue the defining functions at this regular face with the remaining $\eta/2$ of height error as in Definition~\ref{def:nested-sweepout}.
+\end{proof}
+
+For Proposition~\ref{prop:nested-sweepout} first use height error less than $\eps/2$ in the preliminary modification, collars and interval extensions together. If there are $N$ pieces, use $\eta=\eps/(2N)$ at each gluing. The final filling of each glued family contains the preceding final filling, so the compact containment required at the next junction persists. At most $N-1$ gluings give the stated height and the two exterior endpoint inclusions. Taking infima over sweepouts gives the width identity.

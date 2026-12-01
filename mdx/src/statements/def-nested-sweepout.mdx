@@ -1,0 +1,13 @@
+export const meta = {"kind": "Definition", "number": "2.22"};
+
+<b className="note-def-title">Definition 2.22 (Nested families and nested sweepouts).</b>
+
+A family of open sets $\{\Omega_t\}_{t\in[a,b]}$ is <em>monotone</em> if $\Omega_s \subset \Omega_t$ for all $a \leq s \leq t \leq b$. It is <em>nested</em> if there exists a proper $\partial$-transverse Morse function $f: M \to \mathbb{R}$ (Definition <a href="#/s/morse-foliations/def-boundary-transverse">3.1</a>), bounded below, such that $a$ and $b$ are regular values of $f$ and of $f|_{\partial M}$ and
+
+$$
+\Omega_t = f^{-1}((-\infty, t))\qquad\text{for all } t\in[a,b].
+$$
+
+The reduced interior boundary $\Gamma_t$ agrees with $f^{-1}(t)\cap\operatorname{int}(M)$ up to an $\mathcal H^n$-null set. The sets $\Omega_a$ and $\Omega_b$ have smooth boundary, and a nested family is continuous in the sense of <a href="#/s/preliminaries/sw-continuity">(sw2)</a> (see Section <a href="#/s/morse-foliations/ch-morse-foliation">3</a>). A <em>nested sweepout</em> of $U$ is a sweepout of $U$ which is a nested family on $[0,1]$. We denote the collection of nested sweepouts of $U$ by $\mathcal{S}_{\mathrm{nest}}(U)$, and write $W_{\mathrm{nest}}(U) := \inf_{S \in \mathcal{S}_{\mathrm{nest}}(U)} F(S)$.
+
+Increasing affine reparametrization preserves nestedness. At a common regular endpoint of two nested families one can join them with arbitrarily small height error. Indeed in an adapted collar of the common face the two defining functions, after shifting their common value to zero, are $s a_-(y,s)$ and $s a_+(y,s)$ with $a_\pm>0$. Replace each by $cs$ very near zero and interpolate to the original function farther out on its own side. A cutoff in $\log|s|$ can have $|s\chi'(s)|$ arbitrarily small, ensuring that the normal derivative stays positive. The tangential derivatives are $O(|s|)$, so these levels are graphs tending in $C^1$ to the common face. Their areas are uniformly within any prescribed error of its area. The collar respects the physical boundary and no critical level is introduced.
