@@ -36,7 +36,7 @@ function exposeLinks(node) {
   const href = node.properties?.href;
   if (node.tagName === 'a' && href?.startsWith(scheme)) {
     node.type = 'mdxJsxTextElement';
-    node.name = 'Ref';
+    node.name = 'MathOperand';
     node.attributes = [{ type: 'mdxJsxAttribute', name: 'to', value: href.slice(scheme.length) },
       { type: 'mdxJsxAttribute', name: 'symbol', value: glyphText(node).replace(/\u200b/g, '').trim() || null }];
     return true;

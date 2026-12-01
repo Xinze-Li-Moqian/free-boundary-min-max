@@ -1,0 +1,726 @@
+{
+  "statements/thm-falconer.mdx": {
+    "\\mathcal{H}^n(U\\cap p^{-1}_l(t)) < C(n)\\,\\mathcal{H}^{n + 1}(U)^{\\frac{n}{n + 1}}": [
+      "statements-thm-falconer-parallel-section-estimate",
+      "Parallel section estimate",
+      "For a suitable projection line every fiber cuts the Euclidean domain in area strictly below the displayed power of its volume times a constant depending only on dimension. The same line may be chosen Morse on the boundary."
+    ],
+    "C(n)": [
+      "statements-thm-falconer-a-slicing-constant-depending-only-on-the",
+      "Notation in Theorem 4.3",
+      "A slicing constant depending only on the hypersurface dimension."
+    ],
+    "U \\subset \\R^{n + 1}": [
+      "statements-thm-falconer-in-this-theorem-the-domain-is-nonempty",
+      "Notation in Theorem 4.3",
+      "In this theorem the domain is nonempty, bounded and smooth in Euclidean space."
+    ],
+    "l \\subset \\R^{n + 1}": [
+      "statements-thm-falconer-projection-line",
+      "Projection line",
+      "Choose a line in Euclidean space giving the uniform [parallel section estimate](@statements-thm-falconer-parallel-section-estimate)."
+    ],
+    "l": [
+      "statements-thm-falconer-choose-a-line-in-euclidean-space-giving",
+      "Notation in Theorem 4.3",
+      "Choose a line in Euclidean space giving the uniform [parallel section estimate](@statements-thm-falconer-parallel-section-estimate)."
+    ],
+    "p_l": [
+      "statements-thm-falconer-orthogonal-projection-onto-the-chosen-line-its",
+      "Notation in Theorem 4.3",
+      "Orthogonal projection onto the chosen line. Its fibers are parallel affine hyperplanes."
+    ],
+    "t \\in l": [
+      "statements-thm-falconer-the-estimate-holds-for-every-projected-height",
+      "Notation in Theorem 4.3",
+      "The estimate holds for every projected height along the line."
+    ],
+    "\\partial U": [
+      "statements-thm-falconer-the-chosen-projection-can-be-taken-morse",
+      "Notation in Theorem 4.3",
+      "The chosen projection can be taken Morse on the boundary of the Euclidean domain."
+    ]
+  },
+  "statements/lem-ring-interpolation.mdx": {
+    "\\int_{\\{h=t\\}\\cap R}\\psi\\,d\\mathcal H^n+\n\\int_{\\partial_I A\\cap\\{h\\geq t\\}}\\psi\\,d\\mathcal H^n+\n\\int_{\\partial_I B\\cap\\{h\\leq t\\}}\\psi\\,d\\mathcal H^n+\\eta .": [
+      "statements-lem-ring-interpolation-weighted-area-between-two-faces",
+      "Weighted area between two faces",
+      "At each level add the weighted area of the ring level, the portion of the inner face at or above that level, and the portion of the outer face at or below it. Their sum plus the tolerance bounds the new slice simultaneously for every prescribed weight."
+    ],
+    "A,B": [
+      "statements-lem-ring-interpolation-the-prescribed-bounded-smooth-inner-and-outer",
+      "Notation in Lemma 4.4",
+      "The prescribed bounded smooth inner and outer fillings."
+    ],
+    "\\overline A\\subset B": [
+      "statements-lem-ring-interpolation-the-closure-of-the-inner-filling-is",
+      "Notation in Lemma 4.4",
+      "The closure of the inner filling is contained in the outer open filling, so their relative faces are separated."
+    ],
+    "R=\\overline B\\setminus A": [
+      "statements-lem-ring-interpolation-interpolation-ring",
+      "Interpolation ring",
+      "Take the closed outer domain and remove the inner open domain."
+    ],
+    "R": [
+      "statements-lem-ring-interpolation-take-the-closed-outer-domain-and-remove",
+      "Notation in Lemma 4.4",
+      "Take the closed outer domain and remove the inner open domain."
+    ],
+    "h": [
+      "statements-lem-ring-interpolation-ring-height-function",
+      "Ring height function",
+      "A smooth Morse function near the ring, in general position on the wall, the faces and their edges."
+    ],
+    "0\\leq\\psi\\leq1": [
+      "statements-lem-ring-interpolation-every-prescribed-smooth-weight-lies-between-zero",
+      "Notation in Lemma 4.4",
+      "Every prescribed smooth weight lies between zero and one inclusive."
+    ],
+    "1": [
+      "statements-lem-ring-interpolation-the-constant-unit-weight-makes-the-weighted",
+      "Notation in Lemma 4.4",
+      "The constant unit weight makes the weighted estimate include total slice area."
+    ],
+    "\\eta>0": [
+      "statements-lem-ring-interpolation-the-same-positive-area-tolerance-applies-to",
+      "Notation in Lemma 4.4",
+      "The same positive area tolerance applies to every weight in the finite list."
+    ],
+    "A": [
+      "statements-lem-ring-interpolation-the-inner-initial-filling-of-the-interpolating",
+      "Notation in Lemma 4.4",
+      "The inner initial filling of the interpolating family."
+    ],
+    "B": [
+      "statements-lem-ring-interpolation-the-outer-final-filling-of-the-interpolating",
+      "Notation in Lemma 4.4",
+      "The outer final filling of the interpolating family."
+    ],
+    "t": [
+      "statements-lem-ring-interpolation-the-level-parameter-which-selects-the-moving",
+      "Notation in Lemma 4.4",
+      "The level parameter which selects the moving face and both stationary face portions."
+    ],
+    "\\min_R h": [
+      "statements-lem-ring-interpolation-start-below-the-minimum-of-the-height",
+      "Notation in Lemma 4.4",
+      "Start below the minimum of the height on the ring."
+    ],
+    "\\max_R h": [
+      "statements-lem-ring-interpolation-end-above-the-maximum-of-the-height",
+      "Notation in Lemma 4.4",
+      "End above the maximum of the height on the ring."
+    ]
+  },
+  "statements/lem-existence-nested-between-sets.mdx": {
+    "\\Per(A)+\\Per(D)+C(n)K^{2n}|D|^{n/(n+1)}+\\eta ,": [
+      "statements-lem-existence-nested-between-sets-height-in-one-coordinate-chart",
+      "Height in one coordinate chart",
+      "Starting just inside the smaller set, a nested interpolation reaches the larger one. Its height is bounded by the smaller perimeter, the difference-region perimeter, the displayed volume cost with the chart distortion to power twice the hypersurface dimension, and the tolerance. The slicing constant depends only on dimension."
+    ],
+    "A\\subset B": [
+      "statements-lem-existence-nested-between-sets-the-two-bounded-smooth-open-sets-are",
+      "Notation in Lemma 4.5",
+      "The two bounded smooth open sets are nested, with the first contained in the second."
+    ],
+    "D=B\\setminus\\overline A": [
+      "statements-lem-existence-nested-between-sets-difference-region",
+      "Difference region",
+      "Remove the closed smaller set from the larger open set. The resulting region is the part to be swept in one chart."
+    ],
+    "D": [
+      "statements-lem-existence-nested-between-sets-remove-the-closed-smaller-set-from-the",
+      "Notation in Lemma 4.5",
+      "Remove the closed smaller set from the larger open set. The resulting region is the part to be swept in one chart."
+    ],
+    "\\overline D": [
+      "statements-lem-existence-nested-between-sets-its-closure-lies-in-a-single-euclidean",
+      "Notation in Lemma 4.5",
+      "Its closure lies in a single Euclidean chart or half-chart of the specified distortion."
+    ],
+    "K": [
+      "statements-lem-existence-nested-between-sets-chart-distortion",
+      "Chart distortion",
+      "Both the chart and its inverse have Lipschitz constant at most this number."
+    ],
+    "\\partial D": [
+      "statements-lem-existence-nested-between-sets-the-boundary-of-the-difference-region-is",
+      "Notation in Lemma 4.5",
+      "The boundary of the difference region is assumed to have zero ambient volume."
+    ],
+    "(n+1)": "notes-preliminaries-ambient-dimension",
+    "A^-": [
+      "statements-lem-existence-nested-between-sets-inward-parallel-set",
+      "Inward parallel set",
+      "A smoothly displaced copy just inside the smaller set, used as the initial filling."
+    ],
+    "A": [
+      "statements-lem-existence-nested-between-sets-smaller-smooth-domain-whose-inward-parallel-starts",
+      "Notation in Lemma 4.5",
+      "Smaller smooth domain whose inward parallel starts the interpolation."
+    ],
+    "B": [
+      "statements-lem-existence-nested-between-sets-larger-smooth-domain-prescribed-as-the-final",
+      "Notation in Lemma 4.5",
+      "Larger smooth domain prescribed as the final filling."
+    ],
+    "|D|": [
+      "statements-lem-existence-nested-between-sets-ambient-volume-of-the-difference-region",
+      "Notation in Lemma 4.5",
+      "Ambient volume of the [difference region](@statements-lem-existence-nested-between-sets-difference-region)."
+    ],
+    "\\eta>0": [
+      "statements-lem-existence-nested-between-sets-an-arbitrarily-small-positive-addition-to-the",
+      "Notation in Lemma 4.5",
+      "An arbitrarily small positive addition to the [one-chart height bound](@statements-lem-existence-nested-between-sets-height-in-one-coordinate-chart)."
+    ]
+  },
+  "proofs/lem-extension.mdx": {
+    "\\mathcal H^n(\\Gamma\\cap\\{f_j\\le t\\})\n\\leq \\mathcal H^n(\\{f_j=t\\}\\setminus\\Omega)+\\eps/3 .": [
+      "proofs-lem-extension-terminal-obstacle-comparison",
+      "Terminal obstacle comparison",
+      "For the upper perturbation, the obstacle face below or at the level costs at most the level area outside the obstacle plus one third of the error. This is uniform on the working band for sufficiently large indices."
+    ],
+    "\\mathcal H^n(\\Gamma\\cap\\{f_j\\ge t\\})\n\\leq \\mathcal H^n(\\{f_j=t\\}\\cap\\Omega)+\\eps/3 .": [
+      "proofs-lem-extension-initial-obstacle-comparison",
+      "Initial obstacle comparison",
+      "For the lower perturbation, the obstacle face at or above the level costs at most the level area inside the obstacle plus one third of the error. This controls the initial-end extension."
+    ],
+    "A_j\\to A_0": [
+      "proofs-lem-extension-the-lower-obstacles-converge-in-volume-to",
+      "In the proof of Lemma 4.1",
+      "The lower obstacles converge in volume to the limiting lower obstacle."
+    ],
+    "B_j\\to B_0": [
+      "proofs-lem-extension-the-upper-obstacles-converge-in-volume-to",
+      "In the proof of Lemma 4.1",
+      "The upper obstacles converge in volume to the limiting upper obstacle."
+    ],
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
+    "A_j\\subset G_j\\subset B_j": [
+      "proofs-lem-extension-each-varying-finite-perimeter-competitor-lies-between-the",
+      "In the proof of Lemma 4.1",
+      "Each varying finite-perimeter competitor lies between the matching lower and upper obstacles."
+    ],
+    "G_j": [
+      "proofs-lem-extension-the-indexed-competitor-subject-to-both-varying",
+      "In the proof of Lemma 4.1",
+      "The indexed competitor subject to both varying obstacles."
+    ],
+    "p": [
+      "proofs-lem-extension-a-lower-bound-on-the-perimeters-of",
+      "In the proof of Lemma 4.1",
+      "A lower bound on the perimeters of all competitors between the limiting obstacles."
+    ],
+    "A_0": [
+      "proofs-lem-extension-limiting-lower-obstacle-under-convergence-of-fillings",
+      "In the proof of Lemma 4.1",
+      "Limiting lower obstacle under convergence of fillings in volume."
+    ],
+    "B_0": [
+      "proofs-lem-extension-limiting-upper-obstacle-under-convergence-of-fillings",
+      "In the proof of Lemma 4.1",
+      "Limiting upper obstacle under convergence of fillings in volume."
+    ],
+    "p-o(1)": [
+      "proofs-lem-extension-the-minimum-possible-perimeter-between-the-varying",
+      "In the proof of Lemma 4.1",
+      "The minimum possible perimeter between the varying obstacles is at least the limiting lower bound up to a vanishing error."
+    ],
+    "A_j": [
+      "proofs-lem-extension-the-indexed-lower-obstacle",
+      "In the proof of Lemma 4.1",
+      "The indexed lower obstacle."
+    ],
+    "B_j": [
+      "proofs-lem-extension-the-indexed-upper-obstacle",
+      "In the proof of Lemma 4.1",
+      "The indexed upper obstacle."
+    ],
+    "\\eta_j\\downarrow0": [
+      "proofs-lem-extension-the-positive-one-sided-perturbation-allowance-tends-down",
+      "In the proof of Lemma 4.1",
+      "The positive one-sided perturbation allowance tends down to zero."
+    ],
+    "\\partial": "def-boundary-transverse",
+    "f_j": [
+      "proofs-lem-extension-the-perturbed-morse-defining-function-taken-above",
+      "In the proof of Lemma 4.1",
+      "The perturbed Morse defining function, taken above the original in I and below it in II."
+    ],
+    "f": [
+      "proofs-lem-extension-original-defining-function-of-the-nested-family",
+      "In the proof of Lemma 4.1",
+      "Original defining function of the [nested family](@def-nested-sweepout)."
+    ],
+    "C^2": "notes-morse-foliations-twice-continuously-differentiable-topology",
+    "f\\leq f_j\\leq f+\\eta_j": [
+      "proofs-lem-extension-in-part-i-perturb-upward-by-at",
+      "In the proof of Lemma 4.1",
+      "In part I perturb upward by at most the indexed error on the compact band."
+    ],
+    "f_j|_\\Gamma": [
+      "proofs-lem-extension-the-perturbed-defining-function-restricted-to-the",
+      "In the proof of Lemma 4.1",
+      "The perturbed defining function restricted to the obstacle boundary is Morse."
+    ],
+    "E_t^j=\\{f_j<t\\}": [
+      "proofs-lem-extension-the-perturbed-filling-is-the-strict-sublevel",
+      "In the proof of Lemma 4.1",
+      "The perturbed filling is the strict sublevel at the chosen time."
+    ],
+    "b_j=1+2\\eta_j": [
+      "proofs-lem-extension-in-part-i-choose-an-upper-height",
+      "In the proof of Lemma 4.1",
+      "In part I choose an upper height one plus twice the perturbation allowance."
+    ],
+    "-\\eta_j\\leq t\\leq b_j": [
+      "proofs-lem-extension-working-band-for-the-uniform-perimeter-estimate",
+      "In the proof of Lemma 4.1",
+      "Working band for the uniform perimeter estimate in part I."
+    ],
+    "\\Omega\\cup E_t^j": [
+      "proofs-lem-extension-adjoin-the-perturbed-sublevel-to-the-obstacle",
+      "In the proof of Lemma 4.1",
+      "Adjoin the perturbed sublevel to the obstacle in the terminal comparison."
+    ],
+    "\\Per(\\Omega)-\\eps/3": [
+      "proofs-lem-extension-lower-bound-for-the-perimeter-of-that",
+      "In the proof of Lemma 4.1",
+      "Lower bound for the perimeter of that union, uniform in time for large indices."
+    ],
+    "j": [
+      "proofs-lem-extension-index-of-the-sequence-of-one-sided-morse",
+      "In the proof of Lemma 4.1",
+      "Index of the sequence of one-sided Morse perturbations."
+    ],
+    "t": [
+      "proofs-lem-extension-the-moving-height-in-the-applicable-perturbation",
+      "In the proof of Lemma 4.1",
+      "The moving height in the applicable perturbation band."
+    ],
+    "\\{f<1+3\\eta_j\\}": [
+      "proofs-lem-extension-outer-sublevel-controlling-all-upper-obstacles-in",
+      "In the proof of Lemma 4.1",
+      "Outer sublevel controlling all upper obstacles in part I."
+    ],
+    "\\Omega_1": "statements-lem-extension-the-old-terminal-filling-retained-exactly-in",
+    "\\Omega": "statements-lem-extension-prescribed-obstacle",
+    "n": [
+      "proofs-lem-extension-dimension-in-which-overlaps-of-the-two",
+      "In the proof of Lemma 4.1",
+      "Dimension in which overlaps of the two transverse faces are null."
+    ],
+    "\\Gamma": "statements-lem-extension-the-smooth-relative-boundary-of-the-prescribed",
+    "\\overline\\Omega": [
+      "proofs-lem-extension-compact-closure-of-the-prescribed-terminal-obstacle",
+      "In the proof of Lemma 4.1",
+      "Compact closure of the prescribed terminal obstacle."
+    ],
+    "b_j": [
+      "proofs-lem-extension-terminal-level-of-the-collar-construction",
+      "Terminal level of the collar construction",
+      "In part I it is one plus twice the error. In part II the collar construction acts on the negated function and uses twice the error."
+    ],
+    "\\eps/4": [
+      "proofs-lem-extension-error-allotted-to-the-foliation-modification",
+      "In the proof of Lemma 4.1",
+      "Error allotted to the [foliation modification](@lem-morse-foliation-1)."
+    ],
+    "\\Per(E_t^j)+\\eps/3+\\eps/4": [
+      "proofs-lem-extension-area-budget-after-the-obstacle-estimate-and",
+      "In the proof of Lemma 4.1",
+      "Area budget after the obstacle estimate and the foliation error have been added."
+    ],
+    "a_j\\in(-\\eta_j,0)": [
+      "proofs-lem-extension-choose-a-common-regular-negative-starting-level",
+      "In the proof of Lemma 4.1",
+      "Choose a common regular negative starting level within one perturbation allowance of zero."
+    ],
+    "\\Omega_0": "statements-lem-extension-the-filling-at-the-starting-time-of",
+    "f_j\\ge f": [
+      "proofs-lem-extension-the-upward-perturbation-makes-its-low-sublevel",
+      "In the proof of Lemma 4.1",
+      "The upward perturbation makes its low sublevel a subset of the original initial filling."
+    ],
+    "\\sup_{[a_j,b_j]}\\Per(E_t^j)\\le A+o(1)": [
+      "proofs-lem-extension-the-largest-perturbed-perimeter-on-the-extended",
+      "In the proof of Lemma 4.1",
+      "The largest perturbed perimeter on the extended band is at most the original height plus an error vanishing with the index."
+    ],
+    "\\Per(E_{a_j}^j)=\\Per(\\Omega_0)+o(1)": [
+      "proofs-lem-extension-the-perturbed-starting-perimeter-tends-to-the",
+      "In the proof of Lemma 4.1",
+      "The perturbed starting perimeter tends to the perimeter of the original initial filling."
+    ],
+    "f-\\eta_j\\le f_j\\le f": [
+      "proofs-lem-extension-in-part-ii-perturb-downward-by-at",
+      "In the proof of Lemma 4.1",
+      "In part II perturb downward by at most the indexed error."
+    ],
+    "c": [
+      "proofs-lem-extension-a-large-regular-level-above-the-obstacle",
+      "In the proof of Lemma 4.1",
+      "A large regular level above the obstacle and the original final filling."
+    ],
+    "\\overline\\Omega\\cup\\overline{\\Omega_1}\\subset\\{f_j<c\\}": [
+      "proofs-lem-extension-both-closed-sets-lie-inside-the-chosen",
+      "In the proof of Lemma 4.1",
+      "Both closed sets lie inside the chosen high strict sublevel of the perturbation."
+    ],
+    "-f_j": [
+      "proofs-lem-extension-negate-the-perturbed-height-to-apply-the",
+      "In the proof of Lemma 4.1",
+      "Negate the perturbed height to apply the terminal-face construction in reverse."
+    ],
+    "\\{f_j\\le c\\}\\setminus\\Omega": [
+      "proofs-lem-extension-compact-region-outside-the-obstacle-on-which",
+      "In the proof of Lemma 4.1",
+      "Compact region outside the obstacle on which the reversed construction is performed."
+    ],
+    "b_j=2\\eta_j": [
+      "proofs-lem-extension-in-the-reversed-construction-choose-twice-the",
+      "In the proof of Lemma 4.1",
+      "In the reversed construction choose twice the indexed perturbation allowance as terminal height."
+    ],
+    "f\\ge0": [
+      "proofs-lem-extension-outside-the-prescribed-initial-obstacle-the-original",
+      "In the proof of Lemma 4.1",
+      "Outside the prescribed initial obstacle the original function is nonnegative."
+    ],
+    "-f_j<b_j": [
+      "proofs-lem-extension-the-reversed-perturbed-function-stays-strictly-below",
+      "In the proof of Lemma 4.1",
+      "The reversed perturbed function stays strictly below its chosen terminal height outside the obstacle."
+    ],
+    "-b_j\\le t\\le 1+\\eta_j": [
+      "proofs-lem-extension-parameter-band-used-to-compare-the-intersections",
+      "In the proof of Lemma 4.1",
+      "Parameter band used to compare the intersections in part II."
+    ],
+    "\\Omega\\cap E_t^j": [
+      "proofs-lem-extension-intersect-the-obstacle-with-the-perturbed-sublevel",
+      "In the proof of Lemma 4.1",
+      "Intersect the obstacle with the perturbed sublevel in the initial comparison."
+    ],
+    "\\{f<-3\\eta_j\\}": [
+      "proofs-lem-extension-a-lower-sublevel-approaching-the-old-initial",
+      "In the proof of Lemma 4.1",
+      "A lower sublevel approaching the old initial filling in volume."
+    ],
+    "-b_j": [
+      "proofs-lem-extension-after-negating-back-this-is-the-initial",
+      "In the proof of Lemma 4.1",
+      "After negating back this is the initial regular level."
+    ],
+    "(1,1+\\eta_j)": [
+      "proofs-lem-extension-a-slightly-enlarged-interval-above-the-old",
+      "In the proof of Lemma 4.1",
+      "A slightly enlarged interval above the old final time from which to choose a final regular value."
+    ],
+    "A+\\eps": "statements-lem-extension-the-extended-family-has-height-at-most",
+    "\\overline\\Omega\\subset\\Omega_1": "statements-lem-extension-if-the-closure-of-the-prescribed-domain",
+    "\\{f=1\\}": [
+      "proofs-lem-extension-the-old-final-level-near-which-the",
+      "In the proof of Lemma 4.1",
+      "The old final level, near which the perturbation can be kept equal to the original function."
+    ],
+    "f_j=f": [
+      "proofs-lem-extension-the-perturbation-is-chosen-equal-to-the",
+      "In the proof of Lemma 4.1",
+      "The perturbation is chosen equal to the original function near the final level in the compact-containment case."
+    ],
+    "1": [
+      "proofs-lem-extension-exactly-the-old-final-parameter-is-then",
+      "In the proof of Lemma 4.1",
+      "Exactly the old final parameter is then admissible."
+    ],
+    "\\{f_j=c\\}": [
+      "proofs-lem-extension-the-auxiliary-outer-face-stays-outside-the",
+      "In the proof of Lemma 4.1",
+      "The auxiliary outer face stays outside the working band after reversing the sign."
+    ]
+  },
+  "notes/splitting-and-extension.mdx": {
+    "\\Omega": [
+      "notes-splitting-and-extension-the-smooth-obstacle-is-intersected-with-fillings",
+      "Notation in this chapter",
+      "The smooth obstacle is intersected with fillings in part I and adjoined in part II of the [extension lemma](@lem-extension)."
+    ]
+  },
+  "statements/lem-extension.mdx": {
+    "\\Omega_t=\\{f<t\\}": [
+      "statements-lem-extension-each-original-filling-is-the-strict-sublevel",
+      "Notation in Lemma 4.1",
+      "Each original filling is the strict sublevel of the single Morse function defining the nested family."
+    ],
+    "0\\leq t\\leq1": [
+      "statements-lem-extension-the-original-family-runs-over-the-closed",
+      "Notation in Lemma 4.1",
+      "The original family runs over the closed unit interval."
+    ],
+    "A": [
+      "statements-lem-extension-original-height",
+      "Original height",
+      "The maximum relative perimeter of the original nested family."
+    ],
+    "\\Omega": [
+      "statements-lem-extension-prescribed-obstacle",
+      "Prescribed obstacle",
+      "A bounded open smooth domain that becomes the terminal filling in part I or the initial filling in part II."
+    ],
+    "\\Gamma": [
+      "statements-lem-extension-the-smooth-relative-boundary-of-the-prescribed",
+      "Notation in Lemma 4.1",
+      "The smooth relative boundary of the [prescribed obstacle](@statements-lem-extension-prescribed-obstacle)."
+    ],
+    "\\Omega\\subset\\Omega_1": [
+      "statements-lem-extension-for-the-terminal-extension-the-obstacle-lies",
+      "Notation in Lemma 4.1",
+      "For the terminal extension the obstacle lies inside the old terminal filling."
+    ],
+    "\\Per(\\Omega)\\leq \\Per(G)+\\eps/4": [
+      "statements-lem-extension-every-admissible-competitor-between-the-specified-obstacles",
+      "Notation in Lemma 4.1",
+      "Every admissible competitor between the specified obstacles has perimeter at least the obstacle perimeter minus one quarter of the tolerance."
+    ],
+    "\\Omega\\subset G\\subset\\Omega_1": [
+      "statements-lem-extension-the-competitors-for-part-i-contain-the",
+      "Notation in Lemma 4.1",
+      "The competitors for part I contain the prescribed domain and lie in the old final filling, up to null sets."
+    ],
+    "A+\\eps": [
+      "statements-lem-extension-the-extended-family-has-height-at-most",
+      "Notation in Lemma 4.1",
+      "The extended family has height at most the original height plus the positive tolerance."
+    ],
+    "\\Omega_0": [
+      "statements-lem-extension-the-filling-at-the-starting-time-of",
+      "Notation in Lemma 4.1",
+      "The filling at the starting time of the given nested family."
+    ],
+    "\\Per(\\Omega_0)+\\eps": [
+      "statements-lem-extension-upper-bound-on-the-initial-perimeter-after",
+      "Notation in Lemma 4.1",
+      "Upper bound on the initial perimeter after the terminal extension."
+    ],
+    "\\Omega_0\\subset\\Omega": [
+      "statements-lem-extension-for-the-initial-extension-the-old-initial",
+      "Notation in Lemma 4.1",
+      "For the initial extension the old initial filling lies inside the prescribed obstacle."
+    ],
+    "\\Omega_0\\subset G\\subset\\Omega": [
+      "statements-lem-extension-competitors-for-part-ii-contain-the-old",
+      "Notation in Lemma 4.1",
+      "Competitors for part II contain the old initial filling and lie inside the prescribed domain, up to null sets."
+    ],
+    "\\Omega_1": [
+      "statements-lem-extension-the-old-terminal-filling-retained-exactly-in",
+      "Notation in Lemma 4.1",
+      "The old terminal filling, retained exactly in the stated compact-containment case."
+    ],
+    "\\overline\\Omega\\subset\\Omega_1": [
+      "statements-lem-extension-if-the-closure-of-the-prescribed-domain",
+      "Notation in Lemma 4.1",
+      "If the closure of the prescribed domain lies in the old terminal filling, part II can keep that terminal filling unchanged."
+    ]
+  },
+  "statements/lem-smooth-obstacles.mdx": {
+    "L,H": [
+      "statements-lem-smooth-obstacles-a-bounded-lower-and-upper-open-obstacle",
+      "Notation in Lemma 4.2",
+      "A bounded lower and upper open obstacle with smooth faces or transverse corners."
+    ],
+    "\\overline L\\subset H": [
+      "statements-lem-smooth-obstacles-the-lower-obstacle-has-closure-contained-in",
+      "Notation in Lemma 4.2",
+      "The lower obstacle has closure contained in the upper open obstacle."
+    ],
+    "\\eta>0": [
+      "statements-lem-smooth-obstacles-arbitrary-positive-excess-above-the-perimeter-infimum",
+      "Notation in Lemma 4.2",
+      "Arbitrary positive excess above the perimeter infimum between the two obstacles."
+    ],
+    "\\eta": "statements-lem-smooth-obstacles-arbitrary-positive-excess-above-the-perimeter-infimum",
+    "G": [
+      "statements-lem-smooth-obstacles-smooth-competitor",
+      "Smooth competitor",
+      "Choose a smooth open near-minimizer whose boundary remains strictly between the two obstacles."
+    ],
+    "\\overline L\\subset G": [
+      "statements-lem-smooth-obstacles-the-smooth-competitor-contains-the-closure-of",
+      "Notation in Lemma 4.2",
+      "The smooth competitor contains the closure of the lower obstacle."
+    ],
+    "\\overline G\\subset H": [
+      "statements-lem-smooth-obstacles-the-upper-obstacle-contains-the-closure-of",
+      "Notation in Lemma 4.2",
+      "The upper obstacle contains the closure of the smooth competitor."
+    ],
+    "\\Per(G)": [
+      "statements-lem-smooth-obstacles-the-relative-perimeter-of-the-smooth-competitor",
+      "Notation in Lemma 4.2",
+      "The relative perimeter of the smooth competitor is within the tolerance of the obstacle infimum."
+    ],
+    "L\\subset E\\subset H": [
+      "statements-lem-smooth-obstacles-competitors-for-the-infimum-are-finite-perimeter-sets",
+      "Notation in Lemma 4.2",
+      "Competitors for the infimum are finite-perimeter sets between the two obstacles."
+    ]
+  },
+  "proofs/lem-existence-nested-between-sets.mdx": {
+    "\\overline D": "statements-lem-existence-nested-between-sets-its-closure-lies-in-a-single-euclidean",
+    "K^{n+1}|D|+\\alpha": [
+      "proofs-lem-existence-nested-between-sets-upper-bound-for-the-euclidean-volume-of",
+      "In the proof of Lemma 4.5",
+      "Upper bound for the Euclidean volume of the smooth enlargement, including the volume distortion and a positive slack."
+    ],
+    "\\alpha>0": [
+      "proofs-lem-existence-nested-between-sets-arbitrarily-small-volume-slack-when-enlarging-the",
+      "In the proof of Lemma 4.5",
+      "Arbitrarily small volume slack when enlarging the image before selecting a projection."
+    ],
+    "\\alpha": "proofs-lem-existence-nested-between-sets-arbitrarily-small-volume-slack-when-enlarging-the",
+    "K^n": [
+      "proofs-lem-existence-nested-between-sets-pulling-a-hypersurface-section-back-from-the",
+      "In the proof of Lemma 4.5",
+      "Pulling a hypersurface section back from the chart costs at most this power of the bilipschitz constant."
+    ],
+    "A^-": "statements-lem-existence-nested-between-sets-inward-parallel-set",
+    "B": "statements-lem-existence-nested-between-sets-larger-smooth-domain-prescribed-as-the-final",
+    "h": [
+      "proofs-lem-existence-nested-between-sets-the-projection-height-extended-from-the-chart",
+      "In the proof of Lemma 4.5",
+      "The projection height extended from the chart and chosen generic on the necessary faces."
+    ],
+    "\\partial A": [
+      "proofs-lem-existence-nested-between-sets-the-smaller-set-s-relative-boundary-approximated-by",
+      "In the proof of Lemma 4.5",
+      "The smaller set's relative boundary, approximated by inward parallel graphs."
+    ],
+    "\\mathcal H^n(\\{h=t\\}\\cap\\partial A)=0": [
+      "proofs-lem-existence-nested-between-sets-every-level-has-zero-hypersurface-area-on",
+      "In the proof of Lemma 4.5",
+      "Every level has zero hypersurface area on the smaller obstacle face."
+    ],
+    "t": [
+      "proofs-lem-existence-nested-between-sets-the-uniform-collar-estimates-apply-to-every",
+      "In the proof of Lemma 4.5",
+      "The uniform collar estimates apply to every level height."
+    ],
+    "|D\\mathbf1_B|\\leq |D\\mathbf1_A|+|D\\mathbf1_D|": [
+      "proofs-lem-existence-nested-between-sets-the-total-variation-measure-of-the-larger",
+      "In the proof of Lemma 4.5",
+      "The total variation measure of the larger indicator is bounded by the sum of those of the smaller set and the difference region."
+    ],
+    "\\mathbf1_B=\\mathbf1_A+\\mathbf1_D": [
+      "proofs-lem-existence-nested-between-sets-up-to-a-volume-null-set-the-larger",
+      "In the proof of Lemma 4.5",
+      "Up to a volume-null set the larger indicator is the sum of the other two indicators."
+    ],
+    "\\Per(A)+\\Per(D)+o(1)": [
+      "proofs-lem-existence-nested-between-sets-the-two-stationary-face-terms-together-cost",
+      "In the proof of Lemma 4.5",
+      "The two stationary face terms together cost at most the indicated sum of perimeters plus an error tending to zero."
+    ],
+    "D": "statements-lem-existence-nested-between-sets-difference-region"
+  },
+  "proofs/lem-ring-interpolation.mdx": {
+    "h": "statements-lem-ring-interpolation-ring-height-function",
+    "R": "statements-lem-ring-interpolation-interpolation-ring",
+    "\\partial B": [
+      "proofs-lem-ring-interpolation-the-outer-prescribed-face-onto-which-the",
+      "In the proof of Lemma 4.4",
+      "The outer prescribed face onto which the final level is pulled first."
+    ],
+    "\\max h": [
+      "proofs-lem-ring-interpolation-choose-the-first-terminal-value-above-the",
+      "In the proof of Lemma 4.4",
+      "Choose the first terminal value above the original maximum."
+    ],
+    "u": [
+      "proofs-lem-ring-interpolation-the-height-function-obtained-after-modifying-the",
+      "In the proof of Lemma 4.4",
+      "The height function obtained after modifying the outer end."
+    ],
+    "-u": [
+      "proofs-lem-ring-interpolation-reverse-the-modified-height-to-perform-the",
+      "In the proof of Lemma 4.4",
+      "Reverse the modified height to perform the second terminal construction on the inner face."
+    ],
+    "\\partial A": [
+      "proofs-lem-ring-interpolation-the-inner-prescribed-face-on-which-the",
+      "In the proof of Lemma 4.4",
+      "The inner prescribed face on which the second modification terminates."
+    ],
+    "\\max(-u)": [
+      "proofs-lem-ring-interpolation-place-the-reversed-terminal-value-above-the",
+      "In the proof of Lemma 4.4",
+      "Place the reversed terminal value above the maximum of the reversed function."
+    ],
+    "u=h": [
+      "proofs-lem-ring-interpolation-the-disjoint-collars-leave-the-first-modified",
+      "In the proof of Lemma 4.4",
+      "The disjoint collars leave the first modified function equal to the original near the inner face."
+    ],
+    "t": [
+      "proofs-lem-ring-interpolation-level-parameter-after-reversing-the-sign-back",
+      "In the proof of Lemma 4.4",
+      "Level parameter after reversing the sign back to the original ordering."
+    ],
+    "\\partial_I A\\cap\\{h\\geq t\\}": [
+      "proofs-lem-ring-interpolation-the-inner-face-contributes-its-portion-at",
+      "In the proof of Lemma 4.4",
+      "The inner face contributes its portion at or above the comparison height."
+    ],
+    "M": "notes-preliminaries-ambient-space",
+    "A=\\varnothing": [
+      "proofs-lem-ring-interpolation-with-empty-inner-obstacle-only-the-outer-face",
+      "In the proof of Lemma 4.4",
+      "With empty inner obstacle only the outer-face modification is needed."
+    ],
+    "B": [
+      "proofs-lem-ring-interpolation-the-outer-filling-may-be-the-whole",
+      "In the proof of Lemma 4.4",
+      "The outer filling may be the whole compact ambient manifold, in which case its modification is omitted."
+    ]
+  },
+  "proofs/lem-smooth-obstacles.mdx": {
+    "\\eta/3": [
+      "proofs-lem-smooth-obstacles-one-third-of-the-tolerance-is-set",
+      "In the proof of Lemma 4.2",
+      "One third of the tolerance is set aside when choosing a near-minimizer or its approximation."
+    ],
+    "L": [
+      "proofs-lem-smooth-obstacles-the-lower-open-obstacle-to-be-enclosed",
+      "In the proof of Lemma 4.2",
+      "The lower open obstacle to be enclosed."
+    ],
+    "H": [
+      "proofs-lem-smooth-obstacles-the-upper-open-obstacle-within-which-the",
+      "In the proof of Lemma 4.2",
+      "The upper open obstacle within which the smooth competitor must fit."
+    ],
+    "E": [
+      "proofs-lem-smooth-obstacles-a-finite-perimeter-competitor-selected-near-the-infimum",
+      "In the proof of Lemma 4.2",
+      "A finite-perimeter competitor selected near the infimum before smoothing."
+    ],
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume"
+  },
+  "objects/fig-2674-notation.mdx": {
+    "\\tilde{\\Omega}_0": [
+      "extension-model-initial-filling",
+      "Model initial filling",
+      "Intersect the [old initial filling](@statements-lem-extension-the-filling-at-the-starting-time-of) with the [prescribed terminal obstacle](@statements-lem-extension-prescribed-obstacle) before smoothing the levels in part I.",
+      "fig-2674"
+    ],
+    "\\tilde{\\Omega}_1": [
+      "extension-model-final-filling",
+      "Model final filling",
+      "Take the union of the [old terminal filling](@statements-lem-extension-the-old-terminal-filling-retained-exactly-in) with the [prescribed initial obstacle](@statements-lem-extension-prescribed-obstacle) before smoothing the levels in part II.",
+      "fig-2674"
+    ]
+  }
+}

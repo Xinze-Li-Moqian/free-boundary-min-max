@@ -1,4 +1,5 @@
 import { PaperObject } from './PaperObjects.jsx';
+import { FormulaLink, MathOperand } from './FormulaLink.jsx';
 import { Ref } from './ReadingCard.jsx';
 import { Statement, Setup, Part } from './Results.jsx';
 import { Place, Figure } from './ContentScope.jsx';
@@ -14,4 +15,4 @@ function EquationRef({ id }) {
   return <Ref to={id} equation />;
 }
 
-export const components = { PaperObject, Statement, Setup, Part, Ref, Place, Figure, Citation, Equation: PaperObject, EquationRef };
+export const components = { MathOperand, FormulaLink, PaperObject, Statement, Setup, Part, Ref, Place, Figure, Citation, Equation: PaperObject, EquationRef };

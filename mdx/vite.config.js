@@ -1,5 +1,6 @@
 import { paperFigures } from './build/figures.js';
 import { allowMathObject, mathObjects } from './build/math-objects.js';
+import { formulaReadings, linkReadings, readingComponents } from './build/formula-readings.js';
 import { termCards } from './build/term-cards.js';
 import { typedMath } from './build/typed-math.js';
 import { defineConfig } from 'vite';
@@ -21,11 +22,12 @@ export default defineConfig({
   plugins: [
     paperFigures(),
     termCards(),
+    formulaReadings(),
     {
       enforce: 'pre',
       ...mdx({
-        remarkPlugins: [remarkGfm, remarkMath, [typedMath, { macros: mathMacros }]],
-        rehypePlugins: [[rehypeKatex, { macros: mathMacros, trust: allowMathObject }], mathObjects],
+        remarkPlugins: [remarkGfm, remarkMath, [typedMath, { macros: mathMacros }], [readingComponents, { macros: mathMacros }]],
+        rehypePlugins: [[rehypeKatex, { macros: mathMacros, trust: allowMathObject }], mathObjects, linkReadings],
         providerImportSource: '@mdx-js/react',
       }),
     },

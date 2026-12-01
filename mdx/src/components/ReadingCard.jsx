@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { revealPlace } from '../pages/places.js';
-import { CopyContext, useContentId } from './ContentScope.jsx';
+import { CopyContext, CurrentObject, useContentId } from './ContentScope.jsx';
 import { getObject } from '../paperObjects.js';
 import { ObjectContents } from './PaperObjects.jsx';
 import './reading-card.css';
@@ -10,7 +10,7 @@ import './equation.css';
 const Reading = createContext(null);
 const NextLayer = createContext(0);
 
-export function Ref({ to, children, place, diagram = false, symbol = false, equation = false }) {
+export function Ref({ to, children, place, diagram = false, symbol = false, equation = false, formula, operandPreview }) {
   const { layers, request, cancelHover } = useContext(Reading);
   const depth = useContext(NextLayer);
   const id = useId();
@@ -18,7 +18,7 @@ export function Ref({ to, children, place, diagram = false, symbol = false, equa
   const { href, label, meta } = getObject(to);
   const symbolLabel = typeof symbol === 'string' ? symbol + ', ' + label : label;
   const expanded = layers[depth]?.id === id;
-  return <a id={sourceId} href={href} data-object={to} className={equation ? 'result-ref equation-ref' : 'result-ref'}
+  return <a id={sourceId} href={href} data-object={to} className={formula ? 'result-ref formula-link '+formula : equation ? 'result-ref equation-ref' : 'result-ref'}
     data-object-role={symbol ? meta.role : undefined}
     aria-label={diagram || symbol || equation ? symbolLabel : undefined} aria-haspopup="dialog" aria-expanded={expanded}
     aria-controls={expanded ? id : undefined}
@@ -26,15 +26,15 @@ export function Ref({ to, children, place, diagram = false, symbol = false, equa
       const anchor = e.currentTarget;
       const onDemandDefinition = meta.kind === 'Definition' && !meta.number;
       if ((equation || meta.kind === 'Concept' || onDemandDefinition) && anchor.matches(':focus-visible') && !anchor.hasAttribute('data-restoring')) {
-        request({ id, to, anchor }, depth, false, true);
+        request({ id, to, anchor, operandPreview }, depth, false, true);
       }
     }}
-    onPointerEnter={e => { if (e.pointerType === 'mouse') request({ id, to, anchor: e.currentTarget }, depth, false); }}
+    onPointerEnter={e => { if (e.pointerType === 'mouse') request({ id, to, anchor: e.currentTarget, operandPreview }, depth, false); }}
     onPointerLeave={cancelHover}
     onClick={e => {
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      request({ id, to, anchor: e.currentTarget }, depth, true);
+      request({ id, to, anchor: e.currentTarget, operandPreview }, depth, true);
     }}>{children ?? (equation ? `(${meta.number})` : label)}</a>;
 }
 
@@ -146,12 +146,20 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
       onPointerDownCapture={() => pin(depth)}
       onKeyDown={e => { if (e.key === 'Tab') pin(depth); }}>
       <div className="reading-toolbar" ref={toolbar}>
-        {depth > 0 && <button type="button" onClick={close} aria-label="Back to previous reference">← Back</button>}
-        <a href={href} onClick={openSource}>In chapter ↗</a>
-        <button ref={closeButton} type="button" className="reading-close" onClick={close} aria-label="Close reference">×</button>
+        {depth > 0 && <button type="button" onClick={close} aria-label="Back to previous reference" title="Back to previous reference">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7" /></svg>
+        </button>}
+        <a href={href} onClick={openSource} aria-label="Show passage in chapter" title="Show passage in chapter">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 6.5C9.4 4.7 6.2 4.2 2.5 5v13c3.7-.8 6.9-.3 9.5 1.5 2.6-1.8 5.8-2.3 9.5-1.5V5c-3.7-.8-6.9-.3-9.5 1.5Zm0 0v13" />
+          </svg>
+        </a>
+        <button ref={closeButton} type="button" className="reading-close" onClick={close} aria-label="Close reference" title="Close reference">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 6.5 11 11m0-11-11 11" /></svg>
+        </button>
       </div>
       <div className="reading-page note-body" data-part={part} tabIndex="0" aria-label={label}>
-        <div className="reading-content" ref={content}><ObjectContents object={object} /></div>
+        <div className="reading-content" ref={content}><CurrentObject.Provider value={object.id}><ObjectContents object={object} operandPreview={layer.operandPreview} /></CurrentObject.Provider></div>
       </div>
     </aside>
   </NextLayer.Provider>;

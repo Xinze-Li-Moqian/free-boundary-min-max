@@ -1,0 +1,902 @@
+{
+  "contexts/metric-deformation.mdx": {
+    "\\Phi_0": [
+      "contexts-metric-deformation-reference-path",
+      "Reference path",
+      "Fix one [good sweepout](@def-good-sweepout) whose height in the background metric is within the chosen tolerance of the good width. Its two endpoint fillings prescribe the ends of the class."
+    ],
+    "\\Phi_0(t)": [
+      "contexts-metric-deformation-filling-at-a-path-time",
+      "Filling at a path time",
+      "Evaluating the [reference path](@contexts-metric-deformation-reference-path) at a time gives a finite-perimeter set. For a competing path the same evaluation gives the set whose [perimeter](@def-relative-perimeter) is maximized in [Equation (7.1)](@eq-fixed-class-width)."
+    ],
+    "\\Pi": [
+      "contexts-metric-deformation-fixed-class-of-filling-paths",
+      "Fixed class of filling paths",
+      "A competitor is a sequence of [strongly continuous paths](@def-sweepout#statement.continuity) homotopic in the filling topology to the [reference path](@contexts-metric-deformation-reference-path). At each end the entire homotopy track converges uniformly in the strong topology to the prescribed filling. Changing the metric used to measure perimeter keeps this class fixed."
+    ],
+    "\\{\\Phi_i\\}": [
+      "contexts-metric-deformation-competing-sequence-of-paths",
+      "Competing sequence of paths",
+      "Each path in the sequence belongs to the setup of the [fixed class](@contexts-metric-deformation-fixed-class-of-filling-paths). At a fixed path index, maximize over time before taking the limit superior over indices."
+    ],
+    "10\\Per_{h}(U)\\leq W_{\\mathrm{good}}(U;h)\\leq W_\\partial(U;h)+\\Per_{h}(U) .": [
+      "contexts-metric-deformation-compact-background-width-bounds",
+      "Compact background width bounds",
+      "In the fixed compact model the good width is at least ten times the positive perimeter of the good set and at most the sum of its relative width and perimeter, all measured in the [background metric](@localization-background-metric)."
+    ],
+    "(X,h)": "compact-background-model",
+    "X": "localization-space",
+    "b": "riemannian-metric",
+    "h": "localization-background-metric",
+    "M": "notes-preliminaries-ambient-space",
+    "U\\subset X": [
+      "contexts-metric-deformation-the-fixed-good-set-is-contained-in",
+      "Notation in the setup",
+      "The fixed [good set](@def-good-set) is contained in the underlying compact model."
+    ],
+    "\\Per_{h}(U)>0": [
+      "contexts-metric-deformation-its-relative-perimeter-in-the-background-metric",
+      "Notation in the setup",
+      "Its relative perimeter in the background metric is strictly positive."
+    ],
+    "\\eps(U)>0": [
+      "contexts-metric-deformation-the-positive-non-escape-constant-is-taken-in",
+      "Notation in the setup",
+      "The positive non-escape constant is taken in the fixed [compact background model](@compact-background-model)."
+    ],
+    "f:X\\to\\mathbb R": [
+      "contexts-metric-deformation-a-real-valued-morse-function-on-the-compact",
+      "Notation in the setup",
+      "A real-valued Morse function on the compact model."
+    ],
+    "\\{f<t\\}": [
+      "contexts-metric-deformation-the-points-where-the-morse-function-is",
+      "Notation in the setup",
+      "The points where the Morse function is strictly below the chosen height."
+    ],
+    "t<\\min_X f": [
+      "contexts-metric-deformation-a-level-below-the-minimum-on-the",
+      "Notation in the setup",
+      "A level below the minimum on the compact model has empty strict sublevel."
+    ],
+    "t>\\max_X f": [
+      "contexts-metric-deformation-a-level-above-the-maximum-on-the",
+      "Notation in the setup",
+      "A level above the maximum on the compact model has the whole space as strict sublevel."
+    ],
+    "0\\leq\\psi\\leq1": "deformation-cutoff",
+    "\\overline U": "notes-abstract-closure-of-the-good-set",
+    "0<a<1/4": "deformation-parameter",
+    "b_s=(1+s\\psi)^{2/n}b": "deformed-metric-b-s",
+    "0\\leq s\\leq a": "deformation-parameter",
+    "n": [
+      "contexts-metric-deformation-hypersurface-dimension",
+      "Hypersurface dimension",
+      "The conformal multiplier on the metric is raised to half this dimension when computing its effect on area."
+    ],
+    "1+s\\psi": [
+      "contexts-metric-deformation-area-multiplier",
+      "Area multiplier",
+      "The [conformal change](@deformed-metric-b-s) multiplies each hypersurface area element by one plus the parameter times the [cutoff](@deformation-cutoff)."
+    ],
+    "0<\\eta<a\\eps(U)/4": [
+      "contexts-metric-deformation-choose-the-positive-near-minimality-tolerance-strictly-below",
+      "Notation in the setup",
+      "Choose the positive near-minimality tolerance strictly below one quarter of the final parameter times the local area threshold."
+    ],
+    "U": "def-good-set",
+    "W_{\\mathrm{good}}(U;h)+\\eta": [
+      "contexts-metric-deformation-the-reference-path-s-background-height-is-within",
+      "Notation in the setup",
+      "The reference path's background height is within the chosen additive tolerance of the good width."
+    ],
+    "t": [
+      "contexts-metric-deformation-the-time-in-the-unit-parameter-interval",
+      "Notation in the setup",
+      "The time in the unit parameter interval at which a path is evaluated."
+    ],
+    "([0,1],\\{0,1\\})": [
+      "contexts-metric-deformation-the-parameter-space-is-the-closed-interval",
+      "Notation in the setup",
+      "The parameter space is the closed interval with both endpoints distinguished for the relative homotopies."
+    ],
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
+    "i\\to\\infty": [
+      "contexts-metric-deformation-the-entire-endpoint-homotopy-track-approaches-the",
+      "Notation in the setup",
+      "The entire endpoint homotopy track approaches the prescribed filling as the path sequence index tends to infinity."
+    ],
+    "W_{\\mathrm{good}}(U;h)": [
+      "contexts-metric-deformation-background-good-width",
+      "Background good width",
+      "Take the infimum of the heights of all [good sweepouts](@def-good-sweepout) of the domain measured in the [background metric](@localization-background-metric)."
+    ]
+  },
+  "equations/eq-fixed-class-width.mdx": {
+    "\\mathbf L(\\Pi;b)=\n\\inf_{\\{\\Phi_i\\}\\in\\Pi}\\ \\limsup_{i\\to\\infty}\\ \\max_{t\\in[0,1]}\\Per_{b}(\\Phi_i(t)).\\tag{7.1}": [
+      "eq-fixed-class-width",
+      "Width of a fixed filling class",
+      "For each [sequence of paths](@contexts-metric-deformation-competing-sequence-of-paths) in the [fixed class](@contexts-metric-deformation-fixed-class-of-filling-paths), take the maximum [relative perimeter](@def-relative-perimeter) of the [fillings at each time](@competing-path-filling) in the chosen [metric](@riemannian-metric). Take the limit superior of those maxima as the path index tends to infinity, then the infimum over the competing sequences."
+    ]
+  },
+  "parts/lem-metric-width-gap/width-bounds.mdx": {
+    "W_{\\mathrm{good}}(U;h)+s\\eps(U)\\leq\\mathbf L(\\Pi;h_s)\\leq(1+s)\\bigl(W_{\\mathrm{good}}(U;h)+\\eta\\bigr).": [
+      "parts-lem-metric-width-gap-width-bounds-width-throughout-the-deformation",
+      "Width throughout the deformation",
+      "For each allowed parameter the [fixed-class width](@eq-fixed-class-width) in the [deformed metric](@deformed-metric-h-s) lies between the background good width plus the parameter times the localization constant, and the product of one plus the parameter with the sum of the background good width and the tolerance."
+    ],
+    "0\\leq s\\leq a": "deformation-parameter"
+  },
+  "statements/lem-local-compactness.mdx": {
+    "\\limsup_{j\\to\\infty}\\mathcal H^n_{g_j}(S_j)\\le H<\\infty,\n\\qquad \\operatorname{index}_{g_j}(S_j)\\le1 .": [
+      "statements-lem-local-compactness-area-and-index-hypotheses",
+      "Area and index hypotheses",
+      "The upper limit of the model areas is bounded by the fixed finite area budget, and each model hypersurface has [index](@free-boundary-morse-index) at most one in its own metric."
+    ],
+    "S_j\\subset (X_j,g_j)": [
+      "statements-lem-local-compactness-model-hypersurfaces",
+      "Model hypersurfaces",
+      "In the indexed Riemannian models take compact properly embedded free boundary minimal hypersurfaces with the stated uniform area and index bounds."
+    ],
+    "x_j\\in S_j\\cap O_j": [
+      "statements-lem-local-compactness-marked-points",
+      "Marked points",
+      "Choose one point of each hypersurface in its identified region and assume these points converge there."
+    ],
+    "x\\in M": [
+      "statements-lem-local-compactness-the-limiting-marked-point-lies-on-the",
+      "Notation in Lemma 7.5",
+      "The limiting marked point lies on the support of the limiting varifold."
+    ],
+    "x": "statements-lem-local-compactness-the-limiting-marked-point-lies-on-the",
+    "S_j\\cap O_j": [
+      "statements-lem-local-compactness-restrict-to-the-identified-regions-before-taking",
+      "Notation in Lemma 7.5",
+      "Restrict to the identified regions before taking the local varifold limit on the fixed manifold."
+    ],
+    "M": [
+      "statements-lem-local-compactness-the-fixed-complete-manifold-in-the-exhaustion",
+      "Notation in Lemma 7.5",
+      "The fixed complete manifold in the exhaustion setup."
+    ],
+    "V": [
+      "statements-lem-local-compactness-limit-varifold",
+      "Limit varifold",
+      "Local weak limit of the model hypersurfaces on the identified regions. It is [stationary with free boundary](@def-stationary)."
+    ],
+    "g": "riemannian-metric",
+    "H": [
+      "statements-lem-local-compactness-the-finite-area-budget-bounds-the-area",
+      "Notation in Lemma 7.5",
+      "The finite area budget bounds the area of the complete component through the marked limit point."
+    ]
+  },
+  "proofs/lem-local-compactness.mdx": {
+    "\\frac{\\mu_j(B_r)}{r^n}\\le e^{C(R-r)}\\frac{\\mu_j(B_R)}{R^n},\n\\qquad 0<r<R .": [
+      "proofs-lem-local-compactness-local-monotonicity",
+      "Local monotonicity",
+      "For concentric coordinate balls at the admissible radii, the small-radius area ratio is at most the large-radius ratio multiplied by the exponential correction shown. Smooth control of the metrics gives a common constant on the chosen compact region."
+    ],
+    "\\partial M": "notes-introduction-physical-boundary",
+    "x": "statements-lem-local-compactness-the-limiting-marked-point-lies-on-the",
+    "K\\Subset K'": [
+      "proofs-lem-local-compactness-choose-relatively-compact-measurement-and-chart-regions",
+      "In the proof of Lemma 7.5",
+      "Choose relatively compact measurement and chart regions with the closure of the smaller inside the larger."
+    ],
+    "M": "statements-lem-local-compactness-the-fixed-complete-manifold-in-the-exhaustion",
+    "j": [
+      "proofs-lem-local-compactness-index-of-a-model-in-the-exhaustion",
+      "In the proof of Lemma 7.5",
+      "Index of a model in the exhaustion sequence."
+    ],
+    "O_j": [
+      "proofs-lem-local-compactness-the-relatively-open-region-of-the-fixed",
+      "In the proof of Lemma 7.5",
+      "The relatively open region of the fixed manifold identified with a region of the indexed model."
+    ],
+    "\\overline{K'}": [
+      "proofs-lem-local-compactness-the-closed-larger-chart-region-is-contained",
+      "In the proof of Lemma 7.5",
+      "The closed larger chart region is contained in the identified region for sufficiently large indices."
+    ],
+    "\\overline K": [
+      "proofs-lem-local-compactness-the-closure-of-the-smaller-region-is",
+      "In the proof of Lemma 7.5",
+      "The closure of the smaller region is covered by finitely many adapted coordinate balls."
+    ],
+    "K'": [
+      "proofs-lem-local-compactness-the-larger-relatively-compact-chart-region-containing",
+      "In the proof of Lemma 7.5",
+      "The larger relatively compact chart region containing the covering balls."
+    ],
+    "g_j": [
+      "proofs-lem-local-compactness-model-metric",
+      "Model metric",
+      "Use the indexed metric restricted through the identification. Its coefficients and derivatives converge on each compact region."
+    ],
+    "V": "statements-lem-local-compactness-limit-varifold",
+    "K": [
+      "proofs-lem-local-compactness-the-smaller-relatively-compact-region-on-which",
+      "In the proof of Lemma 7.5",
+      "The smaller relatively compact region on which chart constants are uniform."
+    ],
+    "Y(y)=y": [
+      "proofs-lem-local-compactness-radial-test-field",
+      "Radial test field",
+      "In normalized coordinates the vector field is the position vector. In wall charts it is tangent to the straightened wall."
+    ],
+    "Y": [
+      "proofs-lem-local-compactness-in-normalized-coordinates-the-vector-field-is",
+      "In the proof of Lemma 7.5",
+      "In normalized coordinates the vector field is the position vector. In wall charts it is tangent to the straightened wall."
+    ],
+    "n": [
+      "proofs-lem-local-compactness-the-dimension-of-the-tangent-planes-in",
+      "In the proof of Lemma 7.5",
+      "The dimension of the tangent planes in the tangential divergence calculation."
+    ],
+    "n+O(|y|)": [
+      "proofs-lem-local-compactness-the-plane-divergence-differs-from-the-hypersurface",
+      "In the proof of Lemma 7.5",
+      "The plane divergence differs from the hypersurface dimension by at most a constant times coordinate distance from the center."
+    ],
+    "\\langle\\nabla^P |y|,Y\\rangle\\le(1+C|y|)|y|": [
+      "proofs-lem-local-compactness-the-radial-gradient-projected-to-the-tangent",
+      "In the proof of Lemma 7.5",
+      "The radial gradient projected to the tangent plane pairs with the radial field by at most the displayed first-order correction to the distance."
+    ],
+    "P": [
+      "proofs-lem-local-compactness-an-arbitrary-unoriented-tangent-plane-of-hypersurface",
+      "In the proof of Lemma 7.5",
+      "An arbitrary unoriented tangent plane of hypersurface dimension in the chart."
+    ],
+    "\\mu_j(A)=\\mathcal H^n_{g_j}(S_j\\cap A)": [
+      "proofs-lem-local-compactness-model-area-measure",
+      "Model area measure",
+      "On a region take the area of the indexed hypersurface inside that region, using its model metric."
+    ],
+    "r>0": [
+      "proofs-lem-local-compactness-a-small-fixed-radius-at-which-mass",
+      "In the proof of Lemma 7.5",
+      "A small fixed radius at which mass is compared before taking the model limit."
+    ],
+    "r": "proofs-lem-local-compactness-a-small-fixed-radius-at-which-mass",
+    "x_j": "statements-lem-local-compactness-marked-points",
+    "1/2": [
+      "proofs-lem-local-compactness-density-at-a-smooth-true-free-boundary",
+      "In the proof of Lemma 7.5",
+      "Density at a smooth true free boundary point, used with boundary monotonicity."
+    ],
+    "r^n": [
+      "proofs-lem-local-compactness-the-natural-order-of-hypersurface-area-of",
+      "In the proof of Lemma 7.5",
+      "The natural order of hypersurface area of a ball with this small radius."
+    ],
+    "d_j": [
+      "proofs-lem-local-compactness-distance-of-the-marked-model-point-from",
+      "In the proof of Lemma 7.5",
+      "Distance of the marked model point from the physical wall."
+    ],
+    "r/16": [
+      "proofs-lem-local-compactness-wall-distance-threshold-separating-the-two-interior-center-cases",
+      "In the proof of Lemma 7.5",
+      "Wall-distance threshold separating the two interior-center cases."
+    ],
+    "r/32": [
+      "proofs-lem-local-compactness-interior-test-radius-when-wall-distance-is",
+      "In the proof of Lemma 7.5",
+      "Interior test radius when wall distance is at least one sixteenth of the fixed radius."
+    ],
+    "0<d_j<r/16": [
+      "proofs-lem-local-compactness-for-a-positive-wall-distance-below-the",
+      "In the proof of Lemma 7.5",
+      "For a positive wall distance below the threshold, first use a smaller interior ball and then propagate at the wall."
+    ],
+    "d_j/2": [
+      "proofs-lem-local-compactness-half-the-distance-to-the-wall-gives",
+      "In the proof of Lemma 7.5",
+      "Half the distance to the wall gives a ball to which interior monotonicity applies."
+    ],
+    "c d_j^n": [
+      "proofs-lem-local-compactness-interior-monotonicity-supplies-this-lower-bound-proportional",
+      "In the proof of Lemma 7.5",
+      "Interior monotonicity supplies this lower bound proportional to wall distance to the hypersurface dimension."
+    ],
+    "\\mu_j(\\overline B_r^{g}(x))\\ge c' r^n": [
+      "proofs-lem-local-compactness-on-every-sufficiently-small-fixed-closed-ball",
+      "In the proof of Lemma 7.5",
+      "On every sufficiently small fixed closed ball at the limit point, model mass is eventually bounded below by a uniform positive multiple of radius to the hypersurface dimension."
+    ],
+    "\\|V\\|(\\overline B_r^{g}(x))\\ge\\limsup_j\\mu_j(\\overline B_r^{g}(x))": [
+      "proofs-lem-local-compactness-weak-convergence-on-the-compact-closed-ball",
+      "In the proof of Lemma 7.5",
+      "Weak convergence on the compact closed ball bounds limiting mass below by the upper limit of the model masses there."
+    ],
+    "\\mu_j(B_r(y))\\le C_K r^n": [
+      "proofs-lem-local-compactness-model-ball-areas-have-a-common-upper",
+      "In the proof of Lemma 7.5",
+      "Model ball areas have a common upper bound proportional to radius to the hypersurface dimension, with constant depending on the fixed region."
+    ],
+    "y\\in K": [
+      "proofs-lem-local-compactness-the-center-may-be-any-point-of",
+      "In the proof of Lemma 7.5",
+      "The center may be any point of the chosen compact chart region."
+    ],
+    "S_j": "statements-lem-local-compactness-model-hypersurfaces",
+    "z\\ge0": [
+      "proofs-lem-local-compactness-in-straightened-wall-coordinates-the-manifold-occupies",
+      "In the proof of Lemma 7.5",
+      "In straightened wall coordinates the manifold occupies the nonnegative side of the normal coordinate."
+    ],
+    "z=u(y)": [
+      "proofs-lem-local-compactness-the-wall-tangent-sheet-is-written-as-a",
+      "In the proof of Lemma 7.5",
+      "The wall-tangent sheet is written as a height graph over the wall coordinates."
+    ],
+    "u\\ge0": [
+      "proofs-lem-local-compactness-its-height-stays-nonnegative-on-the-manifold",
+      "In the proof of Lemma 7.5",
+      "Its height stays nonnegative on the manifold side of the wall."
+    ],
+    "Du=0": [
+      "proofs-lem-local-compactness-the-derivative-of-the-graph-height-vanishes",
+      "In the proof of Lemma 7.5",
+      "The derivative of the graph height vanishes at a point of tangency."
+    ],
+    "z-u_j(y)": [
+      "proofs-lem-local-compactness-subtract-the-approximating-tangent-sheet-height-from-the",
+      "In the proof of Lemma 7.5",
+      "Subtract the approximating tangent-sheet height from the normal coordinate on the true-boundary sheet to test for a crossing."
+    ],
+    "p": [
+      "proofs-lem-local-compactness-the-possible-exceptional-support-point-left-out",
+      "In the proof of Lemma 7.5",
+      "The possible exceptional support point left out of the initial graphical convergence."
+    ],
+    "n=2": [
+      "proofs-lem-local-compactness-for-hypersurface-dimension-two-the-proof-invokes",
+      "In the proof of Lemma 7.5",
+      "For hypersurface dimension two the proof invokes the stated surface removable-singularity argument."
+    ],
+    "p\\in\\partial M": [
+      "proofs-lem-local-compactness-if-the-exceptional-point-belongs-to-the",
+      "In the proof of Lemma 7.5",
+      "If the exceptional point belongs to the physical wall, the boundary chart argument applies."
+    ],
+    "F": [
+      "proofs-lem-local-compactness-closed-true-edge-set",
+      "Closed true-edge set",
+      "Take the relative closure of the accumulating true edges in the wall, together with the exceptional point, on the working chart."
+    ],
+    "z\\ge-b(y)": [
+      "proofs-lem-local-compactness-enlarge-the-wall-chart-to-the-side",
+      "In the proof of Lemma 7.5",
+      "Enlarge the wall chart to the side above the graph of the negative bump function."
+    ],
+    "b\\ge0": [
+      "proofs-lem-local-compactness-the-bump-is-nonnegative-positive-away-from",
+      "In the proof of Lemma 7.5",
+      "The bump is nonnegative, positive away from the closed edge set and flat on it."
+    ],
+    "C^k": [
+      "proofs-lem-local-compactness-the-bump-series-converges-together-with-derivatives",
+      "In the proof of Lemma 7.5",
+      "The bump series converges together with derivatives through every fixed finite order."
+    ],
+    "n\\ge2": [
+      "proofs-lem-local-compactness-in-hypersurface-dimension-at-least-two-a",
+      "In the proof of Lemma 7.5",
+      "In hypersurface dimension at least two a puncture does not separate the interior locally in the continuation argument."
+    ],
+    "D\\subset M": [
+      "proofs-lem-local-compactness-a-relatively-compact-open-measurement-region-in",
+      "In the proof of Lemma 7.5",
+      "A relatively compact open measurement region in an increasing exhaustion."
+    ],
+    "\\|V\\|(D)\\le\\liminf_j\\mu_j(D)\\le H": [
+      "proofs-lem-local-compactness-on-each-such-open-region-lower-semicontinuity",
+      "In the proof of Lemma 7.5",
+      "On each such open region lower semicontinuity bounds the limiting mass by the lower limit of the model masses and hence by the area budget."
+    ],
+    "\\|V\\|(M)\\le H": [
+      "proofs-lem-local-compactness-exhausting-the-manifold-gives-the-same-finite",
+      "In the proof of Lemma 7.5",
+      "Exhausting the manifold gives the same finite upper bound for the total limiting mass."
+    ]
+  },
+  "proofs/prop-pt-minimizing.mdx": {
+    "\\mathcal{K}=\\{(V,m):0\\leq \\|V\\|(M)\\leq m\\leq C\\}.": [
+      "proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss",
+      "Pairs recording possible mass loss",
+      "Pair a local [varifold](@def-varifold) with a real number between its total mass and the fixed mass ceiling. This second coordinate retains the masses of slices even when their local limit loses mass at infinity."
+    ],
+    "\\mathcal{S}=\\{(V,m)\\in\\mathcal{K}:m\\leq 5\\Per(U)\\allowbreak\\text{ or }V\\text{ is stationary }\\allowbreak\\text{with free boundary}\\}": [
+      "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
+      "Inactive or stationary pairs",
+      "Keep fixed the [pairs](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss) whose recorded mass is at most five times the domain perimeter or whose varifold is [stationary with free boundary](@def-stationary)."
+    ],
+    "D(q,s)=\\int_{\\mathrm{Gr}_n(M)}(J_S F^q_s(x)-1)\\,dV(x,S).": [
+      "proofs-prop-pt-minimizing-mass-change-under-tightening",
+      "Mass change under tightening",
+      "For the flow associated with the chosen pair, integrate the tangential Jacobian minus one against the original varifold. This gives the mass after flowing for the indicated time minus the original mass."
+    ],
+    "\\partial M": "notes-introduction-physical-boundary",
+    "W_{\\mathrm{good}}(U)": "def-good-sweepout",
+    "C>W_{\\mathrm{good}}(U)": [
+      "proofs-prop-pt-minimizing-choose-a-finite-mass-ceiling-strictly-larger",
+      "In the proof of Proposition 7.1",
+      "Choose a finite mass ceiling strictly larger than the good width."
+    ],
+    "d": [
+      "proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs",
+      "In the proof of Proposition 7.1",
+      "A distance on the space of pairs combining local weak convergence of varifolds and ordinary convergence of recorded masses."
+    ],
+    "\\mathcal K": "proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss",
+    "|m-m^\\prime|": [
+      "proofs-prop-pt-minimizing-absolute-difference-of-the-two-recorded-total-mass",
+      "In the proof of Proposition 7.1",
+      "Absolute difference of the two recorded total-mass coordinates."
+    ],
+    "C": [
+      "proofs-prop-pt-minimizing-the-fixed-mass-ceiling-in-the-compact",
+      "In the proof of Proposition 7.1",
+      "The fixed mass ceiling in the compact space of pairs."
+    ],
+    "2^{-i}\\min(1,|(V-V^\\prime)(f_i)|)": [
+      "proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test",
+      "In the proof of Proposition 7.1",
+      "Weight the difference on the indexed test by a summable geometric factor after truncating its absolute value at one."
+    ],
+    "C_0(\\mathrm{Gr}_n(M))": [
+      "proofs-prop-pt-minimizing-continuous-functions-vanishing-at-infinity-on-the",
+      "In the proof of Proposition 7.1",
+      "Continuous functions vanishing at infinity on the Grassmann bundle provide the dense family of tests for local weak convergence."
+    ],
+    "(V,\\|V\\|(M))": [
+      "proofs-prop-pt-minimizing-embed-a-slice-varifold-as-the-pair",
+      "In the proof of Proposition 7.1",
+      "Embed a slice varifold as the pair consisting of itself and its actual total mass."
+    ],
+    "\\rho(q)=d(q,\\mathcal{S})": [
+      "proofs-prop-pt-minimizing-distance-to-the-inactive-set",
+      "Distance to the inactive set",
+      "Measure how far the pair lies from the [inactive or stationary pairs](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) in the chosen product distance."
+    ],
+    "q=(V,m)\\notin\\mathcal{S}": [
+      "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
+      "In the proof of Proposition 7.1",
+      "An active pair has mass coordinate above the cutoff and nonstationary varifold coordinate."
+    ],
+    "V": [
+      "proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first",
+      "In the proof of Proposition 7.1",
+      "The varifold in the pair whose first variation is tested."
+    ],
+    "q": [
+      "proofs-prop-pt-minimizing-the-pair-determining-the-choice-of-tightening",
+      "In the proof of Proposition 7.1",
+      "The pair determining the choice of tightening vector field and flow time."
+    ],
+    "X(q)": [
+      "proofs-prop-pt-minimizing-tightening-field",
+      "Tightening field",
+      "Use a locally finite convex combination of wall-tangent negative-variation fields, rescaled by a positive continuous factor."
+    ],
+    "\\sup_M(|X(q)|+|\\nabla X(q)|)\\leq\\min(1,\\rho(q))": [
+      "proofs-prop-pt-minimizing-the-uniform-sizes-of-the-field-and",
+      "In the proof of Proposition 7.1",
+      "The uniform sizes of the field and its first derivative are bounded by both one and the distance to the inactive set."
+    ],
+    "F^q_s": [
+      "proofs-prop-pt-minimizing-flow-for-the-chosen-pair",
+      "Flow for the chosen pair",
+      "Integrate its tightening vector field for the indicated time."
+    ],
+    "\\partial_sD(q,0)<0": [
+      "proofs-prop-pt-minimizing-the-mass-derivative-at-time-zero-is",
+      "In the proof of Proposition 7.1",
+      "The mass derivative at time zero is strictly negative for each active pair."
+    ],
+    "0<T(q)\\leq1": [
+      "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
+      "In the proof of Proposition 7.1",
+      "A continuously chosen positive flow duration at most one."
+    ],
+    "D(q,s)<0": [
+      "proofs-prop-pt-minimizing-flowing-an-active-pair-decreases-the-mass",
+      "In the proof of Proposition 7.1",
+      "Flowing an active pair decreases the mass strictly for every positive time up to the chosen duration."
+    ],
+    "0<s\\leq T(q)": [
+      "proofs-prop-pt-minimizing-the-interval-of-positive-times-on-which",
+      "In the proof of Proposition 7.1",
+      "The interval of positive times on which that mass decrease is guaranteed."
+    ],
+    "-D(q,T(q))": [
+      "proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair",
+      "In the proof of Proposition 7.1",
+      "Positive mass lost by flowing the pair to its chosen final time."
+    ],
+    "j": [
+      "proofs-prop-pt-minimizing-index-of-the-chosen-good-sweepout-and",
+      "In the proof of Proposition 7.1",
+      "Index of the chosen good sweepout and its associated cutoff."
+    ],
+    "\\chi_j": [
+      "proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the",
+      "In the proof of Proposition 7.1",
+      "A continuous cutoff in distance to the inactive set, depending on the sweepout index."
+    ],
+    "\\rho\\leq1/(2j)": [
+      "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
+      "In the proof of Proposition 7.1",
+      "The cutoff is zero within half the reciprocal index of the inactive set."
+    ],
+    "\\rho\\geq1/j": [
+      "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
+      "In the proof of Proposition 7.1",
+      "The cutoff is one at distance at least the reciprocal index."
+    ],
+    "\\chi_j(q)T(q)": [
+      "proofs-prop-pt-minimizing-flow-time-equals-the-cutoff-times-the",
+      "In the proof of Proposition 7.1",
+      "Flow time equals the cutoff times the admissible duration, fixing the inactive region."
+    ],
+    "\\{\\rho\\geq1/(2j)\\}": [
+      "proofs-prop-pt-minimizing-this-compact-region-away-from-the-inactive",
+      "In the proof of Proposition 7.1",
+      "This compact region away from the inactive set gives common compact support for the active vector fields at fixed index."
+    ],
+    "C^1": [
+      "proofs-prop-pt-minimizing-continuity-of-diffeomorphisms-and-their-first-derivatives",
+      "In the proof of Proposition 7.1",
+      "Continuity of diffeomorphisms and their first derivatives preserves the boundary varifold continuity."
+    ],
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
+    "\\{\\rho\\geq a\\}": [
+      "proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed",
+      "In the proof of Proposition 7.1",
+      "Pairs at distance at least the fixed positive threshold lose a uniformly positive amount of mass."
+    ],
+    "a>0": [
+      "proofs-prop-pt-minimizing-a-fixed-strictly-positive-distance-from-the",
+      "In the proof of Proposition 7.1",
+      "A fixed strictly positive distance from the inactive set."
+    ],
+    "W_{\\mathrm{good}}(U)>5\\Per(U)": [
+      "proofs-prop-pt-minimizing-the-good-width-lies-above-the-entire",
+      "In the proof of Proposition 7.1",
+      "The good width lies above the entire low-mass inactive range, so a limiting pair at this height has stationary varifold coordinate."
+    ],
+    "M": [
+      "proofs-prop-pt-minimizing-the-complete-ambient-manifold-on-which-the",
+      "In the proof of Proposition 7.1",
+      "The complete ambient manifold, on which the field norms are uniformly controlled."
+    ]
+  },
+  "objects/smooth-convergence-of-metrics.mdx": {
+    "\\sup_{x\\in K}\\bigl|\\nabla_{h}^{\\,r}(b_j-h)(x)\\bigr|_{h}\\longrightarrow 0 .": [
+      "objects-smooth-convergence-of-metrics-smooth-convergence-on-compact-subsets",
+      "Smooth convergence on compact subsets",
+      "Fix a compact set and a derivative order. With the covariant derivative and tensor norm of the background metric, the maximum size of that derivative of the metric difference tends to zero as the sequence index increases.",
+      "smooth-convergence-of-metrics"
+    ],
+    "b_j\\to h": "smooth-convergence-of-metrics",
+    "C^\\infty": "smooth-convergence-of-metrics",
+    "K": [
+      "objects-smooth-convergence-of-metrics-a-fixed-compact-set-on-which-coefficients",
+      "Notation in this definition",
+      "A fixed compact set on which coefficients and derivatives are compared.",
+      "smooth-convergence-of-metrics"
+    ],
+    "r\\geq 0": [
+      "objects-smooth-convergence-of-metrics-fix-any-nonnegative-integer-derivative-order-before",
+      "Notation in this definition",
+      "Fix any nonnegative integer derivative order before taking the sequence limit.",
+      "smooth-convergence-of-metrics"
+    ],
+    "\\nabla_{h}": [
+      "objects-smooth-convergence-of-metrics-the-levi-civita-connection-of-the-limit-metric",
+      "Notation in this definition",
+      "The Levi-Civita connection of the limit metric differentiates the tensor differences.",
+      "smooth-convergence-of-metrics"
+    ],
+    "j": [
+      "objects-smooth-convergence-of-metrics-sequence-index-sufficiently-large-that-the-fixed",
+      "Notation in this definition",
+      "Sequence index, sufficiently large that the fixed compact set lies in the identified region.",
+      "smooth-convergence-of-metrics"
+    ],
+    "b": "riemannian-metric",
+    "h": "localization-background-metric",
+    "X": "localization-space",
+    "K=X": [
+      "objects-smooth-convergence-of-metrics-on-the-fixed-compact-model-the-entire",
+      "Notation in this definition",
+      "On the fixed compact model the entire manifold may be used as the compact measurement set.",
+      "smooth-convergence-of-metrics"
+    ],
+    "o(1)": [
+      "objects-smooth-convergence-of-metrics-the-scalar-error-tends-to-zero-as",
+      "Notation in this definition",
+      "The scalar error tends to zero as the perturbed metric approaches the background metric in the smooth topology.",
+      "smooth-convergence-of-metrics"
+    ]
+  },
+  "notes/localization.mdx": {
+    "\\partial M": "notes-introduction-physical-boundary",
+    "\\overline U": "notes-abstract-closure-of-the-good-set",
+    "M": "notes-preliminaries-ambient-space"
+  },
+  "statements/lem-metric-width-gap.mdx": {
+    "h_s": "deformed-metric-h-s",
+    "\\mathbf L(\\Pi;h_a)>\\mathbf L(\\Pi;h)": [
+      "statements-lem-metric-width-gap-endpoint-width-increase",
+      "Endpoint width increase",
+      "In the [fixed class](@contexts-metric-deformation-fixed-class-of-filling-paths), the width at the final deformed background metric strictly exceeds the initial width."
+    ],
+    "\\mathbf L(\\Pi;h_s)": [
+      "statements-lem-metric-width-gap-the-fixed-class-width-measured-in-the-background",
+      "Notation in Lemma 7.2",
+      "The [fixed-class width](@eq-fixed-class-width) measured in the background metric deformed at this parameter."
+    ],
+    "s\\in[0,a]": "deformation-parameter"
+  },
+  "statements/lem-relative-local.mdx": {
+    "W_\\partial(U)": "def-relative-sweepout",
+    "\\overline U": [
+      "statements-lem-relative-local-the-two-metrics-are-identified-isometrically-on",
+      "Notation in Lemma 7.4",
+      "The two metrics are identified isometrically on a relative neighborhood of the entire domain closure."
+    ]
+  },
+  "statements/prop-compact-detection.mdx": {
+    "h": "localization-background-metric",
+    "b": "riemannian-metric",
+    "b_s": "deformed-metric-b-s",
+    "b\\to h": "smooth-convergence-of-metrics",
+    "s\\in[0,a]": "deformation-parameter",
+    "b_s=(1+s\\psi)^{2/n}b": "deformed-metric-b-s",
+    "\\operatorname{spt}\\psi": [
+      "statements-prop-compact-detection-support-of-the-cutoff",
+      "Support of the cutoff",
+      "The closure of the set where the [cutoff](@deformation-cutoff) is nonzero. A realizing component must meet this closed set."
+    ],
+    "(1+a)\\bigl(W_{\\mathrm{good}}(U;h)+\\eta\\bigr)+o(1)": [
+      "statements-prop-compact-detection-uniform-upper-area-bound",
+      "Uniform upper area bound",
+      "Multiply the sum of the background good width and the tolerance by one plus the endpoint parameter. The additional error tends to zero as the base metrics converge smoothly."
+    ]
+  },
+  "statements/prop-pt-minimizing.mdx": {
+    "W_{\\mathrm{good}}(U)": "def-good-sweepout",
+    "5\\Per(U)<W_{\\mathrm{good}}(U)<\\infty": [
+      "statements-prop-pt-minimizing-the-finite-good-width-strictly-exceeds-the",
+      "Notation in Proposition 7.1",
+      "The finite good width strictly exceeds the threshold below which the tightening leaves slices fixed."
+    ],
+    "U": "def-good-set"
+  },
+  "proofs/lem-metric-width-gap.mdx": {
+    "\\Phi_0": "contexts-metric-deformation-reference-path",
+    "h": "localization-background-metric",
+    "h_s": "deformed-metric-h-s",
+    "\\{\\Phi_i\\}\\in\\Pi": "contexts-metric-deformation-competing-sequence-of-paths",
+    "5\\Per_{h}(U)+o(1)": [
+      "proofs-lem-metric-width-gap-the-connector-heights-in-the-background-metric",
+      "In the proof of Lemma 7.2",
+      "The connector heights in the background metric are at most five times the good-set perimeter plus a vanishing error."
+    ],
+    "\\Phi_i": [
+      "proofs-lem-metric-width-gap-a-particular-path-in-the-competing-sequence",
+      "In the proof of Lemma 7.2",
+      "A particular path in the competing sequence of fillings."
+    ],
+    "W_{\\mathrm{good}}(U;h)": "contexts-metric-deformation-background-good-width",
+    "\\eps(U)": "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
+    "\\overline U": "notes-abstract-closure-of-the-good-set",
+    "5\\Per_{h}(U)<W_{\\mathrm{good}}(U;h)": [
+      "proofs-lem-metric-width-gap-the-strict-gap-between-the-endpoint-cost",
+      "In the proof of Lemma 7.2",
+      "The strict gap between the endpoint cost and the good width places the detected high slice on the original path for all sufficiently large indices."
+    ],
+    "i": [
+      "proofs-lem-metric-width-gap-sequence-index-of-the-competing-path-before",
+      "In the proof of Lemma 7.2",
+      "Sequence index of the competing path before taking the limit superior."
+    ],
+    "W_{\\mathrm{good}}(U;h)+s\\eps(U)": [
+      "proofs-lem-metric-width-gap-the-detected-slice-gains-at-least-the",
+      "In the proof of Lemma 7.2",
+      "The detected slice gains at least the parameter times the localized area threshold over the background good width."
+    ],
+    "\\psi=1": [
+      "proofs-lem-metric-width-gap-throughout-the-closed-good-set-the-cutoff",
+      "In the proof of Lemma 7.2",
+      "Throughout the closed good set the cutoff equals one, giving the full local area gain."
+    ],
+    "\\psi\\geq0": [
+      "proofs-lem-metric-width-gap-outside-the-closed-good-set-the-cutoff",
+      "In the proof of Lemma 7.2",
+      "Outside the closed good set the cutoff is nonnegative, so no area is lost."
+    ],
+    "a\\eps(U)>\\eta": [
+      "proofs-lem-metric-width-gap-at-the-final-parameter-the-guaranteed-gain",
+      "In the proof of Lemma 7.2",
+      "At the final parameter the guaranteed gain strictly exceeds the chosen height tolerance."
+    ],
+    "s=a": [
+      "proofs-lem-metric-width-gap-final-parameter-of-the-compact-metric-deformation",
+      "In the proof of Lemma 7.2",
+      "Final parameter of the compact metric deformation."
+    ],
+    "s=0": [
+      "proofs-lem-metric-width-gap-initial-parameter-where-the-metric-is-the",
+      "In the proof of Lemma 7.2",
+      "Initial parameter where the metric is the background metric."
+    ],
+    "5(1+a)\\Per_{h}(U)<W_{\\mathrm{good}}(U;h)": [
+      "proofs-lem-metric-width-gap-even-the-largest-allowed-endpoint-area-multiplier",
+      "In the proof of Lemma 7.2",
+      "Even the largest allowed endpoint area multiplier keeps both prescribed endpoint perimeters strictly below the background good width."
+    ]
+  },
+  "proofs/prop-compact-detection.mdx": {
+    "\\Pi": "contexts-metric-deformation-fixed-class-of-filling-paths",
+    "b\\to h": "smooth-convergence-of-metrics",
+    "b": "riemannian-metric",
+    "X": "localization-space",
+    "h": "localization-background-metric",
+    "\\mathbf L(\\Pi;b_s)": [
+      "proofs-prop-compact-detection-the-width-of-the-fixed-filling-class",
+      "In the proof of Proposition 7.3",
+      "The width of the fixed filling class with perimeter measured after deforming the perturbed base metric at this parameter."
+    ],
+    "s": "deformation-parameter",
+    "\\mathbf L(\\Pi;h_s)": "statements-lem-metric-width-gap-the-fixed-class-width-measured-in-the-background",
+    "\\mathbf L(\\Pi;b_a)>\\mathbf L(\\Pi;b)": [
+      "proofs-prop-compact-detection-for-sufficiently-close-perturbed-base-metrics-the",
+      "In the proof of Proposition 7.3",
+      "For sufficiently close perturbed base metrics the width at the final deformed metric is strictly greater than the width at the base."
+    ],
+    "D\\subset[0,a]": [
+      "proofs-prop-compact-detection-dense-parameter-set",
+      "Dense parameter set",
+      "Choose countably many parameters dense in the whole deformation interval and include both endpoints."
+    ],
+    "0,a": [
+      "proofs-prop-compact-detection-include-the-initial-and-final-parameters-in",
+      "In the proof of Proposition 7.3",
+      "Include the initial and final parameters in the countable dense set."
+    ],
+    "s\\in D": [
+      "proofs-prop-compact-detection-at-every-chosen-parameter-the-deformed-generic",
+      "In the proof of Proposition 7.3",
+      "At every chosen parameter the deformed generic metric admits a compact realization of the fixed width."
+    ],
+    "b\\mapsto b_s": [
+      "proofs-prop-compact-detection-at-fixed-parameter-multiply-a-smooth-metric",
+      "In the proof of Proposition 7.3",
+      "At fixed parameter multiply a smooth metric by the positive conformal factor. This is a homeomorphism of the metric space."
+    ],
+    "\\operatorname{spt}\\psi": "statements-prop-compact-detection-support-of-the-cutoff",
+    "b_s=b": [
+      "proofs-prop-compact-detection-near-a-component-missing-the-cutoff-support",
+      "In the proof of Proposition 7.3",
+      "Near a component missing the cutoff support the deformed metric agrees exactly with the chosen base metric."
+    ],
+    "H": [
+      "proofs-prop-compact-detection-a-finite-ceiling-strictly-larger-than-all",
+      "In the proof of Proposition 7.3",
+      "A finite ceiling strictly larger than all the deformed fixed-class widths under comparison."
+    ],
+    "S_H": "proofs-thm-prescribed-realization-bounded-area-spectrum",
+    "[0,a]": [
+      "proofs-prop-compact-detection-the-full-connected-interval-of-metric-parameters",
+      "In the proof of Proposition 7.3",
+      "The full connected interval of metric parameters."
+    ],
+    "\\mathbb R": [
+      "proofs-prop-compact-detection-width-values-are-real-numbers-a-connected",
+      "In the proof of Proposition 7.3",
+      "Width values are real numbers. A connected countable subset of the real line has at most one point."
+    ],
+    "\\mathbf L(\\Pi;b_s)\\le (1+a)\\bigl(W_{\\mathrm{good}}(U;h)+\\eta\\bigr)+o(1)": "statements-prop-compact-detection-uniform-upper-area-bound"
+  },
+  "contexts/exhaustion.mdx": {
+    "2\\le n\\le6": "notes-abstract-dimension-range",
+    "(M^{n+1},g)": [
+      "contexts-exhaustion-the-fixed-complete-riemannian-manifold-with-smooth",
+      "Notation in the setup",
+      "The fixed complete Riemannian manifold with smooth boundary for local convergence."
+    ],
+    "O_j\\subset M": [
+      "contexts-exhaustion-identified-regions",
+      "Identified regions",
+      "These relatively open subsets contain every fixed compact set eventually and are identified with regions of the models, matching their walls."
+    ],
+    "O_j": [
+      "contexts-exhaustion-these-relatively-open-subsets-contain-every-fixed",
+      "Notation in the setup",
+      "These relatively open subsets contain every fixed compact set eventually and are identified with regions of the models, matching their walls."
+    ],
+    "M": [
+      "contexts-exhaustion-the-underlying-manifold-of-the-limit-metric",
+      "Notation in the setup",
+      "The underlying manifold of the limit metric."
+    ],
+    "j": [
+      "contexts-exhaustion-exhaustion-index-sent-to-infinity-after-fixing",
+      "Notation in the setup",
+      "Exhaustion index, sent to infinity after fixing a compact region."
+    ],
+    "(X_j,g_j)": [
+      "contexts-exhaustion-indexed-riemannian-model",
+      "Indexed Riemannian model",
+      "Its relatively open core is identified with a region of the limit manifold, including its physical boundary."
+    ],
+    "g_j\\to g": "smooth-convergence-of-metrics"
+  },
+  "statements/cor-sublinear-existence.mdx": {
+    "M": "notes-abstract-ambient-manifold"
+  },
+  "proofs/lem-relative-local.mdx": {
+    "\\overline U": "statements-lem-relative-local-the-two-metrics-are-identified-isometrically-on",
+    "U": [
+      "proofs-lem-relative-local-the-same-smooth-domain-is-viewed-in",
+      "In the proof of Lemma 7.4",
+      "The same smooth domain is viewed in the two isometric neighborhoods when transferring carriers for relative sweepouts."
+    ]
+  },
+  "summaries/lem-metric-width-gap.mdx": {
+    "s=a": "proofs-lem-metric-width-gap-final-parameter-of-the-compact-metric-deformation",
+    "s=0": "proofs-lem-metric-width-gap-initial-parameter-where-the-metric-is-the"
+  },
+  "objects/deformation-cutoff.mdx": {
+    "\\psi:X\\to[0,1]": "deformation-cutoff",
+    "1": [
+      "objects-deformation-cutoff-the-unit-cutoff-value-on-the-closed",
+      "Notation in this definition",
+      "The unit cutoff value on the closed good set gives the full area gain there.",
+      "conformal-metric-deformation"
+    ],
+    "\\overline U": "notes-abstract-closure-of-the-good-set",
+    "\\psi=0": [
+      "objects-deformation-cutoff-where-the-cutoff-vanishes-the-conformal-multiplier",
+      "Notation in this definition",
+      "Where the cutoff vanishes the conformal multiplier equals one.",
+      "conformal-metric-deformation"
+    ]
+  },
+  "objects/deformation-parameter.mdx": {
+    "[0,a]": "deformation-parameter",
+    "0<a<1/4": "deformation-parameter",
+    "a": "deformation-parameter",
+    "0": [
+      "objects-deformation-parameter-at-zero-parameter-the-deformed-metric-equals",
+      "Notation in this definition",
+      "At zero parameter the deformed metric equals the base metric.",
+      "conformal-metric-deformation"
+    ]
+  },
+  "objects/localization-background-metric.mdx": {
+    "h": "localization-background-metric",
+    "X": "localization-space",
+    "W_{\\mathrm{good}}(U;h)": "contexts-metric-deformation-background-good-width",
+    "\\Per_h(U)": [
+      "objects-localization-background-metric-the-relative-perimeter-of-the-fixed-good",
+      "Notation in this definition",
+      "The relative perimeter of the fixed good set measured in the background metric.",
+      "compact-localization-model"
+    ],
+    "b": "riemannian-metric"
+  },
+  "objects/localization-space.mdx": {
+    "X": "localization-space",
+    "n+1": "notes-preliminaries-ambient-dimension",
+    "U\\subset X": "contexts-metric-deformation-the-fixed-good-set-is-contained-in"
+  }
+}

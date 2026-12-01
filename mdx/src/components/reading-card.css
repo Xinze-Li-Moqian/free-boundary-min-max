@@ -29,18 +29,42 @@
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: .85rem;
+  gap: .15rem;
   min-height: 2.2rem;
-  padding: .15rem .6rem .15rem 1rem;
+  padding: .1rem .35rem;
   border-bottom: 1px solid var(--rule);
   color: var(--muted);
   font-size: .88em;
 }
-.reading-toolbar button, .reading-toolbar a {
-  color: inherit; border: 0; background: none; font: inherit; cursor: pointer; text-decoration: none;
+.reading-toolbar :is(button, a) {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: .25rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
 }
-.reading-toolbar :is(button, a):is(:hover, :focus-visible) { color: var(--link); }
-.reading-toolbar .reading-close { margin-left: auto; padding: 0 .35rem; font: 1.4rem/1 var(--serif); }
+.reading-toolbar a { margin-inline-start: auto; }
+.reading-toolbar svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.reading-toolbar :is(button, a):is(:hover, :focus-visible) {
+  background: var(--rule);
+  color: var(--link);
+}
+@media (pointer: coarse) {
+  .reading-toolbar :is(button, a) { width: 44px; height: 44px; }
+}
 .reading-page {
   overflow: auto;
   overscroll-behavior: contain;

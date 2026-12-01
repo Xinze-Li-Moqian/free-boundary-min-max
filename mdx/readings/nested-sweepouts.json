@@ -1,0 +1,562 @@
+{
+  "statements/lem-preliminary-modification.mdx": {
+    "\\mathcal H^n(\\Gamma')\\leq \\mathcal H^n(\\Gamma_s)+\\eta,\\qquad\n\\mathcal H^n(\\Gamma'\\cap C)\\leq\\mathcal H^n(\\Gamma_s\\cap N_\\sigma(C))+\\eta .": [
+      "statements-lem-preliminary-modification-one-comparison-time",
+      "One comparison time",
+      "For each replacement slice choose one original time. Its total area bounds the new total area up to the tolerance, and its area in the enlarged compact-set neighborhood bounds the new area on the compact set with the same tolerance."
+    ],
+    "C": [
+      "statements-lem-preliminary-modification-a-fixed-compact-region-where-the-new",
+      "Notation in Lemma 5.2",
+      "A fixed compact region where the new slice area is to be controlled."
+    ],
+    "\\sigma,\\eta>0": [
+      "statements-lem-preliminary-modification-positive-neighborhood-radius-and-independent-positive-allowance",
+      "Notation in Lemma 5.2",
+      "Positive neighborhood radius and independent positive allowance for area error."
+    ],
+    "S": [
+      "statements-lem-preliminary-modification-a-fixed-compact-smooth-relative-hypersurface-used",
+      "Notation in Lemma 5.2",
+      "A fixed compact smooth relative hypersurface used for transversality of the replacement."
+    ],
+    "\\Gamma'": [
+      "statements-lem-preliminary-modification-any-slice-of-the-new-piecewise-nested",
+      "Notation in Lemma 5.2",
+      "Any slice of the new piecewise nested family."
+    ],
+    "s": [
+      "statements-lem-preliminary-modification-a-single-original-comparison-time-for-both",
+      "Notation in Lemma 5.2",
+      "A single original comparison time for both the global and local estimates."
+    ],
+    "n": [
+      "statements-lem-preliminary-modification-dimension-of-slice-area-in-which-each",
+      "Notation in Lemma 5.2",
+      "Dimension of slice area, in which each interior-time slice gives the test hypersurface zero measure."
+    ]
+  },
+  "proofs/lem-preliminary-modification.mdx": {
+    "\\int w\\,d\\|\\partial_I G_i\\|\\leq\\int w\\,d\\mu_s+3\\beta .": [
+      "proofs-lem-preliminary-modification-area-of-a-ball-replacement",
+      "Area of a ball replacement",
+      "For either weight, one or the cutoff, the weighted perimeter of the partially replaced filling is bounded by the weighted perimeter at the reference time plus three times the auxiliary error."
+    ],
+    "0\\leq\\psi\\leq1": [
+      "proofs-lem-preliminary-modification-local-area-cutoff",
+      "Local area cutoff",
+      "Choose a smooth function between zero and one equal to one on the compact test region and supported in its prescribed neighborhood."
+    ],
+    "\\psi": [
+      "proofs-lem-preliminary-modification-choose-a-smooth-function-between-zero-and",
+      "In the proof of Lemma 5.2",
+      "Choose a smooth function between zero and one equal to one on the compact test region and supported in its prescribed neighborhood."
+    ],
+    "C": "statements-lem-preliminary-modification-a-fixed-compact-region-where-the-new",
+    "N_\\sigma(C)": [
+      "proofs-lem-preliminary-modification-open-neighborhood-of-the-compact-test-region",
+      "In the proof of Lemma 5.2",
+      "Open neighborhood of the compact test region of the specified radius."
+    ],
+    "\\mu_t=\\|\\partial_I\\Omega_t\\|": [
+      "proofs-lem-preliminary-modification-slice-perimeter-measure",
+      "Slice perimeter measure",
+      "Take the weight measure of the interior boundary of the original time filling."
+    ],
+    "\\mu_t": [
+      "proofs-lem-preliminary-modification-take-the-weight-measure-of-the-interior",
+      "In the proof of Lemma 5.2",
+      "Take the weight measure of the interior boundary of the original time filling."
+    ],
+    "1": [
+      "proofs-lem-preliminary-modification-the-constant-unit-weight-measures-the-entire",
+      "In the proof of Lemma 5.2",
+      "The constant unit weight measures the entire slice area."
+    ],
+    "w=1": "proofs-lem-preliminary-modification-the-constant-unit-weight-measures-the-entire",
+    "\\beta>0": [
+      "proofs-lem-preliminary-modification-auxiliary-error",
+      "Auxiliary error",
+      "Choose a small positive area allowance for the individual cell and interpolation estimates."
+    ],
+    "\\beta": [
+      "proofs-lem-preliminary-modification-choose-a-small-positive-area-allowance-for",
+      "In the proof of Lemma 5.2",
+      "Choose a small positive area allowance for the individual cell and interpolation estimates."
+    ],
+    "\\eta/100": [
+      "proofs-lem-preliminary-modification-choose-the-auxiliary-error-below-one-hundredth",
+      "In the proof of Lemma 5.2",
+      "Choose the auxiliary error below one hundredth of the final area tolerance."
+    ],
+    "B_i": [
+      "proofs-lem-preliminary-modification-a-coordinate-ball-or-boundary-half-ball-in",
+      "In the proof of Lemma 5.2",
+      "A coordinate ball or boundary half-ball in the finite cover."
+    ],
+    "1\\leq i\\leq k": [
+      "proofs-lem-preliminary-modification-the-indices-enumerate-every-ball-in-that",
+      "In the proof of Lemma 5.2",
+      "The indices enumerate every ball in that finite cover."
+    ],
+    "n": [
+      "proofs-lem-preliminary-modification-dimension-in-which-the-sections-of-each",
+      "In the proof of Lemma 5.2",
+      "Dimension in which the sections of each coordinate ball have small area."
+    ],
+    "s": [
+      "proofs-lem-preliminary-modification-reference-time-used-to-choose-radii-and",
+      "In the proof of Lemma 5.2",
+      "Reference time used to choose radii and compare nearby slices."
+    ],
+    "\\mu_s": [
+      "proofs-lem-preliminary-modification-the-slice-perimeter-measure-evaluated-at-the",
+      "In the proof of Lemma 5.2",
+      "The [slice perimeter measure](@proofs-lem-preliminary-modification-slice-perimeter-measure) evaluated at the reference time."
+    ],
+    "\\beta/(10k)": [
+      "proofs-lem-preliminary-modification-per-cell-error-budget-obtained-by-dividing-the",
+      "In the proof of Lemma 5.2",
+      "Per-cell error budget obtained by dividing the auxiliary error by ten times the number of cells."
+    ],
+    "\\beta/(5k)": [
+      "proofs-lem-preliminary-modification-budget-for-the-total-shell-mass-at",
+      "In the proof of Lemma 5.2",
+      "Budget for the total shell mass at nearby times."
+    ],
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
+    "1/k": [
+      "proofs-lem-preliminary-modification-reciprocal-size-of-the-finite-cover-used",
+      "In the proof of Lemma 5.2",
+      "Reciprocal size of the finite cover, used when selecting the volume tolerance."
+    ],
+    "S": "statements-lem-preliminary-modification-a-fixed-compact-smooth-relative-hypersurface-used",
+    "E,F": [
+      "proofs-lem-preliminary-modification-consecutive-smoothed-sample-fillings-between-which-the",
+      "In the proof of Lemma 5.2",
+      "Consecutive smoothed sample fillings between which the local replacements interpolate."
+    ],
+    "E\\triangle F": [
+      "proofs-lem-preliminary-modification-the-region-where-the-two-sample-indicators",
+      "In the proof of Lemma 5.2",
+      "The region where the two sample indicators disagree, used to choose low-cost cutting spheres."
+    ],
+    "G_i": [
+      "proofs-lem-preliminary-modification-partially-replaced-filling",
+      "Partially replaced filling",
+      "Use the second sample on the first indexed balls and the first sample elsewhere, up to null sets."
+    ],
+    "F": [
+      "proofs-lem-preliminary-modification-the-second-sample-supplies-the-contents-of",
+      "In the proof of Lemma 5.2",
+      "The second sample supplies the contents of the swept balls."
+    ],
+    "i": [
+      "proofs-lem-preliminary-modification-number-of-balls-already-replaced-in-the",
+      "In the proof of Lemma 5.2",
+      "Number of balls already replaced in the ordered cover."
+    ],
+    "E": [
+      "proofs-lem-preliminary-modification-the-first-sample-supplies-the-contents-outside",
+      "In the proof of Lemma 5.2",
+      "The first sample supplies the contents outside the replaced balls."
+    ],
+    "G_0=E": [
+      "proofs-lem-preliminary-modification-before-any-ball-replacement-the-intermediate-filling",
+      "In the proof of Lemma 5.2",
+      "Before any ball replacement the intermediate filling equals the first sample."
+    ],
+    "G_k=F": [
+      "proofs-lem-preliminary-modification-after-all-ball-replacements-it-equals-the",
+      "In the proof of Lemma 5.2",
+      "After all ball replacements it equals the second sample."
+    ],
+    "H_i=G_{i-1}\\cap G_i": [
+      "proofs-lem-preliminary-modification-intermediate-intersection",
+      "Intermediate intersection",
+      "Intersect the partial fillings immediately before and after the current replacement to split the transition into two monotone steps."
+    ],
+    "H_i": [
+      "proofs-lem-preliminary-modification-intersect-the-partial-fillings-immediately-before-and",
+      "In the proof of Lemma 5.2",
+      "Intersect the partial fillings immediately before and after the current replacement to split the transition into two monotone steps."
+    ],
+    "B_i'": [
+      "proofs-lem-preliminary-modification-the-ball-with-intermediate-radius-selected-by",
+      "In the proof of Lemma 5.2",
+      "The ball with intermediate radius selected by coarea for this pair of samples."
+    ],
+    "w=1,\\psi": [
+      "proofs-lem-preliminary-modification-use-both-the-unit-weight-for-total",
+      "In the proof of Lemma 5.2",
+      "Use both the unit weight for total area and the cutoff for area near the compact region."
+    ],
+    "2\\beta": [
+      "proofs-lem-preliminary-modification-upper-bound-on-each-approximating-sample-measure",
+      "In the proof of Lemma 5.2",
+      "Upper bound on each approximating sample measure in the active ball."
+    ],
+    "G_{i-1},H_i,G_i": [
+      "proofs-lem-preliminary-modification-the-old-partial-filling-the-intermediate-intersection",
+      "In the proof of Lemma 5.2",
+      "The old partial filling, the intermediate intersection, and the next partial filling occur consecutively."
+    ],
+    "5\\beta": [
+      "proofs-lem-preliminary-modification-bound-for-each-of-the-three-interior",
+      "In the proof of Lemma 5.2",
+      "Bound for each of the three interior boundary areas inside the active ball."
+    ],
+    "B_1'\\cap(E\\setminus F)": [
+      "proofs-lem-preliminary-modification-the-part-present-only-in-the-first",
+      "In the proof of Lemma 5.2",
+      "The part present only in the first filling inside the first ball is removed."
+    ],
+    "H_1": [
+      "proofs-lem-preliminary-modification-the-intersection-after-the-first-removal-and",
+      "In the proof of Lemma 5.2",
+      "The intersection after the first removal and before the first addition."
+    ],
+    "B_1'\\cap(F\\setminus E)": [
+      "proofs-lem-preliminary-modification-the-part-present-only-in-the-second",
+      "In the proof of Lemma 5.2",
+      "The part present only in the second filling inside the first ball is added."
+    ],
+    "G_1": [
+      "proofs-lem-preliminary-modification-the-filling-after-the-first-ball-has",
+      "In the proof of Lemma 5.2",
+      "The filling after the first ball has been fully replaced."
+    ],
+    "B_1'": [
+      "proofs-lem-preliminary-modification-the-first-selected-ball-outside-which-both",
+      "In the proof of Lemma 5.2",
+      "The first selected ball, outside which both changes leave the first filling unchanged."
+    ],
+    "r": [
+      "proofs-lem-preliminary-modification-the-positive-length-scale-of-corner-rounding",
+      "In the proof of Lemma 5.2",
+      "The positive length scale of corner rounding."
+    ],
+    "d\\geq 2": [
+      "proofs-lem-preliminary-modification-codimension-of-the-corner-stratum-in-the",
+      "In the proof of Lemma 5.2",
+      "Codimension of the corner stratum in the ambient chart, at least two."
+    ],
+    "O(r^{d-1})": [
+      "proofs-lem-preliminary-modification-added-area-per-unit-stratum-area-is",
+      "In the proof of Lemma 5.2",
+      "Added area per unit stratum area is bounded by a constant times radius to the codimension minus one."
+    ],
+    "K": [
+      "proofs-lem-preliminary-modification-the-piecewise-smooth-region-being-approximated-from",
+      "In the proof of Lemma 5.2",
+      "The piecewise smooth region being approximated from one side."
+    ],
+    "\\overline K": [
+      "proofs-lem-preliminary-modification-use-distance-to-the-closed-region-in",
+      "In the proof of Lemma 5.2",
+      "Use distance to the closed region in constructing an outer approximation."
+    ],
+    "r\\Per(K)+O(r^2)": [
+      "proofs-lem-preliminary-modification-volume-of-the-thin-layer-is-its",
+      "In the proof of Lemma 5.2",
+      "Volume of the thin layer is its thickness times the relative perimeter plus a quadratic error."
+    ],
+    "O(r)": [
+      "proofs-lem-preliminary-modification-a-distance-bounded-by-a-constant-times",
+      "In the proof of Lemma 5.2",
+      "A distance bounded by a constant times the rounding scale near the edges."
+    ],
+    "O(r^2)": [
+      "proofs-lem-preliminary-modification-the-volume-error-from-the-transverse-edge",
+      "In the proof of Lemma 5.2",
+      "The volume error from the transverse edge regions is at most quadratic in thickness."
+    ],
+    "o(r^2)": [
+      "proofs-lem-preliminary-modification-smooth-the-distance-with-a-uniform-error",
+      "In the proof of Lemma 5.2",
+      "Smooth the distance with a uniform error whose ratio to the squared thickness tends to zero."
+    ],
+    "1+o(1)": [
+      "proofs-lem-preliminary-modification-the-gradient-bound-tends-to-one-as",
+      "In the proof of Lemma 5.2",
+      "The gradient bound tends to one as the chart distortion shrinks."
+    ],
+    "(r^2,r)": [
+      "proofs-lem-preliminary-modification-select-a-regular-level-between-the-square",
+      "In the proof of Lemma 5.2",
+      "Select a regular level between the square of the thickness and the thickness using coarea."
+    ],
+    "\\Per(K)": [
+      "proofs-lem-preliminary-modification-the-perimeters-of-the-selected-approximations-tend",
+      "In the proof of Lemma 5.2",
+      "The perimeters of the selected approximations tend to the original region's relative perimeter."
+    ],
+    "H\\subset G": [
+      "proofs-lem-preliminary-modification-the-lower-intermediate-filling-is-contained-in",
+      "In the proof of Lemma 5.2",
+      "The lower intermediate filling is contained in the upper one before smoothing."
+    ],
+    "h": [
+      "proofs-lem-preliminary-modification-a-smooth-morse-interpolation-height-close-to",
+      "In the proof of Lemma 5.2",
+      "A smooth Morse interpolation height close to a generic linear coordinate in the active ball."
+    ],
+    "w=\\psi": [
+      "proofs-lem-preliminary-modification-using-the-cutoff-weight-controls-slice-area",
+      "In the proof of Lemma 5.2",
+      "Using the cutoff weight controls slice area near the compact test region."
+    ],
+    "\\overline{B_i'}": [
+      "proofs-lem-preliminary-modification-outside-the-closed-active-ball-the-two",
+      "In the proof of Lemma 5.2",
+      "Outside the closed active ball the two original faces coincide."
+    ],
+    "H": [
+      "proofs-lem-preliminary-modification-the-lower-filling-in-this-local-interpolation",
+      "In the proof of Lemma 5.2",
+      "The lower filling in this local interpolation step."
+    ],
+    "G": [
+      "proofs-lem-preliminary-modification-the-upper-filling-in-this-local-interpolation",
+      "In the proof of Lemma 5.2",
+      "The upper filling in this local interpolation step."
+    ],
+    "10\\beta": [
+      "proofs-lem-preliminary-modification-total-budget-for-the-two-fixed-faces",
+      "In the proof of Lemma 5.2",
+      "Total budget for the two fixed faces inside the closed active ball."
+    ],
+    "\\int w\\,d\\mu_s+3\\beta": [
+      "proofs-lem-preliminary-modification-weighted-area-bound-for-a-partial-filling",
+      "In the proof of Lemma 5.2",
+      "Weighted area bound for a partial filling including the initial cell and sphere errors."
+    ],
+    "\\int w\\,d\\mu_s+20\\beta": [
+      "proofs-lem-preliminary-modification-weighted-bound-including-the-costs-of-interpolating",
+      "In the proof of Lemma 5.2",
+      "Weighted bound including the costs of interpolating and smoothing one transition."
+    ],
+    "C^2": "notes-morse-foliations-twice-continuously-differentiable-topology",
+    "21\\beta<\\eta": [
+      "proofs-lem-preliminary-modification-choose-the-auxiliary-error-small-enough-that",
+      "In the proof of Lemma 5.2",
+      "Choose the auxiliary error small enough that twenty-one such errors are less than the prescribed tolerance."
+    ]
+  },
+  "statements/prop-nested-sweepout.mdx": {
+    "W_{\\mathrm{nest}}(U)=W(U)": "prop-width-inequalities",
+    "\\{\\Omega_t\\}_{0\\leq t\\leq1}": [
+      "statements-prop-nested-sweepout-the-original-continuous-path-of-fillings-on",
+      "Notation in Proposition 5.1",
+      "The original continuous path of fillings on the unit interval with the endpoint and support assumptions of the proposition."
+    ],
+    "A": [
+      "statements-prop-nested-sweepout-the-height-bound-for-the-original-path",
+      "Notation in Proposition 5.1",
+      "The height bound for the original path of fillings."
+    ],
+    "\\eps>0": [
+      "statements-prop-nested-sweepout-any-positive-excess-allowed-for-the-nested",
+      "Notation in Proposition 5.1",
+      "Any positive excess allowed for the nested replacement."
+    ],
+    "\\{\\widetilde\\Omega_t\\}_{0\\leq t\\leq1}": [
+      "statements-prop-nested-sweepout-a-new-increasing-family-given-by-sublevels",
+      "Notation in Proposition 5.1",
+      "A new [increasing family](@def-nested-sweepout) given by sublevels of one Morse function."
+    ],
+    "A+\\eps": [
+      "statements-prop-nested-sweepout-its-largest-perimeter-is-at-most-the",
+      "Notation in Proposition 5.1",
+      "Its largest perimeter is at most the original height bound plus the specified excess."
+    ],
+    "\\widetilde\\Omega_0\\subset\\Omega_0": [
+      "statements-prop-nested-sweepout-the-new-initial-filling-is-contained-in",
+      "Notation in Proposition 5.1",
+      "The new initial filling is contained in the old initial filling."
+    ],
+    "\\Omega_1\\subset\\widetilde\\Omega_1": [
+      "statements-prop-nested-sweepout-the-new-terminal-filling-contains-the-old",
+      "Notation in Proposition 5.1",
+      "The new terminal filling contains the old terminal filling."
+    ]
+  },
+  "statements/lem-endpoint-connector.mdx": {
+    "X": [
+      "statements-lem-endpoint-connector-the-fixed-compact-smooth-ambient-manifold-with",
+      "Notation in Lemma 5.3",
+      "The fixed compact smooth ambient manifold with boundary for the endpoint paths."
+    ],
+    "E_i\\to E": [
+      "statements-lem-endpoint-connector-strong-endpoint-convergence",
+      "Strong endpoint convergence",
+      "The fillings converge in volume and their interior boundary varifolds converge weakly."
+    ],
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
+    "E": [
+      "statements-lem-endpoint-connector-the-limiting-finite-perimeter-endpoint-which-starts-every",
+      "Notation in Lemma 5.3",
+      "The limiting finite-perimeter endpoint which starts every connector."
+    ],
+    "E_i": [
+      "statements-lem-endpoint-connector-the-approximating-filling-at-which-the-indexed",
+      "Notation in Lemma 5.3",
+      "The approximating filling at which the indexed connector ends."
+    ],
+    "\\Per(E)+o(1)": [
+      "statements-lem-endpoint-connector-maximal-connector-perimeter-is-at-most-the",
+      "Notation in Lemma 5.3",
+      "Maximal connector perimeter is at most the limiting endpoint perimeter plus an error tending to zero with the index."
+    ]
+  },
+  "statements/prop-gluing-two-nested.mdx": {
+    "a,b": [
+      "statements-prop-gluing-two-nested-the-first-and-second-increasing-families-to",
+      "Notation in Proposition 5.4",
+      "The first and second increasing families to be joined."
+    ],
+    "A": [
+      "statements-prop-gluing-two-nested-an-upper-bound-for-both-original-heights",
+      "Notation in Proposition 5.4",
+      "An upper bound for both original heights."
+    ],
+    "\\overline{\\Omega_0^b}\\subset\\Omega_1^a": [
+      "statements-prop-gluing-two-nested-the-closed-initial-filling-of-the-second",
+      "Notation in Proposition 5.4",
+      "The closed [initial filling](@proofs-prop-gluing-two-nested-the-initial-obstacle-of-the-second-family) of the second family must lie in the [final open filling](@proofs-prop-gluing-two-nested-the-terminal-obstacle-of-the-first-family) of the first."
+    ],
+    "\\eta>0": [
+      "statements-prop-gluing-two-nested-arbitrary-positive-extra-height-allowed-when-gluing",
+      "Notation in Proposition 5.4",
+      "Arbitrary positive extra height allowed when gluing."
+    ],
+    "A+\\eta": [
+      "statements-prop-gluing-two-nested-the-new-maximal-perimeter-costs-at-most",
+      "Notation in Proposition 5.4",
+      "The new maximal perimeter costs at most the common height bound and one tolerance."
+    ],
+    "\\Omega_0^a": [
+      "statements-prop-gluing-two-nested-the-glued-family-starts-inside-the-first",
+      "Notation in Proposition 5.4",
+      "The glued family starts inside the first family's initial filling."
+    ],
+    "\\Omega_1^b": [
+      "statements-prop-gluing-two-nested-the-glued-family-ends-in-a-superset",
+      "Notation in Proposition 5.4",
+      "The glued family ends in a superset of the second family's terminal filling."
+    ]
+  },
+  "proofs/lem-endpoint-connector.mdx": {
+    "E": "statements-lem-endpoint-connector-the-limiting-finite-perimeter-endpoint-which-starts-every",
+    "|\\partial_I E|": [
+      "proofs-lem-endpoint-connector-use-the-varifold-of-the-limiting-filling-s",
+      "In the proof of Lemma 5.3",
+      "Use the varifold of the limiting filling's interior boundary as the reference in the two-sample construction."
+    ],
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
+    "i": [
+      "proofs-lem-endpoint-connector-index-of-the-approximating-endpoint-taken-large",
+      "In the proof of Lemma 5.3",
+      "Index of the approximating endpoint, taken large after fixing the tolerance."
+    ]
+  },
+  "proofs/prop-gluing-two-nested.mdx": {
+    "G": [
+      "proofs-prop-gluing-two-nested-the-smooth-near-minimizing-filling-between-the-second",
+      "In the proof of Proposition 5.4",
+      "The smooth near-minimizing filling between the second initial and first terminal obstacles. It is the common junction."
+    ],
+    "\\eta/8": [
+      "proofs-prop-gluing-two-nested-accuracy-used-when-choosing-the-common-filling",
+      "In the proof of Proposition 5.4",
+      "Accuracy used when choosing the common filling near the perimeter infimum."
+    ],
+    "\\Omega_1^a": [
+      "proofs-prop-gluing-two-nested-the-terminal-obstacle-of-the-first-family",
+      "In the proof of Proposition 5.4",
+      "The terminal obstacle of the first family."
+    ],
+    "\\Omega_0^b": [
+      "proofs-prop-gluing-two-nested-the-initial-obstacle-of-the-second-family",
+      "In the proof of Proposition 5.4",
+      "The initial obstacle of the second family."
+    ],
+    "a": [
+      "proofs-prop-gluing-two-nested-the-first-nested-family-undergoes-the-terminal",
+      "In the proof of Proposition 5.4",
+      "The first nested family undergoes the terminal extension."
+    ],
+    "b": [
+      "proofs-prop-gluing-two-nested-the-second-nested-family-undergoes-the-initial",
+      "In the proof of Proposition 5.4",
+      "The second nested family undergoes the initial extension."
+    ],
+    "\\eta/2": [
+      "proofs-prop-gluing-two-nested-half-tolerance-budget-used-for-extension-and-for",
+      "In the proof of Proposition 5.4",
+      "Half-tolerance budget used for extension and for the final matching of defining functions."
+    ]
+  },
+  "proofs/prop-nested-sweepout.mdx": {
+    "E": [
+      "proofs-prop-nested-sweepout-initial-set-of-a-decreasing-piece-to",
+      "In the proof of Proposition 5.1",
+      "Initial set of a decreasing piece to be replaced."
+    ],
+    "F\\subset E": [
+      "proofs-prop-nested-sweepout-its-terminal-filling-lies-inside-its-initial",
+      "In the proof of Proposition 5.1",
+      "Its terminal filling lies inside its initial filling."
+    ],
+    "F": [
+      "proofs-prop-nested-sweepout-terminal-set-of-the-decreasing-piece-reached",
+      "In the proof of Proposition 5.1",
+      "Terminal set of the decreasing piece, reached by an increasing thin collar."
+    ],
+    "\\Per(F)": [
+      "proofs-prop-nested-sweepout-the-collar-height-is-at-most-the",
+      "In the proof of Proposition 5.1",
+      "The collar height is at most the terminal perimeter plus an arbitrarily small error."
+    ],
+    "a,b": [
+      "proofs-prop-nested-sweepout-successive-increasing-pieces-after-replacing-all-decreasing",
+      "In the proof of Proposition 5.1",
+      "Successive increasing pieces after replacing all decreasing pieces."
+    ],
+    "\\overline{\\Omega_0^b}\\subset\\Omega_1^a": "statements-prop-gluing-two-nested-the-closed-initial-filling-of-the-second",
+    "\\eps/2": [
+      "proofs-prop-nested-sweepout-reserve-less-than-half-the-total-height",
+      "In the proof of Proposition 5.1",
+      "Reserve less than half the total height error for the preliminary pieces, collars and extensions together."
+    ],
+    "N": [
+      "proofs-prop-nested-sweepout-the-finite-number-of-increasing-pieces-to",
+      "In the proof of Proposition 5.1",
+      "The finite number of increasing pieces to be glued."
+    ],
+    "\\eta=\\eps/(2N)": [
+      "proofs-prop-nested-sweepout-divide-half-the-total-error-among-the",
+      "In the proof of Proposition 5.1",
+      "Divide half the total error among the pieces to set the allowance for each gluing."
+    ],
+    "N-1": [
+      "proofs-prop-nested-sweepout-at-most-one-fewer-gluings-than-pieces",
+      "In the proof of Proposition 5.1",
+      "At most one fewer gluings than pieces are needed."
+    ]
+  },
+  "objects/fig-2670-notation.mdx": {
+    "E{\\setminus}F": [
+      "first-sample-only",
+      "Part lost in the replacement",
+      "Points in the [first filling](@proofs-lem-preliminary-modification-the-first-sample-supplies-the-contents-outside) outside the [second filling](@proofs-lem-preliminary-modification-the-second-sample-supplies-the-contents-of). Their intersection with the first cutting ball is removed in the middle panel.",
+      "fig-2670"
+    ],
+    "F{\\setminus}E": [
+      "second-sample-only",
+      "Part gained in the replacement",
+      "Points in the [second filling](@proofs-lem-preliminary-modification-the-second-sample-supplies-the-contents-of) outside the [first filling](@proofs-lem-preliminary-modification-the-first-sample-supplies-the-contents-outside). Their intersection with the first cutting ball is added in the right panel.",
+      "fig-2670"
+    ]
+  }
+}

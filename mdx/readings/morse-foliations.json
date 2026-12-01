@@ -1,0 +1,713 @@
+{
+  "notes/morse-foliations.mdx": {
+    "\\Psi_\\Sigma\\colon\\Sigma\\times(-s_0,s_0)\\to M,\\qquad \\Psi_\\Sigma(y,0)=y,": [
+      "notes-morse-foliations-collar-of-a-relative-hypersurface",
+      "Collar of a relative hypersurface",
+      "Flow the points of the face along a transverse vector field tangent to the wall. At collar coordinate zero each point is fixed. Fibers starting on the edge stay on the wall."
+    ],
+    "\\partial M": "notes-introduction-physical-boundary",
+    "\\mathcal H^n": "notes-introduction-hausdorff-area",
+    "\\partial": "def-boundary-transverse",
+    "n+1": "notes-preliminaries-ambient-dimension",
+    "n": [
+      "notes-morse-foliations-the-dimension-of-the-wall-and-of",
+      "Notation in this chapter",
+      "The dimension of the wall and of each hypersurface level."
+    ],
+    "C^2": [
+      "notes-morse-foliations-twice-continuously-differentiable-topology",
+      "Twice continuously differentiable topology",
+      "Smallness controls values and derivatives through order two on the fixed support."
+    ],
+    "f^{-1}(t)": [
+      "notes-morse-foliations-the-level-set-of-the-defining-morse",
+      "Notation in this chapter",
+      "The level set of the defining Morse function at the specified height."
+    ],
+    "M": "notes-preliminaries-ambient-space",
+    "\\mathcal H^n(f^{-1}(t)\\cap\\partial M)=0": [
+      "notes-morse-foliations-every-level-meets-the-wall-in-zero",
+      "Notation in this chapter",
+      "Every level meets the wall in zero hypersurface area, including the exceptional wall critical points."
+    ],
+    "\\Omega_t=\\{f<t\\}": [
+      "notes-morse-foliations-the-time-filling-consists-of-points-strictly",
+      "Notation in this chapter",
+      "The time filling consists of points strictly below the level."
+    ],
+    "f": [
+      "notes-morse-foliations-a-boundary-transverse-morse-function-on-the-ambient",
+      "Notation in this chapter",
+      "A [boundary-transverse Morse function](@def-boundary-transverse) on the ambient manifold."
+    ],
+    "\\mathcal H^n(\\Gamma_t)=\\mathcal H^n(f^{-1}(t))": [
+      "notes-morse-foliations-removing-the-exceptional-points-and-the-wall",
+      "Notation in this chapter",
+      "Removing the exceptional points and the wall changes no hypersurface area, so slice area equals level area."
+    ],
+    "t": [
+      "notes-morse-foliations-a-real-level-value-for-the-defining",
+      "Notation in this chapter",
+      "A real level value for the defining function."
+    ],
+    "\\{f\\le t\\}": [
+      "notes-morse-foliations-the-closed-sublevel-consists-of-points-where",
+      "Notation in this chapter",
+      "The closed sublevel consists of points where the function is at most the given height."
+    ],
+    "\\Omega_t": "notes-preliminaries-time-filling",
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
+    "r": [
+      "notes-morse-foliations-radius-of-a-small-chart-ball-around",
+      "Notation in this chapter",
+      "Radius of a small chart ball around a critical point."
+    ],
+    "Cr^n": [
+      "notes-morse-foliations-the-level-area-in-the-ball-is",
+      "Notation in this chapter",
+      "The level area in the ball is bounded by a uniform constant times the radius to the hypersurface dimension."
+    ],
+    "C^1": [
+      "notes-morse-foliations-convergence-of-the-regular-graphs-and-their",
+      "Notation in this chapter",
+      "Convergence of the regular graphs and their first derivatives."
+    ],
+    "h": [
+      "notes-morse-foliations-function-perturbation",
+      "Function perturbation",
+      "A twice-differentiable-small function supported on a fixed compact set and added to the defining Morse function."
+    ],
+    "f+h": [
+      "notes-morse-foliations-the-perturbed-defining-function-is-the-sum",
+      "Notation in this chapter",
+      "The perturbed defining function is the sum of the original function and the [function perturbation](@notes-morse-foliations-function-perturbation)."
+    ],
+    "\\sup_t\\bigl|\\mathcal{H}^n((f+h)^{-1}(t)\\cap A)-\\mathcal{H}^n(f^{-1}(t)\\cap A)\\bigr|\\to0": [
+      "notes-morse-foliations-within-the-fixed-bounded-open-region-the",
+      "Notation in this chapter",
+      "Within the fixed bounded open region, the largest absolute difference of level areas over all heights tends to zero as the perturbation tends to zero in the twice continuously differentiable topology."
+    ],
+    "h\\to0": [
+      "notes-morse-foliations-the-perturbing-function-and-its-first-two",
+      "Notation in this chapter",
+      "The perturbing function and its first two derivatives tend uniformly to zero on the fixed support."
+    ],
+    "A": [
+      "notes-morse-foliations-a-fixed-bounded-open-region-whose-boundary",
+      "Notation in this chapter",
+      "A fixed bounded open region whose boundary has zero hypersurface area on each limiting level."
+    ],
+    "\\mathcal{H}^n(f^{-1}(t)\\cap\\partial A)=0": [
+      "notes-morse-foliations-for-every-height-the-original-level-carries",
+      "Notation in this chapter",
+      "For every height the original level carries zero hypersurface area on the boundary of the measurement region."
+    ],
+    "S\\subset M": [
+      "notes-morse-foliations-the-compact-test-hypersurface-used-to-measure",
+      "Notation in this chapter",
+      "The compact test hypersurface used to measure how much of a fixed face has been swept."
+    ],
+    "S": "notes-morse-foliations-the-compact-test-hypersurface-used-to-measure",
+    "\\partial S = S\\cap\\partial M": [
+      "notes-morse-foliations-its-true-boundary-is-exactly-its-intersection",
+      "Notation in this chapter",
+      "Its true boundary is exactly its intersection with the physical wall."
+    ],
+    "f|_S": [
+      "notes-morse-foliations-the-function-restricted-to-the-fixed-test",
+      "Notation in this chapter",
+      "The function restricted to the fixed test hypersurface is assumed Morse."
+    ],
+    "\\mathcal{H}^n(f^{-1}(t)\\cap S)=0": [
+      "notes-morse-foliations-each-level-meets-the-test-hypersurface-in",
+      "Notation in this chapter",
+      "Each level meets the test hypersurface in zero hypersurface area."
+    ],
+    "t\\mapsto\\mathcal{H}^n(S\\cap\\{f\\leq t\\})": [
+      "notes-morse-foliations-the-area-of-the-test-hypersurface-already",
+      "Notation in this chapter",
+      "The area of the test hypersurface already below or at the level varies continuously with height."
+    ],
+    "\\Sigma\\subset M": [
+      "notes-morse-foliations-collar-base-face",
+      "Collar base face",
+      "A compact two-sided relative hypersurface meeting the physical wall transversally."
+    ],
+    "\\Sigma": [
+      "notes-morse-foliations-a-compact-two-sided-relative-hypersurface-meeting-the",
+      "Notation in this chapter",
+      "A compact two-sided relative hypersurface meeting the physical wall transversally."
+    ],
+    "\\partial\\Sigma=\\Sigma\\cap\\partial M": [
+      "notes-morse-foliations-the-edge-of-the-collar-base-is",
+      "Notation in this chapter",
+      "The edge of the collar base is precisely its intersection with the ambient wall."
+    ],
+    "X\\in\\mathfrak{X}_{\\mathrm{tan}}(M)": [
+      "notes-morse-foliations-collar-vector-field",
+      "Collar vector field",
+      "A [wall-tangent field](@notes-preliminaries-wall-tangent-variations) transverse to the base face. Its flow gives the [collar](@notes-morse-foliations-collar-of-a-relative-hypersurface)."
+    ],
+    "X": [
+      "notes-morse-foliations-a-wall-tangent-field-transverse-to-the-base",
+      "Notation in this chapter",
+      "A [wall-tangent field](@notes-preliminaries-wall-tangent-variations) transverse to the base face. Its flow gives the [collar](@notes-morse-foliations-collar-of-a-relative-hypersurface)."
+    ],
+    "(\\Sigma\\cap\\partial M)\\times(-s_0,s_0)": [
+      "notes-morse-foliations-flow-the-edge-throughout-the-collar-interval",
+      "Notation in this chapter",
+      "Flow the edge throughout the collar interval. This product maps into the physical wall."
+    ],
+    "\\Psi_\\Sigma": "notes-morse-foliations-collar-of-a-relative-hypersurface",
+    "s": [
+      "notes-morse-foliations-collar-coordinate",
+      "Collar coordinate",
+      "Signed flow time along the fibers of the [collar map](@notes-morse-foliations-collar-of-a-relative-hypersurface)."
+    ],
+    "s\\mapsto\\Psi_\\Sigma(y,s)": [
+      "notes-morse-foliations-collar-fiber",
+      "Collar fiber",
+      "Keep the point of the base face fixed and vary the signed flow time."
+    ],
+    "\\pi_\\Sigma\\colon\\Psi_\\Sigma(y,s)\\mapsto y": [
+      "notes-morse-foliations-collar-projection",
+      "Collar projection",
+      "Forget the signed flow time and return the base point of the fiber."
+    ],
+    "\\Sigma^s:=\\Psi_\\Sigma(\\Sigma\\times\\{s\\})": [
+      "notes-morse-foliations-parallel-face",
+      "Parallel face",
+      "Flow every base point by the same signed time."
+    ],
+    "\\Sigma\\cap\\partial M": [
+      "notes-morse-foliations-the-edge-where-the-face-meets-the",
+      "Notation in this chapter",
+      "The edge where the face meets the wall and where the transverse field may need to differ from the unit normal."
+    ],
+    "\\eps'>0": [
+      "notes-morse-foliations-an-arbitrary-positive-allowance-for-collar-distortion",
+      "Notation in this chapter",
+      "An arbitrary positive allowance for [collar distortion](@eq-collar-distortion)."
+    ],
+    "|s|<s_0": [
+      "notes-morse-foliations-the-distortion-estimates-hold-throughout-this-open",
+      "Notation in this chapter",
+      "The distortion estimates hold throughout this open interval of signed flow times."
+    ],
+    "\\eps'/2": [
+      "notes-morse-foliations-the-exceptional-edge-strip-is-chosen-to",
+      "Notation in this chapter",
+      "The exceptional edge strip is chosen to have area less than half the projection tolerance."
+    ],
+    "1+\\eps'": [
+      "notes-morse-foliations-multiplicative-allowance-on-the-projection-jacobian-outside",
+      "Notation in this chapter",
+      "Multiplicative allowance on the projection Jacobian outside the edge strip."
+    ],
+    "\\Sigma=\\partial\\Omega": [
+      "notes-morse-foliations-when-the-base-is-the-relative-boundary",
+      "Notation in this chapter",
+      "When the base is the relative boundary of a smooth domain the sign of the collar coordinate is chosen inward."
+    ],
+    "\\Omega": [
+      "notes-morse-foliations-the-bounded-smooth-open-domain-determining-the",
+      "Notation in this chapter",
+      "The bounded smooth open domain determining the inward side of its boundary collar."
+    ],
+    "s>0": [
+      "notes-morse-foliations-positive-collar-time-points-into-the-domain",
+      "Notation in this chapter",
+      "Positive collar time points into the domain."
+    ]
+  },
+  "equations/eq-collar-distortion.mdx": {
+    "{(1+\\eps')^{-1}\\mathcal{H}^n(E)}\\leq{\\mathcal{H}^n\\bigl(\\Psi_\\Sigma(E\\times\\{s\\})\\bigr)}\\leq{(1+\\eps')\\,\\mathcal{H}^n(E)}\n\\allowbreak\\quad\\text{for all Borel sets }{E\\subset\\Sigma},\\tag{3.1}": [
+      "eq-collar-distortion",
+      "Area under a parallel displacement",
+      "For every Borel subset of the base face and every allowed collar coordinate, its parallel image has area between the original area divided by one plus the tolerance and the original area multiplied by that same factor. See the [collar map](@notes-morse-foliations-collar-of-a-relative-hypersurface)."
+    ]
+  },
+  "equations/eq-collar-projection.mdx": {
+    "\\mathcal{H}^n\\bigl(\\pi_\\Sigma(E)\\bigr)\\leq{(1+\\eps')\\,\\mathcal{H}^n(E)+\\eps'}\n\\allowbreak\\quad\\text{for all }\\mathcal{H}^n\\text{-rectifiable sets }\\allowbreak\nE\\text{ in the image of }\\Psi_\\Sigma.\\tag{3.2}": [
+      "eq-collar-projection",
+      "Area under collar projection",
+      "Project any rectifiable set of hypersurface dimension in the collar to its base face. Its projected area is at most its area multiplied by one plus the tolerance, with an additional additive tolerance from the edge strip. The projection follows the [collar fibers](@notes-morse-foliations-collar-of-a-relative-hypersurface)."
+    ]
+  },
+  "proofs/lem-morse-foliation-1.mdx": {
+    "g_0:=\\max\\{f,\\ \\varphi\\circ s\\}\\ \\text{ on the collar},\\qquad g_0:=f\\ \\text{ elsewhere on } N .": [
+      "proofs-lem-morse-foliation-1-unsmoothed-collar-function",
+      "Unsmoothed collar function",
+      "On the collar take the larger of the original Morse function and the profile of the inward coordinate. Keep the original function elsewhere on the compact domain."
+    ],
+    "\\{g_0<t\\}=\\{f<t\\}\\setminus\\{s\\leq\\varphi^{-1}(t)\\},": [
+      "proofs-lem-morse-foliation-1-sublevel-after-the-collar-cut",
+      "Sublevel after the collar cut",
+      "From each original strict sublevel remove the closed strip up to the inverse-profile coordinate at that height. The remaining set is the strict sublevel of the [unsmoothed function](@proofs-lem-morse-foliation-1-unsmoothed-collar-function)."
+    ],
+    "g_\\kappa(y,z)=h(y,z)+\\kappa q(z/\\kappa).": [
+      "proofs-lem-morse-foliation-1-smoothed-maximum",
+      "Smoothed maximum",
+      "In the joining coordinates add the scaled convex regularization of the positive part to the collar profile. The correction agrees with the unsmoothed maximum outside the joining strip."
+    ],
+    "\\Psi=\\Psi_\\Sigma": "notes-morse-foliations-collar-of-a-relative-hypersurface",
+    "\\Sigma": "statements-lem-morse-foliation-1-terminal-face",
+    "s\\geq0": [
+      "proofs-lem-morse-foliation-1-nonnegative-collar-time-is-the-side-inside",
+      "In the proof of Lemma 3.2",
+      "Nonnegative collar time is the side inside the compact domain."
+    ],
+    "N": "statements-lem-morse-foliation-1-compact-domain",
+    "s\\colon\\Psi(\\Sigma\\times[0,s_0))\\to[0,s_0)": "notes-morse-foliations-collar-coordinate",
+    "f|_\\Sigma": "statements-lem-morse-foliation-1-the-restriction-of-the-original-function-to",
+    "t\\mapsto\\mathcal{H}^n(\\Sigma\\cap\\{f\\leq t\\})": [
+      "proofs-lem-morse-foliation-1-the-distribution-of-original-heights-on-the",
+      "In the proof of Lemma 3.2",
+      "The distribution of original heights on the terminal face is continuous because every level has zero face area."
+    ],
+    "\\theta>0": [
+      "proofs-lem-morse-foliation-1-positive-height-increment-chosen-using-uniform-continuity",
+      "In the proof of Lemma 3.2",
+      "Positive height increment chosen using uniform continuity of the face-area distribution."
+    ],
+    "\\mathcal{H}^n(\\Sigma\\cap\\{t<f\\leq t+\\theta\\})<\\eps/8": [
+      "proofs-lem-morse-foliation-1-every-height-band-of-this-width-on",
+      "In the proof of Lemma 3.2",
+      "Every height band of this width on the face has area strictly below one eighth of the allowance."
+    ],
+    "t": [
+      "proofs-lem-morse-foliation-1-level-height-at-which-both-face-and",
+      "In the proof of Lemma 3.2",
+      "Level height at which both face and level areas are compared."
+    ],
+    "s_0": [
+      "proofs-lem-morse-foliation-1-width-of-the-inward-collar-chosen-sufficiently",
+      "In the proof of Lemma 3.2",
+      "Width of the inward collar, chosen sufficiently small."
+    ],
+    "N_\\eps(\\Sigma)": [
+      "proofs-lem-morse-foliation-1-the-open-metric-neighborhood-of-the-terminal",
+      "In the proof of Lemma 3.2",
+      "The open metric neighborhood of the terminal face in which all changes are confined."
+    ],
+    "\\partial\\Omega": "notes-preliminaries-boundary-relative-to-the-manifold",
+    "|f(\\Psi(y,s))-f(y)|<\\theta": [
+      "proofs-lem-morse-foliation-1-moving-along-a-fiber-changes-the-original",
+      "In the proof of Lemma 3.2",
+      "Moving along a fiber changes the original function by less than the chosen height increment."
+    ],
+    "\\eps'": [
+      "proofs-lem-morse-foliation-1-tolerance-for-the-area-distortion-of-parallel",
+      "In the proof of Lemma 3.2",
+      "Tolerance for the area distortion of parallel faces."
+    ],
+    "\\eps'\\,(\\mathcal{H}^n(\\Sigma)+1)<\\eps/8": [
+      "proofs-lem-morse-foliation-1-choose-the-distortion-tolerance-so-that-even",
+      "In the proof of Lemma 3.2",
+      "Choose the distortion tolerance so that even after multiplication by the face area plus one the cost is below one eighth of the allowance."
+    ],
+    "\\varphi\\colon[0,s_0]\\to\\mathbb{R}": [
+      "proofs-lem-morse-foliation-1-decreasing-collar-profile",
+      "Decreasing collar profile",
+      "A function of inward collar distance which starts at the final height and then drops below the original range."
+    ],
+    "\\varphi(0)=b": [
+      "proofs-lem-morse-foliation-1-at-the-face-the-collar-profile-has",
+      "In the proof of Lemma 3.2",
+      "At the face the collar profile has the prescribed final value."
+    ],
+    "\\varphi'<0": [
+      "proofs-lem-morse-foliation-1-the-collar-profile-is-strictly-decreasing",
+      "In the proof of Lemma 3.2",
+      "The collar profile is strictly decreasing."
+    ],
+    "\\varphi(s)<a-1": [
+      "proofs-lem-morse-foliation-1-beyond-the-indicated-inner-part-of-the",
+      "In the proof of Lemma 3.2",
+      "Beyond the indicated inner part of the collar the profile lies below the starting level minus one."
+    ],
+    "s\\geq s_0/2": [
+      "proofs-lem-morse-foliation-1-the-profile-has-already-dropped-below-the",
+      "In the proof of Lemma 3.2",
+      "The profile has already dropped below the working range halfway into the collar."
+    ],
+    "g_0": "proofs-lem-morse-foliation-1-unsmoothed-collar-function",
+    "g_0\\geq f": [
+      "proofs-lem-morse-foliation-1-taking-the-maximum-ensures-the-new-function",
+      "In the proof of Lemma 3.2",
+      "Taking the maximum ensures the new function dominates the old one."
+    ],
+    "g_0=f": [
+      "proofs-lem-morse-foliation-1-the-unmodified-and-original-values-agree-where",
+      "In the proof of Lemma 3.2",
+      "The unmodified and original values agree where the collar profile is inactive."
+    ],
+    "g_0^{-1}(b)=\\Sigma": [
+      "proofs-lem-morse-foliation-1-the-top-level-of-the-unsmoothed-maximum",
+      "In the proof of Lemma 3.2",
+      "The top level of the unsmoothed maximum is exactly the prescribed face."
+    ],
+    "f<b": [
+      "proofs-lem-morse-foliation-1-the-original-function-never-reaches-the-chosen",
+      "In the proof of Lemma 3.2",
+      "The original function never reaches the chosen upper endpoint."
+    ],
+    "g_0^{-1}(t)": [
+      "proofs-lem-morse-foliation-1-a-level-of-the-unsmoothed-maximum-consists",
+      "In the proof of Lemma 3.2",
+      "A level of the unsmoothed maximum consists of pieces of the original level and a parallel face."
+    ],
+    "f^{-1}(t)": "notes-morse-foliations-the-level-set-of-the-defining-morse",
+    "\\Sigma^{\\varphi^{-1}(t)}": [
+      "proofs-lem-morse-foliation-1-the-parallel-face-at-the-collar-distance",
+      "In the proof of Lemma 3.2",
+      "The parallel face at the collar distance where the profile takes the chosen height."
+    ],
+    "f\\leq t": [
+      "proofs-lem-morse-foliation-1-only-points-on-the-parallel-face-where",
+      "In the proof of Lemma 3.2",
+      "Only points on the parallel face where the original value is at most the level can contribute."
+    ],
+    "\\Psi\\bigl((\\Sigma\\cap\\{f\\leq t+\\theta\\})\\times\\{\\varphi^{-1}(t)\\}\\bigr)": [
+      "proofs-lem-morse-foliation-1-flow-the-portion-of-the-base-face",
+      "In the proof of Lemma 3.2",
+      "Flow the portion of the base face below the enlarged height to the parallel face at the inverse-profile coordinate."
+    ],
+    "(1+\\eps')\\bigl(\\mathcal{H}^n(\\Sigma\\cap\\{f\\leq t\\})+\\eps/8\\bigr)": [
+      "proofs-lem-morse-foliation-1-the-parallel-face-contribution-is-bounded-by-the",
+      "In the proof of Lemma 3.2",
+      "The parallel-face contribution is bounded by the distortion factor times the swept base area plus the band error inside the parentheses."
+    ],
+    "\\eps/2": [
+      "proofs-lem-morse-foliation-1-half-of-the-total-area-allowance-is",
+      "In the proof of Lemma 3.2",
+      "Half of the total area allowance is reserved in estimating the unsmoothed maximum."
+    ],
+    "\\eps": [
+      "proofs-lem-morse-foliation-1-the-total-positive-tolerance-in-the-foliation",
+      "In the proof of Lemma 3.2",
+      "The total positive tolerance in the [foliation lemma](@lem-morse-foliation-1)."
+    ],
+    "f": "statements-lem-morse-foliation-1-original-morse-function",
+    "u\\geq f": [
+      "proofs-lem-morse-foliation-1-upper-perturbation",
+      "Upper perturbation",
+      "Replace the original function by a nearby smooth function at least as large, in general position on the necessary strata."
+    ],
+    "u": [
+      "proofs-lem-morse-foliation-1-replace-the-original-function-by-a-nearby",
+      "In the proof of Lemma 3.2",
+      "Replace the original function by a nearby smooth function at least as large, in general position on the necessary strata."
+    ],
+    "u|_{\\partial M}": [
+      "proofs-lem-morse-foliation-1-restrict-the-upper-perturbation-to-the-physical",
+      "In the proof of Lemma 3.2",
+      "Restrict the upper perturbation to the physical wall to control wall critical points."
+    ],
+    "u|_\\Sigma": [
+      "proofs-lem-morse-foliation-1-its-restriction-to-the-terminal-face-supplies",
+      "In the proof of Lemma 3.2",
+      "Its restriction to the terminal face supplies the tangential Morse data."
+    ],
+    "C^2": "notes-morse-foliations-twice-continuously-differentiable-topology",
+    "\\eps/16": [
+      "proofs-lem-morse-foliation-1-one-sixteenth-of-the-area-allowance-is",
+      "In the proof of Lemma 3.2",
+      "One sixteenth of the area allowance is used in choosing the preliminary perturbation."
+    ],
+    "\\sup_N u<b": [
+      "proofs-lem-morse-foliation-1-the-perturbed-function-remains-strictly-below-the",
+      "In the proof of Lemma 3.2",
+      "The perturbed function remains strictly below the terminal height everywhere on the compact domain."
+    ],
+    "\\varphi(s)=b-Ds": [
+      "proofs-lem-morse-foliation-1-linear-collar-profile",
+      "Linear collar profile",
+      "In the joining range subtract a large positive slope times the collar distance from the terminal height."
+    ],
+    "D": [
+      "proofs-lem-morse-foliation-1-the-positive-slope-magnitude-is-chosen-large",
+      "In the proof of Lemma 3.2",
+      "The positive slope magnitude is chosen large and then held fixed."
+    ],
+    "z=u(y,s)-\\varphi(s)": [
+      "proofs-lem-morse-foliation-1-joining-coordinate",
+      "Joining coordinate",
+      "Subtract the collar profile from the upper perturbation. Its zero set is the junction of the two competing functions."
+    ],
+    "\\partial_s z=D+\\partial_su>0": [
+      "proofs-lem-morse-foliation-1-the-derivative-in-the-inward-collar-direction",
+      "In the proof of Lemma 3.2",
+      "The derivative in the inward collar direction is strictly positive, so the difference can serve as a coordinate."
+    ],
+    "|z|": [
+      "proofs-lem-morse-foliation-1-distance-from-equality-of-the-two-competing",
+      "In the proof of Lemma 3.2",
+      "Distance from equality of the two competing function values as measured in the joining coordinate."
+    ],
+    "(y,z)": [
+      "proofs-lem-morse-foliation-1-product-coordinates-consist-of-the-base-point",
+      "In the proof of Lemma 3.2",
+      "Product coordinates consist of the base point and the signed difference of the two function values."
+    ],
+    "h(y,z)=\\varphi(s(y,z))": [
+      "proofs-lem-morse-foliation-1-profile-in-joining-coordinates",
+      "Profile in joining coordinates",
+      "Evaluate the collar profile at the inward distance recovered from the new coordinates."
+    ],
+    "h(\\cdot,0)": [
+      "proofs-lem-morse-foliation-1-restrict-the-profile-in-joining-coordinates-to",
+      "In the proof of Lemma 3.2",
+      "Restrict the profile in joining coordinates to the central joining hypersurface."
+    ],
+    "C^2(\\Sigma)": [
+      "proofs-lem-morse-foliation-1-values-and-derivatives-through-order-two-along",
+      "In the proof of Lemma 3.2",
+      "Values and derivatives through order two along the compact face converge as the slope increases."
+    ],
+    "Ds=b-u(y,s)": [
+      "proofs-lem-morse-foliation-1-at-the-junction-the-inward-distance-is",
+      "In the proof of Lemma 3.2",
+      "At the junction the inward distance is determined implicitly by equality of the upper perturbation and the linear profile."
+    ],
+    "q": [
+      "proofs-lem-morse-foliation-1-smooth-convex-positive-part",
+      "Smooth convex positive part",
+      "A smooth function equal to the positive part outside the unit transition interval and lying above it throughout."
+    ],
+    "v\\mapsto\\max(v,0)": [
+      "proofs-lem-morse-foliation-1-take-the-larger-of-the-scalar-argument",
+      "In the proof of Lemma 3.2",
+      "Take the larger of the scalar argument and zero."
+    ],
+    "(-1,1)": [
+      "proofs-lem-morse-foliation-1-the-open-interval-where-the-chosen-regularization",
+      "In the proof of Lemma 3.2",
+      "The open interval where the chosen regularization rounds the corner of the positive part."
+    ],
+    "q''>0": [
+      "proofs-lem-morse-foliation-1-the-regularization-has-strictly-positive-second-derivative",
+      "In the proof of Lemma 3.2",
+      "The regularization has strictly positive second derivative inside the transition interval."
+    ],
+    "|z|<\\kappa": [
+      "proofs-lem-morse-foliation-1-the-smoothing-changes-the-maximum-only-in",
+      "In the proof of Lemma 3.2",
+      "The smoothing changes the maximum only in this joining strip."
+    ],
+    "b-Ds": "proofs-lem-morse-foliation-1-linear-collar-profile",
+    "h": "proofs-lem-morse-foliation-1-profile-in-joining-coordinates",
+    "z": "proofs-lem-morse-foliation-1-joining-coordinate",
+    "0\\le q'\\le1": [
+      "proofs-lem-morse-foliation-1-the-smoothing-derivative-stays-between-zero-and",
+      "In the proof of Lemma 3.2",
+      "The smoothing derivative stays between zero and one, inclusive."
+    ],
+    "O(\\kappa)": [
+      "proofs-lem-morse-foliation-1-here-the-level-area-on-regular-coordinate",
+      "In the proof of Lemma 3.2",
+      "Here the level area on regular coordinate graphs is bounded by a constant times the strip width."
+    ],
+    "\\partial_su\\ne0": [
+      "proofs-lem-morse-foliation-1-the-inward-derivative-of-the-upper-perturbation",
+      "In the proof of Lemma 3.2",
+      "The inward derivative of the upper perturbation is nonzero at the tangential critical points under consideration."
+    ],
+    "h_z=-D/(D+\\partial_su)": [
+      "proofs-lem-morse-foliation-1-implicit-differentiation-computes-the-signed-coordinate-derivative-of",
+      "In the proof of Lemma 3.2",
+      "Implicit differentiation computes the signed-coordinate derivative of the collar profile by this ratio."
+    ],
+    "-1": [
+      "proofs-lem-morse-foliation-1-endpoint-of-the-excluded-derivative-range",
+      "Endpoint of the excluded derivative range",
+      "At the critical chart under discussion the profile derivative stays a fixed positive distance from both endpoints, minus one and zero."
+    ],
+    "0": [
+      "proofs-lem-morse-foliation-1-at-the-critical-chart-under-discussion-the",
+      "In the proof of Lemma 3.2",
+      "At the critical chart under discussion the profile derivative stays a fixed positive distance from both endpoints, minus one and zero."
+    ],
+    "y": [
+      "proofs-lem-morse-foliation-1-a-coordinate-point-on-the-base-face",
+      "In the proof of Lemma 3.2",
+      "A coordinate point on the base face, fixed when examining a vertical line."
+    ],
+    "(g_\\kappa)_z": [
+      "proofs-lem-morse-foliation-1-the-derivative-of-the-smoothed-maximum-in",
+      "In the proof of Lemma 3.2",
+      "The derivative of the smoothed maximum in the signed joining direction."
+    ],
+    "q'(z/\\kappa)": [
+      "proofs-lem-morse-foliation-1-evaluate-the-smoothing-slope-at-the-signed",
+      "In the proof of Lemma 3.2",
+      "Evaluate the smoothing slope at the signed joining coordinate divided by the strip width."
+    ],
+    "(0,1)": [
+      "proofs-lem-morse-foliation-1-the-possible-slopes-at-a-vertical-critical",
+      "In the proof of Lemma 3.2",
+      "The possible slopes at a vertical critical point stay in a fixed compact subinterval of this open interval."
+    ],
+    "(g_\\kappa)_{zz}=h_{zz}+q''(z/\\kappa)/\\kappa>0": [
+      "proofs-lem-morse-foliation-1-at-a-zero-of-the-first-vertical",
+      "In the proof of Lemma 3.2",
+      "At a zero of the first vertical derivative the rescaled positive second derivative dominates the bounded profile term, giving strict convexity there."
+    ],
+    "\\kappa": [
+      "proofs-lem-morse-foliation-1-the-positive-smoothing-width-tends-to-zero",
+      "In the proof of Lemma 3.2",
+      "The positive smoothing width tends to zero after the collar and its slope have been fixed."
+    ],
+    "\\{|h(y,0)-t|\\le C\\kappa\\}": [
+      "proofs-lem-morse-foliation-1-the-projected-level-lies-in-a-central-height",
+      "In the proof of Lemma 3.2",
+      "The projected level lies in a central-height band of width proportional to the strip width."
+    ],
+    "(n-1)": [
+      "proofs-lem-morse-foliation-1-dimension-of-a-horizontal-section-of-a",
+      "In the proof of Lemma 3.2",
+      "Dimension of a horizontal section of a hypersurface level."
+    ],
+    "h(\\cdot,z)": [
+      "proofs-lem-morse-foliation-1-at-fixed-signed-joining-coordinate-this-is",
+      "In the proof of Lemma 3.2",
+      "At fixed signed joining coordinate this is the tangential Morse family controlling horizontal sections."
+    ],
+    "g_\\kappa": "proofs-lem-morse-foliation-1-smoothed-maximum",
+    "h_{yy}": [
+      "proofs-lem-morse-foliation-1-tangential-block-of-the-profile-hessian-at",
+      "In the proof of Lemma 3.2",
+      "Tangential block of the profile Hessian at a critical point."
+    ],
+    "(g_\\kappa)_{zz}": [
+      "proofs-lem-morse-foliation-1-normal-second-derivative-of-the-smoothed-function",
+      "In the proof of Lemma 3.2",
+      "Normal second derivative of the smoothed function in the joining coordinates."
+    ],
+    "+\\infty": [
+      "proofs-lem-morse-foliation-1-the-normal-second-derivative-tends-uniformly-to",
+      "In the proof of Lemma 3.2",
+      "The normal second derivative tends uniformly to positive infinity at possible normal critical points as the strip narrows."
+    ],
+    "y\\in\\partial\\Sigma": [
+      "proofs-lem-morse-foliation-1-on-the-wall-the-base-coordinate-lies",
+      "In the proof of Lemma 3.2",
+      "On the wall the base coordinate lies on the boundary of the terminal face."
+    ]
+  },
+  "statements/def-boundary-transverse.mdx": {
+    "\\partial": "def-boundary-transverse",
+    "f\\colon M \\to \\mathbb{R}": [
+      "statements-def-boundary-transverse-the-real-valued-morse-function-has-no-ambient",
+      "Notation in Definition 3.1",
+      "The real-valued Morse function has no ambient critical points on the wall and has a Morse restriction there."
+    ],
+    "f": "statements-def-boundary-transverse-the-real-valued-morse-function-has-no-ambient",
+    "M": "notes-preliminaries-ambient-space",
+    "\\partial M": "notes-introduction-physical-boundary",
+    "f|_{\\partial M}": [
+      "statements-def-boundary-transverse-the-restriction-to-the-physical-wall-must",
+      "Notation in Definition 3.1",
+      "The restriction to the physical wall must be Morse on that stratum."
+    ],
+    "\\overline\\Omega": [
+      "statements-def-boundary-transverse-on-a-closed-relative-domain-the-ambient",
+      "Notation in Definition 3.1",
+      "On a closed relative domain the ambient and physical-stratum conditions refer to a neighborhood of the domain."
+    ],
+    "\\Sigma": [
+      "statements-def-boundary-transverse-a-hypersurface-on-which-the-same-two-stratum",
+      "Notation in Definition 3.1",
+      "A hypersurface on which the same two-stratum Morse convention can be imposed."
+    ],
+    "\\partial\\Sigma": [
+      "statements-def-boundary-transverse-the-hypersurface-s-own-boundary-supplies-its-boundary",
+      "Notation in Definition 3.1",
+      "The hypersurface's own boundary supplies its boundary stratum."
+    ],
+    "t": [
+      "statements-def-boundary-transverse-singular-level-value",
+      "Singular level value",
+      "A critical value either of the ambient defining function or of its restriction to the physical wall."
+    ]
+  },
+  "statements/lem-morse-foliation-1.mdx": {
+    "N=\\overline{\\Omega}": [
+      "statements-lem-morse-foliation-1-compact-domain",
+      "Compact domain",
+      "Take the closure of the bounded smooth open domain on which the levels will be modified."
+    ],
+    "\\Omega \\subset M": [
+      "statements-lem-morse-foliation-1-the-bounded-smooth-open-domain-underlying-the",
+      "Notation in Lemma 3.2",
+      "The bounded smooth open domain underlying the compact domain."
+    ],
+    "\\Sigma": [
+      "statements-lem-morse-foliation-1-terminal-face",
+      "Terminal face",
+      "The prescribed union of connected components of the relative boundary which will become the final regular level."
+    ],
+    "\\partial\\Omega": "notes-preliminaries-boundary-relative-to-the-manifold",
+    "f\\colon N \\to [a, b)": [
+      "statements-lem-morse-foliation-1-original-morse-function",
+      "Original Morse function",
+      "Its values on the compact domain lie in the indicated interval with the upper endpoint excluded."
+    ],
+    "\\partial": "def-boundary-transverse",
+    "f|_\\Sigma": [
+      "statements-lem-morse-foliation-1-the-restriction-of-the-original-function-to",
+      "Notation in Lemma 3.2",
+      "The restriction of the original function to the prescribed terminal face is Morse."
+    ],
+    "\\eps > 0": [
+      "statements-lem-morse-foliation-1-positive-tolerance-for-the-collar-size-and",
+      "Notation in Lemma 3.2",
+      "Positive tolerance for the collar size and for the error in level area."
+    ],
+    "g\\colon N \\to [a, b]": [
+      "statements-lem-morse-foliation-1-modified-morse-function",
+      "Modified Morse function",
+      "The new function attains the upper endpoint exactly on the terminal face."
+    ],
+    "g": [
+      "statements-lem-morse-foliation-1-the-new-function-attains-the-upper-endpoint",
+      "Notation in Lemma 3.2",
+      "The new function attains the upper endpoint exactly on the terminal face."
+    ],
+    "g^{-1}(b) = \\Sigma": [
+      "statements-lem-morse-foliation-1-the-top-level-is-exactly-the-prescribed",
+      "Notation in Lemma 3.2",
+      "The top level is exactly the prescribed face."
+    ],
+    "b": [
+      "statements-lem-morse-foliation-1-the-prescribed-regular-final-value-of-the",
+      "Notation in Lemma 3.2",
+      "The prescribed regular final value of the modified function."
+    ],
+    "\\{f<t\\}\\setminus N_\\eps(\\Sigma) \\subset \\{g<t\\} \\subset \\{f<t\\}": [
+      "statements-lem-morse-foliation-1-each-new-strict-sublevel-lies-in-the",
+      "Notation in Lemma 3.2",
+      "Each new strict sublevel lies in the old one and retains all old points outside the face neighborhood, for every allowed height."
+    ],
+    "t\\in[a,b]": [
+      "statements-lem-morse-foliation-1-the-estimates-hold-throughout-the-closed-interval",
+      "Notation in Lemma 3.2",
+      "The estimates hold throughout the closed interval, including both end levels."
+    ],
+    "\\mathcal{H}^n(g^{-1}(t)) \\leq \\mathcal{H}^n(f^{-1}(t)) + \\mathcal{H}^n\\bigl(\\Sigma\\cap\\{f\\leq t\\}\\bigr) + \\eps": [
+      "statements-lem-morse-foliation-1-every-new-level-costs-at-most-the",
+      "Notation in Lemma 3.2",
+      "Every new level costs at most the old level area plus the area of the terminal face already reached by the old sublevel at that height and the chosen error."
+    ],
+    "g=f": [
+      "statements-lem-morse-foliation-1-the-modified-and-original-functions-agree-outside",
+      "Notation in Lemma 3.2",
+      "The modified and original functions agree outside the chosen face neighborhood."
+    ],
+    "N\\setminus N_\\eps(\\Sigma)": [
+      "statements-lem-morse-foliation-1-the-part-of-the-compact-domain-outside",
+      "Notation in Lemma 3.2",
+      "The part of the compact domain outside the neighborhood where modification is allowed."
+    ]
+  }
+}

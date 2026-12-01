@@ -1,3 +1,4 @@
+import readings from 'virtual:formula-readings';
 import termDefinitions from 'virtual:paper-term-cards';
 
 // A filename is the public object ID. Chapters, previews and diagram links
@@ -14,6 +15,17 @@ for (const [path, entry] of [...Object.entries(files), ...Object.entries(termDef
   const id = filename.slice(0, -'.mdx'.length);
   if (objects.has(id)) throw Error('Duplicate paper object: ' + id);
   objects.set(id, { directory, entry });
+}
+
+for (const [id, entry] of Object.entries(readings)) {
+  if (!entry.meta) {
+    const equation = objects.get(id);
+    if (equation?.directory !== 'equations') throw Error('Missing numbered equation: ' + id);
+    equation.Reading = entry.default;
+  } else {
+    if (objects.has(id)) throw Error('Duplicate reading: ' + id);
+    objects.set(id, { directory: 'objects', entry });
+  }
 }
 
 export function getSetup(id) {
@@ -40,7 +52,7 @@ export function getObject(to) {
     const equation = directory === 'equations';
     const kind = equation ? 'Equation' : meta.kind;
     const label = meta.label ?? (equation ? `Equation (${meta.number})` : `${kind} ${meta.number}`);
-    return { id, part: 'body', meta: { ...meta, kind }, Body, label,
+    return { id, part: 'body', meta: { ...meta, kind }, Body, label, Reading: object.Reading,
       href: `#/s/${meta.section}/${meta.place ?? id}` };
   }
 

@@ -1,7 +1,7 @@
 export const notation = "realization";
 
 <em>Endpoint fillings.</em>
-Fix the metric $k$. Write $P(E)=\Per_{k}(E)$, $|D|=\operatorname{Vol}_{k}(D)$,
+Fix the metric <Ref symbol to="riemannian-metric">$k$</Ref>. Write $P(E)=\Per_{k}(E)$, $|D|=\operatorname{Vol}_{k}(D)$,
 and $q(E)=[\partial\llrr{E}]$ for a finite-perimeter filling $E$, taken
 modulo volume zero. We use relative cycles with coefficients in $\mathbb Z_2$.
 For such a cycle $T$, write $|T|$ for the varifold of the unique
@@ -64,7 +64,7 @@ The path $s\mapsto E\cap D_s$ is $L^1$-continuous and has finite-perimeter
 values by the perimeter inequality for intersections. Its projection
 joins zero to $q(E)$. This proves the covering assertion.
 
-In what follows, <em>strong</em> convergence means $L^1$ convergence of
+In what follows, <Ref to="proofs-thm-prescribed-realization-strong-distance"><em>strong</em> convergence</Ref> means $L^1$ convergence of
 the fillings and varifold convergence of their relative boundaries.
 Mass-continuous paths of cycles lift to strong paths of fillings:
 the covering gives $L^1$ continuity, and convergence in relative mass
@@ -92,7 +92,7 @@ endpoint convergence. Appending preserves this limsup. Put
 $\gamma=L-\max_jP(E_j)>0$. For a minimizing sequence, the added pieces
 have heights bounded away from $L$. Hence the limits of varifolds of
 slices of mass tending to $L$ come from the original paths. We call the
-set of these limits the <em>critical set</em> of the sequence.
+set of these limits the <Ref to="critical-set-of-paths" place="critical-set-of-paths"><em>critical set</em></Ref> of the sequence.
 
 <em>Discretization with the two ends fixed.</em>
 We first establish a local construction. Write $d_{\mathrm s}(E,F)$
@@ -113,13 +113,13 @@ For some $r_\delta>0$, all balls of radius $r_\delta$ have measure at
 most $\delta/4$ for both samples, eventually. Otherwise shrinking balls
 with convergent centers would give an atom of the limiting measure, by
 the upper bound on closed sets. Put $T=q(E)$. After taking a subsequence,
-the flat distances of both projected samples to $T$ are less than
+the flat distances of both projected samples to <Ref symbol to="proofs-thm-prescribed-realization-fix-the-relative-cycle-of-the-reference">$T$</Ref> are less than
 $\epsilon_j<1/j$. Their masses are bounded by $2B$ with
 $B>\mathbf M(T)$. Regard the pair as a map on the two vertices of
 $\partial[0,1]$. Liokumovich–Marques–Neves, <em>Weyl law for the
 volume spectrum</em>, [<Citation work="LMN18">LMN18</Citation>, Appendix A, Lemma A.1], applied with
 parameter dimension $m=1$, gives on a subsequence a chain from each
-vertex to $T$, entirely in its flat $\epsilon_j$-ball. Both chains
+vertex to <Ref symbol to="proofs-thm-prescribed-realization-fix-the-relative-cycle-of-the-reference">$T$</Ref>, entirely in its flat $\epsilon_j$-ball. Both chains
 have mass fineness at most $\delta$, and all vertices have mass at most
 
 $$
@@ -141,7 +141,7 @@ satisfy $\mathcal F(S_j-T)\to0$ and
 $\limsup\mathbf M(S_j)\le\mathbf M(T)$. Lower semicontinuity and
 [<Citation work="WangEquiv">Wan23</Citation>, Lemmas 3.5 and 3.8] give
 $\mathbf F(|S_j|,|T|)\to0$. The paths are eventually in one covering
-ball about $T$ and the two samples lie on its section through $E$, by
+ball about <Ref symbol to="proofs-thm-prescribed-realization-fix-the-relative-cycle-of-the-reference">$T$</Ref> and the two samples lie on its section through $E$, by
 $L^1$ convergence. The interpolations lift there, end at the specified
 fillings and converge uniformly in $d_{\mathrm s}$ to $E$. Their heights
 are at most $P(E)+o(1)$. This contradicts the choice of pairs and proves
@@ -204,7 +204,7 @@ and flat-step tolerances $\delta_i/2$. A lowering on the base would lift to a fo
 contrapositive of [<Citation work="WangEquiv">Wan23</Citation>, Theorem 3.14(c)$\Rightarrow$(d)],
 with [<Citation work="WangEquiv">Wan23</Citation>, Definitions 3.11–3.12], gives $e_j>0$ such
 that for <em>every</em> $T$ with $\mathbf F(|T|,V)<e_j$ and <em>every</em>
-$\delta>0$ there is a finite chain $T+A_\ell$ with
+<Ref symbol to="proofs-thm-prescribed-realization-mass-fineness">$\delta>0$</Ref> there is a finite chain $T+A_\ell$ with
 
 <div className="math-conditions">
 
@@ -257,14 +257,14 @@ $\delta_i$; a low vertex uses the zero chain of differences. Interpolate
 the differences in mass by [<Citation work="LMN18">LMN18</Citation>, Theorem 2.11]. At a pair of
 neighbors $T,U$ denote these paths of differences by $a(t),b(t)$,
 with terminal values $A,B$. Let $p(t)$ be the old interpolated edge
-from $T$ to $U$. Replace it by the concatenation
+from <Ref symbol to="proofs-thm-prescribed-realization-two-consecutive-original-discrete-cycles-at-the">$T$</Ref> to $U$. Replace it by the concatenation
 
 $$
 p(t)+A,\qquad U+A+b(t),\qquad U+a(1-t)+B,
 \qquad 0\le t\le1.
 $$
 
-For any difference $D$ put
+For any difference <Ref symbol to="proofs-thm-prescribed-realization-mass-increment">$D$</Ref> put
 $\Delta_U(D)=\mathbf M(U+D)-\mathbf M(U)$. The triangle inequality
 gives $|\Delta_U(D)-\Delta_T(D)|\le2\mathbf M(T-U)$. For differences
 $D,D'$ with disjoint supports,
@@ -285,7 +285,7 @@ $\delta_i+2f_i$. The three pieces are bounded by
 $L-\tau+(3+C_0)f_i+(1+C_0)\delta_i$. These bounds give a new path of
 height less than $L-\min(e,\tau)/2$ for large $i$.
 
-At progress $s$ the concatenation
+At progress <Ref symbol to="proofs-thm-prescribed-realization-homotopy-of-edge-replacements">$s$</Ref> the concatenation
 
 $$
 p(t)+a(s),\qquad U+a(s)+b(st),\qquad U+a(s(1-t))+b(s)
@@ -352,12 +352,12 @@ $\bigcap_j G_j$ in the smooth metrics on $Y$, where each $G_j$
 is open dense.
 
 The conclusion holds on a residual set $\mathcal R$ of smooth metrics
-on $X$ itself. Indeed, metric restriction $r$ is an open
+on $X$ itself. Indeed, metric restriction <Ref symbol to="metric-restriction-map" place="metric-restriction-map">$r$</Ref> is an open
 surjection. Restriction of smooth symmetric tensors is a continuous
 linear surjection of Fréchet spaces by extension in collars and a
 partition of unity. It is open by Rudin’s open mapping theorem (<em>Functional Analysis</em>, [<Citation work="Rudin91">Rud91</Citation>, Corollary 2.12(a)]). Positive metrics form open subsets,
 and a positive extension near $X$ can be joined to any positive metric
-off $X$. Each fiber of $r$ is Baire, being open in a closed affine
+off $X$. Each fiber of <Ref symbol to="metric-restriction-map">$r$</Ref> is Baire, being open in a closed affine
 Fréchet subspace. For each member $O$ of a countable basis upstairs,
 $r(O\cap G_j)$ is open dense in $r(O)$. Intersect over $O,j$ the
 open dense sets
@@ -387,7 +387,7 @@ eigenspaces, choosing a negative definite two-dimensional subspace.
 They extend to ambient vector fields tangent to $N$: along a true
 edge the normal line of $S_\alpha$ is tangent to $N$, and extension
 can be made in boundary charts. Distinct components have disjoint
-tubular neighborhoods. The Hessian of the mass of $V$ on this
+tubular neighborhoods. The Hessian of the mass of <Ref symbol to="proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by">$V$</Ref> on this
 subspace is the direct sum of the component forms multiplied by their
 positive weights and remains negative definite. Their flows give
 two-instability in the sense of [<Citation work="GLWZ20">GLWZ21</Citation>, Definition 5.5 and Remark 5.6].
@@ -413,7 +413,7 @@ The finite union of earlier balls is closed and has positive distance
 from the next center. The preceding deformation leaves every sufficiently
 late path at positive distance from this union, as required for the
 next application. Choose a diagonal sequence with heights $\le L+1/j$
-and with its $j$-th path avoiding the balls covering the first $j$
+and with its <Ref symbol to="proofs-thm-prescribed-realization-index-of-the-path-in-the-minimizing">$j$</Ref>-th path avoiding the balls covering the first <Ref symbol to="proofs-thm-prescribed-realization-index-of-the-path-in-the-minimizing">$j$</Ref>
 centers, retaining the original endpoint convergence. Every center lies
 in the interior of one retained ball and is therefore absent from the
 diagonal critical set. The preceding annular argument applies to this
@@ -453,7 +453,7 @@ proper subset. Each component of $S$ is proper by the choice of $k$,
 so the bound is for the full support index. In particular distinct
 components of this single limiting embedded support are disjoint.
 
-For clarity, any varifold limit $T$ of $T_j$ has no additional mass
+For clarity, any varifold limit <Ref symbol to="unweighted-varifold-limit" place="unweighted-varifold-limit">$T$</Ref> of $T_j$ has no additional mass
 at an exceptional point $p$. In a chart centered at $p$, straightening
 the wall when $p\in N$, test stationarity with
 $Y_r(z)=\chi(|z|/r)z$, with $\chi=1$ near zero and compactly
@@ -463,12 +463,12 @@ bounded. The mass of the shrinking punctured balls tends to zero, giving
 $n\|T\|(\{p\})=0$. After further extraction $V_j\to V$, with
 $T\le V\le (H/c_{k})T$ as varifold measures. On every small connected
 graphical patch in $S^\circ$ off the exceptional point the limiting
-weight of $V$ is a positive integer: each approximating graph carries
+weight of <Ref symbol to="proofs-thm-prescribed-realization-extract-a-subsequence-of-the-integer-weighted-varifolds">$V$</Ref> is a positive integer: each approximating graph carries
 a constant integer weight and their sums take only finitely many values.
 On a connected component these local weights agree, since removal of
 finitely many points from its interior leaves it connected for
-$n\ge2$. The true edge and the exceptional point have zero $T$-mass.
-Thus $V$ is a positive-integer weighted union of the components of
+<Ref symbol to="proofs-lem-local-compactness-in-hypersurface-dimension-at-least-two-a">$n\ge2$</Ref>. The true edge and the exceptional point have zero <Ref symbol to="unweighted-varifold-limit">$T$</Ref>-mass.
+Thus <Ref symbol to="proofs-thm-prescribed-realization-extract-a-subsequence-of-the-integer-weighted-varifolds">$V$</Ref> is a positive-integer weighted union of the components of
 $S$, including the sum of the weights of any coincident limiting
 sheets. Testing against $1$ on the compact Grassmann bundle gives
 $\|V\|(X)=\lim_j\|V_j\|(X)\le H$. This limit belongs to $S_H$,

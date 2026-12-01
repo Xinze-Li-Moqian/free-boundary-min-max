@@ -16,13 +16,13 @@ $$
 We use $A \Subset B$ to denote that $\overline{A}$ is compact and contained in $B$, and we write $N_\varepsilon(A) := \{x \in M : \dist(x, A) < \varepsilon\}$ for the open $\varepsilon$-neighborhood of a subset $A \subset M$; $B_r(x)\subset M$ denotes the open metric ball of $(M,g)$.
 
 <strong>Conventions on sets and boundaries.</strong>
-Subsets of $M$ are also regarded as subsets of $M_{\mathrm{ext}}$. A measurable set $\Omega\subset M$ of finite volume is a <em>Caccioppoli set</em> if it has finite perimeter in $M_{\mathrm{ext}}$, and $\partial^*\Omega$ denotes its reduced boundary in $M_{\mathrm{ext}}$. On $\partial M$, its reduced boundary agrees $\mathcal H^n$-almost everywhere with the set where $\mathbf1_\Omega$ has interior trace one. “Open” always means relatively open in $M$. For an open set $\Omega\subset M$ we write
+Subsets of $M$ are also regarded as subsets of $M_{\mathrm{ext}}$. A measurable set $\Omega\subset M$ of finite volume is a <Ref to="notes-preliminaries-caccioppoli-set"><em>Caccioppoli set</em></Ref> if it has finite perimeter in $M_{\mathrm{ext}}$, and $\partial^*\Omega$ denotes its reduced boundary in $M_{\mathrm{ext}}$. On $\partial M$, its reduced boundary agrees $\mathcal H^n$-almost everywhere with the set where $\mathbf1_\Omega$ has interior trace one. <Ref to="relatively-open-convention" place="relatively-open-convention">“Open”</Ref> always means relatively open in $M$. For an open set $\Omega\subset M$ we write
 
 $$
 \partial\Omega:=\overline\Omega\setminus\Omega
 $$
 
-for its topological boundary relative to $M$; in particular $\Omega\cap\partial M$ is <em>not</em> part of $\partial\Omega$. A bounded open set $\Omega$ has <em>smooth boundary</em> if $\partial\Omega$ is a smooth, compact, embedded hypersurface with boundary $\partial(\partial\Omega)=\partial\Omega\cap\partial M$ which meets $\partial M$ transversally, with $\Omega$ locally on one side of its relative boundary (the empty set and sets with $\partial\Omega\cap\partial M=\varnothing$ are allowed). It has <em>piecewise smooth boundary</em> if $\partial\Omega$ is a finite union of compact smooth hypersurfaces with boundary, meeting each other and $\partial M$ transversally along their boundaries (corners), with $\Omega$ occupying exactly one local side of each open face.
+for its topological boundary relative to $M$; in particular $\Omega\cap\partial M$ is <em>not</em> part of $\partial\Omega$. A bounded open set $\Omega$ has <Ref to="smooth-relative-domain" place="smooth-relative-domain"><em>smooth boundary</em></Ref> if $\partial\Omega$ is a smooth, compact, embedded hypersurface with boundary $\partial(\partial\Omega)=\partial\Omega\cap\partial M$ which meets $\partial M$ transversally, with $\Omega$ locally on one side of its relative boundary (the empty set and sets with $\partial\Omega\cap\partial M=\varnothing$ are allowed). It has <Ref to="piecewise-smooth-relative-boundary" place="piecewise-smooth-relative-boundary"><em>piecewise smooth boundary</em></Ref> if $\partial\Omega$ is a finite union of compact smooth hypersurfaces with boundary, meeting each other and $\partial M$ transversally along their boundaries (corners), with $\Omega$ occupying exactly one local side of each open face.
 
 ## 2.1. Currents and Varifolds.
 
@@ -36,13 +36,13 @@ For relative cycles with coefficients in $\mathbb Z_2$ we use Guang–Li–Wang�
 
 <Statement id="prop-cacc-cycle" />
 
-We use the mass of a relative class when measuring the boundary of a filling.
+We use <Ref to="def-mass-equivalence-class">the mass of a relative class</Ref> when measuring the boundary of a filling.
 
 <Statement id="def-canonical-rep" />
 
 <Statement id="def-mass-equivalence-class" />
 
-Given a Caccioppoli set $\Omega$, we refer to the $(n{+}1)$-current $\llrr{\Omega}$ as the <em>filling</em> of the relative cycle $\partial\llrr{\Omega}$. For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$ with canonical representative $T$, the mass restricted to an open set $A$ is $\|\tau\|(A) := \mathbf{M}(T \llcorner A)$.
+Given a Caccioppoli set $\Omega$, we refer to the $(n{+}1)$-current $\llrr{\Omega}$ as the <Ref to="notes-preliminaries-filling-current"><em>filling</em></Ref> of the relative cycle $\partial\llrr{\Omega}$. For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$ with canonical representative <Ref symbol to="def-canonical-rep">$T$</Ref>, the mass restricted to an open set $A$ is $\|\tau\|(A) := \mathbf{M}(T \llcorner A)$.
 
 <Statement id="def-boundary-decomposition" />
 
@@ -58,7 +58,7 @@ because $\partial\Omega\cap\partial M$ is $\mathcal{H}^n$-null.
 
 <Statement id="rem-free-boundary-cost" />
 
-When cutting a filling by coordinate balls, we use coarea to choose radii for which the new faces have small area.
+When cutting a filling by coordinate balls, <Ref to="lem-coarea">we use coarea</Ref> to choose radii for which the new faces have small area.
 
 <Statement id="lem-coarea" />
 
@@ -66,7 +66,7 @@ The relative isoperimetric inequality below counts only perimeter in the open in
 
 <Statement id="lem-relative-isoperimetric" />
 
-A varifold records area and unoriented tangent planes and has a weak topology suited to limits of sweepout slices. Section <a href="#/s/localization/sec-pull-tight">7.1</a> tightens minimizing sequences, and Section <a href="#/s/localization/sec-compact-detection">7.2</a> uses compact realizations to obtain a smooth hypersurface. We use the conventions of Pitts [<Citation work="Pit81">Pit81</Citation>], Simon [<Citation work="Sim84">Sim84</Citation>], Colding–De Lellis [<Citation work="CL03">CDL03</Citation>], and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>].
+<Ref to="def-varifold">A varifold</Ref> records area and unoriented tangent planes and has a weak topology suited to limits of sweepout slices. Section <a href="#/s/localization/sec-pull-tight">7.1</a> tightens minimizing sequences, and Section <a href="#/s/localization/sec-compact-detection">7.2</a> uses compact realizations to obtain a smooth hypersurface. We use the conventions of Pitts [<Citation work="Pit81">Pit81</Citation>], Simon [<Citation work="Sim84">Sim84</Citation>], Colding–De Lellis [<Citation work="CL03">CDL03</Citation>], and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>].
 
 <Statement id="def-varifold" />
 
@@ -74,7 +74,7 @@ A varifold records area and unoriented tangent planes and has a weak topology su
 
 <Statement id="def-stationary" />
 
-On each sweepout the fillings have a common compact support. We use the following distance on the corresponding boundary varifolds.
+On each sweepout the fillings have a common compact support. We use <Ref to="def-F-metric">the following distance</Ref> on the corresponding boundary varifolds.
 
 <Statement id="def-F-metric" />
 
@@ -101,7 +101,7 @@ $$
 \Gamma_t := \partial^*\Omega_t \cap \operatorname{int}(M)
 $$
 
-for its <em>slices</em>, so that $|\Gamma_t|=|\partial_I\Omega_t|$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by <Ref to="prop-cacc-cycle" />; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $F(\{\Gamma_t\}) := F(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
+for its <Ref to="notes-preliminaries-sweepout-slice"><em>slices</em></Ref>, so that $|\Gamma_t|=|\partial_I\Omega_t|$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by <Ref to="prop-cacc-cycle" />; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $F(\{\Gamma_t\}) := F(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
 
 The following proposition provides the bridge between the Caccioppoli sweepout framework and the mod-two cycle-valued maps of Guang–Li–Wang–Zhou [<Citation work="GLWZ20">GLWZ21</Citation>, §3.1].
 

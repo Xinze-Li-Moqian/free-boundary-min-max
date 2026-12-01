@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react';
 
+export const CurrentObject = createContext(null);
 export const CopyContext = createContext(false);
 export function useContentId(id) {
   return useContext(CopyContext) ? undefined : id;

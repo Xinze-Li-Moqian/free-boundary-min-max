@@ -22,7 +22,7 @@ function spelling(node) {
 
 // Only wrap text actually written by the author. An expansion can carry
 // locations in a macro definition instead of in this formula.
-function sourceSpan(node, tex) {
+export function sourceSpan(node, tex) {
   const loc = node.loc;
   if (loc?.lexer.input === tex) return [loc.start, loc.end];
   if (node.type === 'supsub' && node.base) {

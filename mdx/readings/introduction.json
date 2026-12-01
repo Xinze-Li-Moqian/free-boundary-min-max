@@ -1,0 +1,227 @@
+{
+  "notes/introduction.mdx": {
+    "U": [
+      "notes-introduction-sweepout-domain",
+      "Sweepout domain",
+      "Here the domain is bounded, connected and relatively open with smooth boundary. It qualifies as a [good set](@def-good-set) when its relative width is at least ten times its interior face area."
+    ],
+    "\\objref{good-set-interior-face}{\\partial_I U}=\\partial U\\cap\\operatorname{int}(M)": "good-set-interior-face",
+    "\\partial U": [
+      "notes-introduction-relative-topological-boundary",
+      "Relative topological boundary",
+      "Take the boundary of the domain in the topology of the ambient manifold. Its part in the ambient interior is the [interior face](@good-set-interior-face)."
+    ],
+    "M": "notes-abstract-ambient-manifold",
+    "\\objref{good-set-wall-face}{\\partial_F U}=\\overline U\\cap\\partial M": "good-set-wall-face",
+    "\\mathcal H^n": [
+      "notes-introduction-hausdorff-area",
+      "Hausdorff area",
+      "This is the Hausdorff measure in the hypersurface dimension. A set of zero such measure contributes no area."
+    ],
+    "\\partial_I U": "good-set-interior-face",
+    "W_\\partial(U)": "def-relative-sweepout",
+    "10\\,\\mathbf M(\\partial_I U)\\leq W_\\partial(U)": "def-good-set",
+    "\\overline U": "notes-abstract-closure-of-the-good-set",
+    "\\mathbf M_{g}(\\partial_IU)": [
+      "notes-introduction-interior-face-mass",
+      "Interior face mass",
+      "Measure the [interior face](@good-set-interior-face) in the ambient metric. Cutting a sweepout along the domain incurs at most this much extra area."
+    ],
+    "\\partial M": [
+      "notes-introduction-physical-boundary",
+      "Physical boundary",
+      "This is the smooth boundary of the [ambient manifold](@notes-abstract-ambient-manifold). Its trace contributes no [relative perimeter](@def-relative-perimeter)."
+    ],
+    "11W_\\partial(U)/10": [
+      "notes-introduction-good-set-area-estimate",
+      "Good set area estimate",
+      "The [good-set inequality](@def-good-set) bounds the interior face area by one tenth of the relative width. Adding the width gives this upper bound for the area in [Theorem 1.1](@thm-main)."
+    ]
+  },
+  "statements/thm-main.mdx": {
+    "(M^{n+1},g)": [
+      "statements-thm-main-ambient-riemannian-manifold",
+      "Ambient Riemannian manifold",
+      "The pair consists of the complete noncompact [ambient manifold](@notes-abstract-ambient-manifold) and its [Riemannian metric](@riemannian-metric)."
+    ],
+    "2\\le n\\le6": "notes-abstract-dimension-range",
+    "U": "def-good-set",
+    "\\overline U\\cap\\partial M\\ne\\varnothing": "notes-abstract-wall-contact",
+    "(\\Sigma,\\partial\\Sigma)\\subset(M,\\partial M)": [
+      "statements-thm-main-embedded-pair",
+      "Embedded pair",
+      "The hypersurface lies in the ambient manifold and its boundary lies on the physical boundary. [Almost proper embedding](@def-almost-proper) allows an interior point to touch the wall."
+    ],
+    "\\Sigma": [
+      "statements-thm-main-realizing-hypersurface",
+      "Realizing hypersurface",
+      "This complete connected smooth minimal hypersurface meets the [closure of the good set](@notes-abstract-closure-of-the-good-set). It satisfies the area and free boundary conditions of [Theorem 1.1](@thm-main)."
+    ],
+    "\\partial M": "notes-introduction-physical-boundary",
+    "\\mathcal H^n_{g}(\\Sigma)\\le W_\\partial(U)+\\mathbf M_{g}(\\objref{good-set-interior-face}{\\partial_I U})": "notes-abstract-area-bound",
+    "\\Sigma\\cap\\overline U\\ne\\varnothing": [
+      "statements-thm-main-intersection-with-the-good-set-closure",
+      "Intersection with the good set closure",
+      "At least one point of the limiting [hypersurface](@statements-thm-main-realizing-hypersurface) belongs to the closure of the [good set](@def-good-set)."
+    ]
+  },
+  "proofs/thm-main.mdx": {
+    "M": "notes-abstract-ambient-manifold",
+    "\\partial M": "notes-introduction-physical-boundary",
+    "U": "def-good-set",
+    "(X_j,h_j)": [
+      "proofs-thm-main-compact-exhaustion-model",
+      "Compact exhaustion model",
+      "Double the truncated domain across its artificial outer face and retain the component containing the good set. The background metric agrees with the original one on successively larger cores."
+    ],
+    "(M,g)": "statements-thm-main-ambient-riemannian-manifold",
+    "\\overline U": "notes-abstract-closure-of-the-good-set",
+    "W_\\partial(U;h_j)=W_\\partial(U;g)": [
+      "proofs-thm-main-width-on-the-common-core",
+      "Width on the common core",
+      "The original and doubled metrics agree near the closure of the good set. [Locality](@lem-relative-local) gives equal relative widths there."
+    ],
+    "\\Per_{h_j}(U)=\\Per_{g}(U)": [
+      "proofs-thm-main-perimeter-on-the-common-core",
+      "Perimeter on the common core",
+      "The isometry near the good set preserves its [relative perimeter](@def-relative-perimeter) in both metrics."
+    ],
+    "\\omega_j=W_{\\mathrm{good}}(U;h_j)": [
+      "proofs-thm-main-good-width-of-a-model",
+      "Good width of a model",
+      "Take the infimum of heights of [good sweepouts](@def-good-sweepout) in the background metric of the indexed compact model."
+    ],
+    "H=W_\\partial(U;g)+\\Per_{g}(U)": [
+      "proofs-thm-main-uniform-area-bound",
+      "Uniform area bound",
+      "Add the original relative width to the original perimeter of the good set. The resulting constant bounds all the model good widths by [Equation (2.2)](@eq-direct-good-upper)."
+    ],
+    "0\\leq\\psi_j\\leq1": [
+      "proofs-thm-main-shrinking-cutoff",
+      "Shrinking cutoff",
+      "The smooth cutoff takes values between zero and one inclusive, equals one on the closure of the good set, and has compact support in its shrinking neighborhood."
+    ],
+    "N_{1/j}(U)": [
+      "proofs-thm-main-shrinking-neighborhood",
+      "Shrinking neighborhood",
+      "Take the points at distance strictly less than the reciprocal of the model index from the good set, using the original metric."
+    ],
+    "a_j\\in(0,\\min\\{1/4,1/j\\})": [
+      "proofs-thm-main-size-of-the-deformation",
+      "Size of the deformation",
+      "Choose the positive upper endpoint strictly below both one quarter and the reciprocal model index. Further smallness controls derivatives of the conformal factor on compact sets."
+    ],
+    "(1+s\\psi_j)^{2/n}": [
+      "proofs-thm-main-model-conformal-factor",
+      "Model conformal factor",
+      "This factor multiplies the background metric along the deformation. The chosen endpoints make the factors converge smoothly to one on every compact set."
+    ],
+    "0\\leq s\\leq a_j": [
+      "proofs-thm-main-model-parameter-interval",
+      "Model parameter interval",
+      "The parameter ranges from the undeformed endpoint zero through the chosen upper endpoint for this model."
+    ],
+    "C^\\infty": [
+      "proofs-thm-main-smooth-topology",
+      "Smooth topology",
+      "Convergence on compact sets holds for every derivative order in local coordinates."
+    ],
+    "j": [
+      "proofs-thm-main-model-index",
+      "Model index",
+      "This positive integer indexes the exhausting compact domains and the metrics on their doubles."
+    ],
+    "1/j": [
+      "proofs-thm-main-neighborhood-scale",
+      "Neighborhood scale",
+      "The reciprocal model index tends to zero along the exhaustion."
+    ],
+    "\\varepsilon_j": [
+      "proofs-thm-main-model-localization-constant",
+      "Model localization constant",
+      "The positive area lower bound from [non-escape](@prop-non-escape) is taken on the individual model and may depend on its index."
+    ],
+    "X_j": "proofs-thm-main-compact-exhaustion-model",
+    "\\eta_j<\\min(1/j,a_j\\varepsilon_j/4)": [
+      "proofs-thm-main-model-tolerance",
+      "Model tolerance",
+      "Choose the error smaller than both the reciprocal model index and one quarter of the deformation endpoint times its localization constant."
+    ],
+    "\\widetilde h_j": [
+      "proofs-thm-main-detected-metric",
+      "Detected metric",
+      "[Compact detection](@prop-compact-detection) supplies this perturbed metric on the indexed model. Its restrictions converge smoothly to the original metric on compact sets."
+    ],
+    "\\Sigma_j": [
+      "proofs-thm-main-detected-component",
+      "Detected component",
+      "This connected properly embedded free boundary minimal hypersurface is produced on the indexed model by [compact detection](@prop-compact-detection)."
+    ],
+    "(X_j,\\widetilde h_j)": [
+      "proofs-thm-main-perturbed-compact-model",
+      "Perturbed compact model",
+      "Equip the doubled domain with its [detected metric](@proofs-thm-main-detected-metric). The [detected component](@proofs-thm-main-detected-component) is minimal for this metric."
+    ],
+    "b": "riemannian-metric",
+    "h_j": [
+      "proofs-thm-main-model-background-metric",
+      "Model background metric",
+      "The doubled metric is a product close to the seam and agrees isometrically with the original metric on the core."
+    ],
+    "p_j": [
+      "proofs-thm-main-point-in-the-cutoff-support",
+      "Point in the cutoff support",
+      "Choose this point on the detected hypersurface in the support of the shrinking cutoff."
+    ],
+    "p\\in\\overline U": [
+      "proofs-thm-main-limit-point-in-the-closure",
+      "Limit point in the closure",
+      "The chosen points have a subsequence converging into the [closure of the good set](@notes-abstract-closure-of-the-good-set)."
+    ],
+    "p_j\\to p": [
+      "proofs-thm-main-convergence-of-marked-points",
+      "Convergence of marked points",
+      "Along the selected subsequence the points converge on the identified cores. [Local compactness](@lem-local-compactness) puts the limit point on the limiting support."
+    ],
+    "p": "proofs-thm-main-limit-point-in-the-closure",
+    "\\widetilde h_j\\longrightarrow g\\quad\\allowbreak\\text{smoothly on compact }\\allowbreak\\text{subsets of }M,": [
+      "proofs-thm-main-smooth-convergence-on-the-cores",
+      "Smooth convergence on the cores",
+      "On every fixed compact subset of the original manifold, the [detected metrics](@proofs-thm-main-detected-metric) converge with all derivatives to the original metric through the core identifications."
+    ],
+    "\\mathcal H^n_{\\widetilde h_j}(\\Sigma_j)\\leq H+o(1),": [
+      "proofs-thm-main-area-along-the-exhaustion",
+      "Area along the exhaustion",
+      "The area of each [detected component](@proofs-thm-main-detected-component) in its detected metric is at most the [uniform bound](@proofs-thm-main-uniform-area-bound) plus an error tending to zero as the model index increases."
+    ],
+    "\\operatorname{index}(\\Sigma_j)\\leq1,": [
+      "proofs-thm-main-index-along-the-exhaustion",
+      "Index along the exhaustion",
+      "Each detected component has [free boundary Morse index](@free-boundary-morse-index) at most one."
+    ],
+    "\\Sigma_j\\cap\\operatorname{spt}\\psi_j\\ne\\varnothing .": [
+      "proofs-thm-main-detection-on-the-shrinking-support",
+      "Detection on the shrinking support",
+      "Each detected component contains a point in the support of its model cutoff. The supports lie in successively smaller neighborhoods of the good set."
+    ]
+  },
+  "objects/fig-good-set-intro.mdx": {
+    "U": "def-good-set"
+  },
+  "objects/good-set-interior-face.mdx": {
+    "\\partial_I U=\\partial U\\cap\\operatorname{int}(M)": "def-boundary-decomposition"
+  },
+  "objects/good-set-surface-boundary.mdx": {
+    "\\partial\\Sigma": "good-set-surface-boundary",
+    "\\partial M": "notes-introduction-physical-boundary"
+  },
+  "objects/good-set-surface.mdx": {
+    "\\Sigma": "good-set-surface",
+    "\\partial\\Sigma": "good-set-surface-boundary"
+  },
+  "objects/good-set-wall-face.mdx": {
+    "\\partial_F U=\\overline U\\cap\\partial M": "good-set-wall-face",
+    "\\mathcal H^n": "notes-introduction-hausdorff-area",
+    "\\overline U": "notes-abstract-closure-of-the-good-set"
+  }
+}

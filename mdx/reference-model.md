@@ -76,7 +76,7 @@ export const notation = "deformation";
 For $b\to h$ the error tends to zero.
 ```
 
-Here $b$ opens the Riemannian metric definition, $h$ opens the background metric of §7.2, and the arrow opens the definition of smooth convergence. A scope declares each such comparison, including the identification when the domains differ. A scalar limit such as $s\to0$ keeps its usual meaning. In a Morse-function proof the author can use the same letters with their local meanings. Reference previews use the scope of their source. Inline and displayed mathematics share this mechanism, and an explicit `\objref{object-id}{symbol}` can give a chosen expression its own reference.
+The full formula opens the smooth-convergence card. In its expansion, $b$ opens the Riemannian metric definition and $h$ opens the background metric of §7.2. A scope declares each such comparison, including the identification when the domains differ. A scalar limit such as $s\to0$ keeps its usual meaning. In a Morse-function proof the author can use the same letters with their local meanings. Reference previews use the scope of their source. Inline and displayed mathematics share this mechanism, and an explicit `\objref{object-id}{symbol}` can give a chosen expression its own reference.
 
 The expression `(X,h)` is a term in the localization scope. `withMetric(compactSpace, background, 'compact-background-model')` constructs it from the manifold and a metric declared on that very manifold. In the chapter, the full pair opens the model card. Inside the card the two components are separate references, alongside a link to the general definition of a Riemannian manifold.
 
@@ -89,8 +89,8 @@ The [full-manuscript agent prompt](agent-loop.md) applies these conventions chap
 Authors build a term from its declared components. Readers encounter those components in the reverse order.
 
 1. Resolve notation in the scope where the formula was written. For example, the same letter can denote a metric in one proof and a function in another.
-2. When an expression names a registered object, give the whole occurrence one hover target. Open its local definition first. In that card, link its components independently and offer the general type as a separate reference. If the object has only a type declaration, open the type definition directly.
-3. When a symbol expresses a relation, give the relation symbol and its operands separate targets. The arrow in $b\to h$ describes convergence in a specified topology. Each operand still has its own meaning.
+2. Give each full inline or displayed formula one hover target, including its equation number. Open its local definition first. In that card, link its components independently and offer the general type as a separate reference. If the object has only a type declaration, open the type definition directly.
+3. Inside the expanded formula, give meaningful operands and relations their own targets. The arrow in $b\to h$ describes convergence in a specified topology. Each operand still has its own meaning.
 4. Repeat inside a card when a component has a definition worth consulting. A change of parentheses, by itself, creates no mathematical object. For example, the parentheses in $F(X,h)$ can delimit two arguments to $F$.
 
 ## Figures and notation
