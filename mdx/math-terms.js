@@ -1,5 +1,6 @@
 // A term has an identity within its mathematical context. Its TeX spelling is
 // only notation: two metrics on different manifolds can both be written b.
+export const riemannianManifold = { card: 'riemannian-manifold' };
 export const riemannianMetric = { card: 'riemannian-metric' };
 export const smoothMetricConvergence = {
   card: 'smooth-convergence-of-metrics',
@@ -18,8 +19,18 @@ function smoothLimit(left, right, { identifiedDomains = false } = {}) {
 }
 
 const ambient = metric('M', 'g');
-const background = metric('X', 'h');
-const perturbed = metric('X', 'b');
+const compactSpace = { tex: 'X', card: 'localization-space' };
+const background = { ...metric(compactSpace, 'h'), card: 'localization-background-metric' };
+
+export function withMetric(space, tensor, card) {
+  if (tensor.type !== riemannianMetric || tensor.domain !== space) {
+    throw Error('The second member must be a Riemannian metric on the first');
+  }
+  return { type: riemannianManifold, tex: `(${space.tex},${tensor.tex})`, card, space, metric: tensor };
+}
+
+export const compactBackgroundModel = withMetric(compactSpace, background, 'compact-background-model');
+const perturbed = metric(compactSpace, 'b');
 const exhaustion = metric('X_j', 'g_j');
 const model = metric('X_j', 'h_j');
 const deformedModel = metric('X_j', String.raw`\widetilde h_j`);
@@ -55,8 +66,8 @@ export const deformation = { factors, metrics: deformedMetrics };
 export const notationScopes = {
   ambient: { terms: [ambient, metric('M', 'b'), metric('M_ext', String.raw`g_{\mathrm{ext}}`)] },
   deformation: {
-    terms: [background, perturbed, cutoff, ...deformedMetrics],
-    expressions: factors,
+    terms: [compactSpace, background, perturbed, cutoff, ...deformedMetrics],
+    expressions: [compactBackgroundModel, ...factors],
     smoothLimits: [smoothLimit(perturbed, background)],
   },
   exhaustion: { terms: [exhaustion, ambient], smoothLimits: [smoothLimit(exhaustion, ambient, { identifiedDomains: true })] },

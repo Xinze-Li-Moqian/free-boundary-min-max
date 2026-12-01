@@ -1,5 +1,5 @@
 import katex from 'katex';
-import { notationScopes, smoothMetricConvergence } from '../math-terms.js';
+import { notationScopes, riemannianManifold, smoothMetricConvergence } from '../math-terms.js';
 import { allowMathObject } from './math-objects.js';
 
 // Compare mathematical atoms in KaTeX's parse tree, including their scripts
@@ -84,8 +84,11 @@ export function annotateMath(tex, scopeName, options) {
     if (Array.isArray(node)) {
       for (let i = 0; i < node.length; i++) {
         const atom = node[i];
-        const expression = scope.expressions.find(({ first, keys }) =>
-          atom.type === first && keys.every((key, j) => node[i + j] && atomKey(node[i + j]) === key));
+        const previous = node[i - 1];
+        const canStartPair = !previous || ['open', 'punct', 'rel', 'bin'].includes(previous.family);
+        const expression = scope.expressions.find(({ term, first, keys }) =>
+          atom.type === first && (term.type !== riemannianManifold || canStartPair) &&
+          keys.every((key, j) => node[i + j] && atomKey(node[i + j]) === key));
         if (expression) {
           const last = i + expression.keys.length - 1;
           const start = sourceSpan(atom, tex), end = sourceSpan(node[last], tex);

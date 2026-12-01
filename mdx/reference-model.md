@@ -66,7 +66,7 @@ The current manuscript provides concrete regression cases. Theorem 1.1 has its p
 
 Use `kind: "Concept"` for a definition a reader may need in place. Put the explanation in one MDX file under `src/objects/` and give it a descriptive label. Link the author's chosen words with `<Ref to="free-boundary-morse-index">index</Ref>` or an individual mathematical symbol with `\objref{object-id}{symbol}`. A concept can refer to another concept. Set its canonical anchor with `place` on a prose reference or with `<Place />` next to the formula.
 
-An unnumbered definition lives in `src/objects/`. The paper uses one Riemannian metric card. Its terms are declared in `math-terms.js`. For example, `const perturbed = metric('X', 'b')` declares a particular metric on $X$. The shared type supplies its definition card. The `deformation` scope includes this term, the background metric $h$, and the smooth limit from the former to the latter.
+An unnumbered definition lives in `src/objects/`. The paper uses one Riemannian metric card. Its terms are declared in `math-terms.js`. For example, `const perturbed = metric(compactSpace, 'b')` declares a particular metric on $X$. The shared type supplies its definition card. The `deformation` scope includes this term, the background metric $h$, and the smooth limit from the former to the latter.
 
 Select the scope once at the top of any chapter, statement, proof, equation, or card that uses it. Then write ordinary TeX.
 
@@ -76,9 +76,22 @@ export const notation = "deformation";
 For $b\to h$ the error tends to zero.
 ```
 
-Here $b$ and $h$ independently open the metric definition, and the arrow opens the smooth-convergence definition. A scope declares each such comparison, including the identification when the domains differ. A scalar limit such as $s\to0$ keeps its usual meaning. In a Morse-function proof the author can use the same letters with their local meanings. Reference previews use the scope of their source. Inline and displayed mathematics share this mechanism, and an explicit `\objref{object-id}{symbol}` can give a chosen expression its own reference.
+Here $b$ opens the Riemannian metric definition, $h$ opens the background metric of §7.2, and the arrow opens the definition of smooth convergence. A scope declares each such comparison, including the identification when the domains differ. A scalar limit such as $s\to0$ keeps its usual meaning. In a Morse-function proof the author can use the same letters with their local meanings. Reference previews use the scope of their source. Inline and displayed mathematics share this mechanism, and an explicit `\objref{object-id}{symbol}` can give a chosen expression its own reference.
+
+The expression `(X,h)` is a term in the localization scope. `withMetric(compactSpace, background, 'compact-background-model')` constructs it from the manifold and a metric declared on that very manifold. In the chapter, the full pair opens the model card. Inside the card the two components are separate references, alongside a link to the general definition of a Riemannian manifold.
 
 A term can supply its own definition card and inherit a type. In §7.2, `deformMetric(base, family, factor)` constructs a Riemannian metric on the domain of its base. Its `expansion` stores the factor and base as terms. Thus `$h_t$` opens the expansion for $h$ at $t$. The multiplier, cutoff, parameter, and parent metric type have their own references. The factor and metric cards are compiled from these declarations by `build/term-cards.js`. To use another parameter in this family, declare it in the parameter list in `math-terms.js`. Other notation scopes retain their own meanings for subscripts.
+
+## Reading composite notation
+
+The [full-manuscript agent prompt](agent-loop.md) applies these conventions chapter by chapter and defines how to verify coverage.
+
+Authors build a term from its declared components. Readers encounter those components in the reverse order.
+
+1. Resolve notation in the scope where the formula was written. For example, the same letter can denote a metric in one proof and a function in another.
+2. When an expression names a registered object, give the whole occurrence one hover target. Open its local definition first. In that card, link its components independently and offer the general type as a separate reference. If the object has only a type declaration, open the type definition directly.
+3. When a symbol expresses a relation, give the relation symbol and its operands separate targets. The arrow in $b\to h$ describes convergence in a specified topology. Each operand still has its own meaning.
+4. Repeat inside a card when a component has a definition worth consulting. A change of parentheses, by itself, creates no mathematical object. For example, the parentheses in $F(X,h)$ can delimit two arguments to $F$.
 
 ## Figures and notation
 

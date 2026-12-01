@@ -1,17 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import katex from 'katex';
+import { compactBackgroundModel, withMetric } from '../math-terms.js';
 import { annotateMath } from './typed-math.js';
 import { allowMathObject } from './math-objects.js';
 
 const tex = String.raw;
 const metric = token => '{\\objref{riemannian-metric}{' + token + '}}';
+const background = '{\\objref{localization-background-metric}{h}}';
 const arrow = token => '\\mathrel{\\objref{smooth-convergence-of-metrics}{' + token + '}}';
 const options = { macros: { '\\objref': '\\href{paper-object:#1}{#2}' }, trust: allowMathObject };
 
 test('a new ordinary formula inherits its terms and the declared topology', () => {
-  assert.equal(annotateMath(tex`b \to h`, 'deformation'), [metric('b'), arrow(tex`\to`), metric('h')].join(' '));
-  assert.equal(annotateMath(tex`h \to 0`, 'deformation'), metric('h') + tex` \to 0`);
+  assert.equal(annotateMath(tex`b \to h`, 'deformation'), [metric('b'), arrow(tex`\to`), background].join(' '));
+  assert.equal(annotateMath(tex`h \to 0`, 'deformation'), background + tex` \to 0`);
   assert.equal(annotateMath(tex`b \to h`, 'exhaustion'), tex`b \to h`);
   assert.equal(annotateMath('k', 'realization'), metric('k'));
   assert.equal(annotateMath('k', 'ambient'), 'k');
@@ -48,7 +50,17 @@ test('a deformed metric has its own card for the chosen base and parameter', () 
 test('the multiplier is a term in the expanded expression', () => {
   const factor = tex`(1+t\psi)^{2/n}`;
   assert.equal(annotateMath(factor + 'h', 'deformation'),
-    `{\\objref{deformation-factor-t}{${factor}}}` + metric('h'));
+    `{\\objref{deformation-factor-t}{${factor}}}` + background);
   const unrelated = tex`(1+t\psi_j)^{2/n}`;
   assert.equal(annotateMath(unrelated, 'compactModels'), unrelated);
+});
+
+test('the compact model is one scoped pair with two independently referenceable members', () => {
+  const pair = '(X, h)';
+  assert.equal(annotateMath(pair, 'deformation'), `{\\objref{compact-background-model}{${pair}}}`);
+  assert.equal(annotateMath('X', 'deformation'), '{\\objref{localization-space}{X}}');
+  assert.equal(annotateMath('h', 'deformation'), background);
+  assert.equal(annotateMath(pair, 'exhaustion'), pair);
+  assert.doesNotMatch(annotateMath('F(X,h)', 'deformation'), /compact-background-model/);
+  assert.throws(() => withMetric({ tex: 'X' }, compactBackgroundModel.metric, 'other'), /metric on the first/);
 });
