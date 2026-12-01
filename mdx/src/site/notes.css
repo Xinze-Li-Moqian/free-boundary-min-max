@@ -20,7 +20,31 @@
 .note[data-section="abstract"] .note-body > p:first-child {
   font-family: var(--caps);
   font-size: 1.18em;
-  margin-bottom: 2rem;
+  margin-bottom: .65rem;
+}
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.75rem;
+}
+.paper-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  min-height: 2.15rem;
+  padding: .2rem .65rem;
+  border: 1px solid var(--rule);
+  border-radius: .2rem;
+  color: var(--muted);
+  font-size: .88em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.paper-links svg { width: 1em; height: 1em; flex: none; }
+.paper-links a:is(:hover, :focus-visible) {
+  border-color: var(--wine);
+  color: #c95060;
 }
 .note-body h2, .note-body h3 {
   margin: 2.2rem 0 .8rem;
