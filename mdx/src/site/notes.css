@@ -73,6 +73,7 @@
 [data-kind="Corollary"]   { --card-tone: #d675a0; }
 [data-kind="Definition"]  { --card-tone: #d68875; }
 [data-kind="Remark"]      { --card-tone: #80dca9; }
+[data-kind="Concept"]     { --card-tone: #ca929b; }
 [data-kind="Notation"]    { --card-tone: #bb936f; }
 [data-kind="Figure"]      { --card-tone: #ac8196; }
 [data-kind="Equation"]    { --card-tone: #764451; }

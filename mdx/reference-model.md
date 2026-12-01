@@ -62,6 +62,10 @@ The canonical occurrence owns the DOM anchors. A reading card renders the same s
 
 The current manuscript provides concrete regression cases. Theorem 1.1 has its proof reached from §7.3. Lemma 6.4 occurs inside the proof of Proposition 6.1. Lemma 7.2 and Proposition 7.3 share chapter-level hypotheses. These cases exercise three different relationships: canonical location, containment and mathematical context.
 
+## Concept cards
+
+Use `kind: "Concept"` for a definition a reader may need in place. Put the explanation in one MDX file under `src/objects/` and give it a descriptive label. Link the author's chosen words with `<Ref to="free-boundary-morse-index">index</Ref>` or a mathematical expression with `$\objref{smooth-convergence-of-metrics}{b\to h}$`. The entire marked expression, including the arrow, opens the card. A concept can refer to another concept. Set its canonical anchor with `place` on a prose reference or with `<Place />` next to the formula.
+
 ## Figures and notation
 
 Figure 1.1 is the working template. Its caption and drawing live together in

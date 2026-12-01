@@ -22,7 +22,7 @@ export function Ref({ to, children, place, diagram = false, symbol = false, equa
     aria-controls={expanded ? id : undefined}
     onFocus={e => {
       const anchor = e.currentTarget;
-      if (equation && anchor.matches(':focus-visible') && !anchor.hasAttribute('data-restoring')) {
+      if ((equation || meta.kind === 'Concept') && anchor.matches(':focus-visible') && !anchor.hasAttribute('data-restoring')) {
         request({ id, to, anchor }, depth, false, true);
       }
     }}
