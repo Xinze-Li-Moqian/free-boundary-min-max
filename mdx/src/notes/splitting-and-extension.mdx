@@ -12,42 +12,14 @@ In part I we intersect the fillings with a prescribed terminal set. In part II w
 <img src={figure2} alt="Figure 4.1" />
 <figcaption>
 
-**Figure 4.1.** The two cuts in Lemma <a href="#/s/splitting-and-extension/lem-extension">4.1</a>. Intersecting with $\Omega$ in part I gives the model initial filling (left). Taking the union with $\Omega$ in part II gives the model final filling (right). The proof smooths the corresponding levels.
+**Figure 4.1.** The two cuts in Lemma <Ref to="lem-extension">4.1</Ref>. Intersecting with $\Omega$ in part I gives the model initial filling (left). Taking the union with $\Omega$ in part II gives the model final filling (right). The proof smooths the corresponding levels.
 
 </figcaption>
 </figure>
 
 <Statement id="lem-extension" />
 
-<em>Proof.</em>
-A useful observation about the obstacles is the following. If $A_j\to A_0$ and $B_j\to B_0$ in $L^1$, all sets are in a fixed compact region, and $A_j\subset G_j\subset B_j$, then every $L^1$ limit of $G_j$ satisfies the limiting obstacles. Hence a lower perimeter bound $p$ for all competitors between $A_0$ and $B_0$ gives a lower bound $p-o(1)$ for the infima between $A_j$ and $B_j$. Otherwise a sequence of bounded perimeters would have a convergent subsequence by BV compactness, and relative lower semicontinuity would contradict the original bound. BV compactness here can be applied in a finite cover by interior and boundary charts.
-
-For I, choose $\eta_j\downarrow0$ and $\partial$-transverse Morse functions $f_j$ converging to $f$ in $C^2$ on the compact band in question, with $f\leq f_j\leq f+\eta_j$ there and $f_j|_\Gamma$ Morse. A small positive shift permits the generic perturbation. Write $E_t^j=\{f_j<t\}$ and $b_j=1+2\eta_j$. For $-\eta_j\leq t\leq b_j$ the perimeter of $\Omega\cup E_t^j$ is at least $\Per(\Omega)-\eps/3$ for large $j$, uniformly in $t$: the upper obstacle is contained in $\{f<1+3\eta_j\}$, which converges in volume to $\Omega_1$, and the lower obstacle is $\Omega$. The faces of $\Omega\cup E_t^j$ overlap only in an $n$-null set since $f_j|_\Gamma$ is Morse. Cancellation of the complementary portion of $\Gamma$ gives
-
-$$
-\mathcal H^n(\Gamma\cap\{f_j\le t\})
-\leq \mathcal H^n(\{f_j=t\}\setminus\Omega)+\eps/3 .
-$$
-
-Apply Lemma <a href="#/s/morse-foliations/lem-morse-foliation-1">3.2</a> on $\overline\Omega$ to $f_j$ with terminal value $b_j$ and error $\eps/4$. The resulting levels have area at most $\Per(E_t^j)+\eps/3+\eps/4$. Their initial set at a common regular value $a_j\in(-\eta_j,0)$ is contained in $\Omega_0$, since the new function is at least $f_j\ge f$. The terminal set is $\Omega$. Uniform area continuity of the perturbed Morse levels on the compact band gives $\sup_{[a_j,b_j]}\Per(E_t^j)\le A+o(1)$ and $\Per(E_{a_j}^j)=\Per(\Omega_0)+o(1)$. These are the two asserted estimates.
-
-For II choose $f-\eta_j\le f_j\le f$ with the same transversality. Take a large regular $c$ with $\overline\Omega\cup\overline{\Omega_1}\subset\{f_j<c\}$, and apply Lemma <a href="#/s/morse-foliations/lem-morse-foliation-1">3.2</a> to $-f_j$ on the compact domain $\{f_j\le c\}\setminus\Omega$ with distinguished face $\Gamma$ and terminal value $b_j=2\eta_j$. Outside $\Omega$ we have $f\ge0$, so $-f_j<b_j$. For $-b_j\le t\le 1+\eta_j$, the sets $\Omega\cap E_t^j$ contain $\{f<-3\eta_j\}$ and lie in $\Omega$. The same compactness argument with lower obstacle tending to $\Omega_0$ gives
-
-$$
-\mathcal H^n(\Gamma\cap\{f_j\ge t\})
-\leq \mathcal H^n(\{f_j=t\}\cap\Omega)+\eps/3 .
-$$
-
-Negate the new function and extend it across $\Gamma$ with values below $-b_j$ inside $\Omega$. This starts the family at $\Omega$. Outside $\Omega$ the function is at most $f_j$, so at a final common regular value in $(1,1+\eta_j)$ the sublevel contains $\Omega_1$. The displayed inequality and the area estimate of Lemma <a href="#/s/morse-foliations/lem-morse-foliation-1">3.2</a> again bound its height by $A+\eps$. If $\overline\Omega\subset\Omega_1$, choose the perturbation and the collar of $\Gamma$ disjoint from a neighborhood of $\{f=1\}$, with $f_j=f$ there. The final parameter can then be exactly $1$, and the final set is $\Omega_1$.
-
-In I the terminal regular level can be continued to larger values outside $\Omega$. In II the outer face $\{f_j=c\}$ lies above the entire parameter interval after negation. In both cases extend in regular collars first, continue on the remaining regions with values outside the working interval (using a proper exhaustion on the unbounded region), and perturb away from the collars to make the extension Morse on both strata. No additional levels in the working interval are introduced. An empty target in I is realized by levels below the minimum of an exhaustion. An empty initial target in II already coincides with $\Omega_0$. On a compact ambient manifold a full target in I coincides with $\Omega_1$, so the original family suffices. A full target in II is realized by a constant full family.
-<span className="qed">□</span>
-
 <Statement id="lem-smooth-obstacles" />
-
-<em>Proof.</em>
-Start with a competitor within $\eta/3$ of the infimum. In disjoint neighborhoods of the obstacles’ relative boundaries take a field pointing strictly out of $L$ on all its faces and strictly into $H$ on all its faces. At a transverse corner solve the finitely many strict linear inequalities in a corner chart; at the physical boundary solve them in the tangent space to that boundary. A partition of unity preserves these inequalities. A short flow gives buffers on both sides of the image of $E$ and increases its perimeter by less than $\eta/3$ by the area formula. Smooth that image strictly in BV inside the buffers. For this last step, reflect the characteristic function in boundary charts across the physical wall, mollify in a finite atlas and use a partition of unity. Reflection matches the two traces and creates no perimeter measure on the wall. The smooth functions converge in $L^1$ with convergence of relative total variation (the partition terms cancel in the limit). They are identically one and zero on smaller buffers. Coarea and lower semicontinuity give regular superlevels converging in volume and perimeter, with the required inclusions. Regular values on both strata give smooth relative boundary.
-<span className="qed">□</span>
 
 ## 4.2. The Splitting Lemma.
 
@@ -59,14 +31,4 @@ We use the following Euclidean slicing result of Falconer [<Citation work="Fal8
 
 <Statement id="lem-ring-interpolation" />
 
-<em>Proof.</em>
-The estimate of Lemma <a href="#/s/morse-foliations/lem-morse-foliation-1">3.2</a> also holds with the same weight on all three areas. On a collar of sufficiently small width the weight differs from its value at the projection by its modulus of continuity, and the joining strip contributes at most its unweighted area. The choices work simultaneously for finitely many weights. Apply this construction first to $h$ on $R$, pulling the last level onto $\partial B$ above $\max h$. Write $u$ for the output. Apply it to $-u$ at the other face $\partial A$ with terminal value above $\max(-u)$. Choose disjoint collars. Near the second face $u=h$, so its added term at the reversed parameter $t$ is the stated integral over $\partial_I A\cap\{h\geq t\}$. Negating again gives the desired levels. Extensions across the two regular faces, as in Lemma <a href="#/s/splitting-and-extension/lem-extension">4.1</a>, give the sublevels on $M$. Each construction uses half the error budget. For $A=\varnothing$ the first construction alone suffices; if $B$ is the whole compact ambient manifold omit the first modification and run the second at $\partial A$. Constant empty or full families are obtained at levels outside the range.
-<span className="qed">□</span>
-
 <Statement id="lem-existence-nested-between-sets" />
-
-<em>Proof.</em>
-Cover the image of $\overline D$ in the chart by a bounded smooth Euclidean open set of volume at most $K^{n+1}|D|+\alpha$, with $\alpha>0$ arbitrary. At a physical face the open set may extend into the other half-space. Apply Theorem <a href="#/s/splitting-and-extension/thm-falconer">4.3</a> to this enlargement. With slightly more slack the projection direction may be chosen generic on the relevant faces: a small rotation takes the slices of the original compact set into slices of the enlarged open set after inverse rotation, using its positive buffer. Extend the coordinate height smoothly off a neighborhood of $\overline D$, generically on the compact region where it is needed. The pullback of a slice costs a further factor $K^n$. This accounts for both powers of $K^n$.
-
-Apply Lemma <a href="#/s/splitting-and-extension/lem-ring-interpolation">4.4</a> between $A^-$ and $B$, writing $h$ for this height. Outside $\overline D$ the extra region is in a shrinking collar of $\partial A$. The areas of the $h$-levels in that collar tend uniformly to zero, by varifold continuity on a compact band and $\mathcal H^n(\{h=t\}\cap\partial A)=0$ for every $t$. The same argument, or convergence of the parallel graphs, gives uniform convergence of the areas of the truncated inner faces to those for $\partial A$. Parallel levels may be perturbed generically, with smaller errors, to ensure general position. As measures in the relative convention, $|D\mathbf1_B|\leq |D\mathbf1_A|+|D\mathbf1_D|$ because $\mathbf1_B=\mathbf1_A+\mathbf1_D$ almost everywhere. Thus the two truncated face terms together are at most $\Per(A)+\Per(D)+o(1)$, since no level carries positive $\partial A$ area. Choosing first $\alpha$, then the inward displacement and interpolation error sufficiently small proves the claim. If $D$ is empty the ordinary parallel collar suffices.
-<span className="qed">□</span>

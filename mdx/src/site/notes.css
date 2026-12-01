@@ -63,17 +63,33 @@
 .note-def {
   --card-tone: #bd7383;
   margin: 1.5em 0;
-  padding: .82em 1.05em;
+}
+.statement-body, .statement-proof > summary {
   border-left: 3px solid var(--card-tone);
   background-color: color-mix(in srgb, var(--card-tone) 10%, var(--ground));
 }
+.statement-body { padding: .82em 1.05em; }
 .note-def[data-kind="Theorem"]     { --card-tone: #f05a71; }
 .note-def[data-kind="Proposition"] { --card-tone: #d55978; }
 .note-def[data-kind="Lemma"]       { --card-tone: #bd7383; }
 .note-def[data-kind="Corollary"]   { --card-tone: #d675a0; }
 .note-def[data-kind="Definition"]  { --card-tone: #d68875; }
 .note-def[data-kind="Remark"]      { --card-tone: #80dca9; }
-.note-def p:last-child, .note-def > :last-child { margin-bottom: 0; }
+.statement-body > :last-child, .proof-body > :last-child { margin-bottom: 0; }
+.statement-proof > summary {
+  padding: .38em 1.05em .48em;
+  border-top: 1px solid var(--rule);
+  color: var(--ink);
+  font-style: italic;
+  cursor: pointer;
+}
+.statement-proof > summary::marker { color: var(--card-tone); font-size: .75em; }
+.statement-proof > summary:is(:hover, :focus-visible) { color: var(--link); }
+.proof-body {
+  margin-top: .85em;
+  padding: .1em 0 .1em .85em;
+  border-left: 1px solid var(--rule);
+}
 .note-def-title {
   display: block;
   margin-bottom: .45em;
@@ -134,5 +150,7 @@
 @media (max-width: 760px) {
   .note { padding: 1.65rem 0 2.5rem; }
   .note h1 { border-top: 0; padding-top: 0; }
-  .note-def { padding: .7em .75em; }
+  .statement-body { padding: .7em .75em; }
+  .statement-proof > summary { padding-inline: .75em; }
+  .proof-body { padding: 0; border: 0; }
 }

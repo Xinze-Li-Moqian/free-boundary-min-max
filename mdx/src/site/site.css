@@ -59,6 +59,7 @@
 }
 .docs-toc a.h2 { color: var(--ink); }
 .docs-toc a.h3, .docs-toc a.st { padding-left: 1rem; }
+.docs-toc a.st.nested { padding-left: 2rem; }
 .docs-toc a.on { border-color: var(--wine); color: var(--link); }
 
 @media (max-width: 1180px) {

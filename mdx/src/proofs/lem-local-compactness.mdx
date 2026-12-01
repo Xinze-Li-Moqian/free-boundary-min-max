@@ -1,0 +1,140 @@
+<em>The limit contains $x$.</em>
+Fix relatively compact open sets $K\Subset K'$ in $M$. For large $j$,
+$O_j$ contains $\overline{K'}$. Cover $\overline K$ by finitely many
+coordinate balls in $K'$, using half-balls along $\partial M$. In these
+charts smooth convergence gives uniform ellipticity and uniform bounds
+on all derivatives of $g_j$. The area bound gives weak compactness of
+the varifolds on each compact set. A diagonal subsequence thus converges
+locally on $M$ to a varifold $V$. For any compactly supported vector
+field tangent to $\partial M$, the tangential divergences and area factors
+for $g_j$ converge uniformly over its support. Passing to the limit in
+the first variation shows that $V$ is stationary with free boundary.
+
+We use interior monotonicity at interior centers and the boundary
+monotonicity theorem of Li–Zhou [<Citation work="LZ17">LZ21</Citation>, Theorem 2.3] at wall centers.
+To see why the constants are uniform on $K$, take normalized interior
+coordinates or Fermi coordinates at the wall. The radial field $Y(y)=y$
+has $n$-plane divergence $n+O(|y|)$,
+and $\langle\nabla^P |y|,Y\rangle\le(1+C|y|)|y|$ for every $n$-plane
+$P$, with tangential projection of $Y$ understood. At the wall $Y$ is
+tangent to it. Write $\mu_j(A)=\mathcal H^n_{g_j}(S_j\cap A)$.
+Testing with decreasing radial cutoffs on concentric coordinate balls gives
+
+$$
+\frac{\mu_j(B_r)}{r^n}\le e^{C(R-r)}\frac{\mu_j(B_R)}{R^n},
+\qquad 0<r<R .
+$$
+
+For balls centered in the interior use this estimate up to the wall
+distance. The chart radii and the comparison constants can be chosen
+uniformly on $K$.
+
+Fix a small $r>0$. At a point $x_j$ on the wall the density is $1/2$,
+so boundary monotonicity gives a lower area bound of order $r^n$.
+If $x_j$ is interior and its wall distance $d_j$ is at least $r/16$,
+interior monotonicity on a ball of radius $r/32$ gives the same bound.
+If $0<d_j<r/16$, the mass of the interior ball of radius $d_j/2$ is at
+least $c d_j^n$. A ball of radius comparable to $d_j$ about a nearest wall
+point contains it. Wall-centered monotonicity propagates this bound to a
+fixed multiple of $r$. Taking the charts sufficiently small and $j$
+large yields $\mu_j(\overline B_r^g(x))\ge c' r^n$ for every sufficiently
+small fixed $r$. Weak convergence on compact closed balls gives
+$\|V\|(\overline B_r^g(x))\ge\limsup_j\mu_j(\overline B_r^g(x))$.
+Thus every neighborhood of $x$ has positive limiting mass.
+
+The upper ratio bound also gives $\mu_j(B_r(y))\le C_K r^n$ uniformly at
+centers $y\in K$. At an interior center near the wall, first bound the
+ratio at its wall-distance scale by inclusion in a comparable wall ball,
+then use interior monotonicity at smaller scales. At larger scales use
+the wall ball directly. The upper bound passes to the limit on open balls.
+
+<em>Graphical convergence away from at most one point.</em>
+Pass to a further subsequence so that on each ball of a countable basis
+the hypersurfaces are either eventually stable or eventually unstable.
+If two distinct points had no eventually stable neighborhood, we could
+choose disjoint eventually unstable balls about them. For all large $j$,
+a negative variation in each ball would give two independent negative
+directions on $S_j$, contrary to the index bound.
+
+On the stable balls we use the local curvature estimates of
+Guang–Wang–Zhou [<Citation work="GWZ21">GWZ21</Citation>, Theorem 1.4 and proof of Theorem 4.1]
+and Ambrozio–Carlotto–Sharp, <em>Compactness analysis for free boundary
+minimal hypersurfaces</em>, [<Citation work="ACS18">ACS18</Citation>, Theorems 18–19].
+If curvature were unbounded on a smaller ball, the product of curvature
+and distance to the relative boundary of the larger ball would tend to
+infinity along a sequence of points. Point selection and dilation by the curvature there,
+as in [<Citation work="GWZ21">GWZ21</Citation>, §3], give metrics converging smoothly on bounded
+sets to the Euclidean metric, with the wall absent or converging to a
+plane. Monotonicity in the larger chart gives uniform Euclidean area
+growth after dilation. The stable full-space or reflected half-space
+limit is flat by the curvature argument in the cited proofs, contrary
+to the normalized curvature one.
+
+With bounded curvature the sheets
+are graphs on interior disks or half-disks of uniform size. The area
+bound controls their number. The minimal graph equation and its
+orthogonality condition in Fermi coordinates have uniformly controlled
+coefficients, giving smooth subsequential convergence on smaller disks.
+
+The limiting support off the exceptional point is embedded.
+A transverse crossing of two interior sheets would persist for large
+$j$, and ordered tangent sheets agree by the maximum principle. At a
+common true boundary the boundary point lemma gives the same conclusion
+for ordered free boundary graphs. A true-boundary sheet cannot meet a
+sheet tangent to the wall. In wall coordinates $z\ge0$ the latter is
+a graph $z=u(y)$ with $u\ge0$ and $Du=0$ at contact. On the approximating
+true-boundary sheet the difference $z-u_j(y)$ is nonpositive at the edge,
+positive a fixed small distance inward and has strictly positive inward
+derivative nearby. Its zero would be a transverse intersection of the
+approximants. A sheet tangent to the wall is consequently a smooth
+interior minimal sheet in a local extension of the metric.
+
+<em>Regularity at the exceptional point.</em>
+Suppose the exceptional point $p$ lies in the support. The upper mass
+ratio bound excludes an atom there, so the punctured support accumulates
+at $p$. In some punctured ball about $p$ the unweighted support is
+stable for the full normal index form, with the free boundary term on
+its true edge. Indeed, a compactly supported negative normal section
+on one component lifts to all converging sheets by graphical projection.
+Its quadratic form tends to the form on the component times its positive
+sheet number. This works for normal bundles without choosing a global
+unit normal. At a false contact the approximants have no true edge on a
+smaller chart, since their tangent planes at an edge contain the wall
+normal. At a true edge the free boundary index forms converge, including
+the wall second fundamental form. Properness of the approximants makes
+these variations admissible. Negative tests in arbitrarily small
+punctured balls would give two with disjoint supports and hence two
+negative variations of the same $S_j$.
+
+Choose a small outer sphere transverse to the punctured support and its
+true edge. If $p$ is interior, or no true edge accumulates at $p$, apply
+[<Citation work="ACS18">ACS18</Citation>, Theorem 28] in the smooth local extension. Its finite-area
+and first-eigenvalue hypotheses hold by the preceding paragraph, also
+when $n=2$ (see also Sharp [<Citation work="Sharp17">Sha17</Citation>, Theorem 2.1 and Remark 2.2]).
+
+If true edges accumulate at $p\in\partial M$, use collar
+coordinates $z\ge0$. Let $F$ be the relative closure in the wall of
+these edges, together with $p$, on the working chart. Off $p$ an interior
+contact is disjoint from $F$ by local embeddedness. Enlarge the chart
+across the wall to $z\ge-b(y)$, with $b\ge0$ smooth, positive on the
+complement of $F$ and flat on $F$. Such a function is a sum of bumps
+supported in the complement with coefficients chosen for convergence in
+every $C^k$. The punctured support is now proper relative to this wall.
+The tangent space and second fundamental form of the wall are unchanged
+along the true edge, so orthogonality and the index form are preserved.
+Take a smaller transverse outer cut in the new half-chart. The finite
+area bound, stability and accumulation of the true edge give the
+hypotheses of [<Citation work="ACS18">ACS18</Citation>, Theorem 27]. It extends the support smoothly
+across $p$, meeting the original wall orthogonally there. Both local
+removal theorems concern the unweighted embedded hypersurface.
+The punctured disk or half-disk is connected for $n\ge2$, so the
+positive integer graphical multiplicity extends across $p$ as well.
+
+For each relatively compact open $D\subset M$, lower semicontinuity
+gives $\|V\|(D)\le\liminf_j\mu_j(D)\le H$. Exhaustion gives
+$\|V\|(M)\le H$. The component through $x$ has area at most this mass.
+It is closed in $M$ as a component of a closed support. An intrinsic
+Cauchy sequence converges in the ambient complete metric to a point of
+the component, and a smooth embedded disk or half-disk there gives
+convergence in the induced length metric.
+<span className="qed">□</span>

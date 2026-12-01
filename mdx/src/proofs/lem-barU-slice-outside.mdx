@@ -1,0 +1,28 @@
+Let $A_{\widehat U}:=\sup_{t\in[0,1]}\mathcal{H}^n(\widehat{\Gamma}_t\cap \widehat U)$. We first show that
+
+<Equation id="eq-Wg-vs-L" />
+
+Use the clipped family $\widehat U\cap\{\hat f<t\}$. By (U3) it goes from the empty set to $\widehat U$. The argument of <EquationRef id="eq-direct-good-upper" /> gives continuity of the fillings and boundary varifolds and bounds every perimeter by $A_{\widehat U}+\Per(\widehat U)\leq A_{\widehat U}+3P_U/2$. By (U1) we may apply Lemma <Ref to="lem-nested-sweepout-small-intersection">6.2</Ref>(3)(B) to $\Omega'=\widehat U$: there is a continuous family from $\widehat U$ to a set $\Xi_1\supset U$ with smooth boundary, through sets of relative perimeter less than
+
+$$
+\mathbf{M}(\partial_I\widehat U)+P_U+\eps_1\leq\tfrac{13}{5}\,P_U.
+$$
+
+Concatenating the two families, and making the result constant near the two endpoints, we obtain a sweepout of $U$ from $\varnothing$ to $\Xi_1$. It is good, since $\Per(\varnothing)=0$ and $\Per(\Xi_1)<5\,P_U$. Therefore
+
+$$
+\omega\leq\max\bigl\{A_{\widehat U}+\tfrac32\,P_U+\delta,\ \tfrac{13}{5}\,P_U\bigr\},
+$$
+
+and since $\omega\geq10\,P_U$ by <EquationRef id="eq-width-chain" />, the maximum must be the first term. This proves <EquationRef id="eq-Wg-vs-L" />.
+
+The function $t\mapsto\mathcal{H}^n(\widehat\Gamma_t\cap\widehat U)$ is lower semicontinuous, so $\{t : \mathcal{H}^n(\widehat\Gamma_t\cap\widehat U)>A_{\widehat U}-\delta\}$ is a nonempty relatively open subset of $[0,1]$, and we may choose in it a time $t_*\in(0,1)$ which is not singular and is a regular value of $\hat f|_{\partial\widehat U}$ and of its restriction to the edge (Sard’s theorem on each stratum). By <EquationRef id="eq-nested-replacement" /> and <EquationRef id="eq-Wg-vs-L" />,
+
+$$
+\mathcal{H}^n(\widehat\Gamma_{t_*}\setminus\widehat U)
+=\mathcal{H}^n(\widehat\Gamma_{t_*})-\mathcal{H}^n(\widehat\Gamma_{t_*}\cap\widehat U)
+<\bigl(\omega-3\delta\bigr)-(A_{\widehat U}-\delta)\leq\tfrac32\,P_U-\delta ,
+$$
+
+which is stronger than the claim.
+<span className="qed">□</span>

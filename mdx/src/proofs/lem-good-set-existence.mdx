@@ -1,0 +1,22 @@
+We may assume $x\in\operatorname{int}(M)$, since the hypothesis does not depend on the base point. Fix a geodesic ball $D=B_{\rho_0}(x)\Subset\operatorname{int}(M)$ of radius smaller than the injectivity radius at $x$. By Lemma <Ref to="lem-relative-isoperimetric">2.11</Ref> applied to $D$,
+
+$$
+C_I := \inf\bigl\{\Per(E,D) : E \subset M \text{ a Caccioppoli set},\ \mathcal{H}^{n+1}(E\cap D) = \tfrac{1}{2}\,\mathcal{H}^{n+1}(D)\bigr\} > 0.
+$$
+
+Let $d_x$ be the distance function from $x$, and let $\varrho\colon M\to\mathbb{R}$ be a smooth function with $|\varrho-d_x|\leq1$ and $|\nabla\varrho|\leq2$, obtained by a standard smoothing of $d_x$. Applying the coarea inequality (Lemma <Ref to="lem-coarea">2.10</Ref>) to $\varrho$ on $\{\varrho<S\}\subset B_{S+1}(x)$, we obtain
+
+$$
+\int_0^S \mathcal{H}^n\bigl(\varrho^{-1}(R) \cap \operatorname{int}(M)\bigr)\, dR \leq 2\,\mathcal{H}^{n+1}(B_{S+1}(x))
+$$
+
+for every $S > 0$. By the sublinear growth assumption there are arbitrarily large $S$ with $\mathcal{H}^{n+1}(B_{S+1}(x))\leq\frac{C_I}{40}S$; for such $S$ the average of the integrand over $(S/2,S)$ is at most $C_I/10$, so by Sard’s theorem we can pick $R\in(S/2,S)$ which is a regular value of $\varrho$ and of $\varrho|_{\partial M}$ and satisfies
+
+$$
+\mathcal{H}^n\bigl(\varrho^{-1}(R) \cap \operatorname{int}(M)\bigr) \leq \frac{C_I}{10}.
+$$
+
+We take $S$ so large that $R-1>\rho_0+\dist(x,\partial M)$. Let $U$ be the connected component of $\{\varrho<R\}$ containing $x$. Then $U$ is bounded, connected and open, its boundary is smooth and contained in $\varrho^{-1}(R)$, so $\mathbf{M}(\partial_I U) \leq C_I/10$; and $U$ contains the metric ball $B_{R-1}(x)$, which is connected and contained in $\{\varrho<R\}$, so $D\subset U$ and $\overline U\cap\partial M\neq\varnothing$.
+
+It remains to show $W_\partial(U)\geq C_I$. Let $\{\Omega_t\}$ be a sweepout of $U$. The function $t\mapsto\mathcal{H}^{n+1}(\Omega_t\cap D)$ is continuous and takes the values $0$ and $\mathcal{H}^{n+1}(D)$, so for some $t$ the set $\Omega_t$ bisects $D$, and then $\mathcal{H}^n(\Gamma_t\cap U)\geq\Per(\Omega_t,D)\geq C_I$. Hence $\mathbf{M}(\partial_I U) \leq \frac{1}{10} W_\partial(U)$, and $U$ is a good set.
+<span className="qed">□</span>

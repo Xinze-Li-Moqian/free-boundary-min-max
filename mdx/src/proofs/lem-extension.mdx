@@ -1,0 +1,22 @@
+A useful observation about the obstacles is the following. If $A_j\to A_0$ and $B_j\to B_0$ in $L^1$, all sets are in a fixed compact region, and $A_j\subset G_j\subset B_j$, then every $L^1$ limit of $G_j$ satisfies the limiting obstacles. Hence a lower perimeter bound $p$ for all competitors between $A_0$ and $B_0$ gives a lower bound $p-o(1)$ for the infima between $A_j$ and $B_j$. Otherwise a sequence of bounded perimeters would have a convergent subsequence by BV compactness, and relative lower semicontinuity would contradict the original bound. BV compactness here can be applied in a finite cover by interior and boundary charts.
+
+For I, choose $\eta_j\downarrow0$ and $\partial$-transverse Morse functions $f_j$ converging to $f$ in $C^2$ on the compact band in question, with $f\leq f_j\leq f+\eta_j$ there and $f_j|_\Gamma$ Morse. A small positive shift permits the generic perturbation. Write $E_t^j=\{f_j<t\}$ and $b_j=1+2\eta_j$. For $-\eta_j\leq t\leq b_j$ the perimeter of $\Omega\cup E_t^j$ is at least $\Per(\Omega)-\eps/3$ for large $j$, uniformly in $t$: the upper obstacle is contained in $\{f<1+3\eta_j\}$, which converges in volume to $\Omega_1$, and the lower obstacle is $\Omega$. The faces of $\Omega\cup E_t^j$ overlap only in an $n$-null set since $f_j|_\Gamma$ is Morse. Cancellation of the complementary portion of $\Gamma$ gives
+
+$$
+\mathcal H^n(\Gamma\cap\{f_j\le t\})
+\leq \mathcal H^n(\{f_j=t\}\setminus\Omega)+\eps/3 .
+$$
+
+Apply Lemma <Ref to="lem-morse-foliation-1">3.2</Ref> on $\overline\Omega$ to $f_j$ with terminal value $b_j$ and error $\eps/4$. The resulting levels have area at most $\Per(E_t^j)+\eps/3+\eps/4$. Their initial set at a common regular value $a_j\in(-\eta_j,0)$ is contained in $\Omega_0$, since the new function is at least $f_j\ge f$. The terminal set is $\Omega$. Uniform area continuity of the perturbed Morse levels on the compact band gives $\sup_{[a_j,b_j]}\Per(E_t^j)\le A+o(1)$ and $\Per(E_{a_j}^j)=\Per(\Omega_0)+o(1)$. These are the two asserted estimates.
+
+For II choose $f-\eta_j\le f_j\le f$ with the same transversality. Take a large regular $c$ with $\overline\Omega\cup\overline{\Omega_1}\subset\{f_j<c\}$, and apply Lemma <Ref to="lem-morse-foliation-1">3.2</Ref> to $-f_j$ on the compact domain $\{f_j\le c\}\setminus\Omega$ with distinguished face $\Gamma$ and terminal value $b_j=2\eta_j$. Outside $\Omega$ we have $f\ge0$, so $-f_j<b_j$. For $-b_j\le t\le 1+\eta_j$, the sets $\Omega\cap E_t^j$ contain $\{f<-3\eta_j\}$ and lie in $\Omega$. The same compactness argument with lower obstacle tending to $\Omega_0$ gives
+
+$$
+\mathcal H^n(\Gamma\cap\{f_j\ge t\})
+\leq \mathcal H^n(\{f_j=t\}\cap\Omega)+\eps/3 .
+$$
+
+Negate the new function and extend it across $\Gamma$ with values below $-b_j$ inside $\Omega$. This starts the family at $\Omega$. Outside $\Omega$ the function is at most $f_j$, so at a final common regular value in $(1,1+\eta_j)$ the sublevel contains $\Omega_1$. The displayed inequality and the area estimate of Lemma <Ref to="lem-morse-foliation-1">3.2</Ref> again bound its height by $A+\eps$. If $\overline\Omega\subset\Omega_1$, choose the perturbation and the collar of $\Gamma$ disjoint from a neighborhood of $\{f=1\}$, with $f_j=f$ there. The final parameter can then be exactly $1$, and the final set is $\Omega_1$.
+
+In I the terminal regular level can be continued to larger values outside $\Omega$. In II the outer face $\{f_j=c\}$ lies above the entire parameter interval after negation. In both cases extend in regular collars first, continue on the remaining regions with values outside the working interval (using a proper exhaustion on the unbounded region), and perturb away from the collars to make the extension Morse on both strata. No additional levels in the working interval are introduced. An empty target in I is realized by levels below the minimum of an exhaustion. An empty initial target in II already coincides with $\Omega_0$. On a compact ambient manifold a full target in I coincides with $\Omega_1$, so the original family suffices. A full target in II is realized by a constant full family.
+<span className="qed">□</span>

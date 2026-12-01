@@ -1,0 +1,63 @@
+# Mathematical references in the web reader
+
+## What a reference identifies
+
+A result has one stable identity and one authoritative statement for each manuscript revision. Theorem, lemma, proposition and corollary are editorial roles of a result. Its proof can live in another chapter, contain another result, or be supplied by a cited source. Definitions, equations, figures and external works can also be targets without acquiring a proof field.
+
+An address consists of a document key, an object label and an optional named part. For example, the address `free-boundary-min-max:lem-metric-width-gap#statement.width-bounds` identifies the two-sided estimate in Lemma 7.2. The document key can be omitted inside this paper. A part name is chosen for its mathematical meaning. Section numbers, display numbers, chapter paths and DOM IDs are generated or resolved separately. Published labels and old chapter URLs should continue to resolve after a move or renumbering.
+
+A part belongs to one object. A numbered equation that already has its own identity, such as `eq-fixed-class-width`, can be referenced directly by several results. Reusing it reads the same source. A preview embedded in a second place gets its own instance-specific accessibility IDs and links back to the canonical occurrence.
+
+## What the author supplies
+
+| Element | Meaning |
+| --- | --- |
+| Statement | The exact mathematical assertion. Its named parts may include a hypothesis, a conclusion or an estimate. |
+| Context | The definitions, parameter choices and standing hypotheses needed to read the statement away from its chapter. Several results can share one labelled context. |
+| Proof | A local argument, a reference to an external proof when supplied, or an explicit record that this manuscript supplies none. |
+| Summary | An optional, author-written reading of the assertion. It links to the exact statement and preserves the scope of any mathematical assertion it makes. |
+| Relationships | A key formula points to a part or an equation. A proof dependency identifies a result actually used. A reading link or bibliographic citation can be recorded separately. |
+
+A summary and the full statement are views of the same result. A change in hypotheses, quantifiers or conclusion creates a separately addressable mathematical variant. For example, meeting $\overline U$ and meeting a prescribed neighborhood of $U$ must remain distinguishable when cited. A later correction to a published statement can retain its label with a pinned manuscript revision. An old citation can then recover the wording it used.
+
+## How a reader uses it
+
+The reader implements result and proof references with `Ref`. An available summary appears first, followed by the exact statement and proof on request. Numbered equations use `EquationRef`. Named estimates use the same reference component.
+
+```mdx
+<Ref to="lem-metric-width-gap" />
+<Ref to="lem-metric-width-gap#statement.width-bounds" />
+<Ref to="lem-metric-width-gap#proof" />
+<EquationRef id="eq-fixed-class-width" />
+```
+
+The target selects the material. The view selects how much to show. A link written in prose can therefore preview a summary or one estimate without changing the scroll position. An explicit visit to the source opens the corresponding chapter and any enclosing proof. Keyboard focus and touch should reach the same content. When a summary is absent, a preview can show the exact statement with its context. When a specifically requested part is absent, the author gets an error naming the source and target.
+
+Rendering a reference does not recursively expand the references it contains. A reader can follow them one at a time. Ordinary links may point in both directions. Automatic inclusions must terminate. A cycle in declared proof dependencies is a separate editorial question, since a prose link alone says nothing about logical dependence.
+
+## Worked example from this chapter
+
+Lemma 7.2 is a useful first implementation case because its statement relies on notation introduced just before it. The width estimate is the first separately addressable part of a statement in this reader.
+
+| Target | Material to display |
+| --- | --- |
+| `lem-metric-width-gap` with the summary view | For the prescribed filling class, its width stays above both endpoint perimeters throughout the metric deformation, and its value at the final metric exceeds its initial value. |
+| `lem-metric-width-gap#statement` | The exact statement, with access to the shared setup in §7.2. That setup fixes the good set, its width, the cutoff and metric deformation, the tolerance and the filling class. |
+| `lem-metric-width-gap#statement.width-bounds` | The existing two-sided estimate, including its range of parameters. Display it from the statement's source. |
+| `eq-fixed-class-width` | Equation (7.1), defining the width of the fixed class. Proposition 7.1 has a different identity. |
+| `lem-metric-width-gap#proof` | The existing argument. It invokes Lemma 5.3 to connect endpoints and Proposition 6.1 to find the slice used for the lower bound. |
+
+In particular, the summary makes no assertion of strict increase between every pair of parameter values. The upper and lower bounds use the fixed setup, including $0<\eta<a\varepsilon(U)/4$. Merely copying the displayed lemma into another chapter would leave the meaning of $\Pi$, $h_s$ and $\eta$ implicit.
+
+## Acceptance checks
+
+1. Resolve every object and requested part uniquely. Reject duplicate labels, dangling references, and an equation supplied where a proof is requested.
+2. Renumber a result and move it to another chapter. The same semantic address must still select the same material. Follow both the old and the new public links.
+3. Open a result in a chapter that does not introduce its notation. The exact view must provide its declared context. Review the mathematical sufficiency of that context and the fidelity of the summary by hand.
+4. Render the same statement twice on one page. Both copies must refer to one source, have distinct local control IDs, and link to the same canonical location. Editing the source must update both copies.
+5. Follow a reference into a folded proof, including a result inside that proof. Open just the necessary ancestors. Verify that dismissing a hover preview preserves reading position.
+6. Allow mutual reading links, reject recursive automatic inclusions, and check declared proof dependencies independently. A dependency checker cannot establish the validity of a proof.
+
+The canonical occurrence owns the DOM anchors. A reading card renders the same source without those anchors. A reference inside a card can open a child card on hover or activation. Each parent stays mounted with its disclosures and scroll position intact. Back or Escape dismisses the current layer. On a narrow screen the top card occupies the reading surface. A reference back to an ancestor reuses that card on activation.
+
+The current manuscript provides concrete regression cases. Theorem 1.1 has its proof reached from §7.3. Lemma 6.4 occurs inside the proof of Proposition 6.1. Lemma 7.2 and Proposition 7.3 share chapter-level hypotheses. These cases exercise three different relationships: canonical location, containment and mathematical context.

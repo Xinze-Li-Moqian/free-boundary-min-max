@@ -1,0 +1,46 @@
+import figure4 from '../figures/fig-2675.svg?inline';
+
+We choose the constants in the order $\eps_1$, $\eps_0$, $\eps$. Fix any $\eps_1 \in (0, P_U/10)$.
+
+<em>Choice of the cover and of $\eps_0$.</em> Cover a fixed compact neighborhood of $\overline U$ by smaller concentric halves of finitely many coordinate balls $B_i$ of radii $r_i$ in interior charts or boundary-centered half-balls in boundary charts. Use charts with bilipschitz constants at most two. Take the radii small enough that every affine hyperplane cuts each chart ball in $n$-area less than $\eps_1/10$ in the Riemannian metric. Let $k$ be the number of balls and choose
+
+<Equation id="eq-value-of-eps0" />
+
+<em>Choice of $\eps$ and proof of (1) and (2).</em> Since $U$ is bounded and connected with smooth boundary, the relative isoperimetric inequality (Lemma <Ref to="lem-relative-isoperimetric">2.11</Ref>) applies to $U$. Set
+
+$$
+\eps := \min\Bigl\{ \tfrac{1}{4}\, c(U)^{-1} \eps_0^{\frac{n}{n+1}},\ \tfrac{1}{20}\,P_U \Bigr\}.
+$$
+
+Then (1) holds. If $\eps_0 \leq \mathcal{H}^{n+1}(\Omega'\cap U) \leq \mathcal{H}^{n+1}(U) - \eps_0$, then $\min\bigl\{\mathcal{H}^{n+1}(\Omega'\cap U),\ \mathcal{H}^{n+1}(U\setminus\Omega')\bigr\} \geq \eps_0$, and Lemma <Ref to="lem-relative-isoperimetric">2.11</Ref> gives
+
+$$
+\mathbf{M}(\partial_I\Omega'\llcorner U) \;\geq\; c(U)^{-1} \eps_0^{\frac{n}{n+1}} \;\geq\; 4\eps \;>\; 2\eps,
+$$
+
+which is (2).
+
+<em>Proof of (3).</em> Use the adapted collar to take a slightly larger smooth set $U^+$ containing $\overline U$ and contained in $N_{\eps_1/2}(U)$ and in the covered neighborhood. Choose its boundary transverse to $\partial\Omega'$ on both strata, with $\Per(U^+)<\Per(U)+\eps_1/10$. The enlargement can be small enough that $D=\Omega'\cap U^+$ in case (A), or $D=U^+\setminus\overline{\Omega'}$ in case (B), still has volume less than $2\eps_0$. By coarea for the coordinate radius (of Lipschitz constant at most two), there are radii $\rho_i\in(r_i/2,r_i)$ such that the smaller balls $B_i'$ cover $\overline{U^+}$ and
+
+<Equation id="eq-area-of-Bi" />
+
+Choose regular radii successively on the finitely many smooth strata already present. Put $W_i=\bigcup_{l\leq i}B_l'$ and $W_0=\varnothing$.
+During stage $i$ sweep $B_i'$ by parallel coordinate hyperplanes $\{h_i=t\}$. In the formula below the sublevel ranges from the empty set to all of $B_i'$. Set
+
+$$
+Q_{i,t}=U^+\cap\bigl(W_{i-1}\cup(B_i'\cap\{h_i<t\})\bigr).
+$$
+
+Use $\Omega'\setminus Q_{i,t}$ in case (A) and $\Omega'\cup Q_{i,t}$ in case (B), up to null sets. All their interior boundary faces are portions of $\partial\Omega'$, $\partial U^+$, the cutting spheres inside $D$, or the one moving plane inside $B_i'$. Their total area is therefore at most $\Per(\Omega')+\Per(U)+3\eps_1/10$. Choose the direction of each plane so that its restrictions to the fixed faces have no level of positive $n$-measure. The indicator functions vary in $L^1$. The varifolds of the fixed faces vary continuously by dominated convergence. For the moving plane use translation in its coordinate chart and dominated convergence: its intersections with the boundaries of its truncating regions have zero $n$-measure at every level. Thus the stages join with continuity in the sense of <Ref to="def-sweepout#statement.continuity">(sw2)</Ref>. Figure <a href="#/s/no-escape-to-infinity/fig-2675">6.1</a> shows one of the cuts.
+
+<Figure id="fig-2675">
+<img src={figure4} alt="Figure 6.1" />
+<figcaption>
+
+**Figure 6.1.** The first cut in case (A). Sweeping the ball $B_1'$ removes $\Omega'\cap B_1'\cap U^+$ from the filling. The new interior faces lie on the sphere and on the interior face of $U^+$.
+
+</figcaption>
+</Figure>
+
+The terminal set is $\Omega'\setminus\overline{U^+}$ or $\Omega'\cup U^+$ up to null sets. Its only possible corners are transverse intersections of $\partial\Omega'$ with $\partial U^+$. Round these inward in (A) or outward in (B), in an arbitrarily small neighborhood of the intersection. In local coordinates for the two transverse defining functions this replaces a planar right angle by a smooth arc of length $O(\lambda)$ at scale $\lambda$. The edge is compact of codimension two, including in half-charts at the physical boundary. The changed area is $O(\lambda)$ and the changed volume tends to zero. Varying the rounding scale from zero gives the required continuous last segment. It ends outside $U$ in (A) and contains $U$ in (B). The entire change of filling is supported in $N_{\eps_1}(U)$ and the remaining perimeter slack absorbs the rounding.
+<span className="qed">□</span>

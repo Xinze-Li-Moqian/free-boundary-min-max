@@ -1,0 +1,171 @@
+import figure5 from '../figures/fig-time-axis-schematic.svg?inline';
+
+Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of Lemma <Ref to="lem-nested-sweepout-small-intersection">6.2</Ref>, and suppose that Proposition <Ref to="prop-non-escape">6.1</Ref> fails for this $\eps$: there is a good sweepout $\br{\Omega_t^\flat}$ of $U$, with slices $\Gamma_t^\flat$, such that
+
+<Equation id="eq-contradiction-hyp" />
+
+We shall construct a good sweepout of $U$ whose slices all have area at most $\omega-\delta$ for some $\delta>0$, contradicting the definition of $\omega$. The construction occupies Steps 0–6 below.
+
+<strong>Step 0: a tolerance version of <EquationRef id="eq-contradiction-hyp" />.</strong>
+We claim that there exist $\delta_0>0$ and $\sigma_0>0$ such that
+
+<Equation id="eq-contradiction-hyp-tol" />
+
+Otherwise there are $t_k\in[0,1]$ with $\mathcal{H}^n(\Gamma_{t_k}^\flat)\geq \omega-\frac1k$ and $\mathcal{H}^n(\Gamma_{t_k}^\flat\cap N_{1/k}(U))\geq\eps-\frac1k$. Passing to a subsequence, $t_k\to t$. By <Ref to="def-sweepout#statement.continuity">(sw2)</Ref> the varifolds $|\Gamma^\flat_{t_k}|$ converge to $|\Gamma_t^\flat|$ and the masses converge, so $\mathcal{H}^n(\Gamma_t^\flat)\geq \omega$; and since mass is upper semicontinuous on compact sets under varifold convergence, for every $\rho>0$
+
+$$
+\mathcal{H}^n\bigl(\Gamma_t^\flat\cap\overline{N_\rho(U)}\bigr) \geq \limsup_{k\to\infty}\mathcal{H}^n\bigl(\Gamma_{t_k}^\flat\cap\overline{N_\rho(U)}\bigr)\geq\eps .
+$$
+
+Letting $\rho\to0$ gives $\mathcal{H}^n(\Gamma_t^\flat\cap\overline U)\geq\eps$, contradicting <EquationRef id="eq-contradiction-hyp" />.
+
+Now apply Lemma <Ref to="lem-regularized-sweepout">6.3</Ref> to $\br{\Omega_t^\flat}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\br{\Omega_t}$, with slices $\Gamma_t$. If $\mathcal{H}^n(\Gamma_t)\geq \omega-\delta_0$, then the parameter $s$ of Lemma <Ref to="lem-regularized-sweepout">6.3</Ref>(b) satisfies $\mathcal{H}^n(\Gamma_s^\flat)\geq \omega-2\delta_0$, and <EquationRef id="eq-contradiction-hyp-tol" /> gives
+
+<Equation id="eq-large-slices-small-inside" />
+
+<strong>Step 1: choice of the interval $[t_0,t_1]$.</strong>
+Consider the set of times at which the slice has little area inside $U$,
+
+$$
+S := \bigl\{t\in[0,1] : a_U(t) < \tfrac32\eps\bigr\}\ni 0,1 .
+$$
+
+By the contrapositive of Lemma <Ref to="lem-nested-sweepout-small-intersection">6.2</Ref>(2), applied to $\Omega'=\Omega_t$, for $t\in S$ the volume $v_U(t)$ does not lie in $[\eps_0,\mathcal{H}^{n+1}(U)-\eps_0]$. Hence $S=S_-\sqcup S_+$, where
+
+$$
+S_- := \br{t\in S : v_U(t)<\eps_0}\ni 0,
+\qquad
+S_+ := \br{t\in S : v_U(t)>\mathcal{H}^{n+1}(U)-\eps_0}\ni 1 .
+$$
+
+Let
+
+$$
+t_1 := \inf S_+,\qquad t_0 := \sup\bigl(S_-\cap[0,t_1]\bigr).
+$$
+
+Since $t_0\in\overline{S_-}$ and $t_1\in\overline{S_+}$, continuity of $v_U$ and lower semicontinuity of $a_U$ give
+
+<Equation id="eq-end-of-gt-i" />
+
+In particular $t_0<t_1$, because $\eps_0<\frac12\mathcal{H}^{n+1}(U)$. By construction the open interval $(t_0,t_1)$ contains no point of $S$, that is, $a_U\geq\frac32\eps$ on $(t_0,t_1)$; by <EquationRef id="eq-large-slices-small-inside" /> this forces $\mathcal{H}^n(\Gamma_t)<\omega-\delta_0$ for $t\in(t_0,t_1)$, and by continuity of $t\mapsto\mathcal{H}^n(\Gamma_t)$,
+
+<Equation id="eq-gap-on-I" />
+
+See Figure <a href="#/s/no-escape-to-infinity/fig-time-axis-schematic">6.2</a>.
+
+<Figure id="fig-time-axis-schematic">
+<img src={figure5} alt="Figure 6.2" />
+<figcaption>
+
+**Figure 6.2.** Time-axis schematic for Step 1. The blue bands show $B=\{t:\ v_U(t)\in[\varepsilon_0,\ \mathcal{H}^{n+1}(U)-\varepsilon_0]\}$, on which $a_U>2\varepsilon$; the red band shows $A=\{t:\ \mathcal{H}^n(\Gamma_t)\ge \omega-\delta_0\}$, on which $a_U<\varepsilon$, so that $A\cap B=\varnothing$. The interval $I=[t_0,t_1]$ satisfies $v_U(t_0)\le\varepsilon_0$, $v_U(t_1)\ge \mathcal{H}^{n+1}(U)-\varepsilon_0$ and $a_U\geq\frac32\varepsilon$ in its interior; it contains a component $I'$ of $B$ along which $v_U$ crosses from $\varepsilon_0$ to $\mathcal{H}^{n+1}(U)-\varepsilon_0$, and its interior is disjoint from $A$.
+
+</figcaption>
+</Figure>
+
+The two endpoint cuts can be taken in transverse position. Let $\theta$ be as in Lemma <Ref to="lem-regularized-sweepout">6.3</Ref>. If $t_0\leq\theta$, keep the initial filling, which is disjoint from $U$. Otherwise $a_U$ is continuous at $t_0$, and <EquationRef id="eq-end-of-gt-i" /> and Lemma <Ref to="lem-nested-sweepout-small-intersection">6.2</Ref>(2) imply $v_U(t_0)<\eps_0$. Move $t_0$ slightly to the right inside the interval, retaining $v_U<\eps_0$ and $a_U<2\eps$, and choose a regular level transverse to the relative face of $U$ and its edge. At the other end retain the final filling if $t_1\geq1-\theta$. Otherwise move $t_1$ slightly to the left in the same way. Sard’s theorem applied also to the restrictions of the second defining function to all strata of the first cut and the face of $U$ makes all active cuts mutually transverse, including on the physical wall. A cut from a constant endpoint is redundant inside $U$ and is omitted there. Thus <EquationRef id="eq-gap-on-I" /> still holds and
+
+<Equation id="eq-endpoints-final" />
+
+<strong>Step 2: nested replacement.</strong>
+Fix
+
+<Equation id="eq-choice-of-delta" />
+
+Applying Proposition <Ref to="prop-nested-sweepout">5.1</Ref> to the family $\br{\Omega_t}_{t\in[t_0,t_1]}$ (reparametrized by $[0,1]$), whose endpoints have smooth boundary, with error $\delta$, and using <EquationRef id="eq-gap-on-I" />, we obtain a nested family $\{\widehat{\Omega}_t\}_{t\in[0,1]}$, $\widehat\Omega_t=\{\hat f<t\}$, with slices $\widehat\Gamma_t$, such that
+
+<Equation id="eq-nested-replacement" />
+
+<strong>Step 3: the shrunken set $\widehat U$.</strong>
+Set $D=(U\cap\Omega_{t_1})\setminus\overline{\Omega_{t_0}}$. If an endpoint cut is redundant, its omission gives the same open set inside $U$. By <EquationRef id="eq-endpoints-final" />, $|U\setminus D|<2\eps_0$. The relative faces of $D$ lie on those of $U$ or on one of the two cuts in $U$, so $\Per(D)\leq \Per(U)+a_U(t_0)+a_U(t_1)<\Per(U)+4\eps$. Round the transverse corners inward, including in half-charts at the physical wall, to obtain $\overline{\widehat U}\subset D$. Choose this approximation close in volume and perimeter, and in general position for $\hat f$ on its relative face and edge. Then
+
+<div className="paper-list" role="list">
+
+<div role="listitem">
+
+<span className="item-label">(U1)</span>  $\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$;
+
+</div>
+
+<div role="listitem">
+
+<span className="item-label">(U2)</span>  $\mathbf{M}(\partial_I\widehat U)\leq P_U+4\eps+\delta\leq\frac32\,P_U$, by Lemma <Ref to="lem-nested-sweepout-small-intersection">6.2</Ref>(1) and <EquationRef id="eq-choice-of-delta" />;
+
+</div>
+
+<div role="listitem">
+
+<span className="item-label">(U3)</span>  $\overline{\widehat\Omega_0}\cap\overline{\widehat U}=\varnothing$ and $\overline{\widehat U}\subset\widehat\Omega_1$.
+
+</div>
+</div>
+
+Indeed $\overline{\widehat\Omega_0}\subset\overline{\Omega_{t_0}}$ and $\overline{\widehat U}\subset D\subset\Omega_{t_1}\subset\widehat\Omega_1$. Hence $\{\widehat\Omega_t\}$ sweeps out $\widehat U$.
+
+<strong>Step 4: a slice with little area outside $\widehat U$.</strong>
+
+<Statement id="lem-barU-slice-outside" />
+
+
+
+<strong>Step 5: caps of small area.</strong>
+Let $t_*$ be as in Lemma <Ref to="lem-barU-slice-outside">6.4</Ref>, and consider the two classes of finite-perimeter competitors below. Inclusions in these classes are understood up to volume zero.
+
+<div className="math-conditions">
+
+$$
+\mathcal{O}_0:=\bigl\{\Omega': \allowbreak\widehat{\Omega}_0\subset \Omega'\subset \widehat{\Omega}_{t_*}\setminus \overline{\widehat{U}}\bigr\},
+$$
+
+$$
+\mathcal{O}_1:=\bigl\{\Omega': \allowbreak\widehat{\Omega}_{t_*}\cup \widehat{U}\subset \Omega'\subset \widehat{\Omega}_1\bigr\},
+$$
+
+$$
+A_i:=\inf\bigl\{\mathbf{M}(\partial_I\Omega') : \allowbreak\Omega'\in\mathcal{O}_i\bigr\},\quad i=0,1.
+$$
+
+</div>
+
+By (U3) and nestedness, $X_0:=\widehat\Omega_{t_*}\setminus\overline{\widehat U}$ belongs to $\mathcal{O}_0$ and $X_1:=\widehat\Omega_{t_*}\cup\widehat U$ belongs to $\mathcal{O}_1$. The interior boundary of either obstacle is carried, up to $\mathcal H^n$-null sets, by $(\widehat\Gamma_{t_*}\setminus\widehat U)\cup\partial_I\widehat U$. The true wall edges have zero $n$-area, so by Lemma <Ref to="lem-barU-slice-outside">6.4</Ref> and (U2),
+
+$$
+A_i\ \le\ 2\,P_U+\tfrac32\,P_U=\tfrac72\,P_U,\qquad i=0,1.
+$$
+
+The lower obstacle in each class has closure in the upper obstacle, by (U3) and the strict ordering of the regular levels $0,t_*,1$. The obstacles have transverse corner faces also on the wall. Lemma <Ref to="lem-smooth-obstacles">4.2</Ref> therefore supplies $\Xi_i$ strictly between the corresponding obstacles with smooth boundary $\Sigma_i=\partial\Xi_i$ such that
+
+<Equation id="eq-caps" />
+
+Note that $\Xi_0\subset\Xi_1$, that $\Xi_0\cap\overline{\widehat U}=\varnothing$ and $\widehat U\subset\Xi_1$, and that $\overline{\Xi_0}\subset\{\hat f\leq t_*\}\subset\widehat\Omega_1$ because $t_*<1$.
+
+<strong>Step 6: a good sweepout of small height.</strong>
+We apply the extension lemma (Lemma <Ref to="lem-extension">4.1</Ref>) twice, with $\eps=\delta$.
+
+First, part II applies to the nested family $\{\widehat\Omega_t\}$ and $\Omega=\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $\Omega'$ with $\widehat\Omega_0\subset\Omega'\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I\Omega')+\delta/4$ by <EquationRef id="eq-caps" />. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\widetilde\Omega_t\}_{t\in[0,1]}$ with
+
+$$
+\widetilde\Omega_0=\Xi_0,\qquad\widetilde\Omega_1=\widehat\Omega_1,\qquad\max_t\mathcal{H}^n(\widetilde\Gamma_t)\leq \omega-2\delta .
+$$
+
+Second, part I applies to $\{\widetilde\Omega_t\}$ and $\Omega=\Xi_1$: indeed $\Xi_1\subset\widehat\Omega_1=\widetilde\Omega_1$, and every $\Omega'$ with $\Xi_1\subset\Omega'\subset\widehat\Omega_1$ belongs to $\mathcal{O}_1$. Since moreover $\widetilde\Omega_0=\Xi_0\subset\Xi_1$, we obtain a nested family $\{\check\Omega_t\}_{t\in[0,1]}$ with
+
+$$
+\check\Omega_0\subset\Xi_0,\qquad\check\Omega_1=\Xi_1,\qquad\max_t\mathcal{H}^n(\check\Gamma_t)\leq \omega-\delta,\qquad\mathcal{H}^n(\check\Gamma_0)\leq\mathcal{H}^n(\Sigma_0)+\delta .
+$$
+
+In particular $\check\Omega_0\cap\widehat U=\varnothing$ and $\widehat U\subset\check\Omega_1$, and by <EquationRef id="eq-caps" /> both $\mathcal{H}^n(\check\Gamma_0)$ and $\mathcal{H}^n(\check\Gamma_1)$ are at most $\frac72\,P_U+2\delta$.
+
+It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. Lemma <Ref to="lem-nested-sweepout-small-intersection">6.2</Ref>(3)(A), applied to $\Omega'=\check\Omega_0$, gives a continuous family from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and Lemma <Ref to="lem-nested-sweepout-small-intersection">6.2</Ref>(3)(B), applied to $\Omega'=\check\Omega_1$, gives a continuous family from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by Lemma <Ref to="lem-nested-sweepout-small-intersection">6.2</Ref>(1) and <EquationRef id="eq-choice-of-delta" />, all the sets in these two families have relative perimeter less than
+
+$$
+\tfrac72\,P_U+2\delta+P_U+\eps_1<5\,P_U.
+$$
+
+Running the first family backwards, then $\{\check\Omega_t\}$, then the second family, and making the result constant near the two endpoints, we obtain a sweepout of $U$ from $\Xi^-$ to $\Xi^+$. It is a good sweepout, and all of its slices have area at most
+
+$$
+\max\bigl\{\omega-\delta,\ 5\,P_U\bigr\}=\omega-\delta ,
+$$
+
+where we used $\omega\geq10\,P_U$ from <EquationRef id="eq-width-chain" /> and <EquationRef id="eq-choice-of-delta" />. This contradicts the definition of $\omega$ and completes the proof of Proposition <Ref to="prop-non-escape">6.1</Ref>. <span className="qed">□</span>
