@@ -1,0 +1,21 @@
+The selected deformed slices already have the local limit $V$. On a further subsequence the original slice pairs have the <Ref to="tightening-original-limit-pair">limit with first coordinate</Ref> $V_*$. To identify them, test the two varifolds against the same compactly supported continuous function.
+
+<ReadingExpression />
+
+<div className="definition-notes">
+<details>
+<summary>Comparing a test before and after the flow</summary>
+
+Write $\Psi_k$ for the diffeomorphism used at the selected slice, including the identity when the cutoff vanishes. Since the original pairs <Ref to="tightening-selected-pairs-approach">approach the fixed set</Ref>, the <Ref to="proofs-prop-pt-minimizing-the-uniform-sizes-of-the-field-and">field and derivative bounds</Ref> tend to zero on moving slices. In time at most one, the distance any point travels is at most the supremum of the field norm. On each compact neighborhood the differential of the flow solves the linearized flow equation, so it converges uniformly to the identity in local charts. These bounds also hold in boundary charts since the fields are tangent to the wall.
+
+A test $\varphi$ on the Grassmann bundle pulls back to the function
+
+$$
+(x,L)\longmapsto
+\varphi\bigl(\Psi_k(x),d\Psi_k(x)L\bigr)\,J_L\Psi_k(x).
+$$
+
+The uniform displacement bound keeps the pullbacks supported over a fixed compact neighborhood of the projection of the test support. There the points and planes converge uniformly to their original values, and the tangential Jacobians tend uniformly to one. The difference of the two test evaluations is bounded by $C$ times the supremum norm of the pullback error, which tends to zero. Thus the original local limit gives every test the same value as the prescribed deformed limit.
+
+</details>
+</div>

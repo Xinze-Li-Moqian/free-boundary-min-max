@@ -449,7 +449,9 @@
     "d((V,m),\\mathcal S)": [
       "proofs-prop-pt-minimizing-distance-to-the-inactive-set",
       "Distance to the inactive set",
-      "This is the infimum of the [pair distances](@proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs) from $(V,m)$ to the [inactive or stationary pairs](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) in $\\mathcal S$."
+      {
+        "template": "tightening-distance-to-set.mdx"
+      }
     ],
     "(V,m)\\in\\mathcal K\\setminus\\mathcal S": [
       "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
@@ -498,8 +500,8 @@
     ],
     "-D(V,m,T(V,m))": [
       "proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair",
-      "In the proof of Proposition 7.1",
-      "Positive mass lost by flowing the pair to its chosen final time."
+      "Uniform loss at full time",
+      "At a single active pair this is positive because the [full admissible time](@proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at) decreases mass. On a nonempty compact set of active pairs the loss is continuous and attains its minimum at an active pair, so that minimum is strictly positive. It bounds every full-time loss on the set."
     ],
     "j": [
       "proofs-prop-pt-minimizing-index-of-the-chosen-good-sweepout-and",
@@ -520,7 +522,9 @@
     "\\chi_j(V,m)T(V,m)": [
       "proofs-prop-pt-minimizing-flow-time-equals-the-cutoff-times-the",
       "Actual flow time",
-      "Use this product only where the [cutoff](@proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the) is positive. It is the fraction of the [admissible time](@proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at) for which the slice and filling follow the [same flow](@proofs-prop-pt-minimizing-flow-for-the-chosen-pair). At cutoff one they use all that time. At cutoff zero use the identity directly, including on the fixed set where the admissible time is undefined."
+      {
+        "template": "tightening-actual-time.mdx"
+      }
     ],
     "d((V,m),\\mathcal S)\\geq1/(2j)": [
       "proofs-prop-pt-minimizing-this-compact-region-away-from-the-inactive",
@@ -529,8 +533,8 @@
     ],
     "C^1": [
       "proofs-prop-pt-minimizing-continuity-of-diffeomorphisms-and-their-first-derivatives",
-      "In the proof of Proposition 7.1",
-      "Continuity of diffeomorphisms and their first derivatives preserves the boundary varifold continuity."
+      "Continuity of the deformed family",
+      "For fixed $j$, the [common compact support](@proofs-prop-pt-minimizing-this-compact-region-away-from-the-inactive) gives one region on which to compare the flow maps. The times and fields vary continuously on the moving region. At the inner threshold the time tends to zero, and near the fixed set the maps are the identity. Thus the maps and their inverses vary continuously with their first derivatives. For indicators in $L^1$, change of variables bounds the error from a varying filling by a uniform Jacobian bound. For a fixed indicator, first approximate it in $L^1$ by continuous functions and then compose with the inverse maps. For varifolds, the pullback of each test, including its plane Jacobian, varies uniformly on the common compact support. These give the [two sweepout continuities](@def-sweepout#statement.continuity)."
     ],
     "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
     "d((V,m),\\mathcal S)\\geq a": [
@@ -620,20 +624,110 @@
       "One decreasing field on a whole neighborhood",
       "Choose the field at the center and keep it fixed. By [continuity of its first variation](@first-variation-continuity-for-a-fixed-field), the pairs where that variation is strictly negative form an open set for the [pair distance](@proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs). A sufficiently small ball about the center lies in this set."
     ],
-    "\\chi_j(V,m)=\n\\begin{cases}\n0, & d((V,m),\\mathcal S)\\leq \\tfrac{1}{2j},\\\\\n2j\\,d((V,m),\\mathcal S)-1, & \\tfrac{1}{2j}<d((V,m),\\mathcal S)<\\tfrac{1}{j},\\\\\n1, & d((V,m),\\mathcal S)\\geq \\tfrac{1}{j}.\n\\end{cases}": [
+    "\\chi_j=0": "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
+    "\\chi_j>0": "proofs-prop-pt-minimizing-flow-time-equals-the-cutoff-times-the",
+    "T": "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
+    "T(V,m)": "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
+    "\\eta_j:[0,\\infty)\\to[0,1]": "tightening-cutoff-profile",
+    "\\eta_j(r)=\n\\begin{cases}\n0, & 0\\leq r\\leq\\tfrac{1}{2j},\\\\\n2jr-1, & \\tfrac{1}{2j}<r<\\tfrac{1}{j},\\\\\n1, & r\\geq\\tfrac{1}{j}.\n\\end{cases}": [
+      "tightening-cutoff-profile",
+      "From distance to a fraction of flow time",
+      "For sweepout $j$, the input is a nonnegative distance and the output is a fraction between zero and one. The middle rule starts at zero at the inner threshold and reaches one at the outer threshold. Halfway between them it gives half the available time. The [cutoff for a slice](@proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the) uses its distance to the fixed set as the input."
+    ],
+    "\\chi_j(V,m)=\\eta_j\\!\\left(d((V,m),\\mathcal S)\\right).": [
       "proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the",
-      "How long to push each slice",
+      "Fraction of flow time for a slice",
       {
         "template": "tightening-time-cutoff.mdx"
       }
     ],
-    "\\chi_j=0": "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
-    "\\chi_j=1": "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
-    "\\chi_j>0": "proofs-prop-pt-minimizing-flow-time-equals-the-cutoff-times-the",
-    "T": "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
-    "T(V,m)": "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
-    "1/j\\leq a": "proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed",
-    "m\\leq5\\Per(U)": "statements-def-good-sweepout-endpoint-perimeter-condition"
+    "S_j=\\{\\Omega_t^j\\}_{t\\in[0,1]}": [
+      "tightening-original-sweepout",
+      "Original good sweepout",
+      "Fix $j$ to select one [good sweepout](@def-good-sweepout). Its parameter $t$ runs from zero to one. Each slice below is compared with the deformed slice at the same $j$ and $t$."
+    ],
+    "F(S_j)<C,\\qquad F(S_j)\\longrightarrow W_{\\mathrm{good}}(U).": [
+      "tightening-original-heights",
+      "Choosing the minimizing sequence",
+      "The [good width](@def-good-sweepout) is the infimum of the [heights](@statements-def-sweepout-sweepout-height). For each $j$ choose a good sweepout of height less than the width plus $\\min\\{1/j,(C-W_{\\mathrm{good}}(U))/2\\}$. Its height is below $C$, and the error tends to zero."
+    ],
+    "V_t^j:=|\\partial_I\\Omega_t^j|,\\qquad m_t^j:=\\Per(\\Omega_t^j).": [
+      "tightening-original-slice-pair",
+      "Original slice and its recorded mass",
+      "The first coordinate is the multiplicity-one varifold of the interior boundary of the original filling. The second is its [relative perimeter](@def-relative-perimeter). For an actual slice this equals the total mass of the first coordinate. The two coordinates are kept separately when taking a local limit."
+    ],
+    "(V_t^j,m_t^j)": "tightening-original-slice-pair",
+    "\\|V_t^j\\|(M)=m_t^j\\leq F(S_j)<C": [
+      "tightening-slice-mass-ceiling",
+      "Why each slice gives an admissible pair",
+      "The mass of each [original slice](@tightening-original-slice-pair) is bounded by the largest perimeter in its sweepout. The [chosen heights](@tightening-original-heights) are below the ceiling of the [compact space of pairs](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss)."
+    ],
+    "\\widetilde\\Omega_t^j\n:=F_{\\chi_j(V_t^j,m_t^j)T(V_t^j,m_t^j)}^{V_t^j,m_t^j}(\\Omega_t^j).": [
+      "tightening-deformed-filling",
+      "Deforming one filling",
+      "Evaluate the field, the [cutoff](@proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the) and the [available time](@proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at) at the original slice pair. Freeze this pair, run its [flow](@proofs-prop-pt-minimizing-flow-for-the-chosen-pair) for the [actual time](@proofs-prop-pt-minimizing-flow-time-equals-the-cutoff-times-the), and apply the resulting diffeomorphism to the entire filling. Its interior boundary varifold is the pushforward of the original slice. This formula applies at positive cutoff. At zero cutoff take the identity directly."
+    ],
+    "\\widetilde\\Omega_t^j=\\Omega_t^j": "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
+    "t": [
+      "tightening-slice-parameter",
+      "Parameter within one sweepout",
+      "Within one fixed sweepout, $t$ selects the filling. Changing $t$ changes the slice pair and hence its chosen diffeomorphism. While running the [flow](@proofs-prop-pt-minimizing-flow-for-the-chosen-pair) for that pair, keep $t$ fixed."
+    ],
+    "m_t^j\\leq5\\Per(U)": "statements-def-good-sweepout-endpoint-perimeter-condition",
+    "\\widetilde\\Omega_0^j\\cap U=\\varnothing": "def-sweepout#statement.boundary",
+    "U\\subset\\widetilde\\Omega_1^j": "def-sweepout#statement.boundary",
+    "\\Per(\\widetilde\\Omega_t^j)\\leq m_t^j": [
+      "tightening-slice-perimeter-bound",
+      "Area comparison at a fixed time",
+      "At positive cutoff the time is in the interval where the [mass change](@proofs-prop-pt-minimizing-mass-change-under-tightening) is negative. At zero cutoff the filling stays fixed and the two perimeters agree."
+    ],
+    "\\widetilde S_j=\\{\\widetilde\\Omega_t^j\\}_{t\\in[0,1]}": [
+      "tightening-deformed-sweepout",
+      "Deformed good sweepout",
+      "The index and the slice parameter are inherited from the [original sweepout](@tightening-original-sweepout). To obtain a [good sweepout](@def-good-sweepout), the images must share a compact support, depend continuously on the parameter in both required senses, and satisfy the original end conditions."
+    ],
+    "W_{\\mathrm{good}}(U)\\leq F(\\widetilde S_j)\\leq F(S_j)\\longrightarrow W_{\\mathrm{good}}(U).": [
+      "tightening-deformed-heights",
+      "Why the deformed sequence is minimizing",
+      "The [good width](@def-good-sweepout) bounds the height of every good sweepout from below, including the deformed one. Taking the maximum in the [slice-by-slice area comparison](@tightening-slice-perimeter-bound) gives the upper bound. Both bounds converge to the good width."
+    ],
+    "\\widetilde S_{j_k}": "subsequence-of-tightened-sweepouts",
+    "t_k\\in[0,1]": "selected-sweepout-times",
+    "\\widetilde V_k:=|\\partial_I\\widetilde\\Omega_{t_k}^{j_k}|": [
+      "tightening-selected-deformed-slice",
+      "Deformed slice on the chosen subsequence",
+      "Choose any strictly increasing sweepout indices and one slice time in each. The tilde marks the varifold of the [deformed filling](@tightening-deformed-filling). This is the [selected slice in the statement](@selected-slice-varifold). The original slice used for comparison has exactly the same two indices."
+    ],
+    "\\|\\widetilde V_k\\|(M)\\leq m_{t_k}^{j_k}\\leq F(S_{j_k}),": [
+      "tightening-selected-mass-bounds",
+      "Squeezing the original slice masses",
+      "The left side is the deformed perimeter at the chosen time. The middle is the original perimeter at that time. The right side is the maximum over every time in the original sweepout. Both outer quantities tend to the good width, so the middle one does too."
+    ],
+    "m_{t_k}^{j_k}-\\|\\widetilde V_k\\|(M)": [
+      "tightening-selected-mass-loss",
+      "Area lost at the selected slice",
+      "Subtract the deformed area from the original area at the same indices. The difference is nonnegative and tends to zero by the [two mass bounds](@tightening-selected-mass-bounds). On a moving slice it equals the negative of the [mass change](@proofs-prop-pt-minimizing-mass-change-under-tightening) at the actual time."
+    ],
+    "d((V_{t_k}^{j_k},m_{t_k}^{j_k}),\\mathcal S)\\to0": [
+      "tightening-selected-pairs-approach",
+      "Why near-width slices approach the fixed set",
+      "If these distances failed to tend to zero, a single positive distance would bound them below on a subsequence. Those pairs eventually receive the [full flow time](@proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed). The [positive minimum of the full-time loss](@proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair) on that compact region contradicts the [vanishing loss of the selected slices](@tightening-selected-mass-loss)."
+    ],
+    "1/j_k\\leq a": "proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed",
+    "\\chi_{j_k}=1": "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
+    "(V_*,W_{\\mathrm{good}}(U))": [
+      "tightening-original-limit-pair",
+      "Limit of the original slice pairs",
+      "Compactness yields a locally weak limit for the original varifolds and an ordinary real limit for the recorded masses. The latter is the good width by the [mass bounds](@tightening-selected-mass-bounds). The distance to the closed [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) tends to zero, so the limit belongs to that set. Its mass coordinate exceeds the low-mass threshold, leaving free boundary stationarity. This argument allows the varifold itself to lose mass at infinity."
+    ],
+    "V_*": "tightening-original-limit-pair",
+    "V=V_*": [
+      "tightening-agreement-of-limits",
+      "Why the two local limits agree",
+      {
+        "template": "tightening-agreement-of-limits.mdx"
+      }
+    ]
   },
   "objects/smooth-convergence-of-metrics.mdx": {
     "\\sup_{x\\in K}\\bigl|\\nabla_{h}^{\\,r}(b_j-h)(x)\\bigr|_{h}\\longrightarrow 0 .": [

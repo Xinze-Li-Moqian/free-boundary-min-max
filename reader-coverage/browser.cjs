@@ -360,7 +360,6 @@ async function run() {
           const proofEdits=[
             ['Use local weak varifold convergence in the first coordinate and the usual topology in the second.',String.raw`Here $V$ is a varifold and $m$ is a real number recording mass. We write $(V_k,m_k)\to(V,m)$ precisely when the varifolds converge locally weakly, $V_k\rightharpoonup V$, and the recorded masses converge as real numbers, $|m_k-m|\to0$.`],
             ['The auxiliary coordinate records total mass even when mass escapes in the local limit.','If mass escapes to infinity, the limit of the recorded masses can exceed the total mass of the limit varifold.'],
-            ['every limit pair has stationary first coordinate.','the varifold in every such limit pair is stationary with free boundary.'],
           ].map(([before,after])=>[before,after.replace(/\$([^$]+)\$/g,(_,tex)=>katex.renderToString(tex))]);
           await originalPage.$eval('#proof-prop-pt-minimizing',(body,edits)=>{
             for(const [before,after] of edits) {
@@ -405,23 +404,24 @@ async function run() {
           // The tightening construction now names the varifold and mass explicitly.
           // Compare that passage with the manuscript, preserving the surrounding baseline.
           const manuscript=fs.readFileSync('tex/7-convergence-of-min-max.tex','utf8');
-          const tightening=manuscript.match(/\bis closed\.\n\nFor each \$\(V,m\)[\s\S]*?(?=Since \$W_\{\\mathrm\{good\}\}\(U\)>5\\Per\(U\)\$)/);
+          const tightening=manuscript.match(/\bis closed\.\n\nFor each \$\(V,m\)[\s\S]*?(?=\n\\end\{proof\})/);
           assert.ok(tightening,'Missing tightening construction in the manuscript');
           const macros=require('../mdx/math-macros.json');
-          const html=tightening[0].replace(/\\hyperref\[[^\]]+\]\{([^{}]+)\}/g,'$1').replace(/\\\[([\s\S]*?)\\\]|\$([^$]+)\$/g,(_,display,inline)=>
+          const html=tightening[0].replace(/\\emph\{([^{}]*)\}/g,'<em>$1</em>').replace(/\\hyperref\[[^\]]+\]\{([^{}]+)\}/g,'$1').replace(/\\\[([\s\S]*?)\\\]|\$([^$]+)\$/g,(_,display,inline)=>
             katex.renderToString((display??inline).trim(),{macros,displayMode:display!==undefined}));
           await originalPage.$eval('#proof-prop-pt-minimizing',(proof,html)=>{
             const nodes=document.createTreeWalker(proof,NodeFilter.SHOW_TEXT);
+            const ending='The original and deformed slices therefore have the same local limits.';
             let first,last;
             while(nodes.nextNode()){
               const node=nodes.currentNode;
               if(node.textContent.includes('is closed. Write ')) first=node;
-              if(first && node.textContent.includes('. Since ')){last=node;break;}
+              if(first && node.textContent.includes(ending)){last=node;break;}
             }
             if(!first || !last) throw Error('Missing original tightening construction');
             const range=document.createRange();
             range.setStart(first,first.textContent.indexOf('is closed. Write '));
-            range.setEnd(last,last.textContent.indexOf('. Since ')+2);
+            range.setEnd(last,last.textContent.indexOf(ending)+ending.length);
             const template=document.createElement('template');
             template.innerHTML=html;
             range.deleteContents();

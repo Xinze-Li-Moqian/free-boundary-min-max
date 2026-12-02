@@ -1,0 +1,21 @@
+How close is a pair to one that the deformation fixes? Compare it with every pair in the <Ref to="proofs-prop-pt-minimizing-inactive-or-stationary-pairs">fixed set</Ref> using the <Ref to="proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs">pair metric</Ref>. The infimum of those distances is denoted by
+
+<ReadingExpression />
+
+<div className="definition-notes">
+<details>
+<summary>Expand the infimum</summary>
+
+$$
+\begin{aligned}
+&d((V,m),\mathcal S)\\
+&\quad=\inf_{(V',m')\in\objref{proofs-prop-pt-minimizing-inactive-or-stationary-pairs}{\mathcal S}}\Bigl[\objref{proofs-prop-pt-minimizing-absolute-difference-of-the-two-recorded-total-mass}{|m-m'|}\\
+&\quad+\sum_{i=1}^{\infty}
+\objref{proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test}{2^{-i}\min\bigl\{1,\lvert(V-V')(\varphi_i)\rvert\bigr\}}\Bigr].
+\end{aligned}
+$$
+
+Hold $(V,m)$ fixed. Only the comparison pair varies in the infimum. Feeding this distance into the <Ref to="tightening-cutoff-profile">scalar profile</Ref> gives the fraction of flow time to use.
+
+</details>
+</div>
