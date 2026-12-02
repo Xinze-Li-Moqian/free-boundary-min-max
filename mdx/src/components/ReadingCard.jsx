@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { revealPlace } from '../pages/places.js';
 import { CopyContext, CurrentObject, useContentId } from './ContentScope.jsx';
 import { getObject } from '../paperObjects.js';
+import { ManuscriptLink } from './ManuscriptLink.jsx';
 import { ObjectContents } from './PaperObjects.jsx';
 import './reading-card.css';
 import './equation.css';
@@ -10,7 +11,7 @@ import './equation.css';
 const Reading = createContext(null);
 const NextLayer = createContext(0);
 
-export function Ref({ to, children, place, diagram = false, symbol = false, equation = false, formula, operandPreview }) {
+export function Ref({ to, children, place, appearance, diagram = false, symbol = false, equation = false, formula, operandPreview }) {
   const { layers, request, cancelHover } = useContext(Reading);
   const depth = useContext(NextLayer);
   const id = useId();
@@ -18,7 +19,7 @@ export function Ref({ to, children, place, diagram = false, symbol = false, equa
   const { href, label, meta } = getObject(to);
   const symbolLabel = typeof symbol === 'string' ? symbol + ', ' + label : label;
   const expanded = layers[depth]?.id === id;
-  return <a id={sourceId} href={href} data-object={to} className={formula ? 'result-ref formula-link '+formula : equation ? 'result-ref equation-ref' : 'result-ref'}
+  return <ManuscriptLink appearance={appearance} id={sourceId} href={href} data-object={to} className={formula ? 'result-ref formula-link '+formula : equation ? 'result-ref equation-ref' : 'result-ref'}
     data-object-role={symbol ? meta.role : undefined}
     aria-label={diagram || symbol || equation ? symbolLabel : undefined} aria-haspopup="dialog" aria-expanded={expanded}
     aria-controls={expanded ? id : undefined}
@@ -35,7 +36,7 @@ export function Ref({ to, children, place, diagram = false, symbol = false, equa
       if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       request({ id, to, anchor: e.currentTarget, operandPreview }, depth, true);
-    }}>{children ?? (equation ? `(${meta.number})` : label)}</a>;
+    }}>{children ?? (equation ? `(${meta.number})` : label)}</ManuscriptLink>;
 }
 
 function restoreAnchor(anchor) {

@@ -5,11 +5,6 @@
 @media (max-width: 34rem) {
   .reading-card[data-kind="Equation"] { width: calc(100% - 1rem); }
 }
-.note-body .formula-link {
-  color: inherit;
-  text-decoration: none;
-}
-.note-body .formula-link:is(:hover, :focus-visible) { color: var(--link); }
 .formula-link.display { display: block; min-width: 0; }
 .note-body .math-conditions > .formula-link.display > .katex-display { container-type: normal; margin: 0; padding: 0; }
 .formula-operands { text-align: center; }

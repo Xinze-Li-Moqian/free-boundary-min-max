@@ -50,6 +50,7 @@ export function ResultContents({ object }) {
     {piece ? <>
       <strong className="note-def-title">{label} · {piece.title}</strong>
       <piece.default />
+      {piece.readingNote && <p>{piece.readingNote}</p>}
       <Disclosure label="Statement"><Body /></Disclosure>
     </> : Summary ? <>
       <strong className="note-def-title">{label} · Summary</strong>

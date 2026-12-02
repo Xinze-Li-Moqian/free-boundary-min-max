@@ -89,7 +89,7 @@
     "\\omega_j=W_{\\mathrm{good}}(U;h_j)": [
       "proofs-thm-main-good-width-of-a-model",
       "Good width of a model",
-      "Take the infimum of heights of [good sweepouts](@def-good-sweepout) in the background metric of the indexed compact model."
+      "Apply <Ref to=\"def-good-sweepout\" /> in the indexed compact model, measuring both the endpoint perimeter bound and the sweepout height in its background metric."
     ],
     "H=W_\\partial(U;g)+\\Per_{g}(U)": [
       "proofs-thm-main-uniform-area-bound",

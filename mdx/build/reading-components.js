@@ -6,6 +6,11 @@ import { sourceSpan } from './typed-math.js';
 // or accent is a different object. Keep variables in text and limits private.
 const identifier = /^(?:[A-Za-z]|\\[A-Za-z]+)(?:[_^](?:[A-Za-z0-9]|\{[^{}]+\}))*$/;
 const keys = node => JSON.stringify(node, (key, value) => key === 'loc' ? undefined : value);
+// Source whitespace outside text does not change a parsed formula.
+export function sameFormula(left, right, options) {
+  return left === right || keys(katex.__parse(left, options)) === keys(katex.__parse(right, options));
+}
+
 const simpleName = tex => identifier.test(tex) && !/^\\(?:to|partial|Rightarrow|infty)$/.test(tex);
 const unstableIndices = new Set(['t','s','i','j','k','r','n','x','y','p','a','b','0','1']);
 
@@ -54,6 +59,15 @@ function componentSpan(node, tex) {
     const primes=node.sup?.type==='ordgroup' && node.sup.body.every(n=>n.text==='\\prime');
     if(base && !node.sub && primes && tex.slice(base[1]).startsWith("'".repeat(node.sup.body.length)))
       return [base[0],base[1]+node.sup.body.length];
+  }
+  // KaTeX locates the characters of a text command, but omits the command's own span.
+  if (node.type === 'text' && node.font === '\\text' && node.body.length) {
+    const first = sourceSpan(node.body[0], tex);
+    const last = sourceSpan(node.body.at(-1), tex);
+    const prefix = '\\text{';
+    if (first && last && tex.slice(0, first[0]).endsWith(prefix) && tex[last[1]] === '}') {
+      return [first[0] - prefix.length, last[1] + 1];
+    }
   }
   if(node.type==='font' || node.type==='overline') {
     const child=componentSpan(node.body,tex);

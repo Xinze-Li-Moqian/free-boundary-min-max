@@ -9,7 +9,9 @@ export const paperTerms = [
   [String.raw`\mathbb Z_2`, 'rmk-Z2'],
   [String.raw`W_\partial(U)`, 'statements-def-relative-sweepout-relative-width'],
   [String.raw`W(U)`, 'statements-def-width-ordinary-width'],
-  [String.raw`W_{\mathrm{good}}(U)`, 'statements-def-good-sweepout-good-width'],
+  [String.raw`W_{\mathrm{good}}(U)`, 'def-good-sweepout'],
+  [String.raw`W_{\mathrm{good}}(U;h)`, 'contexts-metric-deformation-background-good-width'],
+  [String.raw`W_{\mathrm{good}}(U;h_j)`, 'def-good-sweepout'],
   [String.raw`W_{\mathrm{nest}}(U)`, 'statements-def-nested-sweepout-nested-width'],
   [String.raw`\partial M`, 'notes-introduction-physical-boundary'],
   [String.raw`\partial_I U`, 'good-set-interior-face'],
@@ -25,6 +27,39 @@ export const fixedClassTerms = [
   [String.raw`\Phi_i`, 'proofs-lem-metric-width-gap-a-particular-path-in-the-competing-sequence'],
 ];
 
+export const scopedTerms = {
+  'statements/def-varifold.mdx': [
+    [String.raw`\mathrm{Gr}_n(T_xM)`, 'tangent-grassmannian'],
+  ],
+  'objects/tangent-grassmannian.mdx': [
+    [String.raw`T_xM`, 'ambient-tangent-space-at-x'],
+  ],
+  'proofs/prop-pt-minimizing.mdx': [
+    [String.raw`d((V,m),\mathcal S)`, 'proofs-prop-pt-minimizing-distance-to-the-inactive-set'],
+    [String.raw`(V,m)`, 'proofs-prop-pt-minimizing-the-pair-determining-the-choice-of-tightening'],
+    [String.raw`\mathcal S`, 'proofs-prop-pt-minimizing-inactive-or-stationary-pairs'],
+    [String.raw`\text{ is stationary }\allowbreak\text{with free boundary}`, 'def-stationary#statement.free-boundary'],
+    [String.raw`C_0(\mathrm{Gr}_n(M))`, 'proofs-prop-pt-minimizing-continuous-functions-vanishing-at-infinity-on-the'],
+    [String.raw`\mathrm{Gr}_n(M)`, 'statements-def-varifold-grassmann-bundle'],
+    [String.raw`|m-m'|`, 'proofs-prop-pt-minimizing-absolute-difference-of-the-two-recorded-total-mass'],
+    [String.raw`2^{-i}\min\bigl\{1,\lvert(V-V')(\varphi_i)\rvert\bigr\}`, 'proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test'],
+    [String.raw`\varphi_i`, 'pair-metric-test-family'],
+    [String.raw`V'`, 'proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first'],
+    [String.raw`m'`, 'recorded-mass'],
+    ['V_k', 'proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first'],
+    ['m_k', 'recorded-mass'],
+  ],
+  'statements/prop-pt-minimizing.mdx': [
+    [String.raw`\Gamma^{j_k}_{t_k}`, 'notes-preliminaries-sweepout-slice'],
+    [String.raw`\Omega^{j_k}_{t_k}`, 'notes-preliminaries-time-filling'],
+    [String.raw`\|V_k\|(M)`, 'proofs-lem-sweepout-consequences-the-total-mass-of-the-slice-varifold'],
+    ['V_k', 'selected-slice-varifold'],
+  ],
+  'equations/eq-fixed-class-width.mdx': fixedClassTerms,
+  'contexts/metric-deformation.mdx': fixedClassTerms,
+  'statements/thm-main.mdx': [['M^{n+1}', 'notes-abstract-ambient-manifold']],
+};
+
 export const readingWords = {
   'relative flat distance':'proofs-thm-prescribed-realization-relative-flat-distance',
   'relative cycle':'def-relative-cycle',
@@ -35,7 +70,9 @@ export const readingWords = {
   'smooth domain':'smooth-relative-domain',
   'Hausdorff measure':'notes-preliminaries-hausdorff-measure',
   'area measure':'notes-introduction-hausdorff-area',
-  'stationary with free boundary':'def-stationary',
+  'stationary with free boundary':'def-stationary#statement.free-boundary',
+  'free boundary stationarity':'def-stationary#statement.free-boundary',
+  'interior stationarity':'def-stationary#statement.interior',
   'transverse Morse function':'def-boundary-transverse',
   'coarea':'lem-coarea',
   'strong distance':'proofs-thm-prescribed-realization-strong-distance',
@@ -45,7 +82,8 @@ export const readingWords = {
   'relative perimeter':'def-relative-perimeter',
   'relative width':'statements-def-relative-sweepout-relative-width',
   'ordinary width':'statements-def-width-ordinary-width',
-  'good width':'statements-def-good-sweepout-good-width',
+  'good width':'def-good-sweepout',
+  'good widths':'def-good-sweepout',
   'nested width':'statements-def-nested-sweepout-nested-width',
   'good sweepout':'def-good-sweepout',
   'good set':'def-good-set',

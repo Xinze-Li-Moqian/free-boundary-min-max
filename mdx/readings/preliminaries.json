@@ -3,7 +3,7 @@
     "\\mathfrak{X}_{\\mathrm{tan}}(M) := \\{X \\in \\mathfrak{X}_c(M) : X(p) \\in T_p(\\partial M) \\text{ for all } p \\in \\partial M\\}.": [
       "notes-preliminaries-wall-tangent-variations",
       "Wall tangent variations",
-      "Admissible variations are compactly supported smooth vector fields on the manifold whose value at every wall point lies in the wall tangent space. These test [free boundary stationarity](@def-stationary)."
+      "Admissible variations are compactly supported smooth vector fields on the manifold whose value at every wall point lies in the wall tangent space. These test [free boundary stationarity](@def-stationary#statement.free-boundary)."
     ],
     "\\partial\\Omega:=\\overline\\Omega\\setminus\\Omega": [
       "notes-preliminaries-boundary-relative-to-the-manifold",
@@ -51,7 +51,7 @@
     "M": [
       "notes-preliminaries-ambient-space",
       "Ambient space",
-      "The underlying manifold of the [ambient pair](@notes-preliminaries-ambient-pair)."
+      "The underlying smooth manifold of the [ambient pair](@notes-preliminaries-ambient-pair). With its fixed [metric](@riemannian-metric), it is a connected, complete [Riemannian manifold](@riemannian-manifold) with smooth nonempty boundary."
     ],
     "U": [
       "notes-preliminaries-sweepout-domain",
@@ -283,7 +283,7 @@
     "W_{\\mathrm{good}}(U;b)": [
       "notes-preliminaries-good-width-in-a-chosen-metric",
       "Good width in a chosen metric",
-      "Measure all the sweepout heights and the good endpoint bounds in the metric in the second argument."
+      "Apply <Ref to=\"def-good-sweepout\" /> using the indicated metric for both the endpoint perimeter bound and the sweepout height."
     ],
     "U\\neq\\varnothing": [
       "notes-preliminaries-nonempty-domain",
@@ -430,11 +430,7 @@
       "Notation in Definition 2.21",
       "A positive length of both endpoint time collars on which the perimeter bound must hold."
     ],
-    "W_{\\mathrm{good}}(U)": [
-      "statements-def-good-sweepout-good-width",
-      "Good width",
-      "Take the infimum of heights of all sweepouts satisfying the [endpoint perimeter condition](@statements-def-good-sweepout-endpoint-perimeter-condition)."
-    ]
+    "W_{\\mathrm{good}}(U)": "def-good-sweepout"
   },
   "statements/def-nested-sweepout.mdx": {
     "\\Omega_t = f^{-1}((-\\infty, t))\\qquad\\text{for all } t\\in[a,b].": [
@@ -1478,18 +1474,10 @@
     ]
   },
   "statements/def-stationary.mdx": {
-    "V \\in \\mathcal{V}_n(M)": "def-varifold",
-    "\\operatorname{int}(M)": "notes-preliminaries-ambient-interior",
-    "\\delta V(X) = 0": [
-      "statements-def-stationary-the-first-variation-must-vanish-on-every",
-      "Notation in Definition 2.14",
-      "The [first variation](@def-first-variation) must vanish on every field in the applicable test class."
-    ],
-    "X \\in \\mathfrak{X}_c(\\operatorname{int}(M))": [
-      "statements-def-stationary-interior-stationarity-uses-compactly-supported-smooth-fields",
-      "Notation in Definition 2.14",
-      "Interior stationarity uses [compactly supported smooth fields](@notes-preliminaries-compactly-supported-vector-fields) supported away from the physical boundary."
-    ],
+    "V \\in \\mathcal{V}_n(M)": "def-varifold"
+  },
+  "parts/def-stationary/free-boundary.mdx": {
+    "\\delta V(X) = 0": "statements-def-stationary-the-first-variation-must-vanish-on-every",
     "X \\in \\mathfrak{X}_{\\mathrm{tan}}(M)": "notes-preliminaries-wall-tangent-variations"
   },
   "statements/def-sweepout.mdx": {
@@ -1516,7 +1504,7 @@
     "\\mathrm{Gr}_n(M)": [
       "statements-def-varifold-grassmann-bundle",
       "Grassmann bundle",
-      "Above each base point take all unoriented tangent planes of the indicated dimension."
+      "A point of the bundle is a pair $(x,S)$, with $x\\in M$ and $S$ an unoriented $n$-plane in the tangent space at $x$. The projection sends $(x,S)$ to $x$. Its fiber over $x$ is the Grassmannian $\\mathrm{Gr}_n(T_xM)$."
     ],
     "n": [
       "statements-def-varifold-dimension-of-the-unoriented-planes-recorded-by",
@@ -1827,6 +1815,30 @@
       "Notation in this definition",
       "The tangent vector whose squared length is being evaluated.",
       "ch-preliminaries"
+    ]
+  },
+  "objects/tangent-grassmannian.mdx": {
+    "\\mathrm{Gr}_n(T_xM)": "tangent-grassmannian",
+    "n": "statements-def-varifold-dimension-of-the-unoriented-planes-recorded-by",
+    "T_xM": [
+      "ambient-tangent-space-at-x",
+      "Tangent space at a point",
+      "At $x$ in $M$, tangent vectors act as derivations on germs of smooth real-valued functions. They form an $(n+1)$-dimensional real vector space. The [Riemannian metric](@riemannian-metric) supplies its inner product.",
+      "statements-def-varifold-grassmann-bundle"
+    ],
+    "M": "notes-preliminaries-ambient-space"
+  },
+  "parts/def-stationary/interior.mdx": {
+    "\\operatorname{int}(M)": "notes-preliminaries-ambient-interior",
+    "\\delta V(X) = 0": [
+      "statements-def-stationary-the-first-variation-must-vanish-on-every",
+      "Vanishing first variation",
+      "The [first variation](@def-first-variation) vanishes for every field in the test class specified in [Definition 2.14](@def-stationary)."
+    ],
+    "X \\in \\mathfrak{X}_c(\\operatorname{int}(M))": [
+      "statements-def-stationary-interior-stationarity-uses-compactly-supported-smooth-fields",
+      "Notation in Definition 2.14",
+      "Interior stationarity uses [compactly supported smooth fields](@notes-preliminaries-compactly-supported-vector-fields) supported away from the physical boundary."
     ]
   }
 }

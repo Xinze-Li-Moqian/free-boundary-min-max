@@ -20,7 +20,7 @@
     "\\omega=W_{\\mathrm{good}}(U)": [
       "notes-no-escape-to-infinity-good-width-of-the-fixed-set",
       "Good width of the fixed set",
-      "The Greek letter denotes the infimum of heights of [good sweepouts](@def-good-sweepout) of this particular domain."
+      "The Greek letter denotes the width of this particular domain from <Ref to=\"def-good-sweepout\" />."
     ],
     "\\overline{U}": "notes-abstract-closure-of-the-good-set",
     "\\overline U": "notes-abstract-closure-of-the-good-set",

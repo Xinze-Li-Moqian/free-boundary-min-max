@@ -110,7 +110,7 @@
     "W_{\\mathrm{good}}(U;h)": [
       "contexts-metric-deformation-background-good-width",
       "Background good width",
-      "Take the infimum of the heights of all [good sweepouts](@def-good-sweepout) of the domain measured in the [background metric](@localization-background-metric)."
+      "Apply <Ref to=\"def-good-sweepout\" /> using the [background metric](@localization-background-metric) for both the endpoint perimeter bound and the sweepout height."
     ]
   },
   "equations/eq-fixed-class-width.mdx": {
@@ -163,7 +163,7 @@
     "V": [
       "statements-lem-local-compactness-limit-varifold",
       "Limit varifold",
-      "Local weak limit of the model hypersurfaces on the identified regions. It is [stationary with free boundary](@def-stationary)."
+      "Local weak limit of the model hypersurfaces on the identified regions. It is [stationary with free boundary](@def-stationary#statement.free-boundary)."
     ],
     "g": "riemannian-metric",
     "H": [
@@ -410,14 +410,14 @@
     "\\mathcal{K}=\\{(V,m):0\\leq \\|V\\|(M)\\leq m\\leq C\\}.": [
       "proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss",
       "Pairs recording possible mass loss",
-      "Pair a local [varifold](@def-varifold) with a real number between its total mass and the fixed mass ceiling. This second coordinate retains the masses of slices even when their local limit loses mass at infinity."
+      "Pair a [varifold](@def-varifold) with a [recorded mass](@recorded-mass) between its total mass and the fixed ceiling. [Convergence of pairs](@varifold-mass-pair-convergence) tests the varifold and the recorded mass separately."
     ],
     "\\mathcal{S}=\\{(V,m)\\in\\mathcal{K}:m\\leq 5\\Per(U)\\allowbreak\\text{ or }V\\text{ is stationary }\\allowbreak\\text{with free boundary}\\}": [
       "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
       "Inactive or stationary pairs",
-      "Keep fixed the [pairs](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss) whose recorded mass is at most five times the domain perimeter or whose varifold is [stationary with free boundary](@def-stationary)."
+      "The flow fixes a [pair](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss) if its recorded mass is at most five times the domain perimeter or its varifold is [stationary with free boundary](@def-stationary#statement.free-boundary). The latter condition tests all [wall-tangent fields](@notes-preliminaries-wall-tangent-variations), including the fields used for [interior stationarity](@def-stationary#statement.interior)."
     ],
-    "D(q,s)=\\int_{\\mathrm{Gr}_n(M)}(J_S F^q_s(x)-1)\\,dV(x,S).": [
+    "D(V,m,s)=\\int_{\\mathrm{Gr}_n(M)}(J_S F_s^{V,m}(x)-1)\\,dV(x,S).": [
       "proofs-prop-pt-minimizing-mass-change-under-tightening",
       "Mass change under tightening",
       "For the flow associated with the chosen pair, integrate the tangential Jacobian minus one against the original varifold. This gives the mass after flowing for the indicated time minus the original mass."
@@ -429,93 +429,79 @@
       "In the proof of Proposition 7.1",
       "Choose a finite mass ceiling strictly larger than the good width."
     ],
-    "d": [
-      "proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs",
-      "In the proof of Proposition 7.1",
-      "A distance on the space of pairs combining local weak convergence of varifolds and ordinary convergence of recorded masses."
-    ],
+    "d": "proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs",
     "\\mathcal K": "proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss",
-    "|m-m^\\prime|": [
-      "proofs-prop-pt-minimizing-absolute-difference-of-the-two-recorded-total-mass",
-      "In the proof of Proposition 7.1",
-      "Absolute difference of the two recorded total-mass coordinates."
-    ],
     "C": [
       "proofs-prop-pt-minimizing-the-fixed-mass-ceiling-in-the-compact",
       "In the proof of Proposition 7.1",
       "The fixed mass ceiling in the compact space of pairs."
     ],
-    "2^{-i}\\min(1,|(V-V^\\prime)(f_i)|)": [
-      "proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test",
-      "In the proof of Proposition 7.1",
-      "Weight the difference on the indexed test by a summable geometric factor after truncating its absolute value at one."
-    ],
     "C_0(\\mathrm{Gr}_n(M))": [
       "proofs-prop-pt-minimizing-continuous-functions-vanishing-at-infinity-on-the",
-      "In the proof of Proposition 7.1",
-      "Continuous functions vanishing at infinity on the Grassmann bundle provide the dense family of tests for local weak convergence."
+      "Continuous functions vanishing at infinity",
+      "A member is a continuous real-valued function $u$ on $\\mathrm{Gr}_n(M)$ that vanishes at infinity. This means that for every $\\varepsilon>0$, the set where $|u|\\ge\\varepsilon$ is compact. The norm is $\\|u\\|_\\infty=\\sup_{(x,S)\\in\\mathrm{Gr}_n(M)}|u(x,S)|$."
     ],
     "(V,\\|V\\|(M))": [
       "proofs-prop-pt-minimizing-embed-a-slice-varifold-as-the-pair",
       "In the proof of Proposition 7.1",
       "Embed a slice varifold as the pair consisting of itself and its actual total mass."
     ],
-    "\\rho(q)=d(q,\\mathcal{S})": [
+    "d((V,m),\\mathcal S)": [
       "proofs-prop-pt-minimizing-distance-to-the-inactive-set",
       "Distance to the inactive set",
-      "Measure how far the pair lies from the [inactive or stationary pairs](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) in the chosen product distance."
+      "This is the infimum of the [pair distances](@proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs) from $(V,m)$ to the [inactive or stationary pairs](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) in $\\mathcal S$."
     ],
-    "q=(V,m)\\notin\\mathcal{S}": [
+    "(V,m)\\in\\mathcal K\\setminus\\mathcal S": [
       "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
       "In the proof of Proposition 7.1",
-      "An active pair has mass coordinate above the cutoff and nonstationary varifold coordinate."
+      "The recorded mass exceeds the cutoff and the varifold fails [free boundary stationarity](@def-stationary#statement.free-boundary). Some [wall-tangent field](@notes-preliminaries-wall-tangent-variations) therefore has nonzero [first variation](@def-first-variation). Reversing the field if necessary makes that variation negative."
     ],
     "V": [
       "proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first",
-      "In the proof of Proposition 7.1",
-      "The varifold in the pair whose first variation is tested."
+      "Varifold in a pair",
+      "The [varifold](@def-varifold) records area and unoriented tangent planes. Its [local weak topology](@local-varifold-convergence) tests what remains over compact sets."
     ],
-    "q": [
+    "(V,m)": [
       "proofs-prop-pt-minimizing-the-pair-determining-the-choice-of-tightening",
-      "In the proof of Proposition 7.1",
-      "The pair determining the choice of tightening vector field and flow time."
+      "Varifold and recorded mass",
+      "The first entry is the [varifold](@proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first). The second is its [recorded mass](@recorded-mass). Together they determine the tightening field and flow time."
     ],
-    "X(q)": [
+    "X(V,m)": [
       "proofs-prop-pt-minimizing-tightening-field",
       "Tightening field",
       "Use a locally finite convex combination of wall-tangent negative-variation fields, rescaled by a positive continuous factor."
     ],
-    "\\sup_M(|X(q)|+|\\nabla X(q)|)\\leq\\min(1,\\rho(q))": [
+    "\\sup_M\\bigl(|X(V,m)|+|\\nabla X(V,m)|\\bigr)\\leq\\min\\{1,d((V,m),\\mathcal S)\\}.": [
       "proofs-prop-pt-minimizing-the-uniform-sizes-of-the-field-and",
       "In the proof of Proposition 7.1",
       "The uniform sizes of the field and its first derivative are bounded by both one and the distance to the inactive set."
     ],
-    "F^q_s": [
+    "F_s^{V,m}": [
       "proofs-prop-pt-minimizing-flow-for-the-chosen-pair",
       "Flow for the chosen pair",
       "Integrate its tightening vector field for the indicated time."
     ],
-    "\\partial_sD(q,0)<0": [
+    "\\partial_sD(V,m,0)<0": [
       "proofs-prop-pt-minimizing-the-mass-derivative-at-time-zero-is",
       "In the proof of Proposition 7.1",
       "The mass derivative at time zero is strictly negative for each active pair."
     ],
-    "0<T(q)\\leq1": [
+    "0<T(V,m)\\leq1": [
       "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
       "In the proof of Proposition 7.1",
       "A continuously chosen positive flow duration at most one."
     ],
-    "D(q,s)<0": [
+    "D(V,m,s)<0": [
       "proofs-prop-pt-minimizing-flowing-an-active-pair-decreases-the-mass",
       "In the proof of Proposition 7.1",
       "Flowing an active pair decreases the mass strictly for every positive time up to the chosen duration."
     ],
-    "0<s\\leq T(q)": [
+    "0<s\\leq T(V,m)": [
       "proofs-prop-pt-minimizing-the-interval-of-positive-times-on-which",
       "In the proof of Proposition 7.1",
       "The interval of positive times on which that mass decrease is guaranteed."
     ],
-    "-D(q,T(q))": [
+    "-D(V,m,T(V,m))": [
       "proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair",
       "In the proof of Proposition 7.1",
       "Positive mass lost by flowing the pair to its chosen final time."
@@ -530,22 +516,22 @@
       "In the proof of Proposition 7.1",
       "A continuous cutoff in distance to the inactive set, depending on the sweepout index."
     ],
-    "\\rho\\leq1/(2j)": [
+    "1/(2j)": [
       "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
       "In the proof of Proposition 7.1",
       "The cutoff is zero within half the reciprocal index of the inactive set."
     ],
-    "\\rho\\geq1/j": [
+    "1/j": [
       "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
       "In the proof of Proposition 7.1",
       "The cutoff is one at distance at least the reciprocal index."
     ],
-    "\\chi_j(q)T(q)": [
+    "\\chi_j(V,m)T(V,m)": [
       "proofs-prop-pt-minimizing-flow-time-equals-the-cutoff-times-the",
       "In the proof of Proposition 7.1",
       "Flow time equals the cutoff times the admissible duration, fixing the inactive region."
     ],
-    "\\{\\rho\\geq1/(2j)\\}": [
+    "d((V,m),\\mathcal S)\\geq1/(2j)": [
       "proofs-prop-pt-minimizing-this-compact-region-away-from-the-inactive",
       "In the proof of Proposition 7.1",
       "This compact region away from the inactive set gives common compact support for the active vector fields at fixed index."
@@ -556,7 +542,7 @@
       "Continuity of diffeomorphisms and their first derivatives preserves the boundary varifold continuity."
     ],
     "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
-    "\\{\\rho\\geq a\\}": [
+    "d((V,m),\\mathcal S)\\geq a": [
       "proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed",
       "In the proof of Proposition 7.1",
       "Pairs at distance at least the fixed positive threshold lose a uniformly positive amount of mass."
@@ -569,13 +555,44 @@
     "W_{\\mathrm{good}}(U)>5\\Per(U)": [
       "proofs-prop-pt-minimizing-the-good-width-lies-above-the-entire",
       "In the proof of Proposition 7.1",
-      "The good width lies above the entire low-mass inactive range, so a limiting pair at this height has stationary varifold coordinate."
+      "The good width exceeds the cutoff for inactive slices. In each limiting pair at that width, the varifold must therefore be [stationary with free boundary](@def-stationary#statement.free-boundary)."
     ],
     "M": [
       "proofs-prop-pt-minimizing-the-complete-ambient-manifold-on-which-the",
       "In the proof of Proposition 7.1",
       "The complete ambient manifold, on which the field norms are uniformly controlled."
-    ]
+    ],
+    "m": [
+      "recorded-mass",
+      "Recorded mass",
+      "A real number between the [total mass](@statements-def-varifold-the-total-mass-of-the-varifold-is) of the accompanying varifold and the fixed bound $C$. For a slice it equals the total mass. For a limit of slice pairs it retains the limit of those masses, even if some mass escapes to infinity."
+    ],
+    "(V_k,m_k)\\to(V,m)": [
+      "varifold-mass-pair-convergence",
+      "Convergence of varifold and mass pairs",
+      "In the [space of pairs](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss), both conditions are required. The varifolds satisfy [local weak convergence](@local-varifold-convergence), and the [recorded masses](@recorded-mass) converge in the [usual topology of the real line](@usual-topology-real-line)."
+    ],
+    "V_k\\rightharpoonup V": [
+      "local-varifold-convergence",
+      "Local varifold convergence",
+      "For every continuous, compactly supported function $\\varphi$ on the [Grassmann bundle](@statements-def-varifold-grassmann-bundle), $\\int\\varphi\\,dV_k\\to\\int\\varphi\\,dV$. This is the local [weak-star topology](@statements-def-F-metric-weak-star-topology) on varifolds. On a noncompact manifold, mass can escape every compact set."
+    ],
+    "|m_k-m|\\to0": [
+      "usual-topology-real-line",
+      "Usual topology of the real line",
+      "The open interval $(m-\\varepsilon,m+\\varepsilon)$ is the ball of radius $\\varepsilon>0$ about $m$. A sequence of real numbers converges to $m$ precisely when, for every $\\varepsilon>0$, there is an index $N$ such that $|m_k-m|<\\varepsilon$ for every $k\\ge N$."
+    ],
+    "d\\bigl((V,m),(V',m')\\bigr)\n=\n|m-m'|\n+\n\\sum_{i=1}^{\\infty}2^{-i}\n\\min\\bigl\\{1,\\lvert(V-V')(\\varphi_i)\\rvert\\bigr\\}.": [
+      "proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs",
+      "Distance on varifold and mass pairs",
+      "Add the [absolute difference of the recorded masses](@proofs-prop-pt-minimizing-absolute-difference-of-the-two-recorded-total-mass) to the sum of the [weighted test discrepancies](@proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test). On this bounded-mass space the series detects [local weak varifold convergence](@local-varifold-convergence), and the first term detects [ordinary real convergence](@usual-topology-real-line)."
+    ],
+    "\\{\\varphi_i\\}_{i\\ge1}": [
+      "pair-metric-test-family",
+      "Countable dense family of test functions",
+      "Each $\\varphi_i$ belongs to $C_0(\\mathrm{Gr}_n(M))$ and has supremum norm at most one. For every $u$ in the unit ball of this space and every $\\varepsilon>0$, some $i$ satisfies $\\|u-\\varphi_i\\|_\\infty<\\varepsilon$."
+    ],
+    "\\mathcal K\\setminus\\mathcal S": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above"
   },
   "objects/smooth-convergence-of-metrics.mdx": {
     "\\sup_{x\\in K}\\bigl|\\nabla_{h}^{\\,r}(b_j-h)(x)\\bigr|_{h}\\longrightarrow 0 .": [
@@ -672,6 +689,30 @@
     ]
   },
   "statements/prop-pt-minimizing.mdx": {
+    "S_{j_k}": [
+      "subsequence-of-tightened-sweepouts",
+      "Subsequence of good sweepouts",
+      "Choose any strictly increasing sequence of sweepout indices. Its kth member is the [good sweepout](@def-good-sweepout) with the corresponding index in the tightened sequence."
+    ],
+    "t_k\\in[0,1]": [
+      "selected-sweepout-times",
+      "Choice of slice times",
+      "Choose one time in the unit interval for each [selected sweepout](@subsequence-of-tightened-sweepouts). The times may vary freely. The next hypothesis selects those choices whose [slice masses approach the width](@slice-masses-approaching-width)."
+    ],
+    "V_k=|\\Gamma^{j_k}_{t_k}|": [
+      "selected-slice-varifold",
+      "Varifold of the selected slice",
+      "The [slice](@notes-preliminaries-sweepout-slice) is $\\Gamma^{j_k}_{t_k}=\\partial^*\\Omega^{j_k}_{t_k}\\cap\\operatorname{int}(M)$. The bars give this slice multiplicity one as a [varifold](@def-varifold), recording its area and approximate tangent plane."
+    ],
+    "\\|V_k\\|(M)\\to W_{\\mathrm{good}}(U)": [
+      "slice-masses-approaching-width",
+      "Slice masses approaching the good width",
+      "The [total mass](@statements-def-varifold-the-total-mass-of-the-varifold-is) of the selected slice is the [relative perimeter](@def-relative-perimeter) of its filling, $\\|V_k\\|(M)=\\Per(\\Omega^{j_k}_{t_k})$. These numbers converge to the [good width](@def-good-sweepout). The chosen times need not maximize the perimeter."
+    ],
+    "V_k\\rightharpoonup V": "local-varifold-convergence",
+    "V": "def-varifold",
+    "S_j=\\{\\Omega_t^j\\}_{t\\in[0,1]},\\qquad j=1,2,\\ldots,": "def-good-sweepout",
+    "F(S_j)": "statements-def-sweepout-sweepout-height",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
     "5\\Per(U)<W_{\\mathrm{good}}(U)<\\infty": [
       "statements-prop-pt-minimizing-the-finite-good-width-strictly-exceeds-the",
@@ -898,5 +939,11 @@
     "X": "localization-space",
     "n+1": "notes-preliminaries-ambient-dimension",
     "U\\subset X": "contexts-metric-deformation-the-fixed-good-set-is-contained-in"
+  },
+  "objects/proofs-prop-pt-minimizing-absolute-difference-of-the-two-recorded-total-mass.mdx": {
+    "|m-m'|": "proofs-prop-pt-minimizing-absolute-difference-of-the-two-recorded-total-mass"
+  },
+  "objects/proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test.mdx": {
+    "2^{-i}\\min\\bigl\\{1,\\lvert(V-V')(\\varphi_i)\\rvert\\bigr\\}": "proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test"
   }
 }

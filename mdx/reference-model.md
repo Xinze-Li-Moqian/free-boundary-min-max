@@ -35,6 +35,18 @@ The target selects the material. The view selects how much to show. A link writt
 
 Rendering a reference does not recursively expand the references it contains. A reader can follow them one at a time. Ordinary links may point in both directions. Automatic inclusions must terminate. A cycle in declared proof dependencies is a separate editorial question, since a prose link alone says nothing about logical dependence.
 
+## Link appearance
+
+`appearance` selects the resting style of an individual link in prose, proofs, formulas and previews. `plain` (the default) inherits the text color and has no underline. `color` uses the link color with no underline. `dotted` inherits the text color and adds a dotted underline. All three give feedback on hover and keyboard focus.
+
+```mdx
+<Ref to="local-varifold-convergence">converge locally weakly</Ref>
+<Ref to="def-varifold" appearance="color">varifold</Ref>
+<EquationRef id="eq-fixed-class-width" appearance="dotted" />
+```
+
+`Citation`, `FormulaLink`, `MathOperand` and ordinary MDX links written as `<Link href="…" appearance="color">…</Link>` accept the same values. Native anchors can use `data-link-appearance`.
+
 ## Worked example from this chapter
 
 Lemma 7.2 is a useful first implementation case because its statement relies on notation introduced just before it. The width estimate is the first separately addressable part of a statement in this reader.

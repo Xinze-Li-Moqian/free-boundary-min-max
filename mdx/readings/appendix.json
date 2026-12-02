@@ -575,7 +575,7 @@
     "V": [
       "proofs-thm-prescribed-realization-the-candidate-limiting-varifold-under-discussion-in",
       "In the proof of Theorem A.1",
-      "The candidate limiting varifold under discussion. In the annular argument it is a stationary critical vertex limit."
+      "The candidate limiting varifold under discussion. In the annular argument it is a critical vertex limit [stationary with free boundary](@def-stationary#statement.free-boundary)."
     ],
     "W_j\\Subset O_j": [
       "proofs-thm-prescribed-realization-choose-the-smaller-concentric-annulus-compactly-contained",
@@ -988,7 +988,7 @@
     "n\\|T\\|(\\{p\\})=0": [
       "proofs-thm-prescribed-realization-stationarity-forces-the-limiting-mass-at-the",
       "In the proof of Theorem A.1",
-      "Stationarity forces the limiting mass at the single point to vanish since the hypersurface dimension is positive."
+      "[Free boundary stationarity](@def-stationary#statement.free-boundary) forces the limiting mass at the single point to vanish since the hypersurface dimension is positive."
     ],
     "V_j\\to V": [
       "proofs-thm-prescribed-realization-extract-a-subsequence-of-the-integer-weighted-varifolds",

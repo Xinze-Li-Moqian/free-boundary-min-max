@@ -57,8 +57,15 @@
 .note-body ul, .note-body ol, .note-body .paper-list { padding-left: 1.25em; }
 .note-body li, .paper-list > [role="listitem"] { margin: .3em 0; }
 .note-body .item-label { margin-right: .3em; }
-.note-body a { text-decoration-color: var(--wine); }
-.note-body a:hover { text-decoration-color: currentColor; }
+/* Manuscript links, including links inside recursive previews. */
+.note-body :where(a[href]) {
+  color: inherit;
+  text-decoration: none;
+}
+.note-body a[data-link-appearance="color"] { color: var(--link); }
+.note-body a[data-link-appearance="dotted"] { text-decoration: underline dotted currentColor; }
+.note-body :where(a[href]):is(:hover, :focus-visible) { color: var(--link); }
+.note-body a[data-link-appearance="color"]:is(:hover, :focus-visible) { color: var(--paper); }
 .note-body [id] { scroll-margin-top: 1.4rem; }
 .note-def, .reading-card { --card-tone: #bd7383; }
 .note-def { margin: 1.5em 0; }
@@ -97,6 +104,29 @@
   margin-bottom: .45em;
   color: color-mix(in srgb, var(--card-tone) 72%, var(--paper));
 }
+/* Keep short mathematical conditions and their punctuation on the same line. */
+.math-phrase { display: inline-block; white-space: nowrap; }
+.definition-notes {
+  margin-top: .85em;
+  padding-top: .35em;
+  border-top: 1px solid var(--rule);
+}
+.definition-notes summary {
+  width: fit-content;
+  max-width: 100%;
+  padding-block: .2em;
+  color: var(--muted);
+  font-size: .95em;
+  cursor: pointer;
+}
+.definition-notes summary::marker { font-size: .75em; }
+.definition-notes summary:is(:hover, :focus-visible) { color: var(--link); }
+.definition-notes summary:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.definition-notes details > p { margin: .25em 0 .7em 1em; }
 .note-body .katex { font-size: 1.04em; }
 /* KaTeX keeps each math atom intact and offers breaks at operators. */
 .note-body .katex-display {

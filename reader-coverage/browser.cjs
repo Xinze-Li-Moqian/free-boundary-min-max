@@ -12,6 +12,8 @@ async function chapter(page,id) {
 async function snapshot(page) {
   return page.$eval('article .note-body', root=>{
     const copy=root.cloneNode(true);
+    // Adjacent disclosures have separate paragraphs even when JSX emits no whitespace.
+    copy.querySelectorAll('summary[data-reading-control]').forEach(n=>n.replaceWith(' '));
     copy.querySelectorAll('[data-reading-control],annotation,.katex-mathml').forEach(n=>n.remove());
     const proseLinks=[];
     for(const node of root.querySelectorAll('a[href],[data-split-reference]')) {
@@ -80,6 +82,24 @@ async function interactions(page,browser,sections) {
     assert.deepEqual(await state(page),original);
   }
   await chapter(page,'abstract');
+  // Theorem 1.1 defines the pair; Lemma 2.26 uses an alias with a TeX space.
+  for (const [section, source] of [['preliminaries','lem-good-set-existence'],['introduction','thm-main']]) {
+    await chapter(page,section);
+    const pair=await page.$('#'+source+' a[data-object="statements-thm-main-ambient-riemannian-manifold"]');
+    await reveal(pair);
+    await pair.hover();
+    const content=await page.waitForSelector('.reading-card[data-depth="0"] .reading-content');
+    assert.equal((await content.$$('.katex')).length,1,'One formula in the ambient pair card');
+    for (const to of ['notes-abstract-ambient-manifold','riemannian-metric']) {
+      const operand=await content.$('.katex a[data-object="'+to+'"]');
+      assert.ok(operand,to);
+      await operand.focus(); await page.keyboard.press('Enter');
+      await page.waitForSelector('.reading-card[data-depth="1"]');
+      await page.keyboard.press('Escape'); await page.waitForSelector('.reading-card[data-depth="1"]',{hidden:true});
+    }
+    await page.keyboard.press('Escape'); await page.waitForSelector('.reading-card',{hidden:true});
+  }
+  await chapter(page,'abstract');
   const wall='notes-abstract-wall-contact';
   const wallLink=await page.$('article a[data-object="'+wall+'"]');
   await reveal(wallLink);
@@ -131,6 +151,29 @@ async function interactions(page,browser,sections) {
     await page.waitForSelector('.reading-card',{hidden:true});
     assert.deepEqual(await state(page),origin);
   }
+  const goodWidth='def-good-sweepout';
+  const definitionHash='#/s/preliminaries/'+goodWidth;
+  async function checkGoodWidth(panel) {
+    assert.equal(await panel.evaluate(p=>p.dataset.kind),'Definition');
+    assert.equal(await panel.$eval('.reading-toolbar a',a=>a.hash),definitionHash);
+    assert.match(await panel.evaluate(p=>p.textContent),/Definition 2\.21 \(Good sweepout\)/);
+    assert.match(await panel.evaluate(p=>p.textContent),/infimum of the heights of all good sweepouts/);
+    assert.ok(await panel.$('a[data-object="def-sweepout"]'));
+  }
+  const background=await page.$('article a[data-object="contexts-metric-deformation-background-good-width"]');
+  await reveal(background);
+  await background.click();
+  const fromMetric=await page.waitForSelector('.reading-card a[data-object="'+goodWidth+'"]');
+  await fromMetric.focus(); await page.keyboard.press('Enter');
+  await checkGoodWidth(await page.waitForSelector('.reading-card[data-depth="1"]'));
+  await page.keyboard.press('Escape'); await page.waitForSelector('.reading-card[data-depth="1"]',{hidden:true});
+  await page.keyboard.press('Escape'); await page.waitForSelector('.reading-card',{hidden:true});
+  await chapter(page,'no-escape-to-infinity');
+  const word=await page.$('article a[data-object="'+goodWidth+'"]');
+  await reveal(word); await word.hover();
+  await checkGoodWidth(await page.waitForSelector('.reading-card[data-depth="0"]'));
+  await page.keyboard.press('Escape'); await page.waitForSelector('.reading-card',{hidden:true});
+  await chapter(page,'localization');
   const eq=await page.$('#eq-fixed-class-width a.formula-link:has(.tag)');
   await reveal(eq);
   const original=await state(page);
@@ -276,6 +319,115 @@ async function run() {
       await originalPage.goto(pathToFileURL(path.resolve('reader-coverage/baseline/index.html')).href);
       for(const section of sections) {
         await chapter(originalPage,section);
+        // The reader groups Def. 2.22's two supplementary notes at the end.
+        // Move only the nested-sweepout clause of the frozen original to its
+        // expected reading position before comparing text, TeX, and links.
+        if (section==='preliminaries') await originalPage.$eval('#def-nested-sweepout', card=>{
+          const term=[...card.querySelectorAll('em')].find(e=>e.textContent==='nested sweepout');
+          const paragraph=term.closest('p'), lead=term.previousSibling;
+          if(!paragraph.textContent.startsWith('The reduced interior boundary') || !lead.textContent.endsWith(' A '))
+            throw Error('Unexpected original wording of Definition 2.22');
+          const clause=new Range();
+          clause.setStart(lead,lead.length-2);
+          clause.setEnd(paragraph,paragraph.childNodes.length);
+          const moved=document.createElement('p');
+          moved.append(clause.extractContents());
+          paragraph.before(moved,' ');
+        });
+        // Project the revised passages of Prop. 7.1 onto the frozen
+        // original. All other wording and formula comparisons remain exact.
+        if (section==='localization') {
+          const katex=require('katex');
+          const sequence=katex.renderToString(String.raw`S_j=\{\Omega_t^j\}_{t\in[0,1]},\qquad j=1,2,\ldots,`,{displayMode:true});
+          const height=katex.renderToString('F(S_j)');
+          const conclusion=String.raw`For any subsequence $S_{j_k}$, choose times $t_k\in[0,1]$ and let $V_k=|\Gamma^{j_k}_{t_k}|$ be the corresponding slice varifolds. If their total masses satisfy $\|V_k\|(M)\to W_{\mathrm{good}}(U)$ and $V_k\rightharpoonup V$ locally as varifolds, then $V$ is stationary with free boundary.`.replace(/\$([^$]+)\$/g,(_,tex)=>katex.renderToString(tex));
+          await originalPage.$eval('#prop-pt-minimizing .statement-body',(body,{sequence,height,conclusion})=>{
+            const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node=walker.nextNode()) && !node.textContent.includes(' whose heights tend to')) {}
+            if (!node?.textContent.startsWith(' whose heights tend to'))
+              throw Error('Unexpected original statement of Proposition 7.1');
+            const fragment=document.createElement('template');
+            fragment.innerHTML=' '+sequence+' whose heights '+height;
+            node.before(fragment.content);
+            node.textContent=node.textContent.slice(' whose heights'.length);
+            const end=node.parentElement.lastChild;
+            if(end.textContent!=='. Every local varifold limit of slices from this sequence whose total masses tend to this width is stationary with free boundary.')
+              throw Error('Unexpected original conclusion of Proposition 7.1');
+            fragment.innerHTML='. '+conclusion;
+            end.replaceWith(fragment.content);
+          },{sequence,height,conclusion});
+          const proofEdits=[
+            ['Use local weak varifold convergence in the first coordinate and the usual topology in the second.',String.raw`Here $V$ is a varifold and $m$ is a real number recording mass. We write $(V_k,m_k)\to(V,m)$ precisely when the varifolds converge locally weakly, $V_k\rightharpoonup V$, and the recorded masses converge as real numbers, $|m_k-m|\to0$.`],
+            ['The auxiliary coordinate records total mass even when mass escapes in the local limit.','If mass escapes to infinity, the limit of the recorded masses can exceed the total mass of the limit varifold.'],
+            ['every limit pair has stationary first coordinate.','the varifold in every such limit pair is stationary with free boundary.'],
+          ].map(([before,after])=>[before,after.replace(/\$([^$]+)\$/g,(_,tex)=>katex.renderToString(tex))]);
+          await originalPage.$eval('#proof-prop-pt-minimizing',(body,edits)=>{
+            for(const [before,after] of edits) {
+              const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
+              const matches=[];
+              while(walker.nextNode()) if(walker.currentNode.textContent.includes(before)) matches.push(walker.currentNode);
+              if(matches.length!==1) throw Error('Unexpected original proof passage: '+before);
+              const node=matches[0];
+              const rest=node.splitText(node.textContent.indexOf(before));
+              rest.splitText(before.length);
+              const fragment=document.createElement('template');
+              fragment.innerHTML=after;
+              rest.replaceWith(fragment.content);
+            }
+          },proofEdits);
+
+          // Replace only the former prose construction, checking its original math before removal.
+          const renderInline=text=>text.replace(/\$([^$]+)\$/g,(_,tex)=>katex.renderToString(tex));
+          const metricPassage=renderInline(String.raw`Choose a countable family $\{\varphi_i\}_{i\ge1}$ dense in the unit ball of $C_0(\mathrm{Gr}_n(M))$ in the supremum norm. On $\mathcal K$ define`)+' '+
+            katex.renderToString(String.raw`d\bigl((V,m),(V',m')\bigr)
+=
+|m-m'|
++
+\sum_{i=1}^{\infty}2^{-i}
+\min\bigl\{1,\lvert(V-V')(\varphi_i)\rvert\bigr\}.`,{displayMode:true})+' '+renderInline(String.raw`Since the varifold masses are bounded by $C$, convergence in $d$ is equivalent to local weak convergence of the varifolds together with ordinary real convergence of the recorded masses.`);
+          await originalPage.$eval('#proof-prop-pt-minimizing',(proof,html)=>{
+            const p=[...proof.querySelectorAll('p')].find(p=>p.textContent.includes('For a metric '));
+            const nodes=[...p.childNodes];
+            const first=nodes.find(n=>n.nodeType===Node.TEXT_NODE && n.textContent.includes('For a metric '));
+            const last=nodes.find(n=>n.nodeType===Node.TEXT_NODE && n.textContent.includes('. Bounded-mass weak compactness'));
+            const range=document.createRange();
+            range.setStart(first,first.textContent.indexOf('For a metric '));
+            range.setEnd(last,last.textContent.indexOf('. Bounded-mass weak compactness')+1);
+            const original=[...range.cloneContents().querySelectorAll('annotation')].map(el=>el.textContent);
+            const expected=String.raw`d;\mathcal K;|m-m^\prime|;C;2^{-i}\min(1,|(V-V^\prime)(f_i)|);C_0(\mathrm{Gr}_n(M))`.split(';');
+            if(JSON.stringify(original)!==JSON.stringify(expected)) throw Error('Unexpected original metric construction');
+            const t=document.createElement('template');
+            t.innerHTML=html;
+            range.deleteContents();
+            range.insertNode(t.content);
+          },metricPassage);
+          // The tightening construction now names the varifold and mass explicitly.
+          // Compare that passage with the manuscript, preserving the surrounding baseline.
+          const manuscript=fs.readFileSync('tex/7-convergence-of-min-max.tex','utf8');
+          const tightening=manuscript.match(/\bis closed\.\n\nFor each \$\(V,m\)[\s\S]*?(?=Since \$W_\{\\mathrm\{good\}\}\(U\)>5\\Per\(U\)\$)/);
+          assert.ok(tightening,'Missing tightening construction in the manuscript');
+          const macros=require('../mdx/math-macros.json');
+          const html=tightening[0].replace(/\\\[([\s\S]*?)\\\]|\$([^$]+)\$/g,(_,display,inline)=>
+            katex.renderToString((display??inline).trim(),{macros,displayMode:display!==undefined}));
+          await originalPage.$eval('#proof-prop-pt-minimizing',(proof,html)=>{
+            const nodes=document.createTreeWalker(proof,NodeFilter.SHOW_TEXT);
+            let first,last;
+            while(nodes.nextNode()){
+              const node=nodes.currentNode;
+              if(node.textContent.includes('is closed. Write ')) first=node;
+              if(first && node.textContent.includes('. Since ')){last=node;break;}
+            }
+            if(!first || !last) throw Error('Missing original tightening construction');
+            const range=document.createRange();
+            range.setStart(first,first.textContent.indexOf('is closed. Write '));
+            range.setEnd(last,last.textContent.indexOf('. Since ')+2);
+            const template=document.createElement('template');
+            template.innerHTML=html;
+            range.deleteContents();
+            range.insertNode(template.content);
+          },html);
+        }
         Object.assign(old[section],await snapshot(originalPage));
       }
       await originalPage.close();

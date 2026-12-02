@@ -123,10 +123,14 @@ for section,file in zip(sections,inputs):
         split={
             ('morse-foliations',37):('equations/eq-collar-projection.mdx',[0]),
             ('no-escape-to-infinity',362):('proofs/prop-non-escape.mdx',[4,5,6]),
-            ('localization',18):('proofs/prop-pt-minimizing.mdx',[1]),
-            ('localization',263):('proofs/thm-main.mdx',[0,1,2,3]),
             ('appendix',217):('proofs/thm-prescribed-realization.mdx',[4,5,6,7,8]),
         }.get((section,line))
+        if section=='localization':
+            for reader_file,positions in [('proofs/prop-pt-minimizing.mdx',[2]),('proofs/thm-main.mdx',[0,1,2,3])]:
+                displays=[r for r in by_file[reader_file] if r['kind']=='display']
+                if display_content(row['original'])==display_content(''.join(displays[j]['original'] for j in positions)):
+                    split=(reader_file,positions)
+                    break
         if split:
             f,positions=split
             displays=[r for r in by_file[f] if r['kind']=='display']

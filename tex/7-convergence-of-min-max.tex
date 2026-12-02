@@ -7,30 +7,51 @@ Proposition~\ref{prop:non-escape} localizes a slice of every good sweepout. On c
 Stationarity with free boundary is tested against compactly supported vector fields tangent to $\partial M$.
 
 \begin{proposition}[Tightening good sweepouts]\label{prop:pt-minimizing}
-If $5\Per(U)<W_{\mathrm{good}}(U)<\infty$, there is a sequence of good sweepouts of $U$ whose heights tend to $W_{\mathrm{good}}(U)$. Every local varifold limit of slices from this sequence whose total masses tend to this width is stationary with free boundary.
+If $5\Per(U)<W_{\mathrm{good}}(U)<\infty$, there is a sequence of \hyperref[def:good-sweepout]{good sweepouts} of $U$
+\[
+S_j=\{\Omega_t^j\}_{t\in[0,1]},\qquad j=1,2,\ldots,
+\]
+whose heights $F(S_j)$ tend to $W_{\mathrm{good}}(U)$.
+
+For any subsequence $S_{j_k}$, choose times $t_k\in[0,1]$ and let $V_k=|\Gamma^{j_k}_{t_k}|$ be the corresponding slice varifolds. If their total masses satisfy $\|V_k\|(M)\to W_{\mathrm{good}}(U)$ and $V_k\rightharpoonup V$ locally as varifolds, then $V$ is \hyperref[def:stationary]{stationary with free boundary}.
 \end{proposition}
 \begin{proof}
 Fix $C>W_{\mathrm{good}}(U)$ and consider
 \[
  \mathcal{K}=\{(V,m):0\leq \|V\|(M)\leq m\leq C\}.
 \]
-Use local weak varifold convergence in the first coordinate and the usual topology in the second. For a metric $d$ on $\mathcal K$, take the sum of $|m-m^\prime|$ and a metric for local weak convergence on measures of mass at most $C$. The latter is obtained by summing $2^{-i}\min(1,|(V-V^\prime)(f_i)|)$ over a countable dense family in the unit ball of $C_0(\mathrm{Gr}_n(M))$. Bounded-mass weak compactness and lower semicontinuity of total mass make $\mathcal K$ compact. A slice gives the pair $(V,\|V\|(M))$. The auxiliary coordinate records total mass even when mass escapes in the local limit. The set
+Here $V$ is a varifold and $m$ is a real number recording mass. We write $(V_k,m_k)\to(V,m)$ precisely when the varifolds converge locally weakly, $V_k\rightharpoonup V$, and the recorded masses converge as real numbers, $|m_k-m|\to0$.
+
+Choose a countable family $\{\varphi_i\}_{i\ge1}$ dense in the unit ball of $C_0(\mathrm{Gr}_n(M))$ in the supremum norm. On $\mathcal K$ define
+\[
+d\bigl((V,m),(V',m')\bigr)
+=
+|m-m'|
++
+\sum_{i=1}^{\infty}2^{-i}
+\min\bigl\{1,\lvert(V-V')(\varphi_i)\rvert\bigr\}.
+\]
+Since the varifold masses are bounded by $C$, convergence in $d$ is equivalent to local weak convergence of the varifolds together with ordinary real convergence of the recorded masses. Bounded-mass weak compactness and lower semicontinuity of total mass make $\mathcal K$ compact. A slice gives the pair $(V,\|V\|(M))$. If mass escapes to infinity, the limit of the recorded masses can exceed the total mass of the limit varifold. The set
 \[
  \mathcal{S}=\{(V,m)\in\mathcal{K}:m\leq 5\Per(U)\text{ or }V\text{ is stationary with free boundary}\}
 \]
-is closed. Write $\rho(q)=d(q,\mathcal{S})$.
+is closed.
 
-For each $q=(V,m)\notin\mathcal{S}$ choose a smooth compactly supported field tangent to $\partial M$ with negative first variation at $V$. Its first variation remains negative on a neighborhood of $q$, since its tangential divergence is a continuous test of compact support. A locally finite partition of unity on the complement of the closed set gives a convex combination $X(q)$ of such fields. Near each $q$ they have common compact support. Rescale by a positive continuous factor so that $\sup_M(|X(q)|+|\nabla X(q)|)\leq\min(1,\rho(q))$. The first variation remains negative.
-
-Let $F^q_s$ be the flow of $X(q)$. The mass change is
+For each $(V,m)\in\mathcal K\setminus\mathcal S$ choose a smooth compactly supported field tangent to $\partial M$ with negative first variation at $V$. Its first variation remains negative in a neighborhood of $(V,m)$, since its tangential divergence is a continuous test of compact support. A locally finite partition of unity on $\mathcal K\setminus\mathcal S$ gives a convex combination $X(V,m)$ of such fields. Near each pair the fields in this sum have common compact support. Rescale by a positive continuous factor so that
 \[
- D(q,s)=\int_{\mathrm{Gr}_n(M)}(J_S F^q_s(x)-1)\,dV(x,S).
+\sup_M\bigl(|X(V,m)|+|\nabla X(V,m)|\bigr)\leq\min\{1,d((V,m),\mathcal S)\}.
 \]
-Its time derivative is continuous, by locally common compact support, and $\partial_sD(q,0)<0$. Thus on a neighborhood of each $q$ there is a common positive time up to which the mass decreases. A partition-of-unity average of these times gives a continuous $0<T(q)\leq1$ with $D(q,s)<0$ for $0<s\leq T(q)$: each contributing time is admissible at $q$. On each compact subset of the complement the loss $-D(q,T(q))$ has a positive minimum.
+The first variation remains negative.
 
-Take good sweepouts with heights tending to $W_{\mathrm{good}}(U)$ and less than $C$. For family $j$ use a continuous cutoff $\chi_j$ equal to zero for $\rho\leq1/(2j)$ and one for $\rho\geq1/j$. Flow the slice and its filling for time $\chi_j(q)T(q)$, using the identity on the zero region. For fixed $j$ the active fields have common compact support by compactness of $\{\rho\geq1/(2j)\}$. The diffeomorphisms depend continuously in $C^1$ on the slice parameter. Pushforward thus preserves $L^1$ continuity of the fillings and varifold continuity of their interior boundaries. The low-mass endpoint intervals are fixed. The result is a good sweepout of no greater height.
+Let $F_s^{V,m}$ be the flow of $X(V,m)$. The mass change is
+\[
+D(V,m,s)=\int_{\mathrm{Gr}_n(M)}(J_S F_s^{V,m}(x)-1)\,dV(x,S).
+\]
+Its time derivative is continuous, by locally common compact support, and $\partial_sD(V,m,0)<0$. Thus each pair has a neighborhood on which a common positive time guarantees mass decrease. A partition-of-unity average of these times gives a continuous choice $0<T(V,m)\leq1$ with $D(V,m,s)<0$ for $0<s\leq T(V,m)$, since each contributing time is admissible for that pair. On every nonempty compact subset of $\mathcal K\setminus\mathcal S$ the loss $-D(V,m,T(V,m))$ has a positive minimum.
 
-If deformed slices have masses tending to $W_{\mathrm{good}}(U)$, so do the original slices, and the mass losses tend to zero. The original pairs must approach the closed set of inactive or stationary pairs, by uniform loss on each $\{\rho\geq a\}$, $a>0$. Since $W_{\mathrm{good}}(U)>5\Per(U)$, every limit pair has stationary first coordinate. The fields tend to zero in $C^1$ on compact sets and uniformly in norm on $M$. The flows converge locally in $C^1$ to the identity and cannot bring distant mass into a fixed compact set. The original and deformed slices therefore have the same local limits.
+Take good sweepouts with heights tending to $W_{\mathrm{good}}(U)$ and less than $C$. For family $j$ choose a continuous cutoff $\chi_j$ on $\mathcal K$. It equals zero when the distance $d((V,m),\mathcal S)$ is at most $1/(2j)$ and one when that distance is at least $1/j$. Flow the slice and its filling for time $\chi_j(V,m)T(V,m)$ wherever the cutoff is positive, and use the identity elsewhere. For fixed $j$ the active fields have common compact support, since the pairs satisfying $d((V,m),\mathcal S)\geq1/(2j)$ form a compact subset of $\mathcal K\setminus\mathcal S$. The diffeomorphisms depend continuously in $C^1$ on the slice parameter. Pushforward thus preserves $L^1$ continuity of the fillings and varifold continuity of their interior boundaries. The low-mass endpoint intervals are fixed. The result is a good sweepout of no greater height.
+
+If deformed slices have masses tending to $W_{\mathrm{good}}(U)$, so do the original slices, and the mass losses tend to zero. The original pairs must approach the closed set of inactive or stationary pairs. Indeed, for each $a>0$ the cutoff is eventually one wherever $d((V,m),\mathcal S)\geq a$, and the mass loss there has a uniform positive lower bound. Since $W_{\mathrm{good}}(U)>5\Per(U)$, the varifold in every such limit pair is stationary with free boundary. The fields tend to zero in $C^1$ on compact sets and uniformly in norm on $M$. The flows converge locally in $C^1$ to the identity and cannot bring distant mass into a fixed compact set. The original and deformed slices therefore have the same local limits.
 \end{proof}
 
 \subsection{Localization by a change of metric}\label{sec:compact-detection}

@@ -1,13 +1,3 @@
-.note-body .result-ref { text-decoration-style: dotted; }
-.katex a.result-ref,
-.note-body a.result-ref:has(> .katex:only-child) {
-  color: inherit;
-  text-decoration: none;
-}
-.katex a.result-ref:is(:hover, :focus-visible),
-.note-body a.result-ref:has(> .katex:only-child):is(:hover, :focus-visible) {
-  color: var(--link);
-}
 .reading-card {
   position: fixed;
   z-index: 9;

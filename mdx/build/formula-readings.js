@@ -1,8 +1,9 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import { bindComponents, compileComponents, localTermCandidates } from './reading-components.js';
-import { paperTerms, fixedClassTerms, readingWords } from './reading-terms.js';
+import { bindComponents, compileComponents, localTermCandidates, sameFormula } from './reading-components.js';
+import { paperTerms, scopedTerms, readingWords } from './reading-terms.js';
+import { annotateMath } from './typed-math.js';
 import { allowMathObject } from './math-objects.js';
-import { relative, sep } from 'node:path';
+import { relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const source = fileURLToPath(new URL('../src/', import.meta.url));
@@ -41,6 +42,8 @@ function loadReadings() {
     const section = file.slice(0,-5);
     const scopes = JSON.parse(readFileSync(new URL(file,directory),'utf8'));
     for (const [scope, rows] of Object.entries(scopes)) {
+      const original = readFileSync(resolve(source, scope), 'utf8');
+      const notation = original.match(/^export const notation = "([\w-]+)";/m)?.[1];
       localTerms.set(scope,localTermCandidates(Object.entries(rows).map(([tex,v])=>[tex,typeof v==='string'?v:v[0]]),scope));
       for (const [tex, value] of Object.entries(rows)) {
         if (typeof value === 'string') {
@@ -50,7 +53,7 @@ function loadReadings() {
         const [id, title, prose, place] = value;
         if (records.has(id)) throw Error('Duplicate formula reading: '+id);
         const numbered = scope.startsWith('equations/');
-        const record = {to:id, section, scope, tex, title, prose, place, numbered};
+        const record = {to:id, section, scope, tex, title, prose, place, numbered, notation};
         records.set(id,record);
         bindings.set(key(scope,tex),record);
       }
@@ -88,8 +91,7 @@ export function formulaReadings() {
       const meta={section:row.section,kind:'Notation',label:row.title,place:row.place??row.to};
       const text=readingText(row.prose,row.to);
       if(row.numbered) return text;
-      const original=readFileSync(new URL('../src/'+row.scope,import.meta.url),'utf8');
-      const notation=original.match(/^export const notation = "[\w-]+";/m)?.[0]??'';
+      const notation = row.notation ? 'export const notation = '+JSON.stringify(row.notation)+';' : '';
       return 'export const meta = '+JSON.stringify(meta)+';\n\n'+notation+'\n\n$$\n'+row.tex+'\n$$\n\n'+text+'\n';
     },
   };
@@ -102,18 +104,32 @@ export function readingComponents({macros}) {
     const scope=virtual?.scope??relative(source,name).split(sep).join('/');
     if(!localTerms.has(scope)) return;
     const options={macros,trust:allowMathObject,displayMode:true};
-    if(!compiled.has(scope)) {
-      const fixed=scope.endsWith('/eq-fixed-class-width.mdx') || scope==='contexts/metric-deformation.mdx';
-      compiled.set(scope,compileComponents([...(fixed?fixedClassTerms:[]),...localTerms.get(scope),...paperTerms],options));
+    function termsFor(scope) {
+      if (!compiled.has(scope)) {
+        compiled.set(scope, compileComponents([
+          ...(scopedTerms[scope] ?? []), ...localTerms.get(scope), ...paperTerms,
+        ], options));
+      }
+      return compiled.get(scope);
     }
     function visit(node) {
-      if(node.name==='Ref'||node.name==='Citation'||node.type==='link'||node.name==='a') return;
+      if(node.name==='Ref'||node.name==='Link'||node.name==='Citation'||node.type==='link'||node.name==='a') return;
       const display=node.type==='math'||(node.type==='code'&&node.lang==='math');
       if(display || node.type==='inlineMath') {
         const before=node.value;
         const original=file.data.originalMath?.get(before)??before;
-        const to=virtual?.to??bindings.get(key(scope,original))?.to;
-        node.value=bindComponents(before,compiled.get(scope),options,to,virtual ? undefined : to);
+        const binding = bindings.get(key(scope, original));
+        const to = virtual?.to ?? binding?.to;
+        node.value = bindComponents(before, termsFor(scope), options, to, virtual ? undefined : to);
+        const target = !virtual && binding && !binding.scope && records.get(to);
+        if (target && !target.numbered && sameFormula(original, target.tex, options)) {
+          // Give local operands precedence; fill any remaining unbound tokens
+          // from the definition before using this single rendering in the card.
+          if (target.notation) node.value = annotateMath(node.value, target.notation, options);
+          node.value = bindComponents(node.value, termsFor(target.scope), options, to);
+          file.data.sameReadingFormula ??= new Set();
+          file.data.sameReadingFormula.add(original);
+        }
         if(before!==node.value) {
           file.data.originalMath??=new Map();
           file.data.originalMath.set(node.value,original);
@@ -144,6 +160,9 @@ export function linkReadings() {
       const classes = node.properties?.className ?? [];
       if (!classes.includes('katex-display') && !classes.includes('katex')) return;
       const tex = descend(node, n => n.tagName === 'annotation')?.children[0]?.value;
+      // A generated notation card has one replaceable expression and its prose.
+      if (file.path?.includes(prefix) && classes.includes('katex-display'))
+        return jsx('ReadingExpression', {}, [node]);
       const item = bindings.get(key(path, tex));
       if (!item) return;
 
@@ -153,12 +172,14 @@ export function linkReadings() {
       // An alias can lead to a general definition with a different expansion.
       // Bring this occurrence's operands into that card with their local scope.
       const otherOperand = n => n.name === 'MathOperand' && n.attributes.some(a => a.name === 'to' && a.value !== item.to);
-      const showOperands = !item.scope && descend(node, otherOperand) ? 'true' : undefined;
+      const showOperands = !item.scope && descend(node, otherOperand)
+        ? (file.data?.sameReadingFormula?.has(tex) ? 'replace' : 'prepend')
+        : undefined;
       return jsx('FormulaLink', {to: item.to, mode, place, showOperands}, [node]);
     }
 
     function isReference(node) {
-      return node.name === 'Ref' || node.name === 'Citation' || node.name === 'a' || node.tagName === 'a';
+      return node.name === 'Ref' || node.name === 'Link' || node.name === 'Citation' || node.name === 'a' || node.tagName === 'a';
     }
 
     function wrap(node, children, keepPlace) {
