@@ -50,8 +50,8 @@ def linearize(file):
                 assembled=linearize('proofs/prop-nested-sweepout.mdx')
                 contents=[r for r in assembled if r['line']==1]+contents
             if name not in ('thm-main','prop-non-escape','lem-morse-foliation-1','prop-nested-sweepout') and (src/proof).exists():
-                if file == "proofs/thm-prescribed-realization.mdx":
-                    # Print presents the six statements together, then their proofs in order.
+                if file in ("proofs/thm-prescribed-realization.mdx", "proofs/prop-pt-minimizing.mdx"):
+                    # Print presents the claim statements together, then their proofs in order.
                     items.append((len(source), linearize(proof)))
                 else:
                     contents.extend(linearize(proof))
@@ -170,7 +170,7 @@ for section,file in zip(sections,inputs):
             ('morse-foliations',37):('equations/eq-collar-projection.mdx',[0]),
         }.get((section,line))
         if section in ('tightening','localization'):
-            grouped = [('proofs/prop-pt-minimizing.mdx',[2])] if section=='tightening' else [
+            grouped = [('proofs/prop-pt-minimizing.mdx',[3])] if section=='tightening' else [
                 ('proofs/prop-non-escape.mdx',[4,5,6]), ('proofs/thm-main.mdx',[0,1,2,3]),
                 ('proofs/claim-realization-annular-deformation.mdx',[1,2,3,4,5])]
             for reader_file,positions in grouped:

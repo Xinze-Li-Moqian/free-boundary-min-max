@@ -9,6 +9,7 @@ const {projectNumbers,projectOrder,checkLegacyRoutes} = require('./chapter-migra
 const {projectIndexRevision}=require('./index-migration.cjs');
 const {projectRealizationClaims,checkClaimDisclosures}=require('./realization-claims.cjs');
 const {checkBoundaryBehavior}=require('./boundary-behavior.cjs');
+const {projectTighteningClaims,checkTighteningClaims}=require('./tightening-claims.cjs');
 const baseline = process.argv.includes('--baseline');
 const outputDir=path.resolve('reader-coverage/current');
 const url = pathToFileURL(path.resolve(baseline?'reader-coverage/baseline/index.html':'mdx/dist/index.html')).href;
@@ -414,6 +415,9 @@ async function run() {
           await originalPage.$eval('#prop-pt-minimizing .statement-body',(body,{sequence,height,conclusion})=>{
             const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
             let node;
+            while ((node=walker.nextNode()) && !node.textContent.includes('there is a sequence of')) {}
+            if (!node) throw Error('Missing historical sweepout sequence in the tightening statement');
+            node.textContent=node.textContent.replace('there is a sequence of','there is a minimizing sequence of');
             while ((node=walker.nextNode()) && !node.textContent.includes(' whose heights tend to')) {}
             if (!node?.textContent.startsWith(' whose heights tend to'))
               throw Error('Unexpected original statement of Proposition 7.1');
@@ -427,76 +431,7 @@ async function run() {
             fragment.innerHTML='. '+conclusion;
             end.replaceWith(fragment.content);
           },{sequence,height,conclusion});
-          const proofEdits=[
-            ['Use local weak varifold convergence in the first coordinate and the usual topology in the second.',String.raw`Here $V$ is a varifold and $m$ is a real number recording mass. We write $(V_k,m_k)\to(V,m)$ precisely when the varifolds converge locally weakly, $V_k\rightharpoonup V$, and the recorded masses converge as real numbers, $|m_k-m|\to0$.`],
-            ['The auxiliary coordinate records total mass even when mass escapes in the local limit.','If mass escapes to infinity, the limit of the recorded masses can exceed the total mass of the limit varifold.'],
-          ].map(([before,after])=>[before,after.replace(/\$([^$]+)\$/g,(_,tex)=>katex.renderToString(tex))]);
-          await originalPage.$eval('#proof-prop-pt-minimizing',(body,edits)=>{
-            for(const [before,after] of edits) {
-              const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
-              const matches=[];
-              while(walker.nextNode()) if(walker.currentNode.textContent.includes(before)) matches.push(walker.currentNode);
-              if(matches.length!==1) throw Error('Unexpected original proof passage: '+before);
-              const node=matches[0];
-              const rest=node.splitText(node.textContent.indexOf(before));
-              rest.splitText(before.length);
-              const fragment=document.createElement('template');
-              fragment.innerHTML=after;
-              rest.replaceWith(fragment.content);
-            }
-          },proofEdits);
-
-          // Replace only the former prose construction, checking its original math before removal.
-          const renderInline=text=>text.replace(/\$([^$]+)\$/g,(_,tex)=>katex.renderToString(tex));
-          const metricPassage=renderInline(String.raw`Choose a countable family $\{\varphi_i\}_{i\ge1}$ dense in the unit ball of $C_0(\mathrm{Gr}_n(M))$ in the supremum norm. On $\mathcal K$ define`)+' '+
-            katex.renderToString(String.raw`d\bigl((V,m),(V',m')\bigr)
-=
-|m-m'|
-+
-\sum_{i=1}^{\infty}2^{-i}
-\min\bigl\{1,\lvert(V-V')(\varphi_i)\rvert\bigr\}.`,{displayMode:true})+' '+renderInline(String.raw`Since the varifold masses are bounded by $C$, convergence in $d$ is equivalent to local weak convergence of the varifolds together with ordinary real convergence of the recorded masses.`);
-          await originalPage.$eval('#proof-prop-pt-minimizing',(proof,html)=>{
-            const p=[...proof.querySelectorAll('p')].find(p=>p.textContent.includes('For a metric '));
-            const nodes=[...p.childNodes];
-            const first=nodes.find(n=>n.nodeType===Node.TEXT_NODE && n.textContent.includes('For a metric '));
-            const last=nodes.find(n=>n.nodeType===Node.TEXT_NODE && n.textContent.includes('. Bounded-mass weak compactness'));
-            const range=document.createRange();
-            range.setStart(first,first.textContent.indexOf('For a metric '));
-            range.setEnd(last,last.textContent.indexOf('. Bounded-mass weak compactness')+1);
-            const original=[...range.cloneContents().querySelectorAll('annotation')].map(el=>el.textContent);
-            const expected=String.raw`d;\mathcal K;|m-m^\prime|;C;2^{-i}\min(1,|(V-V^\prime)(f_i)|);C_0(\mathrm{Gr}_n(M))`.split(';');
-            if(JSON.stringify(original)!==JSON.stringify(expected)) throw Error('Unexpected original metric construction');
-            const t=document.createElement('template');
-            t.innerHTML=html;
-            range.deleteContents();
-            range.insertNode(t.content);
-          },metricPassage);
-          // The tightening construction now names the varifold and mass explicitly.
-          // Compare that passage with the manuscript, preserving the surrounding baseline.
-          const manuscript=fs.readFileSync('tex/6-tightening-process.tex','utf8');
-          const tightening=manuscript.match(/\bis closed\.\n\nFor each \$\(V,m\)[\s\S]*?(?=\n\\end\{proof\})/);
-          assert.ok(tightening,'Missing tightening construction in the manuscript');
-          const macros=require('../mdx/math-macros.json');
-          const html=tightening[0].replace(/\\emph\{([^{}]*)\}/g,'<em>$1</em>').replace(/\\hyperref\[[^\]]+\]\{([^{}]+)\}/g,'$1').replace(/\\\[([\s\S]*?)\\\]|\$([^$]+)\$/g,(_,display,inline)=>
-            katex.renderToString((display??inline).trim(),{macros,displayMode:display!==undefined}));
-          await originalPage.$eval('#proof-prop-pt-minimizing',(proof,html)=>{
-            const nodes=document.createTreeWalker(proof,NodeFilter.SHOW_TEXT);
-            const ending='The original and deformed slices therefore have the same local limits.';
-            let first,last;
-            while(nodes.nextNode()){
-              const node=nodes.currentNode;
-              if(node.textContent.includes('is closed. Write ')) first=node;
-              if(first && node.textContent.includes(ending)){last=node;break;}
-            }
-            if(!first || !last) throw Error('Missing original tightening construction');
-            const range=document.createRange();
-            range.setStart(first,first.textContent.indexOf('is closed. Write '));
-            range.setEnd(last,last.textContent.indexOf(ending)+ending.length);
-            const template=document.createElement('template');
-            template.innerHTML=html;
-            range.deleteContents();
-            range.insertNode(template.content);
-          },html);
+          await projectTighteningClaims(originalPage,chapters.tightening.ids);
         }
         await projectNumbers(originalPage,section);
         await projectIndexRevision(originalPage,section,realized);
@@ -539,6 +474,7 @@ async function run() {
     if(!baseline) {
       await checkBoundaryBehavior(page,url);
       await checkClaimDisclosures(page,url);
+      await checkTighteningClaims(page,url);
       await checkLegacyRoutes(page,url);
       await checkBoundaryFieldFigure(page);
       await checkLocalizationFigure(page);

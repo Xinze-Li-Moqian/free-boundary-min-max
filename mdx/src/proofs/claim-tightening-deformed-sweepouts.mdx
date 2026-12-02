@@ -1,0 +1,53 @@
+By the definition of the <Ref to="def-good-sweepout">good width</Ref>, choose <Ref to="def-good-sweepout">good sweepouts</Ref> $S_j=\{\Omega_t^j\}_{t\in[0,1]}$ such that
+
+$$
+F(S_j)<C,\qquad F(S_j)\longrightarrow W_{\mathrm{good}}(U).
+$$
+
+For each slice put
+
+$$
+V_t^j:=|\partial_I\Omega_t^j|,\qquad m_t^j:=\Per(\Omega_t^j).
+$$
+
+Since $\|V_t^j\|(M)=m_t^j\leq F(S_j)<C$, the pair $(V_t^j,m_t^j)$ belongs to $\mathcal K$.
+
+For sweepout $j$, stop the flow within distance $1/(2j)$ of $\mathcal S$ and restore its full duration by distance $1/j$. Define the continuous function $\eta_j:[0,\infty)\to[0,1]$ by
+
+<div className="cutoff-cases">
+
+$$
+\eta_j(r)=
+\begin{cases}
+0, & 0\leq r\leq\tfrac{1}{2j},\\
+2jr-1, & \tfrac{1}{2j}<r<\tfrac{1}{j},\\
+1, & r\geq\tfrac{1}{j}.
+\end{cases}
+$$
+
+</div>
+
+The cutoff $\chi_j$ is obtained by evaluating this function at the distance $d((V,m),\mathcal S)$, giving
+
+$$
+\chi_j(V,m)=\eta_j\!\left(d((V,m),\mathcal S)\right).
+$$
+
+For a pair $(V,m)$ where $\chi_j>0$, use its <Ref to="proofs-prop-pt-minimizing-flow-for-the-chosen-pair">flow</Ref> for time $\chi_j(V,m)T(V,m)$. At the slice pair this gives the deformed filling
+
+$$
+\widetilde\Omega_t^j
+:=F_{\chi_j(V_t^j,m_t^j)T(V_t^j,m_t^j)}^{V_t^j,m_t^j}(\Omega_t^j).
+$$
+
+Where $\chi_j=0$ use the identity and set $\widetilde\Omega_t^j=\Omega_t^j$. This includes $\mathcal S$, where $T$ is undefined.
+
+<em>Sweepout conditions.</em> Fix $j$. All moving pairs lie in the compact subset of $\mathcal K\setminus\mathcal S$ given by $d((V,m),\mathcal S)\geq1/(2j)$. Choose a finite cover by neighborhoods of locally common support. The union of the corresponding supports is compact in $M$ and supports every field used for this sweepout. The maps fix its complement, so adjoining it to the <Ref to="statements-lem-sweepout-consequences-common-compact-support">original common support</Ref> gives a compact set containing every deformed filling.
+
+The slice pair varies continuously with $t$. Off $\mathcal S$ the field and the chosen time vary continuously, and on a neighborhood of $\mathcal S$ the map is the identity. At the cutoff threshold outside the fixed set, the duration tends to zero from the moving side. Thus the diffeomorphisms vary continuously in $C^1$ with $t$. They preserve the physical boundary. Pushing forward the fillings and their interior boundary varifolds on the common compact support preserves <Ref to="def-sweepout#statement.continuity">both required continuities</Ref>, in $L^1$ for the fillings and weakly as varifolds for the slices.
+
+On both end intervals the <Ref to="statements-def-good-sweepout-endpoint-perimeter-condition">good sweepout condition</Ref> gives $m_t^j\leq5\Per(U)$. These pairs lie in $\mathcal S$, so their distance to it is zero and their fillings stay fixed. In particular, the smooth endpoint fillings still satisfy $\widetilde\Omega_0^j\cap U=\varnothing$ and $U\subset\widetilde\Omega_1^j$, and the same perimeter bound holds throughout both end intervals.
+
+At positive cutoff the chosen time is positive and at most $T(V,m)$, so the slice loses area. At zero cutoff the perimeter is unchanged. Hence $\Per(\widetilde\Omega_t^j)\leq m_t^j$ for every slice. The family $\widetilde S_j=\{\widetilde\Omega_t^j\}_{t\in[0,1]}$ is therefore a good sweepout. Its height is bounded below by the infimum over good sweepouts and above by the original height. Squeezing between these bounds proves the asserted convergence.
+
+<span className="qed">□</span>

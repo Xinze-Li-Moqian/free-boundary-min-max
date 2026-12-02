@@ -5,7 +5,7 @@ We choose a minimizing sequence of good sweepouts of $U$ so that every local var
 Stationarity with free boundary is tested against \hyperref[eq:boundary-tangent-fields]{compactly supported vector fields tangent to} $\partial M$.
 
 \begin{proposition}[Tightening good sweepouts]\label{prop:pt-minimizing}
-If $5\Per(U)<W_{\mathrm{good}}(U)<\infty$, there is a sequence of \hyperref[def:good-sweepout]{good sweepouts} of $U$
+If $5\Per(U)<W_{\mathrm{good}}(U)<\infty$, there is a minimizing sequence of \hyperref[def:good-sweepout]{good sweepouts} of $U$
 \[
 S_j=\{\Omega_t^j\}_{t\in[0,1]},\qquad j=1,2,\ldots,
 \]
@@ -14,7 +14,15 @@ whose heights $F(S_j)$ tend to $W_{\mathrm{good}}(U)$.
 For any subsequence $S_{j_k}$, choose times $t_k\in[0,1]$ and let $V_k=|\Gamma^{j_k}_{t_k}|$ be the corresponding slice varifolds. If their total masses satisfy $\|V_k\|(M)\to W_{\mathrm{good}}(U)$ and $V_k\rightharpoonup V$ locally as varifolds, then $V$ is \hyperref[def:stationary]{stationary with free boundary}.
 \end{proposition}
 \begin{proof}
-Fix $C>W_{\mathrm{good}}(U)$ and consider
+We deform a minimizing sequence of good sweepouts so that every local limit of its near-width slices is stationary with free boundary. If the original slice pairs stay a fixed positive distance from the fixed set, their deformations $\widetilde V_k$ eventually lose at least $c>0$ and satisfy
+
+\[
+\|\widetilde V_k\|(M)\leq F(S_{j_k})-c.
+\]
+
+Since the heights of the original sweepouts $S_{j_k}$ tend to $W_{\mathrm{good}}(U)$, these deformed masses cannot approach the width.
+
+Fix $C>W_{\mathrm{good}}(U)$ to bound the slice masses. To allow for mass escaping in a local limit, consider
 \[
  \mathcal{K}=\{(V,m):0\leq \|V\|(M)\leq m\leq C\}.
 \]
@@ -29,12 +37,48 @@ d\bigl((V,m),(V',m')\bigr)
 \sum_{i=1}^{\infty}2^{-i}
 \min\bigl\{1,\lvert(V-V')(\varphi_i)\rvert\bigr\}.
 \]
-Since the varifold masses are bounded by $C$, convergence in $d$ is equivalent to local weak convergence of the varifolds together with ordinary real convergence of the recorded masses. Bounded-mass weak compactness and lower semicontinuity of total mass make $\mathcal K$ compact. A slice gives the pair $(V,\|V\|(M))$. If mass escapes to infinity, the limit of the recorded masses can exceed the total mass of the limit varifold. The set
+Under the mass bound $C$, density of the tests makes $d$ metrize local weak convergence of varifolds and ordinary real convergence of recorded masses. Both coordinates admit a common convergent subsequence by bounded-mass weak compactness and boundedness of the recorded masses. Lower semicontinuity of total mass keeps the limit in $\mathcal K$, so this space is compact. A slice gives $(V,\|V\|(M))$, but mass can drop in the first coordinate at the limit. The set
 \[
  \mathcal{S}=\{(V,m)\in\mathcal{K}:m\leq 5\Per(U)\text{ or }V\text{ is stationary with free boundary}\}
 \]
-is closed.
+is closed. Its low-mass branch protects the endpoints and is closed by continuity of $m$. Its stationary branch is closed because each first variation tests against a continuous, compactly supported tangential divergence. Thus pairs a fixed positive distance or more from $\mathcal S$ form a compact set.
 
+We choose descending fields that tend to zero at the fixed set.
+
+\begin{tighteningclaim}[A continuous choice of descending fields]\label{claim:tightening-descending-fields}
+On $\mathcal K\setminus\mathcal S$ there is a choice of smooth, compactly supported vector fields $X(V,m)$ tangent to the physical boundary, such that $\delta V(X(V,m))<0$. In a parameter neighborhood of each pair these fields have a common compact support in $M$ and vary continuously in $C^1$. They satisfy
+
+\[
+\sup_M\bigl(|X(V,m)|+|\nabla X(V,m)|\bigr)\leq\min\{1,d((V,m),\mathcal S)\}.
+\]
+\end{tighteningclaim}
+
+The fields in Claim~\ref{claim:tightening-descending-fields} give an initial decrease. To use the contradiction above we need an actual loss of area over a positive time and a lower bound for that loss on compact sets of active pairs.
+
+\begin{tighteningclaim}[Stopping times and uniform area loss]\label{claim:tightening-uniform-loss}
+For the flow of the fields in Claim~\ref{claim:tightening-descending-fields}, let $D(V,m,s)$ be the mass at time $s$ minus the initial mass. On $\mathcal K\setminus\mathcal S$ there is a continuous stopping time $0<T(V,m)\leq1$ such that $D(V,m,s)<0$ for every $0<s\leq T(V,m)$. On each nonempty compact subset of this parameter space the full-time loss $-D(V,m,T(V,m))$ has a positive minimum.
+\end{tighteningclaim}
+
+We now have uniform loss wherever a compact set of pairs receives the full push. On each sweepout we must also keep all moving fillings in a common compact part of the manifold. A cutoff near the fixed set lets us do both.
+
+\begin{tighteningclaim}[Deforming a minimizing sequence]\label{claim:tightening-deformed-sweepouts}
+There are good sweepouts $S_j$ of height less than $C$ and deformed good sweepouts $\widetilde S_j$ with the same fillings on both end intervals. For the $j$-th sweepout, a pair at distance at most $1/(2j)$ from $\mathcal S$ is fixed. Other pairs flow for at most their stopping time from Claim~\ref{claim:tightening-uniform-loss}, with the full time used at distance at least $1/j$. Every deformed slice has perimeter at most its original perimeter, and
+
+\[
+W_{\mathrm{good}}(U)\leq F(\widetilde S_j)\leq F(S_j)\longrightarrow W_{\mathrm{good}}(U).
+\]
+\end{tighteningclaim}
+
+By Claim~\ref{claim:tightening-deformed-sweepouts} the new heights still tend to the width. A deformed slice approaching that height leaves vanishing room for area loss. We use Claim~\ref{claim:tightening-uniform-loss} to locate its original pair and Claim~\ref{claim:tightening-descending-fields} to compare the two local limits.
+
+\begin{tighteningclaim}[Stationarity of near-width limits]\label{claim:tightening-stationary-limits}
+For the deformed sweepouts of Claim~\ref{claim:tightening-deformed-sweepouts}, take any subsequence $\widetilde S_{j_k}$ and times $t_k\in[0,1]$. If the corresponding deformed slice varifolds converge locally to $V$ and their total masses tend to $W_{\mathrm{good}}(U)$, then $V$ is stationary with free boundary.
+\end{tighteningclaim}
+
+Take the deformed sweepouts of Claim~\ref{claim:tightening-deformed-sweepouts} as the sequence in the proposition. Their heights tend to the good width, and Claim~\ref{claim:tightening-stationary-limits} gives the required stationarity for every convergent subsequence of near-width slices.
+\end{proof}
+
+\begin{proof}[Proof of Claim~\ref{claim:tightening-descending-fields}]
 For each $(V,m)\in\mathcal K\setminus\mathcal S$, we have $m>5\Per(U)$ and $V$ fails \hyperref[def:stationary]{free boundary stationarity}, by the definition of $\mathcal S$. Thus some \hyperref[eq:boundary-tangent-fields]{smooth, compactly supported vector field} $X$ tangent to $\partial M$ satisfies $\delta V(X)\ne 0$. By \hyperref[def:first-variation]{linearity of the first variation}, replacing $X$ by $-X$ if necessary gives $\delta V(X)<0$.
 
 Fix this $X$. The function $(x,L)\mapsto\operatorname{div}_L X(x)$ is continuous and compactly supported on $\mathrm{Gr}_n(M)$. Evaluating $V'$ on this test gives $\delta V'(X)$, so $V'\mapsto\delta V'(X)$ is continuous for local weak varifold convergence. Since convergence in $d$ means local weak convergence of varifolds and ordinary convergence of recorded masses, there is a ball about $(V,m)$ of radius $r>0$ such that every $(V',m')\in\mathcal K$ satisfies
@@ -43,12 +87,10 @@ d((V',m'),(V,m))<r
 \quad\Longrightarrow\quad
 \delta V'(X)<0.
 \]
-Thus the same field decreases area to first order throughout this neighborhood. A locally finite partition of unity on $\mathcal K\setminus\mathcal S$ subordinate to these neighborhoods gives a continuously varying convex combination $X(V,m)$ of the local fields. Near each pair the fields in this sum have common compact support. Rescale by a positive continuous factor so that
-\[
-\sup_M\bigl(|X(V,m)|+|\nabla X(V,m)|\bigr)\leq\min\{1,d((V,m),\mathcal S)\}.
-\]
-Linearity preserves the strict sign of the first variation, and this bound makes the field and its first derivative tend to zero at the fixed set.
+Thus the same field decreases area to first order throughout this neighborhood. A locally finite partition of unity on $\mathcal K\setminus\mathcal S$ subordinate to these neighborhoods gives a continuously varying convex combination $X(V,m)$ of the local fields. Near each pair the fields in this sum have common compact support. Only finitely many smooth fields enter on each such neighborhood, so the combination is continuous in the uniform $C^1$ norm there. Divide the combination by one plus its uniform $C^1$ norm, using the sum of the pointwise norms in the claim. Then multiply by the smaller of one and $d((V,m),\mathcal S)$. This factor is positive on the active set. The field bound follows, and linearity preserves strict negativity because every field with positive weight decreases the first variation of the same varifold.
+\end{proof}
 
+\begin{proof}[Proof of Claim~\ref{claim:tightening-uniform-loss}]
 Fix the pair $(V,m)$. Its vector field $X(V,m)$ gives a velocity at every point of $M$. Let $F_s^{V,m}$ be its flow. Starting from $x$, the trajectory has initial condition $F_0^{V,m}(x)=x$ and satisfies
 \[
 \frac{d}{ds}F_s^{V,m}(x)=X(V,m)\bigl(F_s^{V,m}(x)\bigr).
@@ -59,9 +101,11 @@ The mass change is
 \[
 D(V,m,s)=\int_{\mathrm{Gr}_n(M)}(J_S F_s^{V,m}(x)-1)\,dV(x,S).
 \]
-Its time derivative is continuous, by locally common compact support, and the first variation formula gives $\partial_sD(V,m,0)=\delta V(X(V,m))<0$. Thus each pair has a neighborhood on which a common positive time guarantees mass decrease. A partition-of-unity average of these times gives a continuous choice $0<T(V,m)\leq1$ with $D(V,m,s)<0$ for $0<s\leq T(V,m)$, since each contributing time is admissible for that pair. On every nonempty compact subset of $\mathcal K\setminus\mathcal S$ the loss $-D(V,m,T(V,m))$ has a positive minimum.
+The tangential Jacobian differs from one only on the common compact support in a parameter neighborhood. There the flow and its spatial derivative depend continuously on the field and time, by the flow equation and its linearization. The time derivative of the Jacobian is its product with the tangential divergence of the field on the transported plane. Thus the integrand and its time derivative vary uniformly on a fixed compact set. Local weak convergence and the common mass bound give joint continuity of the integral and its time derivative. The first variation formula at time zero gives $\partial_sD(V,m,0)=\delta V(X(V,m))<0$. The derivative stays negative throughout a parameter neighborhood for all times from zero to a common positive time, chosen at most one. Integrating in time gives a strict mass decrease throughout that interval after time zero. A partition-of-unity average of these times gives a continuous choice $0<T(V,m)\leq1$ with $D(V,m,s)<0$ for $0<s\leq T(V,m)$, because the average is at most the largest of the finitely many contributing times, which is admissible throughout its interval for that pair. On every nonempty compact subset of $\mathcal K\setminus\mathcal S$ the loss $-D(V,m,T(V,m))$ has a positive minimum.
+\end{proof}
 
-\emph{Construction.} By the definition of the good width, choose good sweepouts $S_j=\{\Omega_t^j\}_{t\in[0,1]}$ such that
+\begin{proof}[Proof of Claim~\ref{claim:tightening-deformed-sweepouts}]
+By the definition of the good width, choose good sweepouts $S_j=\{\Omega_t^j\}_{t\in[0,1]}$ such that
 \[
 F(S_j)<C,\qquad F(S_j)\longrightarrow W_{\mathrm{good}}(U).
 \]
@@ -93,27 +137,25 @@ Where $\chi_j=0$ use the identity and set $\widetilde\Omega_t^j=\Omega_t^j$. Thi
 
 \emph{Sweepout conditions.} Fix $j$. All moving pairs lie in the compact subset of $\mathcal K\setminus\mathcal S$ given by $d((V,m),\mathcal S)\geq1/(2j)$. Choose a finite cover by neighborhoods of locally common support. The union of the corresponding supports is compact in $M$ and supports every field used for this sweepout. The maps fix its complement, so adjoining it to the original common support gives a compact set containing every deformed filling.
 
-The slice pair varies continuously with $t$. Off $\mathcal S$ the field and the chosen time vary continuously, and on a neighborhood of $\mathcal S$ the map is the identity. Thus the diffeomorphisms vary continuously in $C^1$ with $t$. They preserve the physical boundary. Pushing forward the fillings and their interior boundary varifolds on the common compact support preserves both required continuities, in $L^1$ for the fillings and weakly as varifolds for the slices.
+The slice pair varies continuously with $t$. Off $\mathcal S$ the field and the chosen time vary continuously, and on a neighborhood of $\mathcal S$ the map is the identity. At the cutoff threshold outside the fixed set, the duration tends to zero from the moving side. Thus the diffeomorphisms vary continuously in $C^1$ with $t$. They preserve the physical boundary. Pushing forward the fillings and their interior boundary varifolds on the common compact support preserves both required continuities, in $L^1$ for the fillings and weakly as varifolds for the slices.
 
 On both end intervals the good sweepout condition gives $m_t^j\leq5\Per(U)$. These pairs lie in $\mathcal S$, so their distance to it is zero and their fillings stay fixed. In particular, the smooth endpoint fillings still satisfy $\widetilde\Omega_0^j\cap U=\varnothing$ and $U\subset\widetilde\Omega_1^j$, and the same perimeter bound holds throughout both end intervals.
 
-At positive cutoff the chosen time is positive and at most $T(V,m)$, so the slice loses area. At zero cutoff the perimeter is unchanged. Hence $\Per(\widetilde\Omega_t^j)\leq m_t^j$ for every slice. The family $\widetilde S_j=\{\widetilde\Omega_t^j\}_{t\in[0,1]}$ is a good sweepout, and
-\[
-W_{\mathrm{good}}(U)\leq F(\widetilde S_j)\leq F(S_j)\longrightarrow W_{\mathrm{good}}(U).
-\]
-Thus the deformed sequence is minimizing.
+At positive cutoff the chosen time is positive and at most $T(V,m)$, so the slice loses area. At zero cutoff the perimeter is unchanged. Hence $\Per(\widetilde\Omega_t^j)\leq m_t^j$ for every slice. The family $\widetilde S_j=\{\widetilde\Omega_t^j\}_{t\in[0,1]}$ is therefore a good sweepout. Its height is bounded below by the infimum over good sweepouts and above by the original height. Squeezing between these bounds proves the asserted convergence.
+\end{proof}
 
-\emph{Stationarity of limits.} Take any subsequence $\widetilde S_{j_k}$ and times $t_k\in[0,1]$ for which the deformed slice varifolds $\widetilde V_k:=|\partial_I\widetilde\Omega_{t_k}^{j_k}|$ converge locally to $V$ and their total masses tend to $W_{\mathrm{good}}(U)$. Compare each with the original slice at the same time. Since
+\begin{proof}[Proof of Claim~\ref{claim:tightening-stationary-limits}]
+Take any subsequence $\widetilde S_{j_k}$ and times $t_k\in[0,1]$ for which the deformed slice varifolds $\widetilde V_k:=|\partial_I\widetilde\Omega_{t_k}^{j_k}|$ converge locally to $V$ and their total masses tend to $W_{\mathrm{good}}(U)$. Compare each with the original slice at the same time. Since
 \[
 \|\widetilde V_k\|(M)\leq m_{t_k}^{j_k}\leq F(S_{j_k}),
 \]
 the original masses also tend to $W_{\mathrm{good}}(U)$, and the loss $m_{t_k}^{j_k}-\|\widetilde V_k\|(M)$ tends to zero.
 
-We claim that $d((V_{t_k}^{j_k},m_{t_k}^{j_k}),\mathcal S)\to0$. Otherwise, on a further subsequence these distances are at least some $a>0$. Once $1/j_k\leq a$, every such pair has $\chi_{j_k}=1$. The pairs satisfying $d((V,m),\mathcal S)\geq a$ form a nonempty compact subset of $\mathcal K\setminus\mathcal S$. There the continuous full-time loss $-D(V,m,T(V,m))$ has a strictly positive minimum. Each selected slice on this subsequence loses at least that much area, contradicting the vanishing loss.
+We claim that $d((V_{t_k}^{j_k},m_{t_k}^{j_k}),\mathcal S)\to0$. Otherwise, on a further subsequence these distances are at least some $a>0$. Once $1/j_k\leq a$, every such pair has $\chi_{j_k}=1$. The pairs satisfying $d((V,m),\mathcal S)\geq a$ form a nonempty compact subset of $\mathcal K\setminus\mathcal S$. By Claim~\ref{claim:tightening-uniform-loss}, on this set the full-time loss $-D(V,m,T(V,m))$ has a strictly positive minimum. Each selected slice on this subsequence loses at least that much area, contradicting the vanishing loss.
 
 By compactness of $\mathcal K$, pass to a further subsequence on which the original pairs converge to $(V_*,W_{\mathrm{good}}(U))$. This pair lies in the closed set $\mathcal S$. Since $W_{\mathrm{good}}(U)>5\Per(U)$, its first coordinate $V_*$ is stationary with free boundary.
 
-It remains to identify $V_*$ with the given deformed limit $V$. On the moving slices the field estimate makes both the field and its first derivative tend uniformly to zero. The times are at most one, so displacement tends uniformly to zero and the flow maps tend locally to the identity in $C^1$. On fixed slices the maps already equal the identity. For each compactly supported varifold test, the pullbacks, including their tangential Jacobians, therefore converge uniformly to the test on a common compact neighborhood of its support and vanish outside it. The original masses are bounded by $C$, so the difference between the original and deformed evaluations tends to zero. Thus $V=V_*$, proving stationarity for the arbitrary local limit in the statement.
+It remains to identify $V_*$ with the given deformed limit $V$. On the moving slices the field estimate makes both the field and its first derivative tend uniformly to zero. The times are at most one, so the displacement is bounded by the supremum of the field and tends uniformly to zero. On each relatively compact coordinate chart, including boundary charts, both the coordinate fields and their derivatives converge uniformly to zero on compact subsets. Integrating the linearized flow equation on a slightly larger chart gives convergence of the differentials to the identity uniformly on the smaller compact set. Thus the maps tend locally to the identity in $C^1$. On fixed slices the maps already equal the identity. For each compactly supported varifold test, the pullbacks, including their tangential Jacobians, therefore converge uniformly to the test on a common compact neighborhood of its support and vanish outside it. The original masses are bounded by $C$, so the difference between the original and deformed evaluations tends to zero. Thus $V=V_*$, proving stationarity for the arbitrary local limit in the statement.
 \end{proof}
 
 Tightening alone permits the zero local limit and gives no regularity for a nonzero limit. Figure~\ref{fig:localization-after-pull-tight} illustrates the possible loss of mass and the regular intersection sought below.

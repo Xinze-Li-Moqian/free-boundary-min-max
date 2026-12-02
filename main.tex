@@ -44,6 +44,8 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 
 \theoremstyle{definition}
+\newtheorem{tighteningclaim}{Claim}[theorem]
+\renewcommand{\thetighteningclaim}{\thetheorem.\arabic{tighteningclaim}}
 \newtheorem{realizationclaim}{Claim}[theorem]
 \renewcommand{\therealizationclaim}{\thetheorem.\Alph{realizationclaim}}
 \newtheorem{realizationsubclaim}{Claim}

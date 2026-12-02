@@ -1,0 +1,13 @@
+For each $(V,m)\in\mathcal K\setminus\mathcal S$, we have $m>5\Per(U)$ and $V$ fails <Ref to="def-stationary#statement.free-boundary">free boundary stationarity</Ref>, by the definition of $\mathcal S$. Thus some <Ref to="notes-preliminaries-wall-tangent-variations">smooth, compactly supported vector field</Ref> $X$ tangent to $\partial M$ satisfies $\delta V(X)\ne 0$. By <Ref to="def-first-variation">linearity of the first variation</Ref>, replacing $X$ by $-X$ if necessary gives $\delta V(X)<0$.
+
+Fix this $X$. The function $(x,L)\mapsto\operatorname{div}_L X(x)$ is continuous and compactly supported on $\mathrm{Gr}_n(M)$. Evaluating $V'$ on this test gives $\delta V'(X)$, so $V'\mapsto\delta V'(X)$ is continuous for <Ref to="local-varifold-convergence">local weak varifold convergence</Ref>. Since convergence in $d$ means local weak convergence of varifolds and <Ref to="usual-topology-real-line">ordinary convergence of recorded masses</Ref>, there is a ball about $(V,m)$ of radius $r>0$ such that every $(V',m')\in\mathcal K$ satisfies
+
+$$
+d((V',m'),(V,m))<r
+\quad\Longrightarrow\quad
+\delta V'(X)<0.
+$$
+
+Thus the same field decreases area to first order throughout this neighborhood. A locally finite partition of unity on $\mathcal K\setminus\mathcal S$ subordinate to these neighborhoods gives a continuously varying convex combination $X(V,m)$ of the local fields. Near each pair the fields in this sum have common compact support. Only finitely many smooth fields enter on each such neighborhood, so the combination is continuous in the uniform $C^1$ norm there. Divide the combination by one plus its uniform $C^1$ norm, using the sum of the pointwise norms in the claim. Then multiply by the smaller of one and $d((V,m),\mathcal S)$. This factor is positive on the active set. The field bound follows, and linearity preserves strict negativity because every field with positive weight decreases the first variation of the same varifold.
+
+<span className="qed">□</span>
