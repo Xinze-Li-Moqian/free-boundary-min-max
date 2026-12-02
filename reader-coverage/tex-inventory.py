@@ -50,7 +50,11 @@ def linearize(file):
                 assembled=linearize('proofs/prop-nested-sweepout.mdx')
                 contents=[r for r in assembled if r['line']==1]+contents
             if name not in ('thm-main','prop-non-escape','lem-morse-foliation-1','prop-nested-sweepout') and (src/proof).exists():
-                contents.extend(linearize(proof))
+                if file == "proofs/thm-prescribed-realization.mdx":
+                    # Print presents the six statements together, then their proofs in order.
+                    items.append((len(source), linearize(proof)))
+                else:
+                    contents.extend(linearize(proof))
         items.append((m.start(),contents))
     # The reader attaches a proof to its statement. Restore the manuscript's
     # order for occurrence-by-occurrence alignment with the TeX stream.
@@ -111,10 +115,22 @@ for section,file in zip(sections,inputs):
             for node in ET.parse(src/'figures'/asset).iter():
                 if node.get('data-object'):
                     groups[node.get('data-object')].append(node)
-        markers=list(re.finditer(r'\\Diagram(?:Place|Object)\{([^}]+)\}\{',drawing))
+        markers=list(re.finditer(r'\\Diagram(?:Place|Object|Mark)\{([^}]+)\}\{',drawing))
         assert set(groups)=={m[1] for m in markers},fig
         for j,marker in enumerate(markers):
             target=marker[1]
+            # An unlettered geometric mark (e.g. a right angle) is identified
+            # by its drawn path and the matching reference in the caption.
+            if marker[0].startswith(r'\DiagramMark'):
+                assert all(any(n.tag.endswith('}path') for n in group.iter()) for group in groups[target]), (fig, target)
+                links = [r for r in ledger if r['file'] == 'objects/'+fig+'.mdx' and
+                         r['kind'] == 'reference' and r['original'] == target]
+                assert links, (fig, target)
+                tex_rows.append(dict(key=f'{match[1]}:{marker.start()}', file=match[1], section=section,
+                    line=drawing.count('\n', 0, marker.start())+1, original=target, kind='diagram', scope=fig,
+                    targets=[target], matches=[links[0]['key']], status='verified',
+                    evidence='Unlettered TikZ mark and its caption reference share an SVG target'))
+                continue
             assert all(any(n.tag.endswith('}use') for n in group.iter()) for group in groups[target]),(fig,target)
             marked=drawing[marker.end():markers[j+1].start() if j+1<len(markers) else None]
             labels=list(re.finditer(r'\$([^$]+)\$',marked))
@@ -156,7 +172,7 @@ for section,file in zip(sections,inputs):
         if section in ('tightening','localization'):
             grouped = [('proofs/prop-pt-minimizing.mdx',[2])] if section=='tightening' else [
                 ('proofs/prop-non-escape.mdx',[4,5,6]), ('proofs/thm-main.mdx',[0,1,2,3]),
-                ('proofs/thm-prescribed-realization.mdx',[4,5,6,7,8])]
+                ('proofs/claim-realization-annular-deformation.mdx',[1,2,3,4,5])]
             for reader_file,positions in grouped:
                 displays=[r for r in by_file[reader_file] if r['kind']=='display']
                 if display_content(row['original'])==display_content(''.join(displays[j]['original'] for j in positions)):

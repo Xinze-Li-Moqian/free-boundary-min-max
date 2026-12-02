@@ -10,6 +10,8 @@ const excerpt = (s,start,end) => {
   return s.slice(a,b).trim();
 };
 const render = s => s.replace(/\\emph\{([^{}]*)\}/g,'<em>$1</em>')
+  .replace(/\\hyperref\[[^\]]+\]\{([^{}]+)\}/g,'$1')
+  .replace(/Definition~\\ref\{support-index\}/g,'Definition 2.18')
   .replace(/Definition~\\ref\{def:morse-index\}/g,'Definition 2.17')
   .replace('Guang--Wang--Zhou~\\cite[\\S2.1]{GWZ21}','Guang–Wang–Zhou, §2.1')
   .replace('~\\ref{sw:continuity}',' (sw2)')
@@ -19,14 +21,34 @@ const intro=read('1-introduction'), pre=read('2-preliminaries'), loc=read('7-loc
 const theoremStart='\\begin{theorem}\\label{thm:main}\n';
 const indexStart='\\begin{definition}[Morse index]\\label{def:morse-index}\n';
 const theorem = render(excerpt(intro,theoremStart,'\\end{theorem}').slice(theoremStart.length));
-const definition=render(excerpt(pre,indexStart,'\\end{definition}').slice(indexStart.length));
-const free=render(excerpt(pre,'A smooth almost properly embedded hypersurface is','\\end{definition}'));
+const supportStart='\\begin{definition}[Support index]\\label{support-index}\n';
+const definitionEnd='\\end{definition}';
+const beforeIndex=excerpt(pre,'Fix an ambient metric $g$',indexStart);
+const equationStart='\\begin{equation}\\label{morse-index-second-variation}';
+const number=JSON.parse(fs.readFileSync('mdx/src/equations/morse-index-second-variation.mdx','utf8')
+  .match(/number: ("[^"]+")/)[1]);
+const indexSetup=render(beforeIndex.replace(equationStart,'\\[')
+  .replace(/\s*\\end\{equation\}/,'\\tag{'+number+'}\\]'));
+const definition=render(excerpt(pre,indexStart,definitionEnd).slice(indexStart.length));
+const afterDefinition=pre.slice(pre.indexOf(indexStart)).split(definitionEnd)[1].split(supportStart)[0];
+const indexNotes=render(afterDefinition.trim());
+const supportDefinition=render(excerpt(pre,supportStart,definitionEnd).slice(supportStart.length));
+const embedding=render(excerpt(pre,'Let $(\\Sigma, \\partial\\Sigma)$ be a smooth hypersurface',definitionEnd)
+  .replace(/\\begin\{enumerate\}\[[^\n]+\]\n\\item /,' (i) ')
+  .replace(/\n\\item /,'(ii) ').replace('\\end{enumerate}',''));
+const boundaryNotes=render(excerpt(pre,'For compact $\\Sigma$ the inclusion','\\begin{figure}'));
+const figureLabel='fig:boundary-behavior';
+const figureNumber='2.'+([...pre.matchAll(/\\label\{(fig:[^}]+)\}/g)].findIndex(m=>m[1]===figureLabel)+1);
+const caption=excerpt(pre,'\\caption[Local boundary behavior]{','}\n\\label{'+figureLabel+'}')
+  .slice('\\caption[Local boundary behavior]{'.length)
+  .replace('\\protect\\subref{panel:true-boundary}','(a)').replace('\\protect\\subref{panel:false-boundary}','(b)');
+const boundaryFigure='<figure><div>(a)</div> <div>(b)</div><figcaption>Figure '+figureNumber+'. '+render(caption)+'</figcaption></figure>';
 const proof=render(excerpt(loc,'\\emph{The index of the limit.}','For each relatively compact open $D'));
-const claim=render(excerpt(loc,'The support index of $V$,','\\end{lemma}'));
+const claim=render(excerpt(loc,'The \\hyperref[support-index]{support index} of $V$,','\\end{lemma}'));
 const setup=render(excerpt(loc,'Here $X^{n+1}$','\\begin{theorem}'));
 const end=render(excerpt(loc,'The same lemma bounds its index','\\end{proof}').replace('\\Per_g(','\\Per_{g}('));
 async function projectIndexRevision(page,section,formerTheorem){
-  await page.evaluate(({section,theorem,definition,free,proof,claim,setup,end,formerTheorem,katexWidth})=>{
+  await page.evaluate(({section,theorem,definition,indexSetup,indexNotes,supportDefinition,embedding,boundaryNotes,boundaryFigure,proof,claim,setup,end,formerTheorem,katexWidth})=>{
     const root=document.querySelector('article .note-body');
     const paragraphs=()=>[...root.querySelectorAll('p')];
     const add=(el,position,html)=>el.insertAdjacentHTML(position,html);
@@ -60,8 +82,13 @@ async function projectIndexRevision(page,section,formerTheorem){
     }
     if(section==='preliminaries'){
       const card=document.getElementById('def-almost-proper');
-      add(card.querySelector('.statement-body'),'beforeend',' '+free);
-      add(card,'afterend',' <section id="def-morse-index" class="note-def"><div class="statement-body"><b class="note-def-title">Definition 2.17 (Morse index).</b> '+definition+'</div></section>');
+      const body=card.querySelector('.statement-body');
+      const heading=body.querySelector('.note-def-title');
+      if(!body.textContent.includes('inverse images of compact sets are compact')) throw Error('Missing historical embedding definition');
+      body.replaceChildren(heading);
+      add(body,'beforeend',' '+embedding);
+      add(card,'afterend',' '+boundaryNotes+' '+boundaryFigure+' '+indexSetup+' <section id="def-morse-index" class="note-def"><div class="statement-body"><b class="note-def-title">Definition 2.17 (Morse index).</b> '+definition+'</div></section> '+indexNotes+
+        ' <section id="support-index" class="note-def"><div class="statement-body"><b class="note-def-title">Definition 2.18 (Support index).</b> '+supportDefinition+'</div></section>');
     }
     if(section==='localization'){
       const detection=document.getElementById('prop-compact-detection');
@@ -69,6 +96,6 @@ async function projectIndexRevision(page,section,formerTheorem){
       add(document.querySelector('#lem-local-compactness .statement-body'),'beforeend',' '+claim);
       add(find('For each relatively compact open'),'beforebegin',proof+' ');
     }
-  },{section,theorem,definition,free,proof,claim,setup,end,formerTheorem,katexWidth:render('$W_{\\mathrm{good}}(U;h_j)$')});
+  },{section,theorem,definition,indexSetup,indexNotes,supportDefinition,embedding,boundaryNotes,boundaryFigure,proof,claim,setup,end,formerTheorem,katexWidth:render('$W_{\\mathrm{good}}(U;h_j)$')});
 }
 module.exports={projectIndexRevision};

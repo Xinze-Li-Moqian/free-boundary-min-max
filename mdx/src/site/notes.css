@@ -76,6 +76,7 @@
 .statement-body { padding: .82em 1.05em; }
 [data-kind="Theorem"]     { --card-tone: #f05a71; }
 [data-kind="Proposition"] { --card-tone: #d55978; }
+[data-kind="Claim"],
 [data-kind="Lemma"]       { --card-tone: #bd7383; }
 [data-kind="Corollary"]   { --card-tone: #d675a0; }
 [data-kind="Definition"]  { --card-tone: #d68875; }
@@ -197,3 +198,8 @@
   .statement-proof > summary { padding-inline: .75em; }
   .proof-body { padding: 0; border: 0; }
 }
+
+.boundary-behavior-figure { color: light-dark(#41434b, var(--ink)); }
+.boundary-behavior-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6em 1.4em; text-align: center; }
+.boundary-behavior-panels .object-diagram { display: block; width: 100%; max-width: 19rem; height: auto; }
+@media print { .boundary-behavior-figure { color-scheme: light; } }

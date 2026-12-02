@@ -2170,100 +2170,52 @@
     "H": "statements-thm-prescribed-realization-positive-area-ceiling-for-the-bounded-spectrum",
     "S_H": "proofs-thm-prescribed-realization-bounded-area-spectrum"
   },
-  "proofs/thm-prescribed-realization.mdx": {
-    "Q_{S,T_0}+Q_{T,T_0}=Q_{S,T}.": [
-      "proofs-thm-prescribed-realization-small-fillings-compose",
-      "Small fillings compose",
-      "Inside the selected flat ball, add the two small fillings to the common base cycle modulo two. The result is the small filling between their other endpoints. The mass bound rules out adding the entire manifold."
+  "statements/claim-realization-exact-fillings.mdx": {
+    "\\mathbf L(\\Pi;k)": [
+      "proofs-thm-prescribed-realization-prescribed-width",
+      "Prescribed width",
+      "Use [Equation (7.14)](@eq-fixed-class-width) with the fixed compact metric and the [prescribed filling class](@statements-thm-prescribed-realization-prescribed-filling-class)."
     ],
-    "(E(t)\\setminus D_s)\\cup(F(t)\\cap D_s).": [
-      "proofs-thm-prescribed-realization-endpoint-preserving-homotopy-of-fillings",
-      "Endpoint-preserving homotopy of fillings",
-      "At time t retain the first filling outside the increasing sublevel and use the second filling inside it. Varying the sublevel from empty to full deforms one path to the other and fixes both prescribed ends."
-    ],
-    "\\max\\{P(F_j),P(G_j)\\}+\\frac{\\delta}{n+1}.": [
-      "proofs-thm-prescribed-realization-vertex-perimeter-budget",
-      "Vertex perimeter budget",
-      "Every vertex of the two discrete chains has mass at most the larger sample perimeter plus the step tolerance divided by the ambient dimension."
-    ],
-    "\\max\\{\\epsilon_i/2,\\,\\mathbf F(|T_i|,V)\\}+1/i": [
-      "proofs-thm-prescribed-realization-drop-tolerance-downstairs",
-      "Drop tolerance downstairs",
-      "Take the larger of half the tolerance upstairs and the varifold distance of the descended cycle from its target. Add the reciprocal index to obtain a positive tolerance tending to zero."
-    ],
-    "A_0=0,": [
-      "proofs-thm-prescribed-realization-initial-difference",
-      "Initial difference",
-      "Start the lowering chain with zero difference, so its initial cycle is the given cycle."
-    ],
-    "\\spt A_\\ell\\subset O_j,": [
-      "proofs-thm-prescribed-realization-annular-support",
-      "Annular support",
-      "At each step the difference is supported in the chosen larger annulus. Support here means support of the [canonical representative](@def-canonical-rep)."
-    ],
-    "\\mathbf M(A_\\ell-A_{\\ell-1})\\le\\delta,": [
-      "proofs-thm-prescribed-realization-mass-fineness",
-      "Mass fineness",
-      "The mass of the difference between consecutive increments in the chain is at most the chosen step tolerance."
-    ],
-    "\\mathbf M(T+A_\\ell)\\le\\mathbf M(T)+\\delta,": [
-      "proofs-thm-prescribed-realization-mass-overshoot",
-      "Mass overshoot",
-      "At every step the mass of the deformed cycle stays at most the starting mass plus the step tolerance."
-    ],
-    "\\mathbf M(T+A_{\\rm last})<\\mathbf M(T)-e_j .": [
-      "proofs-thm-prescribed-realization-terminal-mass-drop",
-      "Terminal mass drop",
-      "The final mass is strictly less than the starting mass minus the positive drop assigned to this annulus."
-    ],
-    "p(t)+A,\\qquad U+A+b(t),\\qquad U+a(1-t)+B,\n\\qquad 0\\le t\\le1.": [
-      "proofs-thm-prescribed-realization-replacing-a-discrete-edge",
-      "Replacing a discrete edge",
-      "First traverse the [old edge](@proofs-thm-prescribed-realization-the-old-mass-continuous-interpolated-edge-joining-the) with the first [terminal difference](@proofs-thm-prescribed-realization-terminal-values-of-the-two-respective-difference) added. At the second vertex introduce its lowering path, then run the first difference backwards with the second terminal difference fixed. Each piece uses the whole unit interval."
-    ],
-    "p(t)+a(s),\\qquad U+a(s)+b(st),\\qquad U+a(s(1-t))+b(s)": [
-      "proofs-thm-prescribed-realization-homotopy-of-edge-replacements",
-      "Homotopy of edge replacements",
-      "At fixed progress traverse the [three indicated pieces](@proofs-thm-prescribed-realization-replacing-a-discrete-edge) in order. As progress goes from zero to one, neighboring deformations agree on their [vertex tracks](@proofs-thm-prescribed-realization-the-mass-continuous-difference-paths-at-the-first) and both prescribed endpoint fillings remain fixed."
-    ],
-    "\\bigl(\\operatorname{Met}(X)\\setminus\\overline{r(O)}\\bigr)\n\\ \\cup\\ r(O\\cap G_j).": [
-      "proofs-thm-prescribed-realization-open-dense-condition-for-extensions",
-      "Open dense condition for extensions",
-      "For each basic open metric neighborhood upstairs and each dense open condition, retain downstairs metrics either outside the closure of its restriction or reached by restricting a metric in their intersection. Intersect these open dense sets to obtain the required residual condition."
-    ],
-    "\\sum_{\\alpha=1}^q m_\\alpha\\mathcal H^n_{k}(S_\\alpha)\\le H,\\qquad\nm_\\alpha\\in\\mathbb N,\\qquad\n\\sum_{\\alpha=1}^q\\operatorname{index}_{k}(S_\\alpha)\\le1,": [
-      "proofs-thm-prescribed-realization-bounded-area-spectrum",
-      "Bounded area spectrum",
-      "Include the empty sum and all total areas of disjoint compact proper minimal components in the fixed generic metric that satisfy the area ceiling. Positive integer weights multiply areas, while the [support index](@support-index) sums the indices of distinct components once and must be at most one."
-    ],
-    "\\mathbb Z_2": "rmk-Z2",
-    "2\\le n\\le6": "notes-abstract-dimension-range",
-    "k": "statements-thm-prescribed-realization-fixed-generic-metric",
-    "P(E)=\\Per_{k}(E)": [
-      "proofs-thm-prescribed-realization-perimeter-in-the-fixed-metric",
-      "Perimeter in the fixed metric",
-      "The proof abbreviates the [relative perimeter](@def-relative-perimeter) of a filling in the chosen metric by this function."
-    ],
-    "|D|=\\operatorname{Vol}_{k}(D)": [
-      "proofs-thm-prescribed-realization-volume-in-the-fixed-metric",
-      "Volume in the fixed metric",
-      "Vertical bars around a region here measure its ambient volume in the chosen metric."
-    ],
-    "q(E)=[\\partial\\llrr{E}]": [
-      "proofs-thm-prescribed-realization-boundary-projection",
-      "Boundary projection",
-      "Send a filling to the [relative class](@def-relative-cycle) of its full mod-two boundary. A filling and its complement have the same projection."
-    ],
-    "q(E)": [
-      "proofs-thm-prescribed-realization-send-a-filling-to-the-relative-class",
+    "E_0": "statements-thm-prescribed-realization-prescribed-endpoints",
+    "E_1": "statements-thm-prescribed-realization-prescribed-endpoints",
+    "\\Pi": "statements-thm-prescribed-realization-prescribed-filling-class"
+  },
+  "proofs/claim-realization-exact-fillings.mdx": {
+    "\\mathbf L(\\Pi;k)": [
+      "proofs-thm-prescribed-realization-use-equation-7-1-with-the-fixed-compact",
       "In the proof of Theorem 7.6",
-      "Send a filling to the [relative class](@def-relative-cycle) of its full mod-two boundary. A filling and its complement have the same projection."
+      "Use [Equation (7.14)](@eq-fixed-class-width) with the fixed compact metric and the [prescribed filling class](@statements-thm-prescribed-realization-prescribed-filling-class)."
     ],
-    "q": "proofs-thm-prescribed-realization-send-a-filling-to-the-relative-class",
+    "\\Pi": "statements-thm-prescribed-realization-prescribed-filling-class",
     "E": [
       "proofs-thm-prescribed-realization-a-finite-perimeter-filling-identified-up-to-volume",
       "In the proof of Theorem 7.6",
       "A finite-perimeter filling, identified up to volume zero."
+    ],
+    "E\\mapsto[\\partial\\llrr{E}]": [
+      "proofs-thm-prescribed-realization-boundary-projection",
+      "Relative boundary map",
+      "Send a filling to the [relative class](@def-relative-cycle) of its full mod-two boundary. A filling and its complement have the same projection."
+    ],
+    "\\partial_I E": [
+      "proofs-thm-prescribed-realization-send-a-filling-to-the-relative-class",
+      "Relative boundary class",
+      "Send a filling to the [relative class](@def-relative-cycle) of its full mod-two boundary. A filling and its complement have the same projection."
+    ],
+    "\\partial X": [
+      "proofs-thm-prescribed-realization-the-physical-boundary-of-the-compact-ambient",
+      "In the proof of Theorem 7.6",
+      "The physical boundary of the compact ambient manifold."
+    ],
+    "\\Per_k(E)": [
+      "proofs-thm-prescribed-realization-perimeter-in-the-fixed-metric",
+      "Perimeter in the fixed metric",
+      "The [relative perimeter](@def-relative-perimeter) of the filling in the fixed metric."
+    ],
+    "|D|=\\operatorname{Vol}_k(D)": [
+      "proofs-thm-prescribed-realization-volume-in-the-fixed-metric",
+      "Volume in the fixed metric",
+      "Vertical bars around a region here measure its ambient volume in the chosen metric."
     ],
     "T": [
       "proofs-thm-prescribed-realization-a-relative-cycle-with-mod-two-coefficients",
@@ -2275,16 +2227,75 @@
       "Canonical boundary varifold",
       "Form the rectifiable varifold of the unique [representative](@def-canonical-rep) with no mass on the physical wall."
     ],
-    "\\partial X": [
-      "proofs-thm-prescribed-realization-the-physical-boundary-of-the-compact-ambient",
-      "In the proof of Theorem 7.6",
-      "The physical boundary of the compact ambient manifold."
-    ],
-    "\\mathbf M(q(E))=P(E)": [
+    "\\mathbf M(\\partial_I E)=\\Per_k(E)": [
       "proofs-thm-prescribed-realization-the-mass-of-the-projected-relative-class",
       "In the proof of Theorem 7.6",
       "The mass of the projected relative class is the relative perimeter of its filling."
     ],
+    "E(t)": [
+      "proofs-thm-prescribed-realization-one-strong-path-with-the-two-prescribed",
+      "In the proof of Theorem 7.6",
+      "One strong path with the two prescribed endpoint fillings."
+    ],
+    "F(t)": [
+      "proofs-thm-prescribed-realization-a-second-strong-path-with-those-same",
+      "In the proof of Theorem 7.6",
+      "A second strong path with those same two individual endpoints."
+    ],
+    "(E(t)\\setminus D_s)\\cup(F(t)\\cap D_s).": [
+      "proofs-thm-prescribed-realization-endpoint-preserving-homotopy-of-fillings",
+      "Endpoint-preserving homotopy of fillings",
+      "At time t retain the first filling outside the increasing sublevel and use the second filling inside it. Varying the sublevel from empty to full deforms one path to the other and fixes both prescribed ends."
+    ],
+    "F": [
+      "proofs-thm-prescribed-realization-the-second-path-of-fillings-in-the",
+      "In the proof of Theorem 7.6",
+      "The second path of fillings in the endpoint-preserving interpolation."
+    ],
+    "D": [
+      "proofs-thm-prescribed-realization-in-the-symmetric-difference-continuity-estimate-this-denotes",
+      "In the proof of Theorem 7.6",
+      "In the symmetric-difference continuity estimate this denotes the family of sweeping Morse sublevels."
+    ],
+    "t=0,1": [
+      "proofs-thm-prescribed-realization-at-either-of-the-two-end-times",
+      "In the proof of Theorem 7.6",
+      "At either of the two end times the spliced filling is independent of homotopy progress."
+    ],
+    "s": [
+      "proofs-thm-prescribed-realization-progress-parameter-of-the-homotopy-between-the",
+      "In the proof of Theorem 7.6",
+      "Progress parameter of the homotopy between the two paths."
+    ],
+    "j=0,1": [
+      "proofs-thm-prescribed-realization-here-the-index-selects-the-initial-or",
+      "In the proof of Theorem 7.6",
+      "Here the index selects the initial or final prescribed endpoint."
+    ],
+    "\\Per_k(E_j)+o(1)": [
+      "proofs-thm-prescribed-realization-each-appended-connector-has-height-at-most",
+      "In the proof of Theorem 7.6",
+      "Each appended connector has height at most that endpoint's perimeter plus an error vanishing along the path sequence."
+    ],
+    "\\max_j \\Per_k(E_j)": [
+      "proofs-thm-prescribed-realization-the-larger-prescribed-endpoint-perimeter-is-a",
+      "In the proof of Theorem 7.6",
+      "The larger prescribed endpoint perimeter is a lower bound on the limsup of the original heights."
+    ],
+    "\\gamma=\\mathbf L(\\Pi;k)-\\max_j\\Per_k(E_j)>0": [
+      "proofs-thm-prescribed-realization-endpoint-gap",
+      "Endpoint gap",
+      "Subtract the larger endpoint perimeter from the fixed width. Strict positivity keeps the appended connectors away from critical height."
+    ]
+  },
+  "statements/claim-realization-boundary-cover.mdx": {
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume"
+  },
+  "proofs/claim-realization-boundary-cover.mdx": {
+    "E": "proofs-thm-prescribed-realization-a-finite-perimeter-filling-identified-up-to-volume",
+    "\\partial_I E": "proofs-thm-prescribed-realization-send-a-filling-to-the-relative-class",
+    "\\partial X": "proofs-thm-prescribed-realization-the-physical-boundary-of-the-compact-ambient",
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
     "\\mathcal F": [
       "proofs-thm-prescribed-realization-relative-flat-distance",
       "Relative flat distance",
@@ -2301,8 +2312,7 @@
       "In the proof of Theorem 7.6",
       "The entire current boundary of the filling is an integral representative of the projected class."
     ],
-    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
-    "\\mathcal F(q(E)-q(F))\\le |E\\triangle F|": [
+    "\\mathcal F(\\partial_I E-\\partial_I F)\\le |E\\triangle F|": [
       "proofs-thm-prescribed-realization-the-symmetric-difference-filling-gives-a-relative-flat",
       "In the proof of Theorem 7.6",
       "The symmetric-difference filling gives a relative flat distance at most the volume on which the two indicators differ."
@@ -2373,10 +2383,15 @@
       "In the proof of Theorem 7.6",
       "Radius of a local relative flat ball on which the filling cover splits into two sheets."
     ],
-    "T_0=q(E)": [
+    "T_0=\\partial_I E": [
       "proofs-thm-prescribed-realization-the-center-of-this-flat-ball-is",
       "In the proof of Theorem 7.6",
       "The center of this flat ball is the relative boundary class of the chosen filling."
+    ],
+    "Q_{S,T_0}+Q_{T,T_0}=Q_{S,T}.": [
+      "proofs-thm-prescribed-realization-small-fillings-compose",
+      "Small fillings compose",
+      "Inside the selected flat ball, add the two small fillings to the common base cycle modulo two. The result is the small filling between their other endpoints. The mass bound rules out adding the entire manifold."
     ],
     "|X|": [
       "proofs-thm-prescribed-realization-total-ambient-volume-the-mass-of-the",
@@ -2403,91 +2418,85 @@
       "proofs-thm-prescribed-realization-intersect-the-filling-with-the-increasing-morse",
       "In the proof of Theorem 7.6",
       "Intersect the filling with the increasing Morse sublevels to join the empty filling to it in volume."
-    ],
-    "L=\\mathbf L(\\Pi;k)": [
-      "proofs-thm-prescribed-realization-prescribed-width",
-      "Prescribed width",
-      "Use [Equation (7.14)](@eq-fixed-class-width) with the fixed compact metric and the [prescribed filling class](@statements-thm-prescribed-realization-prescribed-filling-class)."
-    ],
-    "L": [
-      "proofs-thm-prescribed-realization-use-equation-7-1-with-the-fixed-compact",
+    ]
+  },
+  "statements/claim-realization-discretization.mdx": {
+    "f_i\\to0": "proofs-thm-prescribed-realization-the-maximal-mass-jump-of-the-finite",
+    "H_i\\to\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-along-a-minimizing-sequence-the-discrete-heights",
+    "C_0 f_i": "proofs-thm-prescribed-realization-maximum-possible-mass-oscillation-on-an-interpolated"
+  },
+  "proofs/claim-realization-discretization.mdx": {
+    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "X": "notes-appendix-compact-ambient-manifold",
+    "f_i\\to0": [
+      "proofs-thm-prescribed-realization-the-maximal-mass-jump-of-the-finite",
       "In the proof of Theorem 7.6",
-      "Use [Equation (7.14)](@eq-fixed-class-width) with the fixed compact metric and the [prescribed filling class](@statements-thm-prescribed-realization-prescribed-filling-class)."
+      "The maximal mass jump of the finite path tends to zero along the sequence."
     ],
-    "E_0,E_1": "statements-thm-prescribed-realization-prescribed-endpoints",
-    "E(t)": [
-      "proofs-thm-prescribed-realization-one-strong-path-with-the-two-prescribed",
+    "H_i\\to \\mathbf L(\\Pi;k)": [
+      "proofs-thm-prescribed-realization-along-a-minimizing-sequence-the-discrete-heights",
       "In the proof of Theorem 7.6",
-      "One strong path with the two prescribed endpoint fillings."
+      "Along a minimizing sequence the discrete heights converge to the fixed width."
     ],
-    "F(t)": [
-      "proofs-thm-prescribed-realization-a-second-strong-path-with-those-same",
+    "C_0 f_i": [
+      "proofs-thm-prescribed-realization-maximum-possible-mass-oscillation-on-an-interpolated",
       "In the proof of Theorem 7.6",
-      "A second strong path with those same two individual endpoints."
-    ],
-    "F": [
-      "proofs-thm-prescribed-realization-the-second-path-of-fillings-in-the",
-      "In the proof of Theorem 7.6",
-      "The second path of fillings in the endpoint-preserving interpolation."
-    ],
-    "D": [
-      "proofs-thm-prescribed-realization-in-the-symmetric-difference-continuity-estimate-this-denotes",
-      "In the proof of Theorem 7.6",
-      "In the symmetric-difference continuity estimate this denotes the family of sweeping Morse sublevels."
-    ],
-    "t=0,1": [
-      "proofs-thm-prescribed-realization-at-either-of-the-two-end-times",
-      "In the proof of Theorem 7.6",
-      "At either of the two end times the spliced filling is independent of homotopy progress."
-    ],
-    "s": [
-      "proofs-thm-prescribed-realization-progress-parameter-of-the-homotopy-between-the",
-      "In the proof of Theorem 7.6",
-      "Progress parameter of the homotopy between the two paths."
-    ],
-    "\\Pi": "statements-thm-prescribed-realization-prescribed-filling-class",
-    "j=0,1": [
-      "proofs-thm-prescribed-realization-here-the-index-selects-the-initial-or",
-      "In the proof of Theorem 7.6",
-      "Here the index selects the initial or final prescribed endpoint."
-    ],
-    "P(E_j)+o(1)": [
-      "proofs-thm-prescribed-realization-each-appended-connector-has-height-at-most",
-      "In the proof of Theorem 7.6",
-      "Each appended connector has height at most that endpoint's perimeter plus an error vanishing along the path sequence."
-    ],
-    "\\max_j P(E_j)": [
-      "proofs-thm-prescribed-realization-the-larger-prescribed-endpoint-perimeter-is-a",
-      "In the proof of Theorem 7.6",
-      "The larger prescribed endpoint perimeter is a lower bound on the limsup of the original heights."
-    ],
-    "\\gamma=L-\\max_jP(E_j)>0": [
-      "proofs-thm-prescribed-realization-endpoint-gap",
-      "Endpoint gap",
-      "Subtract the larger endpoint perimeter from the fixed width. Strict positivity keeps the appended connectors away from critical height."
+      "Maximum possible mass oscillation on an interpolated edge from the interpolation constant and the path fineness."
     ],
     "d_{\\mathrm s}(E,F)": [
       "proofs-thm-prescribed-realization-strong-distance",
       "Strong distance",
       "Add symmetric-difference volume of the fillings to the [bounded Lipschitz distance](@def-F-metric) between their canonical boundary varifolds."
     ],
-    "|E\\triangle F|+\\mathbf F(|q(E)|,|q(F)|)": [
+    "|E\\triangle F|+\\mathbf F(|\\partial_I E|,|\\partial_I F|)": [
       "proofs-thm-prescribed-realization-add-symmetric-difference-volume-of-the-fillings-to",
       "In the proof of Theorem 7.6",
       "Add symmetric-difference volume of the fillings to the [bounded Lipschitz distance](@def-F-metric) between their canonical boundary varifolds."
     ],
-    "d_{\\mathrm s}": "proofs-thm-prescribed-realization-add-symmetric-difference-volume-of-the-fillings-to",
+    "\\eta_i\\downarrow0": [
+      "proofs-thm-prescribed-realization-choose-positive-strong-tolerances-tending-down-to",
+      "In the proof of Theorem 7.6",
+      "Choose positive strong tolerances tending down to zero for the successive paths."
+    ],
+    "i": [
+      "proofs-thm-prescribed-realization-index-of-the-path-in-the-minimizing",
+      "In the proof of Theorem 7.6",
+      "Index of the path in the minimizing sequence or of the corresponding tolerance sequence."
+    ],
+    "H_i": [
+      "proofs-thm-prescribed-realization-discrete-height",
+      "Discrete height",
+      "The largest mass among the vertices of the indexed discrete path."
+    ],
+    "\\eta_i": [
+      "proofs-thm-prescribed-realization-the-path-specific-positive-approximation-tolerance-bounds-the",
+      "In the proof of Theorem 7.6",
+      "The path-specific positive approximation tolerance bounds the discretization errors."
+    ],
+    "\\mathbf L(\\Pi;k)\\le H_i+C_0f_i": [
+      "proofs-thm-prescribed-realization-the-width-is-bounded-by-the-discrete",
+      "In the proof of Theorem 7.6",
+      "The width is bounded by the discrete height plus the largest possible edge oscillation because the interpolation lifts with exact endpoints."
+    ]
+  },
+  "statements/claim-realization-local-interpolation.mdx": {
+    "E": "proofs-thm-prescribed-realization-a-finite-perimeter-filling-identified-up-to-volume",
     "\\eta>0": [
       "proofs-thm-prescribed-realization-prescribed-positive-tolerance-for-the-local-interpolation-s",
       "In the proof of Theorem 7.6",
       "Prescribed positive tolerance for the local interpolation's fineness, strong distance and excess height."
     ],
     "\\eta": "proofs-thm-prescribed-realization-prescribed-positive-tolerance-for-the-local-interpolation-s",
-    "P(E)+\\eta": [
+    "\\Per_k(E)+\\eta": [
       "proofs-thm-prescribed-realization-local-height-ceiling-is-the-reference-filling-s",
       "In the proof of Theorem 7.6",
       "Local height ceiling is the reference filling's perimeter plus the chosen tolerance."
-    ],
+    ]
+  },
+  "proofs/claim-realization-local-interpolation.mdx": {
+    "E": "proofs-thm-prescribed-realization-a-finite-perimeter-filling-identified-up-to-volume",
+    "T": "proofs-thm-prescribed-realization-a-relative-cycle-with-mod-two-coefficients",
+    "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
     "F_j,G_j\\to E": [
       "proofs-thm-prescribed-realization-the-two-hypothetical-bad-samples-converge-to",
       "In the proof of Theorem 7.6",
@@ -2498,7 +2507,7 @@
       "In the proof of Theorem 7.6",
       "A positive step allowance chosen below the interpolation threshold."
     ],
-    "\\|q(E)\\|": [
+    "\\|\\partial_I E\\|": [
       "proofs-thm-prescribed-realization-the-weight-measure-of-the-canonical-varifold",
       "In the proof of Theorem 7.6",
       "The weight measure of the canonical varifold of the reference filling's projected boundary."
@@ -2528,7 +2537,7 @@
       "In the proof of Theorem 7.6",
       "The sampled boundary mass on each ball of the chosen radius is eventually at most one quarter of the step allowance."
     ],
-    "T=q(E)": [
+    "T=\\partial_I E": [
       "proofs-thm-prescribed-realization-fix-the-relative-cycle-of-the-reference",
       "In the proof of Theorem 7.6",
       "Fix the relative cycle of the reference filling as the common center of the local chains."
@@ -2568,6 +2577,11 @@
       "In the proof of Theorem 7.6",
       "Upper bound on the mass distance of consecutive vertices of a chain."
     ],
+    "\\max\\{\\Per_k(F_j),\\Per_k(G_j)\\}+\\frac{\\delta}{n+1}.": [
+      "proofs-thm-prescribed-realization-vertex-perimeter-budget",
+      "Vertex perimeter budget",
+      "Every vertex of the two discrete chains has mass at most the larger sample perimeter plus the step tolerance divided by the ambient dimension."
+    ],
     "H_{n+1}(X,\\partial X;\\mathbb Z_2)=\\mathbb Z_2": [
       "proofs-thm-prescribed-realization-the-top-relative-mod-two-homology-of-the",
       "In the proof of Theorem 7.6",
@@ -2578,15 +2592,15 @@
       "Edge interpolation constant",
       "For one-dimensional parameters this constant is at least one and depends only on the compact Riemannian model."
     ],
-    "C_0\\ge1": [
-      "proofs-thm-prescribed-realization-for-one-dimensional-parameters-this-constant-is-at",
-      "In the proof of Theorem 7.6",
-      "For one-dimensional parameters this constant is at least one and depends only on the compact Riemannian model."
-    ],
     "C_0\\delta": [
       "proofs-thm-prescribed-realization-upper-bound-on-the-mass-diameter-of",
       "In the proof of Theorem 7.6",
       "Upper bound on the mass diameter of each interpolated discrete edge."
+    ],
+    "C_0\\ge1": [
+      "proofs-thm-prescribed-realization-for-one-dimensional-parameters-this-constant-is-at",
+      "In the proof of Theorem 7.6",
+      "For one-dimensional parameters this constant is at least one and depends only on the compact Riemannian model."
     ],
     "(X,k)": [
       "proofs-thm-prescribed-realization-the-compact-manifold-equipped-with-the-fixed",
@@ -2623,57 +2637,26 @@
       "In the proof of Theorem 7.6",
       "The canonical varifolds converge to the reference varifold in the bounded Lipschitz distance."
     ],
-    "P(E)+o(1)": [
+    "d_{\\mathrm s}": "proofs-thm-prescribed-realization-add-symmetric-difference-volume-of-the-fillings-to",
+    "\\Per_k(E)+o(1)": [
       "proofs-thm-prescribed-realization-the-edge-interpolations-have-height-at-most",
       "In the proof of Theorem 7.6",
       "The edge interpolations have height at most the limiting perimeter plus an error tending to zero."
-    ],
-    "\\eta_i\\downarrow0": [
-      "proofs-thm-prescribed-realization-choose-positive-strong-tolerances-tending-down-to",
-      "In the proof of Theorem 7.6",
-      "Choose positive strong tolerances tending down to zero for the successive paths."
-    ],
-    "i": [
-      "proofs-thm-prescribed-realization-index-of-the-path-in-the-minimizing",
-      "In the proof of Theorem 7.6",
-      "Index of the path in the minimizing sequence or of the corresponding tolerance sequence."
-    ],
-    "f_i\\to0": [
-      "proofs-thm-prescribed-realization-the-maximal-mass-jump-of-the-finite",
-      "In the proof of Theorem 7.6",
-      "The maximal mass jump of the finite path tends to zero along the sequence."
-    ],
-    "H_i": [
-      "proofs-thm-prescribed-realization-discrete-height",
-      "Discrete height",
-      "The largest mass among the vertices of the indexed discrete path."
-    ],
-    "\\eta_i": [
-      "proofs-thm-prescribed-realization-the-path-specific-positive-approximation-tolerance-bounds-the",
-      "In the proof of Theorem 7.6",
-      "The path-specific positive approximation tolerance bounds the discretization errors."
-    ],
-    "C_0 f_i": [
-      "proofs-thm-prescribed-realization-maximum-possible-mass-oscillation-on-an-interpolated",
-      "In the proof of Theorem 7.6",
-      "Maximum possible mass oscillation on an interpolated edge from the interpolation constant and the path fineness."
-    ],
-    "L\\le H_i+C_0f_i": [
-      "proofs-thm-prescribed-realization-the-width-is-bounded-by-the-discrete",
-      "In the proof of Theorem 7.6",
-      "The width is bounded by the discrete height plus the largest possible edge oscillation because the interpolation lifts with exact endpoints."
-    ],
-    "H_i\\to L": [
-      "proofs-thm-prescribed-realization-along-a-minimizing-sequence-the-discrete-heights",
-      "In the proof of Theorem 7.6",
-      "Along a minimizing sequence the discrete heights converge to the fixed width."
-    ],
-    "C>L": [
+    ]
+  },
+  "statements/claim-realization-regular-critical-limit.mdx": {
+    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "\\Pi": "statements-thm-prescribed-realization-prescribed-filling-class"
+  },
+  "proofs/claim-realization-regular-critical-limit.mdx": {
+    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "H_i\\to \\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-along-a-minimizing-sequence-the-discrete-heights",
+    "C>\\mathbf L(\\Pi;k)": [
       "proofs-thm-prescribed-realization-choose-a-finite-mass-ceiling-strictly-above",
       "In the proof of Theorem 7.6",
       "Choose a finite mass ceiling strictly above the width for the compact tightening argument."
     ],
-    "L-\\gamma/2": [
+    "\\mathbf L(\\Pi;k)-\\gamma/2": [
       "proofs-thm-prescribed-realization-the-tightening-is-inactive-below-the-width",
       "In the proof of Theorem 7.6",
       "The tightening is inactive below the width minus half the [endpoint gap](@proofs-thm-prescribed-realization-endpoint-gap)."
@@ -2693,11 +2676,28 @@
       "Critical vertex limits",
       "Collect all mass-width varifold limits of discrete vertices in the tightened sequence. This set is compact and nonempty."
     ],
+    "2\\le n\\le6": "notes-abstract-dimension-range"
+  },
+  "statements/claim-realization-annular-deformation.mdx": {
+    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "K": "proofs-thm-prescribed-realization-critical-vertex-limits"
+  },
+  "proofs/claim-realization-annular-deformation.mdx": {
+    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "T": "proofs-thm-prescribed-realization-a-relative-cycle-with-mod-two-coefficients",
+    "D": "proofs-thm-prescribed-realization-in-the-symmetric-difference-continuity-estimate-this-denotes",
+    "s": "proofs-thm-prescribed-realization-progress-parameter-of-the-homotopy-between-the",
+    "X": "notes-appendix-compact-ambient-manifold",
+    "i": "proofs-thm-prescribed-realization-index-of-the-path-in-the-minimizing",
+    "\\delta>0": "proofs-thm-prescribed-realization-a-positive-step-allowance-chosen-below-the",
+    "\\delta": "proofs-thm-prescribed-realization-upper-bound-on-the-mass-distance-of",
+    "K": "proofs-thm-prescribed-realization-critical-vertex-limits",
     "V\\in K": [
       "proofs-thm-prescribed-realization-an-element-of-the-compact-set-of",
       "In the proof of Theorem 7.6",
       "An element of the compact set of critical vertex limits."
     ],
+    "\\mathbb Z_2": "rmk-Z2",
     "V": [
       "proofs-thm-prescribed-realization-the-candidate-limiting-varifold-under-discussion-in",
       "In the proof of Theorem 7.6",
@@ -2758,6 +2758,11 @@
       "In the proof of Theorem 7.6",
       "Descend the invariant witness cycle to the base."
     ],
+    "\\max\\{\\epsilon_i/2,\\,\\mathbf F(|T_i|,V)\\}+1/i": [
+      "proofs-thm-prescribed-realization-drop-tolerance-downstairs",
+      "Drop tolerance downstairs",
+      "Take the larger of half the tolerance upstairs and the varifold distance of the descended cycle from its target. Add the reciprocal index to obtain a positive tolerance tending to zero."
+    ],
     "\\delta_i/2": [
       "proofs-thm-prescribed-realization-the-allowed-flat-step-downstairs-is-half",
       "In the proof of Theorem 7.6",
@@ -2783,6 +2788,31 @@
       "In the proof of Theorem 7.6",
       "Add each cumulative difference to the starting cycle to form the finite lowering chain."
     ],
+    "A_0=0,": [
+      "proofs-thm-prescribed-realization-initial-difference",
+      "Initial difference",
+      "Start the lowering chain with zero difference, so its initial cycle is the given cycle."
+    ],
+    "\\spt A_\\ell\\subset O_j,": [
+      "proofs-thm-prescribed-realization-annular-support",
+      "Annular support",
+      "At each step the difference is supported in the chosen larger annulus. Support here means support of the [canonical representative](@def-canonical-rep)."
+    ],
+    "\\mathbf M(A_\\ell-A_{\\ell-1})\\le\\delta,": [
+      "proofs-thm-prescribed-realization-mass-fineness",
+      "Mass fineness",
+      "The mass of the difference between consecutive increments in the chain is at most the chosen step tolerance."
+    ],
+    "\\mathbf M(T+A_\\ell)\\le\\mathbf M(T)+\\delta,": [
+      "proofs-thm-prescribed-realization-mass-overshoot",
+      "Mass overshoot",
+      "At every step the mass of the deformed cycle stays at most the starting mass plus the step tolerance."
+    ],
+    "\\mathbf M(T+A_{\\rm last})<\\mathbf M(T)-e_j .": [
+      "proofs-thm-prescribed-realization-terminal-mass-drop",
+      "Terminal mass drop",
+      "The final mass is strictly less than the starting mass minus the positive drop assigned to this annulus."
+    ],
     "\\min_j e_j": [
       "proofs-thm-prescribed-realization-choose-the-radius-of-the-candidate-s-covering",
       "In the proof of Theorem 7.6",
@@ -2798,7 +2828,7 @@
       "In the proof of Theorem 7.6",
       "Choose the height tolerance strictly between zero and one quarter of the smaller of the common drop and the endpoint gap."
     ],
-    "L-\\tau": [
+    "\\mathbf L(\\Pi;k)-\\tau": [
       "proofs-thm-prescribed-realization-vertices-in-the-cover-at-or-above",
       "In the proof of Theorem 7.6",
       "Vertices in the cover at or above this height are high, while both endpoints are low."
@@ -2852,6 +2882,11 @@
       "proofs-thm-prescribed-realization-the-second-vertex-of-the-edge-a",
       "In the proof of Theorem 7.6",
       "The second vertex of the edge, a relative cycle in the mass-increment computation."
+    ],
+    "p(t)+A,\\qquad U+A+b(t),\\qquad U+a(1-t)+B,\n\\qquad 0\\le t\\le1.": [
+      "proofs-thm-prescribed-realization-replacing-a-discrete-edge",
+      "Replacing a discrete edge",
+      "First traverse the [old edge](@proofs-thm-prescribed-realization-the-old-mass-continuous-interpolated-edge-joining-the) with the first [terminal difference](@proofs-thm-prescribed-realization-terminal-values-of-the-two-respective-difference) added. At the second vertex introduce its lowering path, then run the first difference backwards with the second terminal difference fixed. Each piece uses the whole unit interval."
     ],
     "\\Delta_U(D)=\\mathbf M(U+D)-\\mathbf M(U)": [
       "proofs-thm-prescribed-realization-mass-increment",
@@ -2908,7 +2943,7 @@
       "In the proof of Theorem 7.6",
       "Upper height bound for the second and third segments of a high–high edge, including both transfer and interpolation errors."
     ],
-    "L-\\tau+f_i": [
+    "\\mathbf L(\\Pi;k)-\\tau+f_i": [
       "proofs-thm-prescribed-realization-if-either-endpoint-is-low-both-original",
       "In the proof of Theorem 7.6",
       "If either endpoint is low, both original vertex masses are bounded by the low threshold plus the edge fineness."
@@ -2918,15 +2953,20 @@
       "In the proof of Theorem 7.6",
       "With at most one nonzero chain the discrete increment at either endpoint is at most one step allowance plus twice the fineness."
     ],
-    "L-\\tau+(3+C_0)f_i+(1+C_0)\\delta_i": [
+    "\\mathbf L(\\Pi;k)-\\tau+(3+C_0)f_i+(1+C_0)\\delta_i": [
       "proofs-thm-prescribed-realization-height-ceiling-on-a-low-adjacent-edge-after",
       "In the proof of Theorem 7.6",
       "Height ceiling on a low-adjacent edge after including the old edge oscillation and all interpolation errors."
     ],
-    "L-\\min(e,\\tau)/2": [
+    "\\mathbf L(\\Pi;k)-\\min(e,\\tau)/2": [
       "proofs-thm-prescribed-realization-for-sufficiently-late-paths-the-new-height",
       "In the proof of Theorem 7.6",
       "For sufficiently late paths the new height is strictly below the width minus half the smaller positive drop or tolerance."
+    ],
+    "p(t)+a(s),\\qquad U+a(s)+b(st),\\qquad U+a(s(1-t))+b(s)": [
+      "proofs-thm-prescribed-realization-homotopy-of-edge-replacements",
+      "Homotopy of edge replacements",
+      "At fixed progress traverse the [three indicated pieces](@proofs-thm-prescribed-realization-replacing-a-discrete-edge) in order. As progress goes from zero to one, neighboring deformations agree on their [vertex tracks](@proofs-thm-prescribed-realization-the-mass-continuous-difference-paths-at-the-first) and both prescribed endpoint fillings remain fixed."
     ],
     "T+a(s)": [
       "proofs-thm-prescribed-realization-the-homotopy-track-of-the-first-vertex",
@@ -2937,6 +2977,21 @@
       "proofs-thm-prescribed-realization-the-track-of-the-second-vertex-adds",
       "In the proof of Theorem 7.6",
       "The track of the second vertex adds its own difference at the same progress."
+    ],
+    "E_0,E_1": "statements-thm-prescribed-realization-prescribed-endpoints"
+  },
+  "statements/claim-realization-generic-candidates.mdx": {
+    "X": "notes-appendix-compact-ambient-manifold",
+    "\\mathcal R": "proofs-thm-prescribed-realization-residual-set-of-metrics-on-the-original"
+  },
+  "proofs/claim-realization-generic-candidates.mdx": {
+    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "X": "notes-appendix-compact-ambient-manifold",
+    "r": "proofs-thm-prescribed-realization-radius-of-a-local-relative-flat-ball",
+    "\\mathcal R": [
+      "proofs-thm-prescribed-realization-residual-set-of-metrics-on-the-original",
+      "In the proof of Theorem 7.6",
+      "Residual set of metrics on the original compact manifold admitting suitable generic extensions."
     ],
     "N=\\partial X": [
       "proofs-thm-prescribed-realization-the-constraint-hypersurface-is-the-physical-wall",
@@ -2994,11 +3049,6 @@
       "In the proof of Theorem 7.6",
       "One open dense metric condition in that countable intersection."
     ],
-    "\\mathcal R": [
-      "proofs-thm-prescribed-realization-residual-set-of-metrics-on-the-original",
-      "In the proof of Theorem 7.6",
-      "Residual set of metrics on the original compact manifold admitting suitable generic extensions."
-    ],
     "O": [
       "proofs-thm-prescribed-realization-a-member-of-a-countable-base-of",
       "In the proof of Theorem 7.6",
@@ -3019,6 +3069,23 @@
       "In the proof of Theorem 7.6",
       "Take the intersection for every basic open neighborhood and every dense open condition."
     ],
+    "\\bigl(\\operatorname{Met}(X)\\setminus\\overline{r(O)}\\bigr)\n\\ \\cup\\ r(O\\cap G_j).": [
+      "proofs-thm-prescribed-realization-open-dense-condition-for-extensions",
+      "Open dense condition for extensions",
+      "For each basic open metric neighborhood upstairs and each dense open condition, retain downstairs metrics either outside the closure of its restriction or reached by restricting a metric in their intersection. Intersect these open dense sets to obtain the required residual condition."
+    ],
+    "k": "statements-thm-prescribed-realization-fixed-generic-metric"
+  },
+  "statements/claim-realization-index-avoidance.mdx": {
+    "E_0": "statements-thm-prescribed-realization-prescribed-endpoints",
+    "E_1": "statements-thm-prescribed-realization-prescribed-endpoints",
+    "k\\in\\mathcal R": "proofs-thm-prescribed-realization-residual-set-of-metrics-on-the-original"
+  },
+  "proofs/claim-realization-index-avoidance.mdx": {
+    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "\\partial X": "proofs-thm-prescribed-realization-the-physical-boundary-of-the-compact-ambient",
+    "j": "proofs-thm-prescribed-realization-the-sample-index-is-chosen-successively-larger",
+    "V": "proofs-thm-prescribed-realization-the-candidate-limiting-varifold-under-discussion-in",
     "V=\\sum_\\alpha m_\\alpha|S_\\alpha|": [
       "proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by",
       "In the proof of Theorem 7.6",
@@ -3040,17 +3107,35 @@
       "In the proof of Theorem 7.6",
       "Deformation parameter at a given time on the indexed path, scaled to zero for the homotopy."
     ],
-    "\\le L+1/j": [
+    "\\le \\mathbf L(\\Pi;k)+1/j": [
       "proofs-thm-prescribed-realization-choose-the-diagonal-path-with-height-at",
       "In the proof of Theorem 7.6",
       "Choose the diagonal path with height at most the width plus the reciprocal diagonal index."
-    ],
+    ]
+  },
+  "statements/claim-realization-bounded-spectrum.mdx": {
+    "k\\in\\mathcal R": "proofs-thm-prescribed-realization-residual-set-of-metrics-on-the-original",
+    "H>0": "proofs-thm-prescribed-realization-the-fixed-positive-area-ceiling-used-in",
+    "H": "proofs-thm-prescribed-realization-the-fixed-positive-area-ceiling-used-in",
+    "S_H": "proofs-thm-prescribed-realization-bounded-area-spectrum"
+  },
+  "proofs/claim-realization-bounded-spectrum.mdx": {
+    "T": "proofs-thm-prescribed-realization-a-relative-cycle-with-mod-two-coefficients",
+    "n\\ge2": "proofs-thm-prescribed-realization-this-dimension-is-at-least-two-so",
+    "V": "proofs-thm-prescribed-realization-the-candidate-limiting-varifold-under-discussion-in",
+    "k": "statements-thm-prescribed-realization-fixed-generic-metric",
+    "S_\\alpha": "proofs-thm-prescribed-realization-one-distinct-connected-component-of-the-minimal",
     "H>0": [
       "proofs-thm-prescribed-realization-the-fixed-positive-area-ceiling-used-in",
       "In the proof of Theorem 7.6",
       "The fixed positive area ceiling used in the bounded spectrum."
     ],
     "S_H": "proofs-thm-prescribed-realization-bounded-area-spectrum",
+    "\\sum_{\\alpha=1}^q m_\\alpha\\mathcal H^n_{k}(S_\\alpha)\\le H,\\qquad\nm_\\alpha\\in\\mathbb N,\\qquad\n\\sum_{\\alpha=1}^q\\operatorname{index}_{k}(S_\\alpha)\\le1,": [
+      "proofs-thm-prescribed-realization-bounded-area-spectrum",
+      "Bounded area spectrum",
+      "Include the empty sum and all total areas of disjoint compact proper minimal components in the fixed generic metric that satisfy the area ceiling. Positive integer weights multiply areas, while the [support index](@support-index) sums the indices of distinct components once and must be at most one."
+    ],
     "c_{k}>0": [
       "proofs-thm-prescribed-realization-a-common-positive-lower-bound-on-the",
       "In the proof of Theorem 7.6",
@@ -3096,10 +3181,10 @@
       "In the proof of Theorem 7.6",
       "The potentially exceptional point at which an atom of the limiting varifold must be excluded."
     ],
-    "p\\in N": [
+    "p\\in\\partial X": [
       "proofs-thm-prescribed-realization-when-the-point-lies-on-the-constraint",
       "In the proof of Theorem 7.6",
-      "When the point lies on the constraint wall choose coordinates straightening that wall."
+      "At a point on the physical wall, choose a chart that straightens the wall before testing stationarity."
     ],
     "Y_r(z)=\\chi(|z|/r)z": [
       "proofs-thm-prescribed-realization-radial-cutoff-test",

@@ -13,6 +13,7 @@ const inks = {
 
 // Use the print colors on light canvases and a lighter ink on dark canvases.
 const bottleInks = {
+  '777b82': 'light-dark(#777b82, #c1bec1)',
   '41434b': 'light-dark(#41434b, #d4cfd0)',
   '416a8b': 'light-dark(#416a8b, #a3c1df)',
   '994761': 'light-dark(#994761, #e19ba9)',

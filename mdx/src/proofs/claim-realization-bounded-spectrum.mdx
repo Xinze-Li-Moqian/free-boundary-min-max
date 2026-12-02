@@ -1,0 +1,55 @@
+export const notation = "realization";
+
+For $H>0$ let $S_H$ consist of zero (the empty sum) and all numbers
+
+$$
+\sum_{\alpha=1}^q m_\alpha\mathcal H^n_{k}(S_\alpha)\le H,\qquad
+m_\alpha\in\mathbb N,\qquad
+\sum_{\alpha=1}^q\operatorname{index}_{k}(S_\alpha)\le1,
+$$
+
+where $S_\alpha$ are pairwise disjoint connected compact properly
+embedded free boundary minimal hypersurfaces. Countability follows from
+<Ref to="claim-realization-generic-candidates" />. There is a common lower area bound
+$c_{k}>0$ for each nonempty sheet. If it has true boundary, use free
+boundary monotonicity [<Citation work="LZ17">LZ21</Citation>, Theorem 2.3] at a boundary point at
+a fixed small radius and the density $1/2$ there. A closed sheet is <Ref to="def-stationary#statement.interior">stationary</Ref> in the fixed
+smooth extension, so ordinary interior monotonicity at fixed radius
+applies there. These are the lower bounds used in
+[<Citation work="GLWZ20">GLWZ21</Citation>, proof of Proposition 7.3].
+
+Consider a convergent sequence in the bounded spectrum. If infinitely many terms are zero, its limit is zero. Otherwise discard the zero terms and write the remaining sums as the masses
+of $V_j=\sum_\alpha m_{j,\alpha}|S_{j,\alpha}|$, and let $T_j$ be
+the same unions with every weight equal to one. The number of sheets
+and all weights are bounded by $H/c_{k}$. Each unweighted union is an
+embedded free boundary minimal hypersurface of area $\le H$ and index
+$\le1$, its index form being the direct sum over its components.
+By [<Citation work="GWZ21">GWZ21</Citation>, Theorems 1.1 and 4.1], a subsequence converges smoothly
+and graphically with finite multiplicity off at most one point to an
+almost properly embedded support $S$ of index at most one on its
+proper subset. Each component of $S$ is proper by the choice of $k$,
+so the bound is for the full support index. In particular distinct
+components of this single limiting embedded support are disjoint.
+
+For clarity, any varifold limit <Ref symbol to="unweighted-varifold-limit" place="unweighted-varifold-limit">$T$</Ref> of $T_j$ has no additional mass
+at an exceptional point $p$. In a chart centered at $p$, straightening
+the wall when $p\in\partial X$, test <Ref to="def-stationary#statement.free-boundary">stationarity</Ref> with
+$Y_r(z)=\chi(|z|/r)z$, with $\chi=1$ near zero and compactly
+supported. This field is tangent to the straightened wall, its derivative
+at zero is the identity, and its covariant derivatives are uniformly
+bounded. The mass of the shrinking punctured balls tends to zero, giving
+$n\|T\|(\{p\})=0$. After further extraction $V_j\to V$, with
+$T\le V\le (H/c_{k})T$ as varifold measures. On every small connected
+graphical patch in $S^\circ$ off the exceptional point the limiting
+weight of <Ref symbol to="proofs-thm-prescribed-realization-extract-a-subsequence-of-the-integer-weighted-varifolds">$V$</Ref> is a positive integer: each approximating graph carries
+a constant integer weight and their sums take only finitely many values.
+On a connected component these local weights agree, since removal of
+finitely many points from its interior leaves it connected for
+<Ref symbol to="proofs-lem-local-compactness-in-hypersurface-dimension-at-least-two-a">$n\ge2$</Ref>. The true edge and the exceptional point have zero <Ref symbol to="unweighted-varifold-limit">$T$</Ref>-mass.
+Thus <Ref symbol to="proofs-thm-prescribed-realization-extract-a-subsequence-of-the-integer-weighted-varifolds">$V$</Ref> is a positive-integer weighted union of the components of
+$S$, including the sum of the weights of any coincident limiting
+sheets. Testing against $1$ on the compact Grassmann bundle gives
+$\|V\|(X)=\lim_j\|V_j\|(X)\le H$. This limit belongs to $S_H$,
+which proves closedness.
+
+<span className="qed">□</span>

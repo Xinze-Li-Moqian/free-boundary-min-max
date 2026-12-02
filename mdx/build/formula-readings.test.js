@@ -22,7 +22,9 @@ test('accented variables and pre-existing operand links keep their bindings', ()
   const index=compileComponents([['T','cycle'],['X','manifold']],options);
   const value=tex`\widehat T + T_j + \objref{model}{X} + T`;
   assert.equal(bindComponents(value,index,options),value.slice(0,-1)+tex`{\objref{cycle}{T}}`);
-  assert.deepEqual(localTermCandidates([['T','cycle'],['r','restriction']],'proofs/thm-prescribed-realization.mdx'), []);
+  for (const scope of ['proofs/thm-prescribed-realization.mdx','proofs/claim-realization-boundary-cover.mdx']) {
+    assert.deepEqual(localTermCandidates([['T','cycle'],['r','restriction']],scope), []);
+  }
 });
 
 test('the fixed-domain perimeter keeps its complete source span in Section 7', () => {
@@ -92,4 +94,11 @@ test('formatted math inside a citation has its own target and keeps both surroun
   assert.equal(after.name, 'Citation');
   assert.equal(math.tagName, 'em');
   assert.equal(math.children[0].name, 'FormulaLink');
+});
+
+test('aligned rows keep separate operands in a numbered equation card', () => {
+  const index = compileComponents([['v', 'normal-section'], ['H', 'wall-form']], options);
+  const math = tex`\begin{aligned}Q(v,v)&=v\\ &-H\end{aligned}\tag{2.3}`;
+  const bound = bindComponents(math, index, {...options, displayMode: true});
+  assert.equal(bound, math.replaceAll('v', tex`{\objref{normal-section}{v}}`).replace('-H', tex`-{\objref{wall-form}{H}}`));
 });

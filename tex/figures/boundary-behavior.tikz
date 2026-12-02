@@ -1,0 +1,40 @@
+% Cross sections of the same half-space. The wall is y=0 in each panel.
+\providecommand{\DiagramObject}[2]{#2}
+\providecommand{\DiagramMark}{\DiagramObject}
+\definecolor{contactInk}{HTML}{41434B}
+\definecolor{contactWall}{HTML}{777B82}
+\definecolor{contactBlue}{HTML}{416A8B}
+\definecolor{contactRose}{HTML}{994761}
+\newcommand{\BoundaryBehaviorPanel}[1]{%
+  \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+    font=\small,text=contactInk,inner sep=1.5pt,
+    surface/.style={draw=contactRose,line width=1.1pt},
+    guide/.style={draw=contactWall,line width=.48pt}]
+    \DiagramObject{notes-preliminaries-ambient-space}{%
+      \fill[contactBlue,fill opacity=.13] (-2.55,0) rectangle (2.55,1.82);
+      \node[anchor=north west,text=contactBlue] at (-2.44,1.75) {$M$};}
+    \DiagramObject{notes-introduction-physical-boundary}{%
+      \draw[contactWall,line width=.7pt] (-2.55,0) -- (2.55,0);
+      \node[below left] at (2.51,-.02) {$\partial M$};}
+    \DiagramObject{statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have}{%
+      \ifnum#1=1
+        \draw[surface] (0,0) .. controls (0,.55) and (0,1.10) .. (.77,1.65);
+        \node[text=contactRose,right] at (.57,1.32) {$\Sigma$};
+      \else
+        \draw[surface] (-1.66,1.35) parabola bend (0,0) (1.66,1.35);
+        \node[text=contactRose,right] at (1.51,1.02) {$\Sigma$};
+      \fi}
+    \ifnum#1=1
+      \DiagramMark{free-boundary-orthogonality}{%
+        \draw[guide] (-.25,0) -- (-.25,.25) -- (0,.25);}
+      \DiagramObject{true-hypersurface-boundary-point}{%
+        \fill[contactInk] (0,0) circle[radius=1.7pt];
+        \node at (0,-.52) {$p\in\partial\Sigma$};}
+    \else
+      \DiagramMark{interior-wall-tangency}{%
+        \draw[guide] (0,0) circle[radius=.17cm];}
+      \DiagramObject{statements-def-almost-proper-false-boundary-point}{%
+        \fill[contactInk] (0,0) circle[radius=1.7pt];
+        \node at (0,-.52) {$p \in (\Sigma \setminus \partial\Sigma) \cap \partial M$};}
+    \fi
+  \end{tikzpicture}}

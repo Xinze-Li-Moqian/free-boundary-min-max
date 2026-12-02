@@ -1,0 +1,71 @@
+export const notation = "realization";
+
+The two descriptions of relative cycles, by integral representatives and
+by rectifiable representatives, are isometric for the relative flat
+distance $\mathcal F$ (decompositions in $X$, modulo wall chains) and the relative mass norm $\mathbf M$ by
+Guang–Li–Wang–Zhou, <em>Min-max theory for free boundary minimal
+hypersurfaces II: general Morse index bounds and applications</em>,
+[<Citation work="GLWZ20">GLWZ21</Citation>, Proposition 3.2]. In particular the full
+boundary $\partial\llrr E$ is an integral representative of $\partial_I E$ even
+when its restriction to the interior has boundary of infinite mass.
+
+The relative boundary map is a two-sheeted covering of the flat component of zero when
+fillings carry the $L^1$ topology. Indeed,
+$\mathcal F(\partial_I E-\partial_I F)\le |E\triangle F|$. A top-dimensional mod-two
+integral chain in $X$ is a finite-perimeter set. If its boundary is
+supported on $\partial X$, its indicator has distributional derivative zero in every interior chart by <Ref to="prop-cacc-cycle" />. The indicator is constant on the connected interior, so the chain is zero or $\llrr X$. Thus the two preimages of $\partial_I E$ are $E$ and
+$X\setminus E$. By T. Wang, <em>Min-max theory for free boundary
+$G$-invariant minimal hypersurfaces</em>,
+[<Citation work="WangEquiv">Wan23</Citation>, Lemma 3.9 and its proof],
+there are $\epsilon_X,C_X>0$ such that two relative cycles $S,T$ with
+$\mathcal F(S-T)<\epsilon_X$ have a top-dimensional filling $Q_{S,T}$
+of their difference modulo $\partial X$, of mass at most
+$C_X\mathcal F(S-T)$.
+
+We explain the use of Wang’s results when $X$ is nonorientable.
+For orientable $X$ use the trivial action. Otherwise use the free deck
+action on the connected orientation double
+$\pi:\widehat X\to X$, as in [<Citation work="WangEquiv">Wan23</Citation>, §2].
+Lifting in evenly covered charts identifies mod-two relative cycles
+on $X$ with invariant ones upstairs, commutes with boundary and
+restriction, and doubles mass. Lifting a relative flat decomposition
+gives $\mathcal F(\widehat S-\widehat T)\le2\mathcal F(S-T)$.
+Lemma 3.9 upstairs gives an invariant small filling; descending it
+gives the asserted estimate on $X$. It also gives the reverse bound
+$\mathcal F(S-T)\le (C_{\widehat X}/2) \mathcal F(\widehat S-\widehat T)$ whenever the latter distance is
+sufficiently small. Lifting varifolds is a weak homeomorphism onto
+the invariant varifolds: tests upstairs are summed over the two lifts
+of each plane, and the inverse is half the pushforward. On bounded mass
+sets both directions are uniformly continuous for the varifold metrics.
+Thus the convergence criteria below hold on $X$ as well.
+
+Choose $2r<\epsilon_X$ and $4C_Xr<|X|$.
+For $S,T$ in the flat $r$-ball about $T_0=\partial_I E$,
+
+$$
+Q_{S,T_0}+Q_{T,T_0}=Q_{S,T}.
+$$
+
+The difference has relative boundary zero and mass less than $|X|$.
+The local sections are therefore $E\triangle Q_{S,T_0}$ and its complement.
+Each is $C_X$-Lipschitz into $L^1$, and the two lie in disjoint $L^1$
+neighborhoods of $E$ and its complement. The image of the relative boundary map is an open
+subgroup of the cycle group and is closed since its other cosets are
+open. It is path connected: choose increasing sublevels $D_s$ of one
+$\partial$-transverse Morse function, reparametrized from empty to full.
+Every $D_s$ has finite perimeter and every level has zero volume.
+The path $s\mapsto E\cap D_s$ is $L^1$-continuous and has finite-perimeter
+values by the perimeter inequality for intersections. Its projection
+joins zero to $\partial_I E$. This proves the covering assertion.
+
+Here <Ref to="proofs-thm-prescribed-realization-strong-distance"><em>strong</em> convergence</Ref> means $L^1$ convergence of
+the fillings and varifold convergence of their relative boundaries.
+Mass-continuous paths of cycles lift to strong paths of fillings:
+the covering gives $L^1$ continuity, and convergence in relative mass
+implies relative flat convergence and convergence of numerical masses.
+These last two convergences imply convergence of the canonical
+varifolds by [<Citation work="WangEquiv">Wan23</Citation>, Lemma 3.8].
+
+The covering has the homotopy lifting property. Lift the full parameter rectangle from the specified lift on its initial edge. At each endpoint the lifted track is continuous in a discrete two-point fiber and starts at the prescribed filling. It is therefore constant, even if the two endpoint cycles coincide. A cycle path without such a relative homotopy need not end on the prescribed sheet.
+
+<span className="qed">□</span>

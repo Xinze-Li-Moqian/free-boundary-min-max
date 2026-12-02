@@ -36,3 +36,30 @@
     }
   }
 }
+
+/* On a narrow page or card, stack the two aligned columns and break the
+   bulk integral before its last curvature term. Keep the original math links. */
+.morse-index-form { container-type: inline-size; }
+.reading-card[data-kind="Equation"]:has(.morse-index-form) { width: 33rem; }
+@container (max-width: 26em) {
+  .morse-index-form .katex-html > .base { display: block; width: fit-content; margin: auto; text-align: left; }
+  .morse-index-form .base > .strut { display: none; }
+  .morse-index-form .base > .mord > .mtable {
+    display: block;
+    & > :is(.col-align-l, .col-align-r),
+    & > span > .vlist-t,
+    & > span > .vlist-t > .vlist-r:first-child,
+    & > span > .vlist-t > .vlist-r:first-child > .vlist { display: contents; }
+    & > span > .vlist-t > .vlist-r + .vlist-r,
+    & > span > .vlist-t > .vlist-r > .vlist-s { display: none; }
+    & > span > .vlist-t > .vlist-r > .vlist > span {
+      display: block; position: static; height: auto; line-height: 1.6; text-align: left;
+      & > .pstrut { display: none; }
+    }
+    & > .col-align-r > .vlist-t > .vlist-r > .vlist > span + span { display: none; }
+    & > .col-align-l > .vlist-t > .vlist-r > .vlist > span > .mord {
+      & > .mspace:has(+ :nth-child(2 of .mbin)) { display: block; }
+      & > :nth-child(2 of .mbin) { margin-left: 1.5em; }
+    }
+  }
+}

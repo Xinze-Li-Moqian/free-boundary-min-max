@@ -50,7 +50,7 @@ function useContents(body, id) {
   const [items, setItems] = useState([]);
   useLayoutEffect(() => {
     const used = new Set();
-    const found = [...body.current.querySelectorAll('h2, h3, .note-def[id]')].map((el) => {
+    const found = [...body.current.querySelectorAll('h2, h3, .note-def[id]:not([data-kind="Claim"])')].map((el) => {
       if (el.matches('.note-def')) {
         return { id: el.id, text: el.querySelector('.note-def-title').textContent, kind: el.closest('details') ? 'st nested' : 'st' };
       }

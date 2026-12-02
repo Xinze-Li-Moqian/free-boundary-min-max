@@ -1,0 +1,45 @@
+export const notation = "realization";
+
+Suppose pairs $F_j,G_j\to E$ strongly violate the
+assertion. Fix $\delta>0$ smaller than the interpolation threshold below.
+The boundary measures of both samples converge weakly to
+$\|\partial_I E\|$, which has no atoms since it is $n$-rectifiable and $n\ge2$.
+For some $r_\delta>0$, all balls of radius $r_\delta$ have measure at
+most $\delta/4$ for both samples, eventually. Otherwise shrinking balls
+with convergent centers would give an atom of the limiting measure, by
+the upper bound on closed sets. Put $T=\partial_I E$. After taking a subsequence,
+the flat distances of both projected samples to <Ref symbol to="proofs-thm-prescribed-realization-fix-the-relative-cycle-of-the-reference">$T$</Ref> are less than
+$\epsilon_j<1/j$. Their masses are bounded by $2B$ with
+$B>\mathbf M(T)$. Regard the pair as a map on the two vertices of
+$\partial[0,1]$. Liokumovich–Marques–Neves, <em>Weyl law for the
+volume spectrum</em>, [<Citation work="LMN18">LMN18</Citation>, Appendix A, Lemma A.1], applied with
+parameter dimension $m=1$, gives on a subsequence a chain from each
+vertex to <Ref symbol to="proofs-thm-prescribed-realization-fix-the-relative-cycle-of-the-reference">$T$</Ref>, entirely in its flat $\epsilon_j$-ball. Both chains
+have mass fineness at most $\delta$, and all vertices have mass at most
+
+$$
+\max\{\Per_k(F_j),\Per_k(G_j)\}+\frac{\delta}{n+1}.
+$$
+
+In cycle dimension $n$ the homological hypothesis of [<Citation work="LMN18">LMN18</Citation>, §2.1] is $H_{n+1}(X,\partial X;\mathbb Z_2)=\mathbb Z_2$, which holds for a compact connected manifold by mod-two Poincaré–Lefschetz duality (Hatcher, <em>Algebraic Topology</em>, [<Citation work="Hatcher02">Hat02</Citation>, Theorem 3.43]). Reverse the second chain
+and concatenate. Apply [<Citation work="LMN18">LMN18</Citation>, Theorem 2.11] on each edge
+separately, regarding its two vertices as the ends of a unit interval.
+The resulting mass-continuous interpolations fix both vertices and
+have mass diameter at most $C_0$ times their individual step size,
+hence at most $C_0\delta$. Here $C_0\ge1$ and the positive interpolation
+threshold depend only on $(X,k)$ for parameter dimension one.
+
+Now take $\delta\downarrow0$, choosing on each resulting subsequence
+an index $j$ larger than all previously chosen ones. For every choice
+of points on the corresponding interpolated paths, their cycles $S_j$
+satisfy $\mathcal F(S_j-T)\to0$ and
+$\limsup\mathbf M(S_j)\le\mathbf M(T)$. Lower semicontinuity and
+[<Citation work="WangEquiv">Wan23</Citation>, Lemmas 3.5 and 3.8] give
+$\mathbf F(|S_j|,|T|)\to0$. The paths are eventually in one covering
+ball about <Ref symbol to="proofs-thm-prescribed-realization-fix-the-relative-cycle-of-the-reference">$T$</Ref> and the two samples lie on its section through $E$, by
+$L^1$ convergence. The interpolations lift there, end at the specified
+fillings and converge uniformly in $d_{\mathrm s}$ to $E$. Their heights
+are at most $\Per_k(E)+o(1)$. This contradicts the choice of pairs and proves
+the local construction.
+
+<span className="qed">□</span>

@@ -44,6 +44,13 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 
 \theoremstyle{definition}
+\newtheorem{realizationclaim}{Claim}[theorem]
+\renewcommand{\therealizationclaim}{\thetheorem.\Alph{realizationclaim}}
+\newtheorem{realizationsubclaim}{Claim}
+\newcommand{\subclaimsof}[1]{%
+  \setcounter{realizationsubclaim}{0}%
+  \renewcommand{\therealizationsubclaim}{\getrefnumber{#1}.\arabic{realizationsubclaim}}%
+  \renewcommand{\theHrealizationsubclaim}{#1.\arabic{realizationsubclaim}}}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{notation}[theorem]{Notation}
 \newtheorem{method}[theorem]{Method}

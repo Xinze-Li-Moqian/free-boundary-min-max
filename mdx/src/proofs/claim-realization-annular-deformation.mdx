@@ -1,0 +1,121 @@
+export const notation = "realization";
+
+Suppose no $V\in K$ is $\mathbb Z_2$-almost minimizing in small annuli
+with free boundary. Use extrinsic annuli about points of $X$ in a
+fixed isometric embedding, intersected with $X$, as permitted by
+[<Citation work="WangEquiv">Wan23</Citation>, Definition 4.17 and Remark 4.18]. For each $V$ there
+is a center with arbitrarily small bad annuli. Choose there three pairs
+$W_j\Subset O_j$, $1\le j\le3$, of concentric relative open annuli,
+with $V$ failing almost minimization in $W_j$. Choose the pairs
+successively smaller, leaving the inner radius of each $O_j$ greater
+than four times the outer radius of $O_{j+1}$. The point orbits
+downstairs and the two-point deck orbits upstairs are nonisolated on
+both positive-dimensional strata. On the double, apply Wang’s
+implication to $\pi^{-1}(W_j)\Subset\pi^{-1}(O_j)$. Deformation chains
+upstairs and downstairs correspond, with supports related by inverse
+image, masses and mass steps doubled, and arbitrarily small flat steps
+in either direction by the flat estimates in the proof of <Ref to="claim-realization-boundary-cover" />. More explicitly, given the upstairs tolerance $\epsilon$, use in (c) a base tolerance at most $\epsilon/2$, small enough that the lifted varifold is within $\epsilon$ of the lifted target. A base mass-step tolerance $\delta$ then gives an upstairs mass-step tolerance $2\delta$, since an invariant lowering would descend with half its drop and half its overshoot. For witnesses $(\epsilon_i,\delta_i,\widehat T_i)$ to (d) upstairs, write $T_i$ for the descended cycles. Use base drop tolerances
+
+$$
+\max\{\epsilon_i/2,\,\mathbf F(|T_i|,V)\}+1/i
+$$
+
+and flat-step tolerances $\delta_i/2$. A lowering on the base would lift to a forbidden lowering upstairs, and these two tolerances tend to zero. This proves (c)$\Rightarrow$(d) on the base. The
+contrapositive of [<Citation work="WangEquiv">Wan23</Citation>, Theorem 3.14(c)$\Rightarrow$(d)],
+with [<Citation work="WangEquiv">Wan23</Citation>, Definitions 3.11–3.12], gives $e_j>0$ such
+that for <em>every</em> $T$ with $\mathbf F(|T|,V)<e_j$ and <em>every</em>
+<Ref symbol to="proofs-thm-prescribed-realization-mass-fineness">$\delta>0$</Ref> there is a finite chain $T+A_\ell$ with
+
+<div className="math-conditions">
+
+$$
+A_0=0,
+$$
+
+$$
+\spt A_\ell\subset O_j,
+$$
+
+$$
+\mathbf M(A_\ell-A_{\ell-1})\le\delta,
+$$
+
+$$
+\mathbf M(T+A_\ell)\le\mathbf M(T)+\delta,
+$$
+
+$$
+\mathbf M(T+A_{\rm last})<\mathbf M(T)-e_j .
+$$
+
+</div>
+
+Here the support is that of a relative cycle, hence that of its
+canonical representative [<Citation work="WangEquiv">Wan23</Citation>, Lemma 3.3]. Taking a finite
+cover of $K$ by the varifold balls with radii $\min_j e_j$ gives a common
+positive lower bound $e$ on all drops. For some
+$0<\tau<\min(e,\gamma)/4$, all vertices of mass at least $\mathbf L(\Pi;k)-\tau$ are
+in the cover for all large $i$. Otherwise a subsequence of uncovered
+vertices of mass tending to $\mathbf L(\Pi;k)$ would have a limit in $K$ outside the
+cover. Call the covered vertices of mass at least $\mathbf L(\Pi;k)-\tau$ high; the
+two endpoints are low.
+
+At each high vertex choose a covering ball containing its varifold and
+use its three candidate annuli. We can assign an annulus to each high
+vertex so that adjacent assignments have disjoint closures. Among all
+available choices at unassigned vertices take one of smallest outer
+radius $R$, assign it, and delete choices whose closures meet it at
+each unassigned neighbor. Every remaining candidate has outer radius
+at least $R$. Two candidates at one neighbor have radial gap greater
+than $3R$, while the assigned annulus has diameter at most $2R$.
+Hence at most one choice is lost per neighbor, and every vertex has
+at most two neighbors. This proves the assignment.
+
+Take $\delta_i\downarrow0$ below the interpolation threshold. At each
+high vertex choose a chain in its assigned annulus with step bound
+$\delta_i$; a low vertex uses the zero chain of differences. Interpolate
+the differences in mass by [<Citation work="LMN18">LMN18</Citation>, Theorem 2.11]. At a pair of
+neighbors $T,U$ denote these paths of differences by $a(t),b(t)$,
+with terminal values $A,B$. Let $p(t)$ be the old interpolated edge
+from <Ref symbol to="proofs-thm-prescribed-realization-two-consecutive-original-discrete-cycles-at-the">$T$</Ref> to $U$. Replace it by the concatenation
+
+$$
+p(t)+A,\qquad U+A+b(t),\qquad U+a(1-t)+B,
+\qquad 0\le t\le1.
+$$
+
+For any difference <Ref symbol to="proofs-thm-prescribed-realization-mass-increment">$D$</Ref> put
+$\Delta_U(D)=\mathbf M(U+D)-\mathbf M(U)$. The triangle inequality
+gives $|\Delta_U(D)-\Delta_T(D)|\le2\mathbf M(T-U)$. For differences
+$D,D'$ with disjoint supports,
+$\Delta_U(D+D')=\Delta_U(D)+\Delta_U(D')$, by splitting the canonical
+representatives over the two supports and their complement.
+Apply additivity only at discrete chain values. Every intervening
+interpolated value is within $C_0\delta_i$ in mass of a chain value.
+
+On a high–high edge the first piece has mass at most
+$H_i-e+C_0f_i$. On the second piece use
+$\Delta_U(A)\le-e+2f_i$ and $\Delta_U(b_\ell)\le\delta_i$.
+On the third use $\Delta_U(B)\le-e$ and
+$\Delta_U(a_\ell)\le\delta_i+2f_i$. Both pieces thus have mass at most
+$H_i-e+2f_i+(1+C_0)\delta_i$. If either end is low, both old masses
+are at most $\mathbf L(\Pi;k)-\tau+f_i$, and at most one difference chain is nonzero.
+Its discrete mass increment, measured at either old end, is at most
+$\delta_i+2f_i$. The three pieces are bounded by
+$\mathbf L(\Pi;k)-\tau+(3+C_0)f_i+(1+C_0)\delta_i$. These bounds give a new path of
+height less than $\mathbf L(\Pi;k)-\min(e,\tau)/2$ for large $i$.
+
+At progress <Ref symbol to="proofs-thm-prescribed-realization-homotopy-of-edge-replacements">$s$</Ref> the concatenation
+
+$$
+p(t)+a(s),\qquad U+a(s)+b(st),\qquad U+a(s(1-t))+b(s)
+$$
+
+is a mass-continuous homotopy from the old edge with pauses to its
+replacement. Its two vertex tracks are $T+a(s)$ and $U+b(s)$, so
+the homotopies agree at shared vertices. Both endpoint tracks of the
+whole interval are constant. Use <Ref to="claim-realization-boundary-cover" /> to lift this rectangle through the relative boundary map, starting
+with the lift of the old path. The last path lifts to a strong path
+with the prescribed fillings $E_0,E_1$, contradicting the definition of $\mathbf L(\Pi;k)$.
+
+<span className="qed">□</span>

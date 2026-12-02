@@ -84,7 +84,7 @@
     "H=W_\\partial(U;g)+\\Per_{g}(U)": [
       "proofs-thm-main-uniform-area-bound",
       "Uniform area bound",
-      "Add the original relative width to the original perimeter of the good set. The resulting constant bounds all the model good widths by [Equation (2.3)](@eq-direct-good-upper)."
+      "Add the original relative width to the original perimeter of the good set. The resulting constant bounds all the model good widths by [Equation (2.4)](@eq-direct-good-upper)."
     ],
     "0\\leq\\psi_j\\leq1": [
       "proofs-thm-main-shrinking-cutoff",

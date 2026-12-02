@@ -45,7 +45,25 @@ export const sectionTerms = {
   'localization': [[String.raw`\Per(U)`, 'notes-no-escape-to-infinity-interior-face-mass', { exactSource: true }]],
 };
 
+const indexDomainTerms = [
+  [String.raw`\operatorname{int}(\Sigma)\cap\partial M`, 'morse-index-touching-set', {exactSource: true}],
+  [String.raw`\Sigma`, 'statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have'],
+  [String.raw`\partial M`, 'notes-introduction-physical-boundary'],
+];
+
 export const scopedTerms = {
+  'statements/def-morse-index.mdx': indexDomainTerms,
+  'objects/morse-index-touching-set.mdx': indexDomainTerms,
+  'equations/morse-index-second-variation.mdx': [
+    [String.raw`\nabla^\perp`, 'morse-index-normal-connection'],
+    [String.raw`\operatorname{Ric}_g`, 'morse-index-ricci', {exactSource: true}],
+    [String.raw`A_\Sigma`, 'morse-index-surface-form'],
+    [String.raw`\mathrm{II}_{\partial M}`, 'morse-index-wall-form'],
+    [String.raw`d\mu_g`, 'morse-index-area-measure'],
+    [String.raw`d\sigma_g`, 'morse-index-boundary-measure'],
+    ['v', 'morse-index-test-section'],
+    ...indexDomainTerms,
+  ],
   'equations/eq-boundary-tangent-fields.mdx': boundaryFieldTerms,
   'objects/wall-field-boundary-point.mdx': boundaryFieldTerms,
   'objects/wall-field-interior-point.mdx': boundaryFieldTerms,

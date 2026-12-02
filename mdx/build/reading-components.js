@@ -42,7 +42,7 @@ export function localTermCandidates(rows, scope) {
     const head=application?application[1]:tex;
     if(!simpleName(head) && !named.test(head)) continue;
     if(unstableIndices.has(head) || (!application && /^\\(?:to|partial|Rightarrow|infty)$/.test(head))) continue;
-    if(scope==='proofs/thm-prescribed-realization.mdx' && /^[A-Za-z]$/.test(tex)) continue;
+    if(/^(?:proofs|statements)\/(?:thm-prescribed-realization|claim-realization-[\w-]+)\.mdx$/.test(scope) && /^[A-Za-z]$/.test(tex)) continue;
     terms.push([tex,to]);
   }
   return terms;
@@ -117,8 +117,8 @@ export function bindComponents(tex, index, options, ownId, relationId) {
         if (node.base?.type==='op' || node.base?.type==='operatorname') {
           for (const arg of [node.sub,node.sup]) if(arg?.type==='ordgroup') visitList(arg.body);
         }
-      } else if (node.type === 'leftright' && node.left === '\\{' && node.right === '.' && node.body[0]?.type === 'array') {
-        for (const row of node.body[0].body) {
+      } else if (node.type === 'array') {
+        for (const row of node.body) {
           for (const cell of row) visitList([cell]);
         }
       } else if(['ordgroup','overline','leftright','sqrt','sizing','styling'].includes(node.type)) {

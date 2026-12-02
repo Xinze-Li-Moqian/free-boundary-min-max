@@ -202,28 +202,45 @@ This quantity can be infinite on $\mathcal V_n(M)$. On sets of varifolds of unif
 Finally, we recall the class of hypersurfaces produced by the min-max theorem, introduced by Li--Zhou~\cite{LZ17}.
 
 \begin{definition}[Almost properly embedded hypersurface {\cite{LZ17}}]\label{def:almost-proper}
-Let $(\Sigma, \partial\Sigma)$ be a smooth $n$-dimensional manifold with (possibly empty) boundary, embedded in $M$ with $\partial\Sigma \subset \partial M$. We say $\Sigma$ is \emph{almost properly embedded} in $(M, \partial M)$, written $(\Sigma, \partial\Sigma) \subset (M, \partial M)$, if at every point $p \in (\Sigma \setminus \partial\Sigma) \cap \partial M$ the tangent plane of $\Sigma$ coincides with that of $\partial M$ and $\Sigma$ touches $\partial M$ from the interior of $M$. Such points are called \emph{false boundary points}. We call $\Sigma$ \emph{properly embedded} when its inclusion is proper (inverse images of compact sets are compact) and $\Sigma\cap\partial M=\partial\Sigma$. For compact $\Sigma$ the inclusion is automatically proper.
-A smooth almost properly embedded hypersurface is \emph{free boundary minimal} if its mean curvature vanishes and it meets the physical boundary orthogonally along its true boundary, which may be empty.
+Let $(\Sigma, \partial\Sigma)$ be a smooth hypersurface embedded in $M$ with $\partial\Sigma \subset \partial M$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\Sigma$ is \emph{almost properly embedded} if, at every $p \in (\Sigma \setminus \partial\Sigma) \cap \partial M$, one has $T_p\Sigma=T_p\partial M$ and $\Sigma$ touches $\partial M$ from inside $M$. Such points are called \emph{false boundary points}.
+\item $\Sigma$ is \emph{properly embedded} if the inclusion $\Sigma\hookrightarrow M$ is proper and $\Sigma\cap\partial M=\partial\Sigma$.
+\end{enumerate}
 \end{definition}
 
-\begin{definition}[Morse index]\label{def:morse-index}
-For a smooth free boundary minimal hypersurface $\Sigma$ in the fixed metric $g$, take smooth sections $v$ of its normal line bundle with compact support in the proper subset
-\[
-\Sigma\setminus\bigl(\operatorname{int}(\Sigma)\cap\partial M\bigr).
-\]
-Their support may meet $\partial\Sigma$. There the normal line is tangent to the wall, so the true boundary can slide along it. With the outward wall normal $N=-\nu_{\partial M}$, set $\mathrm{II}_{\partial M}(Y,Z)=\langle\nabla_Y N,Z\rangle$. The second variation of area in the direction $v$ is
-\[
+For compact $\Sigma$ the inclusion is automatically proper. Almost properness imposes no angle condition along the true boundary.
+A smooth almost properly embedded hypersurface is \emph{free boundary minimal} if and only if its mean curvature vanishes and it meets $\partial M$ orthogonally along its true boundary $\partial\Sigma$, which may be empty.
+\begin{figure}[H]
+\centering
+\captionsetup[subfloat]{labelfont=normalfont}
+\input{tex/figures/boundary-behavior.tikz}
+\subfloat[]{\label{panel:true-boundary}\BoundaryBehaviorPanel{1}}\qquad
+\subfloat[]{\label{panel:false-boundary}\BoundaryBehaviorPanel{2}}
+\caption[Local boundary behavior]{Local boundary behavior. \protect\subref{panel:true-boundary} A true boundary point $p\in\partial\Sigma$, shown in the orthogonal free boundary configuration. \protect\subref{panel:false-boundary} An interior touching point, or false boundary point, allowed for an \hyperref[def:almost-proper]{almost proper embedding} and excluded for a proper embedding.}
+\label{fig:boundary-behavior}
+\end{figure}
+
+Fix an ambient metric $g$ and a smooth free boundary minimal hypersurface $\Sigma$. With $N=-\nu_{\partial M}$ the outward unit normal, write $\mathrm{II}_{\partial M}(Y,Z)=\langle\nabla_Y N,Z\rangle$ for the second fundamental form of the wall. For a smooth normal section $v$ with compact support away from interior touching points, the second variation of area is
+\begin{equation}\label{morse-index-second-variation}
 \begin{aligned}
 Q_g(v,v)={}&\int_\Sigma
   \bigl(|\nabla^\perp v|^2-\operatorname{Ric}_g(v,v)-|A_\Sigma|^2|v|^2\bigr)\,d\mu_g\\
  &-\int_{\partial\Sigma}\mathrm{II}_{\partial M}(v,v)\,d\sigma_g .
 \end{aligned}
-\]
-Here $\nabla^\perp$ is the normal connection and $A_\Sigma$ the second fundamental form of the hypersurface. The Robin condition arises in the Jacobi eigenvalue problem and imposes no restriction on these test sections.
+\end{equation}
+Here $\nabla^\perp$ is the normal connection, $A_\Sigma$ is the second fundamental form of $\Sigma$, and $\operatorname{Ric}_g$ is the ambient Ricci tensor. The measures $d\mu_g$ and $d\sigma_g$ are induced by $g$ on $\Sigma$ and $\partial\Sigma$, respectively.
 
-The \emph{Morse index} $\operatorname{index}_g(\Sigma)$ is the supremum of the dimensions of subspaces of these sections on which $Q_g$ is negative definite. This includes noncompact and one-sided hypersurfaces and allows infinite index. We use the proper-subset convention of Guang--Wang--Zhou~\cite[\S2.1]{GWZ21}. Allowing sections supported at interior touching points gives a different test space. The two conventions agree for a proper hypersurface.
+\begin{definition}[Morse index]\label{def:morse-index}
+The \emph{Morse index} $\operatorname{index}_g(\Sigma)$ is the supremum of the dimensions of linear spaces of smooth normal sections compactly supported in $\Sigma\setminus\bigl(\operatorname{int}(\Sigma)\cap\partial M\bigr)$ on which \hyperref[morse-index-second-variation]{$Q_g$} is negative definite.
+\end{definition}
 
-The \emph{support index} of a disjoint collection is the sum of the indices of its distinct connected components. Each contributes once, irrespective of its multiplicity in the varifold area.
+Test sections may meet the true boundary, where variations slide the boundary along the wall. The Robin condition is imposed only in the Jacobi eigenvalue problem. Using normal sections also covers one-sided hypersurfaces. On a noncompact hypersurface the index may be infinite.
+
+We use the proper-subset convention of Guang--Wang--Zhou~\cite[\S2.1]{GWZ21}. Allowing variations at interior touching points gives a larger test space in general. The two conventions agree for proper hypersurfaces.
+
+\begin{definition}[Support index]\label{support-index}
+The \emph{support index} of a disjoint collection of free boundary minimal hypersurfaces is the sum of the Morse indices of its distinct connected components. Each component contributes once, regardless of its varifold multiplicity.
 \end{definition}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

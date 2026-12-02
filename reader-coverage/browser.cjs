@@ -7,6 +7,8 @@ const { projectBoundaryFieldRevision, checkBoundaryFieldFigure } = require('./bo
 const {projectLocalizationFigure, checkLocalizationFigure} = require('./localization-figure.cjs');
 const {projectNumbers,projectOrder,checkLegacyRoutes} = require('./chapter-migration.cjs');
 const {projectIndexRevision}=require('./index-migration.cjs');
+const {projectRealizationClaims,checkClaimDisclosures}=require('./realization-claims.cjs');
+const {checkBoundaryBehavior}=require('./boundary-behavior.cjs');
 const baseline = process.argv.includes('--baseline');
 const outputDir=path.resolve('reader-coverage/current');
 const url = pathToFileURL(path.resolve(baseline?'reader-coverage/baseline/index.html':'mdx/dist/index.html')).href;
@@ -122,7 +124,7 @@ async function interactions(page,browser,sections) {
     assert.deepEqual(await state(page),original);
   }
   await chapter(page,'abstract');
-  // Theorem 1.1 defines the pair; Lemma 2.27 uses an alias with a TeX space.
+  // Theorem 1.1 defines the pair; Lemma 2.28 uses an alias with a TeX space.
   for (const [section, source] of [['preliminaries','lem-good-set-existence'],['introduction','thm-main']]) {
     await chapter(page,section);
     const pair=await page.$('#'+source+' a[data-object="statements-thm-main-ambient-riemannian-manifold"]');
@@ -196,7 +198,7 @@ async function interactions(page,browser,sections) {
   async function checkGoodWidth(panel) {
     assert.equal(await panel.evaluate(p=>p.dataset.kind),'Definition');
     assert.equal(await panel.$eval('.reading-toolbar a',a=>a.hash),definitionHash);
-    assert.match(await panel.evaluate(p=>p.textContent),/Definition 2\.22 \(Good sweepout\)/);
+    assert.match(await panel.evaluate(p=>p.textContent),/Definition 2\.23 \(Good sweepout\)/);
     assert.match(await panel.evaluate(p=>p.textContent),/infimum of the heights of all good sweepouts/);
     assert.ok(await panel.$('a[data-object="def-sweepout"]'));
   }
@@ -378,6 +380,8 @@ async function run() {
       await originalPage.goto(pathToFileURL(path.resolve('reader-coverage/baseline/index.html')).href);
       await chapter(originalPage,'appendix');
       await projectNumbers(originalPage,'appendix');
+      await chapter(page,'localization');
+      await projectRealizationClaims(originalPage,page);
       const realized=await originalPage.$eval('#thm-prescribed-realization',n=>n.outerHTML);
       let sliceChapter;
       for(const section of Object.keys(old)) {
@@ -533,6 +537,8 @@ async function run() {
       console.log('All nine sections preserve text, TeX, numbers, links and anchors.');
     }
     if(!baseline) {
+      await checkBoundaryBehavior(page,url);
+      await checkClaimDisclosures(page,url);
       await checkLegacyRoutes(page,url);
       await checkBoundaryFieldFigure(page);
       await checkLocalizationFigure(page);

@@ -1,6 +1,21 @@
-export const meta = {"kind": "Definition", "number": "2.16", "section": "preliminaries"};
+export const meta = {"kind": "Definition", "number": "2.16", "section": "preliminaries", "setup": "embedded-hypersurface"};
 
 <b className="note-def-title">Definition 2.16 (Almost properly embedded hypersurface [<Citation work="LZ17">LZ21</Citation>]).</b>
 
-Let $(\Sigma, \partial\Sigma)$ be a smooth $n$-dimensional manifold with (possibly empty) boundary, embedded in $M$ with $\partial\Sigma \subset \partial M$. We say $\Sigma$ is <em>almost properly embedded</em> in $(M, \partial M)$, written $(\Sigma, \partial\Sigma) \subset (M, \partial M)$, if at every point $p \in (\Sigma \setminus \partial\Sigma) \cap \partial M$ the tangent plane of $\Sigma$ coincides with that of $\partial M$ and $\Sigma$ touches $\partial M$ from the interior of $M$. Such points are called <em>false boundary points</em>. We call $\Sigma$ <em>properly embedded</em> when its inclusion is proper (inverse images of compact sets are compact) and $\Sigma\cap\partial M=\partial\Sigma$. For compact $\Sigma$ the inclusion is automatically proper.
-A smooth almost properly embedded hypersurface is <em>free boundary minimal</em> if its mean curvature vanishes and it meets the physical boundary orthogonally along its true boundary, which may be empty.
+<Place id="statements-def-almost-proper-a-smooth-hypersurface-together-with-its-own" /><Place id="statements-def-almost-proper-the-dimension-of-the-smoothly-embedded-hypersurface" /><Place id="statements-def-almost-proper-the-ambient-space-together-with-its-physical" /><Place id="statements-def-almost-proper-embed-the-hypersurface-pair-in-the-ambient" />Let $(\Sigma, \partial\Sigma)$ be a smooth hypersurface embedded in $M$ with $\partial\Sigma \subset \partial M$.
+
+<div className="paper-list" role="list">
+
+<div role="listitem">
+
+<span className="item-label">(i)</span> $\Sigma$ is <em>almost properly embedded</em> if, at every $p \in (\Sigma \setminus \partial\Sigma) \cap \partial M$, one has $T_p\Sigma=T_p\partial M$ and $\Sigma$ touches $\partial M$ from inside $M$. Such points are called <em>false boundary points</em>.
+
+</div>
+
+<div role="listitem">
+
+<span className="item-label">(ii)</span> $\Sigma$ is <em>properly embedded</em> if the inclusion $\Sigma\hookrightarrow M$ is proper and $\Sigma\cap\partial M=\partial\Sigma$.
+
+</div>
+
+</div>

@@ -74,6 +74,12 @@ for file, material in by_file.items():
         elif any(r['kind']=='card' for r in material):
             ids = [Path(file).stem]
             reason = 'English definition or explanation in the verified card body'
+        elif file.startswith('statements/claim-realization-') and re.fullmatch(
+            r'<b className="note-def-title">Claim [^<]+\.</b>', row['original']
+        ):
+            ids = [Path(file).stem]
+            assert ids[0] in anchors[row['section']]
+            reason = 'Claim heading at its canonical statement anchor'
         elif file == 'statements/def-good-set.mdx':
             ids = ['def-good-set']
             reason = 'Title of the good-set definition'

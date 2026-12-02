@@ -1,0 +1,27 @@
+export const notation = "realization";
+
+Write $d_{\mathrm s}(E,F)$
+for $|E\triangle F|+\mathbf F(|\partial_I E|,|\partial_I F|)$, using the varifold
+distance on the compact Grassmann bundle of $X$. We first control one edge and the sheet on which it lifts.
+
+<Statement id="claim-realization-local-interpolation" />
+
+Apply <Ref to="claim-realization-local-interpolation" /> along each path. For a fixed strong path cover its image by these input neighborhoods
+centered at slices of the path. Their inverse images cover the interval.
+A finite subdivision puts each subinterval in one of them. Join its
+two endpoint samples by the construction at the corresponding slice.
+The resulting chains and interpolations concatenate with exactly the
+prescribed filling at each junction. Use a tolerance $\eta_i\downarrow0$
+on path $i$, choosing its subdivision after fixing that path. This
+gives a finite path of vertices with mass fineness $f_i\to0$.
+Its height $H_i$ is at most the original height plus $\eta_i$, and each
+vertex varifold is within $\eta_i$ of a slice varifold of that path.
+The concatenation of the interpolated edges lifts to an exact-endpoint
+competitor and on each edge has mass oscillation at most $C_0 f_i$ by
+the separate edge interpolations above. A linear reparametrization on
+each edge and repetitions of a vertex put the finite path on a triadic
+interval if desired. Thus $\mathbf L(\Pi;k)\le H_i+C_0f_i$.
+For a minimizing sequence $H_i\to \mathbf L(\Pi;k)$, and every mass-$\mathbf L(\Pi;k)$ vertex limit
+belongs to the critical set of that sequence.
+
+<span className="qed">□</span>
