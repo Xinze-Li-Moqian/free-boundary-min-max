@@ -709,5 +709,33 @@
       "Notation in Lemma 3.2",
       "The part of the compact domain outside the neighborhood where modification is allowed."
     ]
+  },
+  "objects/vector-field-flow.mdx": {
+    "Y": [
+      "flow-vector-field",
+      "Velocity field",
+      "A smooth field assigns a tangent vector to each point, varying smoothly with the point. This is a section of the [tangent bundle](@notes-preliminaries-tangent-bundle).",
+      "vector-field-flow"
+    ],
+    "x": [
+      "flow-starting-point",
+      "Starting point",
+      "The point whose trajectory is followed. At time zero its position is the starting point itself.",
+      "vector-field-flow"
+    ],
+    "s": [
+      "flow-time",
+      "Flow time",
+      "Elapsed time along one trajectory. The starting point and the vector field are held fixed while time varies.",
+      "vector-field-flow"
+    ],
+    "\\Phi_0(x)=x": "vector-field-flow",
+    "\\frac{d}{ds}\\Phi_s(x)=Y\\bigl(\\Phi_s(x)\\bigr).": "vector-field-flow",
+    "\\Phi_s(x)": [
+      "flow-trajectory-position",
+      "Position along a flow",
+      "Follow the [velocity field](@flow-vector-field) from the [starting point](@flow-starting-point) for the chosen [time](@flow-time). The result is a point of the manifold.",
+      "vector-field-flow"
+    ]
   }
 }

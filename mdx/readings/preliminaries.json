@@ -390,7 +390,7 @@
     "\\delta V(X) := \\int_{\\mathrm{Gr}_n(M)} \\operatorname{div}_S X(x) \\, dV(x, S),": [
       "statements-def-first-variation-first-variation-integral",
       "First variation integral",
-      "Integrate the divergence of the test vector field along each tangent plane against the [varifold](@def-varifold). The result is the first derivative of area under its flow."
+      "Integrate the divergence of the test vector field along each tangent plane against the [varifold](@def-varifold). The result is the first derivative of area under its [flow](@vector-field-flow)."
     ],
     "V \\in \\mathcal{V}_n(M)": "def-varifold",
     "\\operatorname{div}_S X(x) := \\sum_{i=1}^n \\langle \\nabla_{e_i} X, e_i \\rangle": [

@@ -1,0 +1,35 @@
+The distance $d$ expresses the <Ref to="varifold-mass-pair-convergence">convergence already prescribed</Ref> on $\mathcal K$ in a single number. Both coordinates must converge.
+
+$$
+d((V_j,m_j),(V,m))\to0
+\quad\Longleftrightarrow\quad
+\objref{local-varifold-convergence}{V_j\rightharpoonup V\ \text{locally}}
+\quad\text{and}\quad
+\objref{usual-topology-real-line}{m_j\to m}.
+$$
+
+Any distance giving this same convergence would serve.
+
+<div className="definition-notes">
+<details>
+<summary>How the formula detects convergence</summary>
+
+<ReadingExpression />
+
+The term $|m-m'|$ compares the <Ref to="recorded-mass">recorded total masses</Ref>. Each $(V-V')(\varphi_i)$ compares the values the two varifolds assign to the same test function.
+
+The <Ref to="pair-metric-test-family">tests are dense</Ref> in the unit ball of $C_0(\mathrm{Gr}_n(M))$. Both varifolds have mass at most $C$, so approximating a unit-ball test to within $\varepsilon$ in supremum norm changes the discrepancy by at most $2C\varepsilon$. Thus convergence on the family gives convergence on every compactly supported test. Conversely, each family member is uniformly approximable by compactly supported tests, so <Ref to="local-varifold-convergence">local weak convergence</Ref> gives convergence on the family.
+
+The cutoff $\min\{1,\cdot\}$ caps each discrepancy at one. The $i$th <Ref to="proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test">weighted term</Ref> is therefore at most $2^{-i}$. These weights sum to one, so the series converges and its tails are uniformly small. Since every weight is positive, the sum tends to zero exactly when every test discrepancy does.
+
+</details>
+
+<details>
+<summary>How the proof uses the distance</summary>
+
+Each active pair lies in a <Ref to="negative-first-variation-on-a-pair-neighborhood">ball where the same field decreases area</Ref> to first order. The <Ref to="proofs-prop-pt-minimizing-distance-to-the-inactive-set">distance to the fixed set</Ref> $\mathcal S$ bounds <Ref to="proofs-prop-pt-minimizing-the-uniform-sizes-of-the-field-and">the field and its first derivative</Ref>. Both tend uniformly to zero as a pair approaches $\mathcal S$, so the <Ref to="proofs-prop-pt-minimizing-flow-for-the-chosen-pair">area-decreasing deformation</Ref> joins continuously to the identity there.
+
+Lowercase $d$ measures distance between pairs. Uppercase <Ref symbol to="proofs-prop-pt-minimizing-mass-change-under-tightening">$D(V,m,s)$</Ref> records the change in area after flowing for time $s$.
+
+</details>
+</div>

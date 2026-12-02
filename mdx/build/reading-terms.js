@@ -34,7 +34,20 @@ export const scopedTerms = {
   'objects/tangent-grassmannian.mdx': [
     [String.raw`T_xM`, 'ambient-tangent-space-at-x'],
   ],
+  'objects/proofs-prop-pt-minimizing-flow-for-the-chosen-pair.mdx': [
+    ['F_s^{V,m}(x)', 'tightening-flow-position'],
+    ['s', 'flow-time'],
+    ['x', 'flow-starting-point'],
+  ],
+  'objects/vector-field-flow.mdx': [
+    [String.raw`\Phi_s(x)`, 'flow-trajectory-position'],
+    ['s', 'flow-time'],
+    ['x', 'flow-starting-point'],
+  ],
   'proofs/prop-pt-minimizing.mdx': [
+    ['\\chi_j(V,m)', 'proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the'],
+    ['F_s^{V,m}', 'proofs-prop-pt-minimizing-flow-for-the-chosen-pair'],
+    ['dV', 'def-varifold'],
     [String.raw`d((V,m),\mathcal S)`, 'proofs-prop-pt-minimizing-distance-to-the-inactive-set'],
     [String.raw`(V,m)`, 'proofs-prop-pt-minimizing-the-pair-determining-the-choice-of-tightening'],
     [String.raw`\mathcal S`, 'proofs-prop-pt-minimizing-inactive-or-stationary-pairs'],

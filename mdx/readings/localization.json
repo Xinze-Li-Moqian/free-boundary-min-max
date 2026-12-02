@@ -420,7 +420,7 @@
     "D(V,m,s)=\\int_{\\mathrm{Gr}_n(M)}(J_S F_s^{V,m}(x)-1)\\,dV(x,S).": [
       "proofs-prop-pt-minimizing-mass-change-under-tightening",
       "Mass change under tightening",
-      "For the flow associated with the chosen pair, integrate the tangential Jacobian minus one against the original varifold. This gives the mass after flowing for the indicated time minus the original mass."
+      "For the [flow associated with the chosen pair](@proofs-prop-pt-minimizing-flow-for-the-chosen-pair), integrate the tangential Jacobian minus one against the original varifold. This gives the mass after flowing for the indicated time minus the original mass."
     ],
     "\\partial M": "notes-introduction-physical-boundary",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
@@ -453,8 +453,8 @@
     ],
     "(V,m)\\in\\mathcal K\\setminus\\mathcal S": [
       "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
-      "In the proof of Proposition 7.1",
-      "The recorded mass exceeds the cutoff and the varifold fails [free boundary stationarity](@def-stationary#statement.free-boundary). Some [wall-tangent field](@notes-preliminaries-wall-tangent-variations) therefore has nonzero [first variation](@def-first-variation). Reversing the field if necessary makes that variation negative."
+      "Choosing a field outside the fixed set",
+      "Both alternatives in the [definition of the fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) fail. The recorded mass exceeds the threshold and [free boundary stationarity](@def-stationary#statement.free-boundary) fails, so at least one [admissible field](@notes-preliminaries-wall-tangent-variations) has nonzero first variation. Its [sign can be chosen](@first-variation-choice-of-sign) to decrease area."
     ],
     "V": [
       "proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first",
@@ -469,17 +469,12 @@
     "X(V,m)": [
       "proofs-prop-pt-minimizing-tightening-field",
       "Tightening field",
-      "Use a locally finite convex combination of wall-tangent negative-variation fields, rescaled by a positive continuous factor."
+      "First choose one [field that decreases area throughout each neighborhood](@negative-first-variation-on-a-pair-neighborhood). At each pair the partition of unity averages the fields using nonnegative weights that sum to one. Every field with positive weight has negative [first variation](@def-first-variation) there, so the average does too. Rescaling by a positive factor preserves its sign."
     ],
     "\\sup_M\\bigl(|X(V,m)|+|\\nabla X(V,m)|\\bigr)\\leq\\min\\{1,d((V,m),\\mathcal S)\\}.": [
       "proofs-prop-pt-minimizing-the-uniform-sizes-of-the-field-and",
-      "In the proof of Proposition 7.1",
-      "The uniform sizes of the field and its first derivative are bounded by both one and the distance to the inactive set."
-    ],
-    "F_s^{V,m}": [
-      "proofs-prop-pt-minimizing-flow-for-the-chosen-pair",
-      "Flow for the chosen pair",
-      "Integrate its tightening vector field for the indicated time."
+      "Why the push fades near the fixed set",
+      "The closer $(V,m)$ is to [the pairs the flow leaves fixed](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs), the smaller the push allowed anywhere on $M$. The bound on the gradient also limits how much the velocity can change from point to point. As the distance tends to zero, [the flow](@proofs-prop-pt-minimizing-flow-for-the-chosen-pair) approaches the identity in $C^1$ on compact sets."
     ],
     "\\partial_sD(V,m,0)<0": [
       "proofs-prop-pt-minimizing-the-mass-derivative-at-time-zero-is",
@@ -488,8 +483,8 @@
     ],
     "0<T(V,m)\\leq1": [
       "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
-      "In the proof of Proposition 7.1",
-      "A continuously chosen positive flow duration at most one."
+      "Admissible flow time",
+      "This positive duration is chosen continuously only on the complement of the [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs). Flowing for any positive time up to it strictly decreases the slice mass. The [cutoff](@proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the) selects how much of that time to use."
     ],
     "D(V,m,s)<0": [
       "proofs-prop-pt-minimizing-flowing-an-active-pair-decreases-the-mass",
@@ -508,33 +503,29 @@
     ],
     "j": [
       "proofs-prop-pt-minimizing-index-of-the-chosen-good-sweepout-and",
-      "In the proof of Proposition 7.1",
-      "Index of the chosen good sweepout and its associated cutoff."
+      "Index of the minimizing sweepout",
+      "The index selects a whole [good sweepout](@def-good-sweepout) from the minimizing sequence. It fixes the two distance thresholds for every slice of that sweepout. The slice parameter varies within that family."
     ],
-    "\\chi_j": [
-      "proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the",
-      "In the proof of Proposition 7.1",
-      "A continuous cutoff in distance to the inactive set, depending on the sweepout index."
-    ],
+    "\\chi_j": "proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the",
     "1/(2j)": [
       "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
-      "In the proof of Proposition 7.1",
-      "The cutoff is zero within half the reciprocal index of the inactive set."
+      "Where the flow is stopped",
+      "Throughout this closed neighborhood of the [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) the [cutoff](@proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the) is zero. Use the identity map for both the filling and its slice, including at the inner threshold."
     ],
     "1/j": [
       "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
-      "In the proof of Proposition 7.1",
-      "The cutoff is one at distance at least the reciprocal index."
+      "Where full flow time begins",
+      "At and beyond this distance the [cutoff](@proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the) is one. The [actual flow time](@proofs-prop-pt-minimizing-flow-time-equals-the-cutoff-times-the) is then the entire admissible duration."
     ],
     "\\chi_j(V,m)T(V,m)": [
       "proofs-prop-pt-minimizing-flow-time-equals-the-cutoff-times-the",
-      "In the proof of Proposition 7.1",
-      "Flow time equals the cutoff times the admissible duration, fixing the inactive region."
+      "Actual flow time",
+      "Use this product only where the [cutoff](@proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the) is positive. It is the fraction of the [admissible time](@proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at) for which the slice and filling follow the [same flow](@proofs-prop-pt-minimizing-flow-for-the-chosen-pair). At cutoff one they use all that time. At cutoff zero use the identity directly, including on the fixed set where the admissible time is undefined."
     ],
     "d((V,m),\\mathcal S)\\geq1/(2j)": [
       "proofs-prop-pt-minimizing-this-compact-region-away-from-the-inactive",
-      "In the proof of Proposition 7.1",
-      "This compact region away from the inactive set gives common compact support for the active vector fields at fixed index."
+      "Common compact support for one sweepout",
+      "These pairs form a closed subset of the compact [parameter space](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss) because distance to the [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) is continuous. Their positive distance keeps them in its complement. There each pair has a neighborhood whose [fields](@proofs-prop-pt-minimizing-tightening-field) share a compact support in the manifold. Take a finite subcover of the parameter set. The union of the corresponding spatial supports is compact and contains the support of every field actually used. Adjoining it to the [original support of the fillings](@statements-lem-sweepout-consequences-common-compact-support) gives a common compact support for the deformed sweepout. This compact set may depend on $j$."
     ],
     "C^1": [
       "proofs-prop-pt-minimizing-continuity-of-diffeomorphisms-and-their-first-derivatives",
@@ -544,8 +535,8 @@
     "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
     "d((V,m),\\mathcal S)\\geq a": [
       "proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed",
-      "In the proof of Proposition 7.1",
-      "Pairs at distance at least the fixed positive threshold lose a uniformly positive amount of mass."
+      "Full time away from the fixed set",
+      "For any fixed $a>0$, every index with $1/j\\leq a$ gives cutoff one on this entire set. If the set is nonempty, the [full-time mass loss](@proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair) is continuous and positive there and has a positive minimum by compactness. Thus the lower bound applies uniformly to these pairs for all sufficiently large indices."
     ],
     "a>0": [
       "proofs-prop-pt-minimizing-a-fixed-strictly-positive-distance-from-the",
@@ -584,15 +575,65 @@
     ],
     "d\\bigl((V,m),(V',m')\\bigr)\n=\n|m-m'|\n+\n\\sum_{i=1}^{\\infty}2^{-i}\n\\min\\bigl\\{1,\\lvert(V-V')(\\varphi_i)\\rvert\\bigr\\}.": [
       "proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs",
-      "Distance on varifold and mass pairs",
-      "Add the [absolute difference of the recorded masses](@proofs-prop-pt-minimizing-absolute-difference-of-the-two-recorded-total-mass) to the sum of the [weighted test discrepancies](@proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test). On this bounded-mass space the series detects [local weak varifold convergence](@local-varifold-convergence), and the first term detects [ordinary real convergence](@usual-topology-real-line)."
+      "Why use this distance?",
+      {
+        "template": "pair-distance.mdx"
+      }
     ],
     "\\{\\varphi_i\\}_{i\\ge1}": [
       "pair-metric-test-family",
       "Countable dense family of test functions",
       "Each $\\varphi_i$ belongs to $C_0(\\mathrm{Gr}_n(M))$ and has supremum norm at most one. For every $u$ in the unit ball of this space and every $\\varepsilon>0$, some $i$ satisfies $\\|u-\\varphi_i\\|_\\infty<\\varepsilon$."
     ],
-    "\\mathcal K\\setminus\\mathcal S": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above"
+    "\\mathcal K\\setminus\\mathcal S": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
+    "\\mathcal S": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
+    "m>5\\Per(U)": [
+      "tightening-mass-above-cutoff",
+      "Above the mass cutoff",
+      "The [recorded mass](@recorded-mass) exceeds the threshold for leaving a low-mass pair fixed. Outside the [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs), the varifold also fails [free boundary stationarity](@def-stationary#statement.free-boundary). It is this second condition that supplies a field with nonzero first variation."
+    ],
+    "X": "notes-preliminaries-wall-tangent-variations",
+    "\\delta V(X)\\ne 0": [
+      "first-variation-choice-of-sign",
+      "Choosing the sign of the field",
+      "Failure of [free boundary stationarity](@def-stationary#statement.free-boundary) gives an admissible field with nonzero [first variation](@def-first-variation). Linearity gives $\\delta V(-X)=-\\delta V(X)$, so one of the two signs gives a strict decrease to first order."
+    ],
+    "-X": "first-variation-choice-of-sign",
+    "\\delta V(X)<0": "first-variation-choice-of-sign",
+    "(x,L)\\mapsto\\operatorname{div}_L X(x)": [
+      "tangential-divergence-test-for-a-fixed-field",
+      "Tangential divergence as a test function",
+      "For a fixed smooth field, its [tangential divergence](@statements-def-first-variation-tangential-divergence) varies continuously with the point and the plane. It vanishes outside the part of the [Grassmann bundle](@statements-def-varifold-grassmann-bundle) over the support of the field. That part is compact because the support and the Grassmannian fibers are compact."
+    ],
+    "\\mathrm{Gr}_n(M)": "statements-def-varifold-grassmann-bundle",
+    "V'": "proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first",
+    "\\delta V'(X)": "def-first-variation",
+    "V'\\mapsto\\delta V'(X)": [
+      "first-variation-continuity-for-a-fixed-field",
+      "Continuity with the field fixed",
+      "The [first variation](@def-first-variation) evaluates the varifold on the [same continuous, compactly supported test](@tangential-divergence-test-for-a-fixed-field) at every pair. By [local weak convergence](@local-varifold-convergence), its values converge whenever the varifolds do. The recorded mass does not enter this evaluation."
+    ],
+    "r>0": "negative-first-variation-on-a-pair-neighborhood",
+    "(V',m')\\in\\mathcal K": "proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss",
+    "d((V',m'),(V,m))<r\n\\quad\\Longrightarrow\\quad\n\\delta V'(X)<0.": [
+      "negative-first-variation-on-a-pair-neighborhood",
+      "One decreasing field on a whole neighborhood",
+      "Choose the field at the center and keep it fixed. By [continuity of its first variation](@first-variation-continuity-for-a-fixed-field), the pairs where that variation is strictly negative form an open set for the [pair distance](@proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs). A sufficiently small ball about the center lies in this set."
+    ],
+    "\\chi_j(V,m)=\n\\begin{cases}\n0, & d((V,m),\\mathcal S)\\leq \\tfrac{1}{2j},\\\\\n2j\\,d((V,m),\\mathcal S)-1, & \\tfrac{1}{2j}<d((V,m),\\mathcal S)<\\tfrac{1}{j},\\\\\n1, & d((V,m),\\mathcal S)\\geq \\tfrac{1}{j}.\n\\end{cases}": [
+      "proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the",
+      "How long to push each slice",
+      {
+        "template": "tightening-time-cutoff.mdx"
+      }
+    ],
+    "\\chi_j=0": "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
+    "\\chi_j=1": "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
+    "\\chi_j>0": "proofs-prop-pt-minimizing-flow-time-equals-the-cutoff-times-the",
+    "T": "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
+    "T(V,m)": "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
+    "1/j\\leq a": "proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed",
+    "m\\leq5\\Per(U)": "statements-def-good-sweepout-endpoint-perimeter-condition"
   },
   "objects/smooth-convergence-of-metrics.mdx": {
     "\\sup_{x\\in K}\\bigl|\\nabla_{h}^{\\,r}(b_j-h)(x)\\bigr|_{h}\\longrightarrow 0 .": [
@@ -945,5 +986,28 @@
   },
   "objects/proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test.mdx": {
     "2^{-i}\\min\\bigl\\{1,\\lvert(V-V')(\\varphi_i)\\rvert\\bigr\\}": "proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test"
+  },
+  "objects/proofs-prop-pt-minimizing-flow-for-the-chosen-pair.mdx": {
+    "(V,m)": "proofs-prop-pt-minimizing-the-pair-determining-the-choice-of-tightening",
+    "X(V,m)": "proofs-prop-pt-minimizing-tightening-field",
+    "M": "notes-preliminaries-ambient-space",
+    "F_s^{V,m}": "proofs-prop-pt-minimizing-flow-for-the-chosen-pair",
+    "x": "flow-starting-point",
+    "s": "flow-time",
+    "F_0^{V,m}(x)=x": [
+      "tightening-flow-initial-condition",
+      "Starting at time zero",
+      "At time zero the [flow](@proofs-prop-pt-minimizing-flow-for-the-chosen-pair) sends every [starting point](@flow-starting-point) to itself."
+    ],
+    "\\frac{d}{ds}F_s^{V,m}(x)=X(V,m)\\bigl(F_s^{V,m}(x)\\bigr).": [
+      "tightening-flow-velocity-law",
+      "Velocity at the current position",
+      "The left side is the instantaneous velocity of the moving point. The right side evaluates the [fixed field](@proofs-prop-pt-minimizing-tightening-field) at the [position it has reached](@tightening-flow-position)."
+    ],
+    "F_s^{V,m}(x)": [
+      "tightening-flow-position",
+      "Position along the tightening flow",
+      "Start at the [initial point](@flow-starting-point) and follow the [field chosen by the pair](@proofs-prop-pt-minimizing-tightening-field) for the indicated [time](@flow-time). This is a [position along a flow](@flow-trajectory-position)."
+    ]
   }
 }

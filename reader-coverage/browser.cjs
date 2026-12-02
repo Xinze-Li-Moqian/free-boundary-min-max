@@ -408,7 +408,7 @@ async function run() {
           const tightening=manuscript.match(/\bis closed\.\n\nFor each \$\(V,m\)[\s\S]*?(?=Since \$W_\{\\mathrm\{good\}\}\(U\)>5\\Per\(U\)\$)/);
           assert.ok(tightening,'Missing tightening construction in the manuscript');
           const macros=require('../mdx/math-macros.json');
-          const html=tightening[0].replace(/\\\[([\s\S]*?)\\\]|\$([^$]+)\$/g,(_,display,inline)=>
+          const html=tightening[0].replace(/\\hyperref\[[^\]]+\]\{([^{}]+)\}/g,'$1').replace(/\\\[([\s\S]*?)\\\]|\$([^$]+)\$/g,(_,display,inline)=>
             katex.renderToString((display??inline).trim(),{macros,displayMode:display!==undefined}));
           await originalPage.$eval('#proof-prop-pt-minimizing',(proof,html)=>{
             const nodes=document.createTreeWalker(proof,NodeFilter.SHOW_TEXT);

@@ -8,3 +8,31 @@
 .formula-link.display { display: block; min-width: 0; }
 .note-body .math-conditions > .formula-link.display > .katex-display { container-type: normal; margin: 0; padding: 0; }
 .formula-operands { text-align: center; }
+
+/* In a narrow cutoff display, place each condition directly below its value.
+   KaTeX stores the three values and the three conditions in separate columns. */
+@container (max-width: 22em) {
+  .cutoff-cases .katex-html > .base { display: block; width: fit-content; margin-inline: auto; }
+  .cutoff-cases .base > .minner { display: inline-flex; align-items: center; }
+  .cutoff-cases .base > .minner > .mopen { transform: scaleY(1.8); }
+  .cutoff-cases .minner .mtable {
+    display: inline-grid;
+    text-align: left;
+    & > .arraycolsep { display: none; }
+    & > .col-align-l {
+      display: contents;
+      & > .vlist-t, & > .vlist-t > .vlist-r:first-child, & > .vlist-t > .vlist-r:first-child > .vlist { display: contents; }
+      & > .vlist-t > .vlist-r + .vlist-r, & > .vlist-t > .vlist-r > .vlist-s { display: none; }
+      & > .vlist-t > .vlist-r > .vlist > span {
+        position: static;
+        display: block;
+        height: auto;
+        line-height: 1.35;
+        & > .pstrut { display: none; }
+        &:nth-child(2) { order: 1; }
+        &:nth-child(3) { order: 2; }
+      }
+      &:last-child > .vlist-t > .vlist-r > .vlist > span { padding: 0 0 .3em 1em; }
+    }
+  }
+}

@@ -112,6 +112,10 @@ export function bindComponents(tex, index, options, ownId, relationId) {
         if (node.base?.type==='op' || node.base?.type==='operatorname') {
           for (const arg of [node.sub,node.sup]) if(arg?.type==='ordgroup') visitList(arg.body);
         }
+      } else if (node.type === 'leftright' && node.left === '\\{' && node.right === '.' && node.body[0]?.type === 'array') {
+        for (const row of node.body[0].body) {
+          for (const cell of row) visitList([cell]);
+        }
       } else if(['ordgroup','overline','leftright','sqrt','sizing','styling'].includes(node.type)) {
         if(Array.isArray(node.body)) visitList(node.body);
         else if(node.body?.type==='ordgroup') visitList(node.body.body);

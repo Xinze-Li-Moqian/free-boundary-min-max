@@ -28,12 +28,18 @@ for p in Path('mdx/readings').glob('*.json'):
     for file,bound in json.loads(p.read_text()).items():
         for tex,value in bound.items():
             if isinstance(value,list):
-                registry[value[0]]=(file,tex)
-for name,(file,tex) in registry.items():
+                expected=[] if file.startswith('equations/') else [tex]
+                if isinstance(value[2],dict):
+                    template=(p.parent/value[2]['template']).read_text()
+                    assert template.count('<ReadingExpression />')==1, value[0]
+                    rendered=template.replace('<ReadingExpression />','$$\n'+tex+'\n$$')
+                    expected=[m[2].strip() for m in math.finditer(rendered) if m[2] is not None]
+                registry[value[0]]=(file,expected)
+for name,(file,expected) in registry.items():
     contents = by_file['reading-cards/'+name+'.mdx']
     assert any(x['kind']=='card' and x['canonical']==file for x in contents), name
     body = [x['original'] for x in contents if x['kind']=='display']
-    assert body==([] if file.startswith('equations/') else [tex]), name
+    assert body==expected, name
 assert len(registry)==sum(r['kind']=='card' and r['file'].startswith('reading-cards/') for r in ledger)
 assert all(r['status']=='verified' for r in ledger)
 print(count,'independently scanned MDX formulas;',len(registry),'generated readings reconciled')

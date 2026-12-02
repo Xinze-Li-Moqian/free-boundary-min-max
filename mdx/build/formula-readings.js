@@ -89,10 +89,19 @@ export function formulaReadings() {
       const row=records.get(id.slice(prefix.length,-4));
       if(!row) return;
       const meta={section:row.section,kind:'Notation',label:row.title,place:row.place??row.to};
-      const text=readingText(row.prose,row.to);
-      if(row.numbered) return text;
+      if(row.numbered) return readingText(row.prose,row.to);
+      const expression = '$$\n'+row.tex+'\n$$';
+      let body;
+      if (typeof row.prose === 'string') {
+        body = expression+'\n\n'+readingText(row.prose,row.to);
+      } else {
+        const template = readFileSync(new URL(row.prose.template, directory), 'utf8');
+        const parts = template.split('<ReadingExpression />');
+        if (parts.length !== 2) throw Error('Expected one formula slot in '+row.prose.template);
+        body = parts[0]+expression+parts[1];
+      }
       const notation = row.notation ? 'export const notation = '+JSON.stringify(row.notation)+';' : '';
-      return 'export const meta = '+JSON.stringify(meta)+';\n\n'+notation+'\n\n$$\n'+row.tex+'\n$$\n\n'+text+'\n';
+      return 'export const meta = '+JSON.stringify(meta)+';\n\n'+notation+'\n\n'+body+'\n';
     },
   };
 }
@@ -160,9 +169,11 @@ export function linkReadings() {
       const classes = node.properties?.className ?? [];
       if (!classes.includes('katex-display') && !classes.includes('katex')) return;
       const tex = descend(node, n => n.tagName === 'annotation')?.children[0]?.value;
-      // A generated notation card has one replaceable expression and its prose.
-      if (file.path?.includes(prefix) && classes.includes('katex-display'))
-        return jsx('ReadingExpression', {}, [node]);
+      // Only the defining expression may be replaced by an occurrence's local operands.
+      if (file.path?.includes(prefix) && classes.includes('katex-display')) {
+        const record = records.get(file.path.split(prefix).at(-1).slice(0,-4));
+        if (tex === record?.tex) return jsx('ReadingExpression', {}, [node]);
+      }
       const item = bindings.get(key(path, tex));
       if (!item) return;
 
