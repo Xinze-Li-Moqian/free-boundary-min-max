@@ -22,7 +22,7 @@
     ],
     "V_k\\rightharpoonup V": "local-varifold-convergence",
     "V": "def-varifold",
-    "S_j=\\{\\Omega_t^j\\}_{t\\in[0,1]},\\qquad j=1,2,\\ldots,": "def-good-sweepout",
+    "S_j=\\{\\Omega_t^j\\}_{t\\in[0,1]},\\qquad j=1,2,\\ldots,": "tightening-original-heights",
     "F(S_j)": "statements-def-sweepout-sweepout-height",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
     "5\\Per(U)<W_{\\mathrm{good}}(U)<\\infty": [
@@ -172,8 +172,8 @@
     ],
     "F(S_j)<C,\\qquad F(S_j)\\longrightarrow W_{\\mathrm{good}}(U).": [
       "tightening-original-heights",
-      "Choosing the minimizing sequence",
-      "The [good width](@def-good-sweepout) is the infimum of the [heights](@statements-def-sweepout-sweepout-height). For each $j$ choose a good sweepout of height less than the width plus $\\min\\{1/j,(C-W_{\\mathrm{good}}(U))/2\\}$. Its height is below $C$, and the error tends to zero."
+      "Minimizing sequence of good sweepouts",
+      { "template": "tightening-minimizing-sequence.mdx" }
     ],
     "V_t^j:=|\\partial_I\\Omega_t^j|,\\qquad m_t^j:=\\Per(\\Omega_t^j).": [
       "tightening-original-slice-pair",

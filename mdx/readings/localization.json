@@ -2140,7 +2140,7 @@
     "k": [
       "statements-thm-prescribed-realization-fixed-generic-metric",
       "Fixed generic metric",
-      "Choose a smooth metric in the residual set for which the compact embedded free boundary minimal hypersurfaces are proper and nondegenerate."
+      "Fix one [metric](@riemannian-metric) in the [residual set](@proofs-thm-prescribed-realization-residual-set-of-metrics-on-the-original). Each compact embedded [free boundary minimal hypersurface](@free-boundary-minimal-hypersurface) for this metric is [proper](@statements-def-almost-proper-for-a-proper-embedding-the-wall-contact) and [nondegenerate](@nondegenerate-free-boundary-hypersurface)."
     ],
     "\\Pi": [
       "statements-thm-prescribed-realization-prescribed-filling-class",
@@ -2420,7 +2420,11 @@
       "Intersect the filling with the increasing Morse sublevels to join the empty filling to it in volume."
     ]
   },
+  "objects/minimizing-filling-path-sequence.mdx": {
+    "\\limsup_{i\\to\\infty}\\max_{t\\in[0,1]}\\Per_k(\\Phi_i(t))=\\mathbf L(\\Pi;k).": "minimizing-filling-path-sequence"
+  },
   "statements/claim-realization-discretization.mdx": {
+    "\\{\\Phi_i\\}\\in\\Pi": "minimizing-filling-path-sequence",
     "f_i\\to0": "proofs-thm-prescribed-realization-the-maximal-mass-jump-of-the-finite",
     "H_i\\to\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-along-a-minimizing-sequence-the-discrete-heights",
     "C_0 f_i": "proofs-thm-prescribed-realization-maximum-possible-mass-oscillation-on-an-interpolated"
@@ -2990,8 +2994,8 @@
     "r": "proofs-thm-prescribed-realization-radius-of-a-local-relative-flat-ball",
     "\\mathcal R": [
       "proofs-thm-prescribed-realization-residual-set-of-metrics-on-the-original",
-      "In the proof of Theorem 7.6",
-      "Residual set of metrics on the original compact manifold admitting suitable generic extensions."
+      "Residual set of smooth metrics",
+      "In the [smooth topology](@smooth-convergence-of-metrics), a set of [metrics](@riemannian-metric) is residual if it contains a countable intersection of open dense sets. In this space such an intersection is dense. Every neighborhood of any given metric contains a metric in the intersection."
     ],
     "N=\\partial X": [
       "proofs-thm-prescribed-realization-the-constraint-hypersurface-is-the-physical-wall",

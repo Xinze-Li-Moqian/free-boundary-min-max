@@ -1401,8 +1401,8 @@
     "\\partial M": "notes-introduction-physical-boundary",
     "\\Sigma\\cap\\partial M=\\partial\\Sigma": [
       "statements-def-almost-proper-for-a-proper-embedding-the-wall-contact",
-      "Notation in Definition 2.16",
-      "For a proper embedding the wall contact set consists exactly of the true boundary and the inclusion must be proper."
+      "Properly embedded hypersurface",
+      "Only [true boundary points](@true-hypersurface-boundary-point) meet the physical wall. The inclusion must also be a [proper map](@proper-hypersurface-inclusion), which is automatic for a compact hypersurface. [Figure 2.2](@fig-boundary-behavior) illustrates the two kinds of wall contact."
     ],
     "T_p\\Sigma=T_p\\partial M": [
       "interior-wall-tangency",
