@@ -1,0 +1,22 @@
+import Escape from '../figures/fig-localization-escape.svg?paper-diagram';
+import Outcome from '../figures/fig-localization-outcome.svg?paper-diagram';
+import labels from '../figures/localization-labels.json';
+
+export const meta = { kind: "Figure", number: labels["fig:localization-after-pull-tight"], section: "tightening" };
+
+<figure className="localization-plate">
+<div className="localization-panels">
+<div className="localization-panel">
+<Escape label="Equal-sized slices farther along the open end, outside the blue chamber" />
+<Ref to="fig-localization-escape" place="fig-localization-escape">{labels["sub@panel:localization-escape"]}</Ref>
+</div>
+<div className="localization-panel">
+<Outcome label="A rose disk inside the blue chamber with its rim on the physical wall" />
+<Ref to="fig-localization-outcome" place="fig-localization-outcome">{labels["sub@panel:localization-outcome"]}</Ref>
+</div>
+</div>
+<figcaption>
+
+<strong><Ref to="fig-localization-after-pull-tight" />.</strong> Localization after pull-tight. <Ref to="fig-localization-escape">{labels["sub@panel:localization-escape"]}</Ref> Schematic escape of selected slices $\Gamma_j$ along a noncompact end. Their total areas approach $W_{\mathrm{good}}(U)$, while their <Ref to="local-varifold-convergence">local varifold limit</Ref> is zero, which is <Ref to="def-stationary#statement.free-boundary">stationary</Ref>. Fading indicates the sequence order, not decreasing area. <Ref to="fig-localization-outcome">{labels["sub@panel:localization-outcome"]}</Ref> The desired localized outcome: a complete free boundary minimal hypersurface $\Sigma$ meeting $\overline U$. <a href="#/s/localization/sec-compact-detection">Section {labels["sec:compact-detection"]}</a> and the exhaustion argument in <a href="#/s/localization/sec-main-proof">Section {labels["sec:main-proof"]}</a> establish this intersection.
+</figcaption>
+</figure>

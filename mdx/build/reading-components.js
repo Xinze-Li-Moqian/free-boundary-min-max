@@ -16,13 +16,13 @@ const unstableIndices = new Set(['t','s','i','j','k','r','n','x','y','p','a','b'
 
 export function compileComponents(terms, options) {
   const index = new Map();
-  for (const [tex, to] of terms) {
+  for (const [tex, to, config] of terms) {
     const atoms = katex.__parse(tex, options);
     if (!atoms.length) continue;
     const signature = atoms.map(keys);
     const list = index.get(signature[0]) ?? [];
     if (!list.some(item => item.signature.join() === signature.join())) {
-      list.push({ to, signature });
+      list.push({ to, signature, spelling: config?.exactSource ? tex : undefined });
       index.set(signature[0], list);
     }
   }
@@ -92,15 +92,20 @@ export function bindComponents(tex, index, options, ownId, relationId) {
         && signature.every((k,j)=>signatures[i+j]===k));
       if (match) {
         const last=i+match.signature.length-1;
-        const start=componentSpan(node,tex), end=componentSpan(nodes[last],tex);
-        if(start && end) {
-          const raw=tex.slice(start[0],end[1]).trimEnd();
+        const end=componentSpan(nodes[last],tex);
+        let start=componentSpan(node,tex)?.[0];
+        // An operator macro can have no source location after KaTeX expansion.
+        // Recover its registered spelling only at the end of the matched AST span.
+        if(start===undefined && end && match.spelling && tex.slice(0,end[1]).endsWith(match.spelling))
+          start=end[1]-match.spelling.length;
+        if(start!==undefined && end) {
+          const raw=tex.slice(start,end[1]).trimEnd();
           // An expanded macro or a stripped brace may have supplied only a
           // partial span. Never recreate math from the spelling of a declaration.
           let parsed;
           try { parsed=katex.__parse(raw,options).map(keys); } catch { /* incomplete source span */ }
           if(parsed?.length===match.signature.length && parsed.every((k,j)=>k===match.signature[j])) {
-            changes.push([start[0],start[0]+raw.length,'{\\objref{'+match.to+'}{'+raw+'}}']);
+            changes.push([start,start+raw.length,'{\\objref{'+match.to+'}{'+raw+'}}']);
             i=last;
             continue;
           }

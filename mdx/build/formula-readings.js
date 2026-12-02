@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { bindComponents, compileComponents, localTermCandidates, sameFormula } from './reading-components.js';
-import { paperTerms, scopedTerms, readingWords } from './reading-terms.js';
+import { paperTerms, scopedTerms, sectionTerms, readingWords } from './reading-terms.js';
 import { annotateMath } from './typed-math.js';
 import { allowMathObject } from './math-objects.js';
 import { relative, resolve, sep } from 'node:path';
@@ -44,7 +44,8 @@ function loadReadings() {
     for (const [scope, rows] of Object.entries(scopes)) {
       const original = readFileSync(resolve(source, scope), 'utf8');
       const notation = original.match(/^export const notation = "([\w-]+)";/m)?.[1];
-      localTerms.set(scope,localTermCandidates(Object.entries(rows).map(([tex,v])=>[tex,typeof v==='string'?v:v[0]]),scope));
+      const named = localTermCandidates(Object.entries(rows).map(([tex,v])=>[tex,typeof v==='string'?v:v[0]]),scope);
+      localTerms.set(scope, [...named, ...(sectionTerms[section] ?? [])]);
       for (const [tex, value] of Object.entries(rows)) {
         if (typeof value === 'string') {
           bindings.set(key(scope,tex), {to:value, section});

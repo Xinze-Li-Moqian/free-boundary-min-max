@@ -1,0 +1,12 @@
+import Drawing from '../figures/fig-localization-outcome.svg?paper-diagram';
+import labels from '../figures/localization-labels.json';
+
+export const meta = { kind: "Figure", number: labels["fig:localization-after-pull-tight"] + labels["sub@panel:localization-outcome"], section: "tightening" };
+
+<figure className="localization-plate">
+<Drawing label="A localized surface meeting the chamber, shown with free boundary on the wall" />
+<figcaption>
+
+<Ref to="fig-localization-after-pull-tight" />{labels["sub@panel:localization-outcome"]}. The <Ref to="localization-limit-surface">illustrated hypersurface</Ref> crosses the good set and meets the wall orthogonally.
+</figcaption>
+</figure>

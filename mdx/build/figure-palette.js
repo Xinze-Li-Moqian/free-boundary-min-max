@@ -11,13 +11,20 @@ const inks = {
   '100,100,100': '#58333e',
 };
 
+// Use the print colors on light canvases and a lighter ink on dark canvases.
+const bottleInks = {
+  '41434b': 'light-dark(#41434b, #d4cfd0)',
+  '416a8b': 'light-dark(#416a8b, #a3c1df)',
+  '994761': 'light-dark(#994761, #e19ba9)',
+};
+
 export function forScreen(source) {
   // dvisvgm writes hexadecimal ink; the PDF-derived exports use percentages.
   source = source.replace(/((?:fill|stroke|stop-color)=["'])(#(?:[0-9a-f]{6}|[0-9a-f]{3}))(?=["'])/gi, (match, attr, hex) => {
     let digits = hex.slice(1);
     if (digits.length === 3) digits = [...digits].map(d => d + d).join('');
     const key = digits.match(/../g).map(d => Math.round(parseInt(d, 16) * 100 / 255)).join(',');
-    return attr + (inks[key] ?? hex);
+    return attr + (bottleInks[digits.toLowerCase()] ?? inks[key] ?? hex);
   });
   return source.replace(/rgb\(([\d.]+)%,\s*([\d.]+)%,\s*([\d.]+)%\)/g, (original, r, g, b) => {
     if (r === g && +b === 100 && +r > 90 && +r < 99) {

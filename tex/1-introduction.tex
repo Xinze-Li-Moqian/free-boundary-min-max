@@ -9,18 +9,20 @@ We extend this good-set argument to manifolds with boundary. Let $U$ be a bounde
 
 \begin{samepage}
 \begin{theorem}\label{thm:main}
-Let $(M^{n+1},g)$ be connected, complete and noncompact, with smooth nonempty boundary and $2\le n\le6$. Let $U$ be a good set with $\overline U\cap\partial M\ne\varnothing$. There exists a complete, connected, smooth, almost properly embedded minimal hypersurface $(\Sigma,\partial\Sigma)\subset(M,\partial M)$ such that
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item $\Sigma$ meets $\partial M$ orthogonally along its possibly empty boundary;
-\item $\mathcal H^n_g(\Sigma)\le W_\partial(U)+\mathbf M_g(\partial_I U)$;
-\item $\Sigma\cap\overline U\ne\varnothing$.
-\end{enumerate}
+Let $(M^{n+1},g)$ be a connected, complete, noncompact Riemannian manifold with smooth nonempty boundary, where $2\le n\le6$. For every good set $U\subset M$ with $\overline U\cap\partial M\ne\varnothing$, there exists a complete, connected, smooth, almost properly embedded free boundary minimal hypersurface $(\Sigma,\partial\Sigma)\subset(M,\partial M)$ meeting $\overline U$ and satisfying
+\[
+\begin{aligned}
+\mathcal H_g^n(\Sigma)&\le W_\partial(U)+\mathbf M_g(\partial_I U),\\
+\operatorname{index}_g(\Sigma)&\le1.
+\end{aligned}
+\]
+Its boundary $\partial\Sigma$ may be empty.
 \end{theorem}
 \end{samepage}
 
 In particular every such manifold of sublinear volume growth, including every one of finite volume, contains a complete finite-area free boundary minimal hypersurface (Corollary~\ref{cor:sublinear-existence}). The conclusion allows interior tangencies to the physical boundary in the sense of Definition~\ref{def:almost-proper}.
 
-Proposition~\ref{prop:non-escape} gives a slice in every good sweepout whose total area is at least the good width of $U$ and whose area in $\overline U$ is bounded below by a positive constant. On compact exhaustion models this estimate forces the width of a fixed one-parameter homotopy class to increase when we enlarge the metric near $\overline U$. Appendix~\ref{app:realization} realizes this width with the prescribed endpoint fillings, using relative cycles modulo two. If all realizing components missed the perturbation, the widths on a dense set of parameters would belong to a single closed countable set of areas for the original metric. Continuity would force the width to be constant. We thus obtain an intersecting component with uniform area and index bounds. As that region shrinks to $\overline U$ and the domains exhaust $M$, compactness gives a limiting hypersurface and boundary monotonicity preserves the intersection in (iii).
+Proposition~\ref{prop:non-escape} gives a slice in every good sweepout whose total area is at least the good width of $U$ and whose area in $\overline U$ is bounded below by a positive constant. On compact exhaustion models this estimate forces the width of a fixed one-parameter homotopy class to increase when we enlarge the metric near $\overline U$. Theorem~\ref{thm:prescribed-realization} realizes this width with the prescribed endpoint fillings, using relative cycles modulo two. If all realizing components missed the perturbation, the widths on a dense set of parameters would belong to a single closed countable set of areas for the original metric. Continuity would force the width to be constant. We thus obtain an intersecting component with uniform area and index bounds. As that region shrinks to $\overline U$ and the domains exhaust $M$, compactness gives a limiting hypersurface and boundary monotonicity preserves the intersection with the closure of the good set.
 
 \begin{figure}[tbp]
 \centering
@@ -168,9 +170,9 @@ Proposition~\ref{prop:non-escape} gives a slice in every good sweepout whose tot
 \label{fig:good-set-intro}
 \end{figure}
 
-Chambers--Liokumovich prove a quantitative neighborhood estimate in the boundaryless setting \cite[Theorem~8.2]{CL20}. Stryker obtains intersection with the compact span of a prescribed family and an index bound in that setting \cite[Theorems~1.1 and~4.1]{Stryker23}. His area estimate uses the width of that family on its span. Here cutting a sweepout along $U$ creates an interior face of area at most $\mathbf M_g(\partial_IU)$, and the trace on $\partial M$ has zero relative perimeter. This accounts for the upper bound in (ii), which for a good set is at most $11W_\partial(U)/10$.
+Chambers--Liokumovich prove a quantitative neighborhood estimate in the boundaryless setting \cite[Theorem~8.2]{CL20}. Stryker obtains intersection with the compact span of a prescribed family and an index bound in that setting \cite[Theorems~1.1 and~4.1]{Stryker23}. His area estimate uses the width of that family on its span. Here cutting a sweepout along $U$ creates an interior face of area at most $\mathbf M_g(\partial_IU)$, and the trace on $\partial M$ has zero relative perimeter. This accounts for the area bound, which for a good set is at most $11W_\partial(U)/10$.
 
-Sections~\ref{ch:morse-foliation}--\ref{ch:nested-sweepout} establish the interpolation and nested replacement estimates for relative perimeters. Section~\ref{ch:no-escape-to-infinity} uses them to localize a slice of each good sweepout. Section~\ref{ch:convergence-of-min-max} proves Theorem~\ref{thm:main} by applying compact min-max theory on smooth doubles of an exhaustion.
+Sections~\ref{ch:morse-foliation}--\ref{ch:nested-sweepout} establish the interpolation and nested replacement estimates for relative perimeters. Section~\ref{sec:pull-tight} tightens good sweepouts. Section~\ref{ch:convergence-of-min-max} first localizes a near-width slice of each tightened sweepout, then localizes a regular compact realization by changing the metric. Compactness on an exhaustion gives Theorem~\ref{thm:main}.
 
 \subsection*{Acknowledgments}
 I am grateful to my advisor Yevgeny Liokumovich for introducing me to this problem and for helpful discussions.

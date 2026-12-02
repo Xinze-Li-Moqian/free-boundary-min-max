@@ -1,0 +1,24 @@
+% The SVG exporter supplies the semantic groups. PDF uses the same drawing.
+\begingroup
+\providecommand{\DiagramObject}[2]{#2}
+\providecommand{\DiagramPlace}[2]{#2}
+\begin{tikzpicture}[x=1cm,y=1cm,vector/.style={-{Stealth[length=3mm,width=2.4mm]},line width=1.35pt,red!70!black}]
+  \DiagramObject{notes-introduction-physical-boundary}{%
+    \draw[line width=.6pt] (0,0) -- (8.0,0);
+    \node[below left] at (8.0,-.04) {$\partial M$};}
+  \DiagramObject{notes-preliminaries-ambient-interior}{%
+    \node[above right] at (.12,1.25) {$\operatorname{int}(M)$};}
+  \DiagramPlace{wall-field-boundary-value}{%
+    \draw[vector] (1.45,0) -- (3.45,0);
+    \node[above] at (2.58,.06) {$X(x)$};}
+  \DiagramPlace{wall-field-interior-value}{%
+    \draw[vector] (4.7,.65) -- (5.9,1.58);
+    \node[above left] at (5.5,1.37) {$X(y)$};}
+  \DiagramPlace{wall-field-boundary-point}{%
+    \fill (1.45,0) circle[radius=1.65pt];
+    \node[below] at (1.45,-.05) {$x$};}
+  \DiagramPlace{wall-field-interior-point}{%
+    \fill (4.7,.65) circle[radius=1.65pt];
+    \node[below left,inner sep=2pt] at (4.68,.63) {$y$};}
+\end{tikzpicture}
+\endgroup

@@ -53,7 +53,7 @@ citations = {k.strip() for m in re.finditer(r'\\cite(?:\[[^\]]*\])*\{([^}]+)\}',
 assert citations == {r['original'] for r in ledger if r['kind']=='bibliography'}
 print(len(definitions),'numbered definitions and',len(citations),'cited works match the manuscript')
 
-reached = set(json.loads(Path('reader-coverage/baseline/reached.json').read_text()))
+reached = set(json.loads(Path('reader-coverage/current/reached.json').read_text()))
 objects = {t for r in ledger for t in r['targets'] if not t.startswith('bib-')}
 conditional = objects-reached
 # The pre-existing metric template also supports t as a deformation parameter.

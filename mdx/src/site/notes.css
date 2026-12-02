@@ -167,8 +167,15 @@
 .note-body figure { margin: 1.6em 0; }
 .note-body figure img, .object-diagram { display: block; max-width: 100%; height: auto; margin: 0 auto; background: transparent; }
 .object-diagram .result-ref { cursor: pointer; }
+.object-diagram .result-ref use { pointer-events: bounding-box; }
 .object-diagram .result-ref:is(:hover, :focus-visible) { filter: brightness(1.25); }
 .object-diagram .diagram-hit { fill: none; stroke: transparent; stroke-width: 10; pointer-events: stroke; }
+.localization-plate { color: light-dark(#41434b, var(--ink)); }
+.localization-plate .object-diagram { padding: .18em .2em; width: min(100%, 42rem); }
+.localization-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: .85em 1.5em; }
+.localization-panel { text-align: center; }
+.localization-panel > .result-ref { display: inline-block; margin-top: .15em; }
+@media print { .localization-plate { color-scheme: light; } }
 .reading-content figure { margin: .25rem 0; }
 .note-body figcaption { margin-top: .65em; color: var(--muted); font-size: .92em; }
 .note-nav {

@@ -68,7 +68,6 @@ function useContents(body, id) {
 const TOP = 110; // a place counts as reached when it is this close to the top of the window
 
 const previousPlaces = {
-  'no-escape-to-infinity': { '6-3-proof-of-proposition-6-1': 'proof-prop-non-escape' },
   'nested-sweepouts': {
     '5-2-local-monotonization': 'proof-prop-nested-sweepout',
     'sec-local-monotonization': 'proof-prop-nested-sweepout',
@@ -136,7 +135,7 @@ export function Docs({ section, n, place }) {
       <main className="note-page">
           <article className="note" data-section={section.id}>
             <h1>
-              {section.number === 'A' ? 'Appendix A. ' : section.number && section.number + '. '}
+              {section.number && section.number + '. '}
               {section.title.split(/(Min-Max)/).map((part, i) =>
                 part === 'Min-Max' ? <span className="title-term" key={i}>{part}</span> : part
               )}

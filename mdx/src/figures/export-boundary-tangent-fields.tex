@@ -1,0 +1,15 @@
+% From the repository root:
+% latex -output-directory=build/latex mdx/src/figures/export-boundary-tangent-fields.tex
+% dvisvgm --no-fonts --exact --bbox=min --output=mdx/src/figures/fig-boundary-tangent-fields.svg build/latex/export-boundary-tangent-fields.dvi
+\documentclass[11pt]{article}
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\newcommand{\DiagramObject}[2]{%
+  \special{dvisvgm:raw <g data-object="#1">}#2\special{dvisvgm:raw </g>}}
+\newcommand{\DiagramPlace}[2]{%
+  \special{dvisvgm:raw <g data-object="#1" data-place="#1">}#2\special{dvisvgm:raw </g>}}
+\begin{document}
+\noindent\input{tex/figures/boundary-tangent-fields.tikz}
+\end{document}

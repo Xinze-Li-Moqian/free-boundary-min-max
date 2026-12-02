@@ -1,0 +1,21 @@
+export const meta = {"kind": "Definition", "number": "2.17", "section": "preliminaries"};
+
+<b className="note-def-title">Definition 2.17 (Morse index).</b>
+
+For a smooth free boundary minimal hypersurface $\Sigma$ in the fixed metric $g$, take smooth sections $v$ of its normal line bundle with compact support in the proper subset
+$$
+\Sigma\setminus\bigl(\operatorname{int}(\Sigma)\cap\partial M\bigr).
+$$
+Their support may meet $\partial\Sigma$. There the normal line is tangent to the wall, so the true boundary can slide along it. With the outward wall normal $N=-\nu_{\partial M}$, set $\mathrm{II}_{\partial M}(Y,Z)=\langle\nabla_Y N,Z\rangle$. The second variation of area in the direction $v$ is
+$$
+\begin{aligned}
+Q_g(v,v)={}&\int_\Sigma
+  \bigl(|\nabla^\perp v|^2-\operatorname{Ric}_g(v,v)-|A_\Sigma|^2|v|^2\bigr)\,d\mu_g\\
+ &-\int_{\partial\Sigma}\mathrm{II}_{\partial M}(v,v)\,d\sigma_g .
+\end{aligned}
+$$
+Here $\nabla^\perp$ is the normal connection and $A_\Sigma$ the second fundamental form of the hypersurface. The Robin condition arises in the Jacobi eigenvalue problem and imposes no restriction on these test sections.
+
+The <Place id="free-boundary-morse-index" /><em>Morse index</em> $\operatorname{index}_g(\Sigma)$ is the supremum of the dimensions of subspaces of these sections on which $Q_g$ is negative definite. This includes noncompact and one-sided hypersurfaces and allows infinite index. We use the proper-subset convention of <Citation work="GWZ21">Guang–Wang–Zhou, §2.1</Citation>. Allowing sections supported at interior touching points gives a different test space. The two conventions agree for a proper hypersurface.
+
+The <Place id="support-index" /><em>support index</em> of a disjoint collection is the sum of the indices of its distinct connected components. Each contributes once, irrespective of its multiplicity in the varifold area.

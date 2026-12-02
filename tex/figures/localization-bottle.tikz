@@ -1,0 +1,56 @@
+% A meridian of a solid of revolution, viewed slightly along its axis.
+% The chamber has horizontal tangents at its equator (x=1.90). There a
+% meridional wall tangent is axial, normal to the disk in the second panel.
+\providecommand{\DiagramObject}[2]{#2}
+\definecolor{bottleWall}{HTML}{41434B}
+\definecolor{bottleBlue}{HTML}{416A8B}
+\definecolor{bottleRose}{HTML}{994761}
+\newcommand{\LocalizationBottle}[1]{%
+  \begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+    font=\large,text=bottleWall,
+    wall/.style={draw=bottleWall,line width=.83pt},
+    rim/.style={line width=.83pt},hidden rim/.style={rim,dash pattern=on 2.8pt off 2.1pt},
+    pointer/.style={line width=.42pt},end arrow/.style={-{Stealth[length=3.7pt,width=3.3pt]},line width=.5pt}]
+    % Use the identical curves for the silhouette and the edge of the volume fill.
+    \def\upperChamber{(0,0) .. controls (0,.97) and (.82,1.54) .. (1.90,1.54)
+      .. controls (3.28,1.54) and (3.66,.25) .. (4.62,.25)}
+    \def\lowerChamber{.. controls (3.66,-.25) and (3.28,-1.54) .. (1.90,-1.54)
+      .. controls (.82,-1.54) and (0,-.97) .. (0,0)}
+    \DiagramObject{def-good-set}{%
+      \path[fill=bottleBlue,fill opacity=.20] \upperChamber
+        arc[start angle=90,end angle=-90,x radius=.075,y radius=.25]
+        \lowerChamber -- cycle;
+      \node[text=bottleBlue] at (.88,-.10) {$U$};}
+    \DiagramObject{notes-introduction-physical-boundary}{%
+      \draw[wall] \upperChamber coordinate[pos=.25] (wallMark) .. controls (5.13,.25) and (5.37,.44) .. (5.96,.44) -- (11.72,.44);
+      \draw[wall] (11.72,-.44) -- (5.96,-.44) .. controls (5.37,-.44) and (5.13,-.25) .. (4.62,-.25) \lowerChamber;
+      \draw[pointer,bottleWall] (2.96,1.64) -- (wallMark);
+      \node[above right,inner sep=1pt] at (2.94,1.62) {$\partial M$};}
+    \DiagramObject{good-set-interior-face}{%
+      \draw[hidden rim,bottleBlue,draw opacity=.76] (4.62,.25) arc[start angle=90,end angle=270,x radius=.075,y radius=.25];
+      \draw[rim,bottleBlue] (4.62,-.25) arc[start angle=-90,end angle=90,x radius=.075,y radius=.25];
+      \draw[pointer,bottleBlue] (4.72,.76) -- (4.63,.36);
+      \node[above,inner sep=1pt,text=bottleBlue] at (4.75,.77) {$\partial_I U$};}
+    \ifnum#1=1
+      \DiagramObject{localization-escaping-slices}{%
+        % Each translated disk has precisely the same two radii.
+        \foreach \position/\strength in {6.22/1,7.63/.84,9.20/.69,10.94/.55}{
+          \begin{scope}[shift={(\position,0)}]
+            \fill[bottleRose,fill opacity=.18*\strength] (0,0) ellipse[x radius=.12,y radius=.44];
+            \draw[hidden rim,bottleRose,draw opacity=.76*\strength] (0,.44) arc[start angle=90,end angle=270,x radius=.12,y radius=.44];
+            \draw[rim,bottleRose,draw opacity=\strength] (0,-.44) arc[start angle=-90,end angle=90,x radius=.12,y radius=.44];
+          \end{scope}}
+        \node[above,inner sep=2pt,text=bottleRose] at (6.22,.47) {$\Gamma_1$};
+        \node[above,inner sep=2pt,text=bottleRose] at (10.94,.47) {$\Gamma_j$};}
+    \else
+      \DiagramObject{localization-limit-surface}{%
+        \fill[bottleRose,fill opacity=.32] (1.90,0) ellipse[x radius=.40,y radius=1.54];
+        \draw[hidden rim,bottleRose,draw opacity=.73] (1.90,1.54) arc[start angle=90,end angle=270,x radius=.40,y radius=1.54];
+        \draw[rim,bottleRose] (1.90,-1.54) arc[start angle=-90,end angle=90,x radius=.40,y radius=1.54];
+        \node[text=bottleRose] at (1.90,.02) {$\Sigma$};}
+    \fi
+    \DiagramObject{notes-abstract-ambient-manifold}{%
+      \node[inner sep=0pt] at (12.01,.01) {$\cdots$};
+      \ifnum#1=1 \draw[end arrow,bottleWall] (11.24,.85) -- (11.85,.85); \fi
+      \node[inner sep=0pt] at (12.15,.85) {$\infty$};}
+  \end{tikzpicture}}

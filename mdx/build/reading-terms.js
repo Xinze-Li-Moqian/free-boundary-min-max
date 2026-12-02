@@ -1,6 +1,8 @@
 // These compound spellings keep the same meaning in the manuscript. Bare
 // letters get their binding from the canonical source file.
 export const paperTerms = [
+  [String.raw`\mathfrak X_{\mathrm{tan}}(M)`, 'notes-preliminaries-wall-tangent-variations'],
+  [String.raw`\mathfrak X_c(M)`, 'notes-preliminaries-compactly-supported-vector-fields'],
   [String.raw`\overline U\cap\partial M`, 'good-set-wall-face'],
   [String.raw`\mathbf M(\partial_I U)`, 'notes-introduction-interior-face-mass'],
   [String.raw`\mathcal H^n`, 'notes-introduction-hausdorff-area'],
@@ -27,7 +29,29 @@ export const fixedClassTerms = [
   [String.raw`\Phi_i`, 'proofs-lem-metric-width-gap-a-particular-path-in-the-competing-sequence'],
 ];
 
+const boundaryFieldTerms = [
+  [String.raw`\mathfrak X_{\mathrm{tan}}(M)`, 'notes-preliminaries-wall-tangent-variations'],
+  [String.raw`\mathfrak X_c(M)`, 'notes-preliminaries-compactly-supported-vector-fields'],
+  [String.raw`X(x)`, 'wall-field-boundary-value'],
+  [String.raw`X(y)`, 'wall-field-interior-value'],
+  [String.raw`T_x(\partial M)`, 'wall-field-boundary-tangent-space'],
+  [String.raw`x`, 'wall-field-boundary-point'],
+  [String.raw`y`, 'wall-field-interior-point'],
+  [String.raw`\operatorname{int}(M)`, 'notes-preliminaries-ambient-interior'],
+  [String.raw`\partial M`, 'notes-introduction-physical-boundary'],
+];
+
+export const sectionTerms = {
+  'localization': [[String.raw`\Per(U)`, 'notes-no-escape-to-infinity-interior-face-mass', { exactSource: true }]],
+};
+
 export const scopedTerms = {
+  'equations/eq-boundary-tangent-fields.mdx': boundaryFieldTerms,
+  'objects/wall-field-boundary-point.mdx': boundaryFieldTerms,
+  'objects/wall-field-interior-point.mdx': boundaryFieldTerms,
+  'objects/wall-field-boundary-value.mdx': boundaryFieldTerms,
+  'objects/wall-field-interior-value.mdx': boundaryFieldTerms,
+  'objects/wall-field-boundary-tangent-space.mdx': boundaryFieldTerms,
   'statements/def-varifold.mdx': [
     [String.raw`\mathrm{Gr}_n(T_xM)`, 'tangent-grassmannian'],
   ],

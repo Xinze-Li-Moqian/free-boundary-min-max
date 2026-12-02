@@ -45,24 +45,19 @@
       "The pair consists of the complete noncompact [ambient manifold](@notes-abstract-ambient-manifold) and its [Riemannian metric](@riemannian-metric)."
     ],
     "2\\le n\\le6": "notes-abstract-dimension-range",
-    "U": "def-good-set",
     "\\overline U\\cap\\partial M\\ne\\varnothing": "notes-abstract-wall-contact",
     "(\\Sigma,\\partial\\Sigma)\\subset(M,\\partial M)": [
       "statements-thm-main-embedded-pair",
       "Embedded pair",
       "The hypersurface lies in the ambient manifold and its boundary lies on the physical boundary. [Almost proper embedding](@def-almost-proper) allows an interior point to touch the wall."
     ],
-    "\\Sigma": [
-      "statements-thm-main-realizing-hypersurface",
-      "Realizing hypersurface",
-      "This complete connected smooth minimal hypersurface meets the [closure of the good set](@notes-abstract-closure-of-the-good-set). It satisfies the area and free boundary conditions of [Theorem 1.1](@thm-main)."
-    ],
-    "\\partial M": "notes-introduction-physical-boundary",
-    "\\mathcal H^n_{g}(\\Sigma)\\le W_\\partial(U)+\\mathbf M_{g}(\\objref{good-set-interior-face}{\\partial_I U})": "notes-abstract-area-bound",
-    "\\Sigma\\cap\\overline U\\ne\\varnothing": [
-      "statements-thm-main-intersection-with-the-good-set-closure",
-      "Intersection with the good set closure",
-      "At least one point of the limiting [hypersurface](@statements-thm-main-realizing-hypersurface) belongs to the closure of the [good set](@def-good-set)."
+    "U\\subset M": "def-good-set",
+    "\\overline U": "notes-abstract-closure-of-the-good-set",
+    "\\partial\\Sigma": "def-almost-proper",
+    "\\begin{aligned}\n\\mathcal H_g^n(\\Sigma)&\\le W_\\partial(U)+\\mathbf M_g(\\partial_I U),\\\\\n\\operatorname{index}_g(\\Sigma)&\\le1.\n\\end{aligned}": [
+      "main-area-and-index-bounds",
+      "Area and index of the localized component",
+      "The [area bound](@notes-abstract-area-bound) controls the size of the component meeting the good set. Its [Morse index](@def-morse-index) bounds the number of independent negative second-variation directions. Both estimates pass through [compactness on the exhaustion](@lem-local-compactness)."
     ]
   },
   "proofs/thm-main.mdx": {
@@ -86,15 +81,10 @@
       "Perimeter on the common core",
       "The isometry near the good set preserves its [relative perimeter](@def-relative-perimeter) in both metrics."
     ],
-    "\\omega_j=W_{\\mathrm{good}}(U;h_j)": [
-      "proofs-thm-main-good-width-of-a-model",
-      "Good width of a model",
-      "Apply <Ref to=\"def-good-sweepout\" /> in the indexed compact model, measuring both the endpoint perimeter bound and the sweepout height in its background metric."
-    ],
     "H=W_\\partial(U;g)+\\Per_{g}(U)": [
       "proofs-thm-main-uniform-area-bound",
       "Uniform area bound",
-      "Add the original relative width to the original perimeter of the good set. The resulting constant bounds all the model good widths by [Equation (2.2)](@eq-direct-good-upper)."
+      "Add the original relative width to the original perimeter of the good set. The resulting constant bounds all the model good widths by [Equation (2.3)](@eq-direct-good-upper)."
     ],
     "0\\leq\\psi_j\\leq1": [
       "proofs-thm-main-shrinking-cutoff",
@@ -203,6 +193,11 @@
       "proofs-thm-main-detection-on-the-shrinking-support",
       "Detection on the shrinking support",
       "Each detected component contains a point in the support of its model cutoff. The supports lie in successively smaller neighborhoods of the good set."
+    ],
+    "W_{\\mathrm{good}}(U;h_j)": [
+      "proofs-thm-main-good-width-of-a-model",
+      "Good width of a model",
+      "Apply <Ref to=\"def-good-sweepout\" /> in the indexed compact model, measuring both the endpoint perimeter bound and the sweepout height in its background metric."
     ]
   },
   "objects/fig-good-set-intro.mdx": {
@@ -223,5 +218,13 @@
     "\\partial_F U=\\overline U\\cap\\partial M": "good-set-wall-face",
     "\\mathcal H^n": "notes-introduction-hausdorff-area",
     "\\overline U": "notes-abstract-closure-of-the-good-set"
+  },
+  "objects/statements-thm-main-realizing-hypersurface.mdx": {
+    "\\Sigma\\cap\\overline U\\ne\\varnothing.": [
+      "statements-thm-main-intersection-with-the-good-set-closure",
+      "Intersection with the good set closure",
+      "At least one point of the limiting [hypersurface](@statements-thm-main-realizing-hypersurface) belongs to the closure of the [good set](@def-good-set).",
+      "statements-thm-main-intersection-with-the-good-set-closure"
+    ]
   }
 }

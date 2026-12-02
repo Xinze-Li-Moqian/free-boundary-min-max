@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bindComponents, compileComponents, localTermCandidates } from './reading-components.js';
-import { fixedClassTerms } from './reading-terms.js';
+import { fixedClassTerms, sectionTerms } from './reading-terms.js';
 import { formulaReadings, linkReadings } from './formula-readings.js';
 import macros from '../math-macros.json' with { type: 'json' };
 
@@ -23,6 +23,15 @@ test('accented variables and pre-existing operand links keep their bindings', ()
   const value=tex`\widehat T + T_j + \objref{model}{X} + T`;
   assert.equal(bindComponents(value,index,options),value.slice(0,-1)+tex`{\objref{cycle}{T}}`);
   assert.deepEqual(localTermCandidates([['T','cycle'],['r','restriction']],'proofs/thm-prescribed-realization.mdx'), []);
+});
+
+test('the fixed-domain perimeter keeps its complete source span in Section 7', () => {
+  const index=compileComponents(sectionTerms['localization'],options);
+  const target='notes-no-escape-to-infinity-interior-face-mass';
+  const sample=tex`\min\br{\eps,2\,\Per(U)}+\Per(\widehat U)`;
+  const linked=bindComponents(sample,index,options,'estimate');
+  assert.equal(linked,sample.replace(tex`\Per(U)`,'{\\objref{'+target+'}{\\Per(U)}}'));
+  assert.equal(bindComponents(sample,index,options,target),sample);
 });
 
 test('a scalar limit opens its own reading and a preview never relinks its own relation', () => {

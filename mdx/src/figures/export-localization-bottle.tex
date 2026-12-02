@@ -1,0 +1,12 @@
+\documentclass[11pt,dvisvgm]{article}
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+\usepackage{amsmath,tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\newcommand{\DiagramObject}[2]{%
+  \special{dvisvgm:raw <g data-object="#1">}#2\special{dvisvgm:raw </g>}}
+\input{tex/figures/localization-bottle.tikz}
+\begin{document}
+\noindent\LocalizationBottle{1}\newpage
+\noindent\LocalizationBottle{2}
+\end{document}

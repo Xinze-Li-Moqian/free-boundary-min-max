@@ -76,13 +76,13 @@ for file, material in by_file.items():
             reason = 'English definition or explanation in the verified card body'
         elif file == 'statements/def-good-set.mdx':
             ids = ['def-good-set']
-            reason = 'Title of Definition 2.25'
+            reason = 'Title of the good-set definition'
         elif file == 'proofs/prop-non-escape.mdx' and row['original'].strip() == 'Let':
             ids = next(r['targets'] for r in material if r['kind']=='display' and r['offset']>row['offset'])
             reason = 'Lead-in to the displayed definitions of the two transition times'
         elif file == 'proofs/prop-non-escape.mdx' and row['original'].endswith('Fix'):
             ids = ['eq-choice-of-delta']
-            reason = 'Lead-in to the parameter choice in Equation (6.10)'
+            reason = 'Lead-in to the displayed choice of delta'
         else:
             raise ValueError((file, row['original']))
         for target in ids:

@@ -4,25 +4,11 @@ export const meta = {"kind": "Theorem", "number": "1.1", "section": "introductio
 
 <b className="note-def-title">Theorem 1.1.</b>
 
-Let $(M^{n+1},g)$ be connected, complete and noncompact, with smooth nonempty boundary and $2\le n\le6$. Let $U$ be a good set with $\overline U\cap\partial M\ne\varnothing$. There exists a complete, connected, smooth, almost properly embedded minimal hypersurface $(\Sigma,\partial\Sigma)\subset(M,\partial M)$ such that
-
-<div className="paper-list" role="list">
-
-<div role="listitem">
-
-<span className="item-label">(i)</span>  $\Sigma$ meets $\partial M$ orthogonally along its possibly empty boundary;
-
-</div>
-
-<div role="listitem">
-
-<span className="item-label">(ii)</span>  $\mathcal H^n_{g}(\Sigma)\le W_\partial(U)+\mathbf M_{g}(\objref{good-set-interior-face}{\partial_I U})$;
-
-</div>
-
-<div role="listitem">
-
-<span className="item-label">(iii)</span>  $\Sigma\cap\overline U\ne\varnothing$.
-
-</div>
-</div>
+Let $(M^{n+1},g)$ be a connected, complete, noncompact Riemannian manifold with smooth nonempty boundary, where $2\le n\le6$. For every good set $U\subset M$ with $\overline U\cap\partial M\ne\varnothing$, there exists a complete, connected, smooth, <Ref to="def-almost-proper">almost properly embedded</Ref> <Ref to="statements-thm-main-realizing-hypersurface" place="statements-thm-main-realizing-hypersurface">free boundary minimal hypersurface</Ref> $(\Sigma,\partial\Sigma)\subset(M,\partial M)$ <Ref to="statements-thm-main-intersection-with-the-good-set-closure" place="statements-thm-main-intersection-with-the-good-set-closure">meeting</Ref> $\overline U$ and satisfying
+$$
+\begin{aligned}
+\mathcal H_g^n(\Sigma)&\le W_\partial(U)+\mathbf M_g(\partial_I U),\\
+\operatorname{index}_g(\Sigma)&\le1.
+\end{aligned}
+$$
+Its boundary $\partial\Sigma$ may be empty.

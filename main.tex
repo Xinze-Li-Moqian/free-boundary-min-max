@@ -28,6 +28,7 @@
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage[caption=false]{subfig}
 \usepackage{xspace}
 \usepackage{calc}
 \usepackage[colorlinks=true,linkcolor=RoyalBlue,citecolor=Maroon,urlcolor=Maroon]{hyperref}
@@ -89,7 +90,7 @@
 \keywords{Min-max theory, free boundary minimal hypersurfaces, noncompact manifolds, sweepouts}
 
 \begin{abstract}
-Let $M^{n+1}$ be a connected, complete, noncompact Riemannian manifold with smooth nonempty boundary, $2\leq n\leq6$. For every good set $U$ with $\overline U\cap\partial M\ne\varnothing$, we construct a complete free boundary minimal hypersurface meeting $\overline U$ with area at most $W_\partial(U)+\mathbf M(\partial_I U)$, the relative width of $U$ plus the area of its interior face. We combine the good-set method of Chambers and Liokumovich with a local change of metric on compact exhaustion domains. In particular, every such manifold of sublinear volume growth contains a complete free boundary minimal hypersurface of finite area.
+Let $M^{n+1}$ be a connected, complete, noncompact Riemannian manifold with smooth nonempty boundary, $2\leq n\leq6$. For every good set $U$ with $\overline U\cap\partial M\ne\varnothing$, we construct a complete free boundary minimal hypersurface meeting $\overline U$ with Morse index at most one and area at most $W_\partial(U)+\mathbf M(\partial_I U)$, the relative width of $U$ plus the area of its interior face. We combine the good-set method of Chambers and Liokumovich with a local change of metric on compact exhaustion domains. In particular, every such manifold of sublinear volume growth contains a complete free boundary minimal hypersurface of finite area.
 \end{abstract}
 
 \maketitle
@@ -99,11 +100,8 @@ Let $M^{n+1}$ be a connected, complete, noncompact Riemannian manifold with smoo
 \input{tex/3-morse-foliations}
 \input{tex/4-splitting-and-extension}
 \input{tex/5-nested-sweepout}
-\input{tex/6-no-escape-to-infinity}
-\input{tex/7-convergence-of-min-max}
-
-\appendix
-\input{tex/appendix-compact-realization}
+\input{tex/6-tightening-process}
+\input{tex/7-localization-and-no-escape}
 
 \bibliographystyle{amsalpha}
 \bibliography{tex/refs}

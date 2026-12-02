@@ -1,0 +1,1141 @@
+\section{Localization and No Escape}\label{ch:convergence-of-min-max}
+
+We first select a near-width slice that retains area in $\overline U$. Applied to the tightened sequence, this selection gives a nonzero stationary limit. We then localize a regular realization on compact models and pass to an exhaustion limit.
+
+\subsection{Slice non-escape}\label{ch:no-escape-to-infinity}
+
+A good sweepout must reach the good width of $U$, and a slice that bisects $U$ must have positive relative perimeter in $U$. These observations can give different parameter values. Following Chambers--Liokumovich~\cite[\S7]{CL20}, we show that one slice satisfies both a width bound and a local area bound. The argument counts only the interior faces created by cutting and pasting.
+
+\begin{proposition}\label{prop:non-escape}
+    For every good set $U$ there exists a constant $\eps(U) > 0$, depending only on $U$, such that every good sweepout $\br{\Omega_t}$ of $U$ has a slice $\Gamma_{t'}$, $t' \in [0, 1]$, with
+    \begin{equation*}
+        \mathcal{H}^n(\Gamma_{t'}) \geq W_{\mathrm{good}}(U)
+        \qquad\text{and}\qquad
+        \mathcal{H}^n(\Gamma_{t'}\cap \overline{U}) \geq \eps(U).
+    \end{equation*}
+\end{proposition}
+
+Throughout this subsection, fix a good set $U$. Its relative perimeter satisfies $\Per(U)=\mathbf M(\partial_I U)>0$. Proposition~\ref{prop:width-inequalities} and Definition~\ref{def:good-set} give
+\begin{equation}\label{eq:width-chain}
+    W_{\mathrm{good}}(U) = W(U) \geq W_\partial(U) \geq 10\,\Per(U).
+\end{equation}
+The proof of Proposition~\ref{prop:non-escape} is by contradiction: assuming that every slice of area at least $W_{\mathrm{good}}(U)$ has little area in $\overline{U}$, we use the nested sweepouts of Section~\ref{ch:nested-sweepout} to construct a good sweepout of $U$ all of whose slices have area strictly less than $W_{\mathrm{good}}(U)$.
+
+\subsubsection{Constants attached to a good set}
+
+The first ingredient provides the constant $\eps(U)$ together with two auxiliary constants, and allows us to push a set which occupies very little (or almost all) of the volume of $U$ entirely out of (respectively, over) $U$, with controlled area.
+
+\begin{lemma}\label{lem:nested-sweepout-small-intersection}
+    There exist constants $\eps = \eps(U) > 0$, $\eps_0 = \eps_0(U) > 0$ and $\eps_1 = \eps_1(U) > 0$, with $\eps_0 < \frac14\mathcal{H}^{n+1}(U)$, such that the following holds.
+    \begin{enumerate}
+        \item[(1)] $\max\br{\eps, \eps_1} < \Per(U)/10$.
+        \item[(2)] If $\Omega' \subset M$ is a Caccioppoli set with $\eps_0 \leq \mathcal{H}^{n+1}(\Omega'\cap U) \leq \mathcal{H}^{n+1}(U) - \eps_0$, then $\mathbf{M}(\partial_I\Omega'\llcorner U) > 2\eps$.
+        \item[(3)] Let $\Omega'$ be a bounded open set with smooth boundary.
+        \begin{enumerate}
+            \item[(A)] If $\mathcal{H}^{n+1}(\Omega'\cap U) < 2\eps_0$, then there exists a family of open sets $\br{\Xi_t}_{t\in[0,1]}$, continuous in the sense of~\ref{sw:continuity}, such that $\Xi_0 = \Omega'$, $\Xi_1$ has smooth boundary, $\Xi_1\cap U = \varnothing$, and for all $t\in[0,1]$
+            \begin{equation*}
+                \Xi_t\,\triangle\,\Omega' \subset N_{\eps_1}(U),
+                \qquad
+                \mathbf{M}(\partial_I\Xi_t) < \mathbf{M}(\partial_I\Omega') + \Per(U) + \eps_1.
+            \end{equation*}
+            \item[(B)] If $\mathcal{H}^{n+1}(\Omega'\cap U) > \mathcal{H}^{n+1}(U) - 2\eps_0$, then there exists a family $\br{\Xi_t}_{t\in[0,1]}$ with the same properties, except that $\Xi_1\cap U = \varnothing$ is replaced by $U \subset \Xi_1$.
+        \end{enumerate}
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    We choose the constants in the order $\eps_1$, $\eps_0$, $\eps$. Fix any $\eps_1 \in (0, \Per(U)/10)$.
+
+    \smallskip\noindent\emph{Choice of the cover and of $\eps_0$.} Cover a fixed compact neighborhood of $\overline U$ by smaller concentric halves of finitely many coordinate balls $B_i$ of radii $r_i$ in interior charts or boundary-centered half-balls in boundary charts. Use charts with bilipschitz constants at most two. Take the radii small enough that every affine hyperplane cuts each chart ball in $n$-area less than $\eps_1/10$ in the Riemannian metric. Let $k$ be the number of balls and choose
+    \begin{equation}\label{eq:value-of-eps0}
+       0<\eps_0<\min\{\mathcal H^{n+1}(U)/8,\ \eps_1\min_i r_i/(100k)\}.
+    \end{equation}
+
+    \smallskip\noindent\emph{Choice of $\eps$ and proof of \textup{(1)} and \textup{(2)}.} Since $U$ is bounded and connected with smooth boundary, the relative isoperimetric inequality (Lemma~\ref{lem:relative-isoperimetric}) applies to $U$. Set
+    \[
+    \eps := \min\Bigl\{ \tfrac{1}{4}\, c(U)^{-1} \eps_0^{\frac{n}{n+1}},\ \tfrac{1}{20}\,\Per(U) \Bigr\}.
+    \]
+    Then (1) holds. If $\eps_0 \leq \mathcal{H}^{n+1}(\Omega'\cap U) \leq \mathcal{H}^{n+1}(U) - \eps_0$, then $\min\bigl\{\mathcal{H}^{n+1}(\Omega'\cap U),\ \mathcal{H}^{n+1}(U\setminus\Omega')\bigr\} \geq \eps_0$, and Lemma~\ref{lem:relative-isoperimetric} gives
+    \[
+    \mathbf{M}(\partial_I\Omega'\llcorner U) \;\geq\; c(U)^{-1} \eps_0^{\frac{n}{n+1}} \;\geq\; 4\eps \;>\; 2\eps,
+    \]
+    which is (2).
+
+    \smallskip\noindent\emph{Proof of (3).} Use the adapted collar to take a slightly larger smooth set $U^+$ containing $\overline U$ and contained in $N_{\eps_1/2}(U)$ and in the covered neighborhood. Choose its boundary transverse to $\partial\Omega'$ on both strata, with $\Per(U^+)<\Per(U)+\eps_1/10$. The enlargement can be small enough that $D=\Omega'\cap U^+$ in case (A), or $D=U^+\setminus\overline{\Omega'}$ in case (B), still has volume less than $2\eps_0$. By coarea for the coordinate radius (of Lipschitz constant at most two), there are radii $\rho_i\in(r_i/2,r_i)$ such that the smaller balls $B_i'$ cover $\overline{U^+}$ and
+\begin{equation}\label{eq:area-of-Bi}
+ \sum_{i=1}^k\mathcal H^n(\partial B_i'\cap D\cap\operatorname{int}(M))<\eps_1/10 .
+\end{equation}
+Choose regular radii successively on the finitely many smooth strata already present. Put $W_i=\bigcup_{l\leq i}B_l'$ and $W_0=\varnothing$.
+    During stage $i$ sweep $B_i'$ by parallel coordinate hyperplanes $\{h_i=t\}$. In the formula below the sublevel ranges from the empty set to all of $B_i'$. Set
+\[
+ Q_{i,t}=U^+\cap\bigl(W_{i-1}\cup(B_i'\cap\{h_i<t\})\bigr).
+\]
+Use $\Omega'\setminus Q_{i,t}$ in case (A) and $\Omega'\cup Q_{i,t}$ in case (B), up to null sets. All their interior boundary faces are portions of $\partial\Omega'$, $\partial U^+$, the cutting spheres inside $D$, or the one moving plane inside $B_i'$. Their total area is therefore at most $\Per(\Omega')+\Per(U)+3\eps_1/10$. Choose the direction of each plane so that its restrictions to the fixed faces have no level of positive $n$-measure. The indicator functions vary in $L^1$. The varifolds of the fixed faces vary continuously by dominated convergence. For the moving plane use translation in its coordinate chart and dominated convergence: its intersections with the boundaries of its truncating regions have zero $n$-measure at every level. Thus the stages join with continuity in the sense of~\ref{sw:continuity}. Figure~\ref{fig:2675} shows one of the cuts.
+
+        \begin{figure}[tbp]
+            \centering
+            \begin{tikzpicture}[scale=0.7]
+              % U region (pink/salmon, hill shape on the right)
+              \fill[fillA]
+                (2,0) .. controls (2,1.5) and (3,2.5) .. (4,3)
+                .. controls (6,4) and (8,5) .. (10,4)
+                .. controls (11,3.5) and (11,1) .. (11,0) -- cycle;
+
+              % Omega' region (sage green, left block, semi-transparent so red shows through)
+              \fill[fillB, fill opacity=0.5]
+                (-1,0) -- (-1,6) -- (3,6)
+                .. controls (3,5) and (3.5,4) .. (4,3)
+                .. controls (4.5,2) and (5,1) .. (5,0) -- cycle;
+
+              % Hatching: Omega' outside circle (left side of blue line)
+              \begin{scope}
+                \clip (-1,0) -- (-1,6) -- (3,6)
+                  .. controls (3,5) and (3.5,4) .. (4,3)
+                  .. controls (4.5,2) and (5,1) .. (5,0) -- cycle;
+                \begin{scope}
+                  \pgfseteorule
+                  \clip (-2,-1) rectangle (12,7) (4,3) circle (1.2);
+                  \fill[pattern=north east lines, pattern color=hatchcol]
+                    (-2,-1) rectangle (12,7);
+                \end{scope}
+              \end{scope}
+
+              % Hatching: inside circle, inside Omega', outside U
+              \begin{scope}
+                \clip (4,3) circle (1.2);
+                \clip (-1,0) -- (-1,6) -- (3,6)
+                  .. controls (3,5) and (3.5,4) .. (4,3)
+                  .. controls (4.5,2) and (5,1) .. (5,0) -- cycle;
+                \begin{scope}
+                  \pgfseteorule
+                  \clip (-2,-1) rectangle (12,7)
+                    (2,0) .. controls (2,1.5) and (3,2.5) .. (4,3)
+                    .. controls (6,4) and (8,5) .. (10,4)
+                    .. controls (11,3.5) and (11,1) .. (11,0) -- cycle;
+                  \fill[pattern=north east lines, pattern color=hatchcol]
+                    (-2,-1) rectangle (12,7);
+                \end{scope}
+              \end{scope}
+
+              % Boundary of U (red)
+              \draw[very thick, bindA]
+                (2,0) .. controls (2,1.5) and (3,2.5) .. (4,3)
+                .. controls (6,4) and (8,5) .. (10,4)
+                .. controls (11,3.5) and (11,1) .. (11,0);
+
+              % Boundary of Omega' - lower part (green)
+              \draw[very thick, bindB]
+                (4,3) .. controls (4.5,2) and (5,1) .. (5,0);
+
+              % Boundary of Omega' - upper part (blue, to intersection point)
+              \draw[ultra thick, hlcol]
+                (3,6) .. controls (3,5) and (3.5,4) .. (4,3);
+
+              % Omega' lower part outside circle (blue overdraw)
+              \begin{scope}
+                \pgfseteorule
+                \clip (-2,-1) rectangle (12,7) (4,3) circle (1.2);
+                \draw[ultra thick, hlcol]
+                  (4,3) .. controls (4.5,2) and (5,1) .. (5,0);
+              \end{scope}
+
+              % U boundary left part inside circle (blue)
+              \begin{scope}
+                \clip (4,3) circle (1.2);
+                \draw[ultra thick, hlcol]
+                  (2,0) .. controls (2,1.5) and (3,2.5) .. (4,3);
+              \end{scope}
+
+
+
+              % Circle B_1' (brown)
+              \draw[thick, black] (4,3) circle (1.2);
+
+              % Circle arc inside intersection of Omega' and U (blue)
+              \begin{scope}
+                \clip (2,0) .. controls (2,1.5) and (3,2.5) .. (4,3)
+                  .. controls (6,4) and (8,5) .. (10,4)
+                  .. controls (11,3.5) and (11,1) .. (11,0) -- cycle;
+                \clip (-1,0) -- (-1,6) -- (3,6)
+                  .. controls (3,5) and (3.5,4) .. (4,3)
+                  .. controls (4.5,2) and (5,1) .. (5,0) -- cycle;
+                \draw[ultra thick, hlcol] (4,3) circle (1.2);
+              \end{scope}
+              \node[black, above right] at (4.8,3.8) {$B_1'$};
+
+              % Bottom line (partial M)
+              \draw[very thick, black] (-1,0) -- (11,0);
+
+              % Labels
+              \node[bindB, font=\large] at (1.5,3.5) {$\Omega'$};
+              \node[bindA, font=\large] at (7.5,3) {$U^+$};
+              \node[hlcol, above] at (1.5,6) {$\Omega'\setminus(B_1'\cap U^+)$};
+              \node[black, right] at (11,-0.4) {\color{black}$\partial M$};
+            \end{tikzpicture}
+            \caption{The first cut in case (A). Sweeping the ball $B_1'$ removes $\Omega'\cap B_1'\cap U^+$ from the filling. The new interior faces lie on the sphere and on the interior face of $U^+$.}
+            \label{fig:2675}
+        \end{figure}
+
+The terminal set is $\Omega'\setminus\overline{U^+}$ or $\Omega'\cup U^+$ up to null sets. Its only possible corners are transverse intersections of $\partial\Omega'$ with $\partial U^+$. Round these inward in (A) or outward in (B), in an arbitrarily small neighborhood of the intersection. In local coordinates for the two transverse defining functions this replaces a planar right angle by a smooth arc of length $O(\lambda)$ at scale $\lambda$. The edge is compact of codimension two, including in half-charts at the physical boundary. The changed area is $O(\lambda)$ and the changed volume tends to zero. Varying the rounding scale from zero gives the required continuous last segment. It ends outside $U$ in (A) and contains $U$ in (B). The entire change of filling is supported in $N_{\eps_1}(U)$ and the remaining perimeter slack absorbs the rounding.
+\end{proof}
+
+\subsubsection{Regularization of a good sweepout}
+
+For a sweepout $\br{\Omega_t}$ of $U$ we consider the two functions
+\begin{equation*}
+    a_U(t) := \mathcal{H}^n(\Gamma_t\cap U) = \Per(\Omega_t,U),
+    \qquad
+    v_U(t) := \mathcal{H}^{n+1}(\Omega_t\cap U),\qquad t\in[0,1].
+\end{equation*}
+By~\ref{sw:continuity}, $v_U$ is continuous with $v_U(0)=0$ and $v_U(1)=\mathcal{H}^{n+1}(U)$, while $a_U$ is lower semicontinuous (because $U$ is open) and is continuous at every $t$ with $\mathcal{H}^n(\Gamma_t\cap\partial U)=0$. Moreover $a_U(0)=a_U(1)=0$, since $\Omega_0$ and $\Omega_1$ are open with $\Omega_0\cap U=\varnothing$ and $U\subset\Omega_1$. The fillings $\Omega_t$ are Caccioppoli sets and the slices $\Gamma_t$ are their reduced interior boundaries. The next lemma replaces the middle of the sweepout by finitely many Morse pieces, with smooth slices at regular times. Its area estimates allow an additive $\eta$ and compare the new area in $\overline U$ with the old area in $N_\sigma(U)$ at the same comparison time.
+
+\begin{lemma}[Regularization]\label{lem:regularized-sweepout}
+    Let $\br{\Omega_t}$ be a good sweepout of $U$ and let $\eta>0$, $\sigma>0$. Then there exist a good sweepout $\br{\Omega_t'}$ of $U$ and $\theta\in(0,\frac12)$ such that:
+    \begin{enumerate}
+        \item[(a)] $\Omega_t'=\Omega_0$ for $t\in[0,\theta]$ and $\Omega_t'=\Omega_1$ for $t\in[1-\theta,1]$; on $[\theta,1-\theta]$ the family is piecewise nested, i.e.\ there is a partition of $[\theta,1-\theta]$ on each interval of which $\br{\Omega_t'}$ or its time reversal is a nested family; and $\mathcal{H}^n(\Gamma_t'\cap\partial U)=0$ for all $t\in(\theta,1-\theta)$;
+        \item[(b)] for every $t\in[0,1]$ there exists $s\in[0,1]$ such that
+        \begin{equation*}
+            \mathcal{H}^n(\Gamma_t') \leq \mathcal{H}^n(\Gamma_s)+\eta
+            \qquad\text{and}\qquad
+            \mathcal{H}^n(\Gamma_t'\cap\overline U) \leq \mathcal{H}^n\bigl(\Gamma_s\cap N_\sigma(U)\bigr)+\eta.
+        \end{equation*}
+    \end{enumerate}
+\end{lemma}
+\begin{proof}
+    Apply Lemma~\ref{lem:preliminary-modification} to $\br{\Omega_t}$ with tolerance $\eta$, $C=\overline U$, the given $\sigma$, and $S=\partial U$, and denote the resulting family by $\br{\Omega_t''}_{t\in[0,1]}$. It is piecewise nested, $\Omega_0''=\Omega_0$, $\Omega_1''=\Omega_1$, its two estimates give (b), and $\mathcal{H}^n(\Gamma_t''\cap\partial U)=0$ for $t\in(0,1)$. Fix $\theta\in(0,\frac12)$ and let $\Omega_t':=\Omega_0$ on $[0,\theta]$, $\Omega_t':=\Omega_1$ on $[1-\theta,1]$, and $\Omega'_t:=\Omega''_{(t-\theta)/(1-2\theta)}$ on $[\theta,1-\theta]$. This is a sweepout of $U$, and it is good because it is constant near $t=0$ and $t=1$ and $\Per(\Omega_0),\Per(\Omega_1)\leq 5\,\Per(U)$. Property~(b) holds on the two constant intervals with $s=0$ and $s=1$.
+\end{proof}
+
+\subsubsection{Proof of Proposition~\ref{prop:non-escape}}
+
+Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of Lemma~\ref{lem:nested-sweepout-small-intersection}, and suppose that Proposition~\ref{prop:non-escape} fails for this $\eps$: there is a good sweepout $\br{\Omega_t^\flat}$ of $U$, with slices $\Gamma_t^\flat$, such that
+\begin{equation}\label{eq:contradiction-hyp}
+    \mathcal{H}^n(\Gamma_t^\flat) \geq W_{\mathrm{good}}(U) \quad\Longrightarrow\quad \mathcal{H}^n(\Gamma_t^\flat\cap \overline{U}) < \eps .
+\end{equation}
+We shall construct a good sweepout of $U$ whose slices all have area at most $W_{\mathrm{good}}(U)-\delta$ for some $\delta>0$, contradicting the definition of $W_{\mathrm{good}}(U)$. The construction occupies Steps~0--6 below.
+
+\medskip\noindent\textbf{Step 0: a tolerance version of~\eqref{eq:contradiction-hyp}.}
+We claim that there exist $\delta_0>0$ and $\sigma_0>0$ such that
+\begin{equation}\label{eq:contradiction-hyp-tol}
+    \mathcal{H}^n(\Gamma_t^\flat) \geq W_{\mathrm{good}}(U)-2\delta_0 \quad\Longrightarrow\quad \mathcal{H}^n\bigl(\Gamma_t^\flat\cap N_{\sigma_0}(U)\bigr) < \eps-2\delta_0 .
+\end{equation}
+Otherwise there are $t_k\in[0,1]$ with $\mathcal{H}^n(\Gamma_{t_k}^\flat)\geq W_{\mathrm{good}}(U)-\frac1k$ and $\mathcal{H}^n(\Gamma_{t_k}^\flat\cap N_{1/k}(U))\geq\eps-\frac1k$. Passing to a subsequence, $t_k\to t$. By~\ref{sw:continuity} the varifolds $|\Gamma^\flat_{t_k}|$ converge to $|\Gamma_t^\flat|$ and the masses converge, so $\mathcal{H}^n(\Gamma_t^\flat)\geq W_{\mathrm{good}}(U)$; and since mass is upper semicontinuous on compact sets under varifold convergence, for every $\rho>0$
+\[
+\mathcal{H}^n\bigl(\Gamma_t^\flat\cap\overline{N_\rho(U)}\bigr) \geq \limsup_{k\to\infty}\mathcal{H}^n\bigl(\Gamma_{t_k}^\flat\cap\overline{N_\rho(U)}\bigr)\geq\eps .
+\]
+Letting $\rho\to0$ gives $\mathcal{H}^n(\Gamma_t^\flat\cap\overline U)\geq\eps$, contradicting~\eqref{eq:contradiction-hyp}.
+
+Now apply Lemma~\ref{lem:regularized-sweepout} to $\br{\Omega_t^\flat}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\br{\Omega_t}$, with slices $\Gamma_t$. If $\mathcal{H}^n(\Gamma_t)\geq W_{\mathrm{good}}(U)-\delta_0$, then the parameter $s$ of Lemma~\ref{lem:regularized-sweepout}(b) satisfies $\mathcal{H}^n(\Gamma_s^\flat)\geq W_{\mathrm{good}}(U)-2\delta_0$, and~\eqref{eq:contradiction-hyp-tol} gives
+\begin{equation}\label{eq:large-slices-small-inside}
+    \mathcal{H}^n(\Gamma_t) \geq W_{\mathrm{good}}(U)-\delta_0 \quad\Longrightarrow\quad a_U(t)\leq\mathcal{H}^n(\Gamma_t\cap\overline U) < \eps .
+\end{equation}
+
+\medskip\noindent\textbf{Step 1: choice of the interval $[t_0,t_1]$.}
+Consider the set of times at which the slice has little area inside $U$,
+\[
+S := \bigl\{t\in[0,1] : a_U(t) < \tfrac32\eps\bigr\}\ni 0,1 .
+\]
+By the contrapositive of Lemma~\ref{lem:nested-sweepout-small-intersection}(2), applied to $\Omega'=\Omega_t$, for $t\in S$ the volume $v_U(t)$ does not lie in $[\eps_0,\mathcal{H}^{n+1}(U)-\eps_0]$. Hence $S=S_-\sqcup S_+$, where
+\[
+S_- := \br{t\in S : v_U(t)<\eps_0}\ni 0,
+\qquad
+S_+ := \br{t\in S : v_U(t)>\mathcal{H}^{n+1}(U)-\eps_0}\ni 1 .
+\]
+Let
+\[
+t_1 := \inf S_+,\qquad t_0 := \sup\bigl(S_-\cap[0,t_1]\bigr).
+\]
+Since $t_0\in\overline{S_-}$ and $t_1\in\overline{S_+}$, continuity of $v_U$ and lower semicontinuity of $a_U$ give
+\begin{equation}\label{eq:end-of-gt-i}
+    v_U(t_0)\le \eps_0,\qquad v_U(t_1)\ge \mathcal{H}^{n+1}(U)-\eps_0,\qquad a_U(t_0),\,a_U(t_1)\leq\tfrac32\eps .
+\end{equation}
+In particular $t_0<t_1$, because $\eps_0<\frac12\mathcal{H}^{n+1}(U)$. By construction the open interval $(t_0,t_1)$ contains no point of $S$, that is, $a_U\geq\frac32\eps$ on $(t_0,t_1)$; by~\eqref{eq:large-slices-small-inside} this forces $\mathcal{H}^n(\Gamma_t)<W_{\mathrm{good}}(U)-\delta_0$ for $t\in(t_0,t_1)$, and by continuity of $t\mapsto\mathcal{H}^n(\Gamma_t)$,
+\begin{equation}\label{eq:gap-on-I}
+    \max_{t\in[t_0,t_1]}\mathcal{H}^n(\Gamma_t)\leq W_{\mathrm{good}}(U)-\delta_0 .
+\end{equation}
+See Figure~\ref{fig:time-axis-schematic}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[y=1cm]
+    % --- Background bands (below axis) ---
+    % B bands (green, matching Omega' color scheme)
+    \fill[fillB] (0.3,-0.4) rectangle (1.2,0.4);
+    \fill[fillB] (2.0,-0.4) rectangle (3.2,0.4);
+    \fill[fillB] (5.5,-0.4) rectangle (8.5,0.4);
+
+    % A band (red, matching U color scheme)
+    \fill[fillA] (3.8,-0.4) rectangle (4.8,0.4);
+
+    % --- Axis ---
+    \draw[-{Stealth}] (-0.3,0) -- (10.5,0) node[below=3pt] {$t$};
+    \draw (0,0.1) -- (0,-0.1) node[below=4pt] {$0$};
+    \draw (10,0.1) -- (10,-0.1) node[below=4pt] {$1$};
+    \draw (5.0,0.1) -- (5.0,-0.1) node[below=4pt] {$t_0$};
+    \draw (9.0,0.1) -- (9.0,-0.1) node[below=4pt] {$t_1$};
+
+    % --- I = [t0,t1] ---
+    \draw[line width=2.5pt, hlcol, opacity=0.5] (5.0,0) -- (9.0,0);
+    % Dashed lines from t0, t1 down to brace
+    \draw[dashed, gray] (5.0,-0.1) -- (5.0,-1.0);
+    \draw[dashed, gray] (9.0,-0.1) -- (9.0,-1.0);
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}]
+      (5.0,-1.1) -- (9.0,-1.1) node[midway, below=6pt] {$I=[t_0,t_1]$};
+
+    % --- I' (connected component of B inside I) ---
+    \draw[line width=2pt, hlcol] (5.5,0) -- (8.5,0);
+    \node[hlcol] at (7.0,0.55) {$I'$};
+
+    % --- Conditions with arrows ---
+    \node at (3.0,1.6) {$v_U(t_0)\le \varepsilon_0$};
+    \draw[-{Stealth}, thick] (4.0,1.4) -- (5.0,0.15);
+
+    \node at (9.0,1.6) {$v_U(t_1)\ge \mathcal{H}^{n+1}(U)-\varepsilon_0$};
+    \draw[-{Stealth}, thick] (9.0,1.3) -- (9.0,0.15);
+
+    % --- Legend ---
+    \fill[fillB] (0.3,-2.5) rectangle (0.7,-2.2);
+    \node[anchor=west, bindB, font=\small] at (0.8,-2.35)
+      {$B=\{t: v_U(t)\in[\varepsilon_0,\,\mathcal{H}^{n+1}(U)-\varepsilon_0]\}$};
+    \fill[fillA] (7.3,-2.5) rectangle (7.7,-2.2);
+    \node[anchor=west, bindA, font=\small] at (7.8,-2.35)
+      {$A=\{\mathcal{H}^n(\Gamma_t)\ge W_{\mathrm{good}}(U)-\delta_0\}$};
+  \end{tikzpicture}
+  \caption{Time-axis schematic for Step~1. The blue bands show $B=\{t:\ v_U(t)\in[\varepsilon_0,\ \mathcal{H}^{n+1}(U)-\varepsilon_0]\}$, on which $a_U>2\varepsilon$; the red band shows $A=\{t:\ \mathcal{H}^n(\Gamma_t)\ge W_{\mathrm{good}}(U)-\delta_0\}$, on which $a_U<\varepsilon$, so that $A\cap B=\varnothing$. The interval $I=[t_0,t_1]$ satisfies $v_U(t_0)\le\varepsilon_0$, $v_U(t_1)\ge \mathcal{H}^{n+1}(U)-\varepsilon_0$ and $a_U\geq\frac32\varepsilon$ in its interior; it contains a component $I'$ of $B$ along which $v_U$ crosses from $\varepsilon_0$ to $\mathcal{H}^{n+1}(U)-\varepsilon_0$, and its interior is disjoint from $A$.}
+  \label{fig:time-axis-schematic}
+\end{figure}
+
+The two endpoint cuts can be taken in transverse position. Let $\theta$ be as in Lemma~\ref{lem:regularized-sweepout}. If $t_0\leq\theta$, keep the initial filling, which is disjoint from $U$. Otherwise $a_U$ is continuous at $t_0$, and \eqref{eq:end-of-gt-i} and Lemma~\ref{lem:nested-sweepout-small-intersection}(2) imply $v_U(t_0)<\eps_0$. Move $t_0$ slightly to the right inside the interval, retaining $v_U<\eps_0$ and $a_U<2\eps$, and choose a regular level transverse to the relative face of $U$ and its edge. At the other end retain the final filling if $t_1\geq1-\theta$. Otherwise move $t_1$ slightly to the left in the same way. Sard's theorem applied also to the restrictions of the second defining function to all strata of the first cut and the face of $U$ makes all active cuts mutually transverse, including on the physical wall. A cut from a constant endpoint is redundant inside $U$ and is omitted there. Thus \eqref{eq:gap-on-I} still holds and
+\begin{equation}\label{eq:endpoints-final}
+    v_U(t_0)<\eps_0,\qquad v_U(t_1)>\mathcal{H}^{n+1}(U)-\eps_0,\qquad a_U(t_0),\,a_U(t_1)<2\eps .
+\end{equation}
+
+\medskip\noindent\textbf{Step 2: nested replacement.}
+Fix
+\begin{equation}\label{eq:choice-of-delta}
+    0<\delta<\min\br{\tfrac14\delta_0,\ \tfrac1{10}\Per(U)} .
+\end{equation}
+Applying Proposition~\ref{prop:nested-sweepout} to the family $\br{\Omega_t}_{t\in[t_0,t_1]}$ (reparametrized by $[0,1]$), whose endpoints have smooth boundary, with error $\delta$, and using~\eqref{eq:gap-on-I}, we obtain a nested family $\{\widehat{\Omega}_t\}_{t\in[0,1]}$, $\widehat\Omega_t=\{\hat f<t\}$, with slices $\widehat\Gamma_t$, such that
+\begin{equation}\label{eq:nested-replacement}
+  \max_{t\in[0,1]}\mathcal{H}^n(\widehat{\Gamma}_t)\ \le\ W_{\mathrm{good}}(U)-3\delta,
+  \qquad
+  \widehat{\Omega}_0\subset \Omega_{t_0},\qquad \Omega_{t_1}\subset \widehat{\Omega}_1 .
+\end{equation}
+
+\medskip\noindent\textbf{Step 3: the shrunken set $\widehat U$.}
+Set $D=(U\cap\Omega_{t_1})\setminus\overline{\Omega_{t_0}}$. If an endpoint cut is redundant, its omission gives the same open set inside $U$. By \eqref{eq:endpoints-final}, $|U\setminus D|<2\eps_0$. The relative faces of $D$ lie on those of $U$ or on one of the two cuts in $U$, so $\Per(D)\leq \Per(U)+a_U(t_0)+a_U(t_1)<\Per(U)+4\eps$. Round the transverse corners inward, including in half-charts at the physical wall, to obtain $\overline{\widehat U}\subset D$. Choose this approximation close in volume and perimeter, and in general position for $\hat f$ on its relative face and edge. Then
+\begin{enumerate}
+  \item[(U1)] $\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$;
+  \item[(U2)] $\mathbf{M}(\partial_I\widehat U)\leq \Per(U)+4\eps+\delta\leq\frac32\,\Per(U)$, by Lemma~\ref{lem:nested-sweepout-small-intersection}(1) and~\eqref{eq:choice-of-delta};
+  \item[(U3)] $\overline{\widehat\Omega_0}\cap\overline{\widehat U}=\varnothing$ and $\overline{\widehat U}\subset\widehat\Omega_1$.
+\end{enumerate}
+Indeed $\overline{\widehat\Omega_0}\subset\overline{\Omega_{t_0}}$ and $\overline{\widehat U}\subset D\subset\Omega_{t_1}\subset\widehat\Omega_1$. Hence $\{\widehat\Omega_t\}$ sweeps out $\widehat U$.
+
+\medskip\noindent\textbf{Step 4: a slice with little area outside $\widehat U$.}
+
+\begin{lemma}[cf.\ {\cite[Lemma~7.4]{CL20}}]\label{lem:barU-slice-outside}
+There exists $t_*\in(0,1)$, which is not a singular time of $\hat f$ and is a regular value of $\hat f|_{\partial\widehat U}$, such that
+\begin{equation*}
+  \mathcal{H}^n(\widehat{\Gamma}_{t_*}\setminus \widehat U)\leq 2\,\Per(U).
+\end{equation*}
+\end{lemma}
+\begin{proof}
+    Let $A_{\widehat U}:=\sup_{t\in[0,1]}\mathcal{H}^n(\widehat{\Gamma}_t\cap \widehat U)$. We first show that
+    \begin{equation}\label{eq:Wg-vs-L}
+        W_{\mathrm{good}}(U)\leq A_{\widehat U}+\tfrac32\,\Per(U)+\delta .
+    \end{equation}
+    Use the clipped family $\widehat U\cap\{\hat f<t\}$. By (U3) it goes from the empty set to $\widehat U$. The argument of \eqref{eq:direct-good-upper} gives continuity of the fillings and boundary varifolds and bounds every perimeter by $A_{\widehat U}+\Per(\widehat U)\leq A_{\widehat U}+3\Per(U)/2$. By (U1) we may apply Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(B) to $\Omega'=\widehat U$: there is a continuous family from $\widehat U$ to a set $\Xi_1\supset U$ with smooth boundary, through sets of relative perimeter less than
+    \[
+    \mathbf{M}(\partial_I\widehat U)+\Per(U)+\eps_1\leq\tfrac{13}{5}\,\Per(U).
+    \]
+    Concatenating the two families, and making the result constant near the two endpoints, we obtain a sweepout of $U$ from $\varnothing$ to $\Xi_1$. It is good, since $\Per(\varnothing)=0$ and $\Per(\Xi_1)<5\,\Per(U)$. Therefore
+    \[
+    W_{\mathrm{good}}(U)\leq\max\bigl\{A_{\widehat U}+\tfrac32\,\Per(U)+\delta,\ \tfrac{13}{5}\,\Per(U)\bigr\},
+    \]
+    and since $W_{\mathrm{good}}(U)\geq10\,\Per(U)$ by~\eqref{eq:width-chain}, the maximum must be the first term. This proves~\eqref{eq:Wg-vs-L}.
+
+    The function $t\mapsto\mathcal{H}^n(\widehat\Gamma_t\cap\widehat U)$ is lower semicontinuous, so $\{t : \mathcal{H}^n(\widehat\Gamma_t\cap\widehat U)>A_{\widehat U}-\delta\}$ is a nonempty relatively open subset of $[0,1]$, and we may choose in it a time $t_*\in(0,1)$ which is not singular and is a regular value of $\hat f|_{\partial\widehat U}$ and of its restriction to the edge (Sard's theorem on each stratum). By~\eqref{eq:nested-replacement} and~\eqref{eq:Wg-vs-L},
+    \[
+    \mathcal{H}^n(\widehat\Gamma_{t_*}\setminus\widehat U)
+    =\mathcal{H}^n(\widehat\Gamma_{t_*})-\mathcal{H}^n(\widehat\Gamma_{t_*}\cap\widehat U)
+    <\bigl(W_{\mathrm{good}}(U)-3\delta\bigr)-(A_{\widehat U}-\delta)\leq\tfrac32\,\Per(U)-\delta ,
+    \]
+    which is stronger than the claim.
+\end{proof}
+
+\medskip\noindent\textbf{Step 5: caps of small area.}
+Let $t_*$ be as in Lemma~\ref{lem:barU-slice-outside}, and consider the two classes of finite-perimeter competitors below. Inclusions in these classes are understood up to volume zero.
+\begin{equation*}
+    \begin{split}
+        &\mathcal{O}_0:=\br{\Omega': \widehat{\Omega}_0\subset \Omega'\subset \widehat{\Omega}_{t_*}\setminus \overline{\widehat{U}}},\\
+        &\mathcal{O}_1:=\br{\Omega': \widehat{\Omega}_{t_*}\cup \widehat{U}\subset \Omega'\subset \widehat{\Omega}_1},
+    \end{split}
+    \qquad
+    A_i:=\inf\br{\mathbf{M}(\partial_I\Omega') : \Omega'\in\mathcal{O}_i},\quad i=0,1.
+\end{equation*}
+By (U3) and nestedness, $X_0:=\widehat\Omega_{t_*}\setminus\overline{\widehat U}$ belongs to $\mathcal{O}_0$ and $X_1:=\widehat\Omega_{t_*}\cup\widehat U$ belongs to $\mathcal{O}_1$. The interior boundary of either obstacle is carried, up to $\mathcal H^n$-null sets, by $(\widehat\Gamma_{t_*}\setminus\widehat U)\cup\partial_I\widehat U$. The true wall edges have zero $n$-area, so by Lemma~\ref{lem:barU-slice-outside} and (U2),
+\begin{equation*}
+  A_i\ \le\ 2\,\Per(U)+\tfrac32\,\Per(U)=\tfrac72\,\Per(U),\qquad i=0,1.
+\end{equation*}
+The lower obstacle in each class has closure in the upper obstacle, by (U3) and the strict ordering of the regular levels $0,t_*,1$. The obstacles have transverse corner faces also on the wall. Lemma~\ref{lem:smooth-obstacles} therefore supplies $\Xi_i$ strictly between the corresponding obstacles with smooth boundary $\Sigma_i=\partial\Xi_i$ such that
+\begin{equation}\label{eq:caps}
+  \mathcal{H}^n(\Sigma_i)\ <\ A_i+\delta/4,\qquad i=0,1.
+\end{equation}
+Note that $\Xi_0\subset\Xi_1$, that $\Xi_0\cap\overline{\widehat U}=\varnothing$ and $\widehat U\subset\Xi_1$, and that $\overline{\Xi_0}\subset\{\hat f\leq t_*\}\subset\widehat\Omega_1$ because $t_*<1$.
+
+\medskip\noindent\textbf{Step 6: a good sweepout of small height.}
+We apply the extension lemma (Lemma~\ref{lem:extension}) twice, with $\eps=\delta$.
+
+First, part~II applies to the nested family $\{\widehat\Omega_t\}$ and $\Omega=\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $\Omega'$ with $\widehat\Omega_0\subset\Omega'\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I\Omega')+\delta/4$ by~\eqref{eq:caps}. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\widetilde\Omega_t\}_{t\in[0,1]}$ with
+\[
+\widetilde\Omega_0=\Xi_0,\qquad\widetilde\Omega_1=\widehat\Omega_1,\qquad\max_t\mathcal{H}^n(\widetilde\Gamma_t)\leq W_{\mathrm{good}}(U)-2\delta .
+\]
+Second, part~I applies to $\{\widetilde\Omega_t\}$ and $\Omega=\Xi_1$: indeed $\Xi_1\subset\widehat\Omega_1=\widetilde\Omega_1$, and every $\Omega'$ with $\Xi_1\subset\Omega'\subset\widehat\Omega_1$ belongs to $\mathcal{O}_1$. Since moreover $\widetilde\Omega_0=\Xi_0\subset\Xi_1$, we obtain a nested family $\{\check\Omega_t\}_{t\in[0,1]}$ with
+\[
+\check\Omega_0\subset\Xi_0,\qquad\check\Omega_1=\Xi_1,\qquad\max_t\mathcal{H}^n(\check\Gamma_t)\leq W_{\mathrm{good}}(U)-\delta,\qquad\mathcal{H}^n(\check\Gamma_0)\leq\mathcal{H}^n(\Sigma_0)+\delta .
+\]
+In particular $\check\Omega_0\cap\widehat U=\varnothing$ and $\widehat U\subset\check\Omega_1$, and by~\eqref{eq:caps} both $\mathcal{H}^n(\check\Gamma_0)$ and $\mathcal{H}^n(\check\Gamma_1)$ are at most $\frac72\,\Per(U)+2\delta$.
+
+It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(A), applied to $\Omega'=\check\Omega_0$, gives a continuous family from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(B), applied to $\Omega'=\check\Omega_1$, gives a continuous family from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by Lemma~\ref{lem:nested-sweepout-small-intersection}(1) and~\eqref{eq:choice-of-delta}, all the sets in these two families have relative perimeter less than
+\[
+\tfrac72\,\Per(U)+2\delta+\Per(U)+\eps_1<5\,\Per(U).
+\]
+Running the first family backwards, then $\{\check\Omega_t\}$, then the second family, and making the result constant near the two endpoints, we obtain a sweepout of $U$ from $\Xi^-$ to $\Xi^+$. It is a good sweepout, and all of its slices have area at most
+\[
+\max\bigl\{W_{\mathrm{good}}(U)-\delta,\ 5\,\Per(U)\bigr\}=W_{\mathrm{good}}(U)-\delta ,
+\]
+where we used $W_{\mathrm{good}}(U)\geq10\,\Per(U)$ from~\eqref{eq:width-chain} and~\eqref{eq:choice-of-delta}. This contradicts the definition of $W_{\mathrm{good}}(U)$ and completes the proof of Proposition~\ref{prop:non-escape}. \qed
+
+\subsubsection*{A localized stationary limit}\hypertarget{sec:localized-stationary-limit}{}
+
+By Proposition~\ref{prop:width-inequalities} and \eqref{eq:width-chain}, $5\Per(U)<W_{\mathrm{good}}(U)<\infty$. Take the tightened sweepouts $\widetilde S_j$ of Proposition~\ref{prop:pt-minimizing}. For each $j$, Proposition~\ref{prop:non-escape} supplies a time $t_j$ with filling $\Omega_j=\widetilde\Omega^j_{t_j}$ and slice $\Gamma_j=\partial_I\Omega_j$ such that
+\[
+\Per(\Omega_j)\ge W_{\mathrm{good}}(U),\qquad
+\mathcal H^n(\Gamma_j\cap\overline U)\ge\eps(U)>0.
+\]
+Since $\Per(\Omega_j)\le F(\widetilde S_j)\to W_{\mathrm{good}}(U)$, the selected slices have total areas tending to the good width. The varifolds $V_j=|\Gamma_j|$ have uniformly bounded mass, so a subsequence converges locally weakly to a varifold $V$. Proposition~\ref{prop:pt-minimizing} gives its free boundary stationarity. The weight measures converge against compactly supported continuous functions. Completeness and the boundedness of $U$ make $\overline U$ compact, so the closed-set inequality gives
+\[
+\|V\|(\overline U)\ge\limsup_j\|V_j\|(\overline U)\ge\eps(U)>0.
+\]
+Thus the support of $V$ meets $\overline U$. Its total mass may be smaller than $W_{\mathrm{good}}(U)$ because mass outside compact sets can escape.
+
+This selection gives no almost-minimizing property or regularity for $V$. A regular compact min-max realization obtained separately need not inherit its intersection with $\overline U$. The next argument perturbs the metric to force a regular realizing component into the prescribed region on a compact model. Shrinking that region along an exhaustion yields the intersection shown in Figure~\ref{fig:localization-after-pull-tight}\protect\subref{panel:localization-outcome}.
+
+\subsection{Localization by a change of metric}\label{sec:compact-detection}
+
+We first prove the localization estimate on a compact manifold. In \S\ref{sec:main-proof} we apply it to compact models of $M$.
+
+Let $(X,h)$ be a smooth compact connected manifold with boundary and let $U\subset X$ be a good set with $\Per_h(U)>0$. Let $\eps(U)>0$ be the constant from Proposition~\ref{prop:non-escape} for $(X,h)$. The sweepout estimates of Sections~\ref{ch:preliminaries}--\ref{ch:nested-sweepout} and the slice estimate of Section~\ref{ch:no-escape-to-infinity} apply on $X$. Since $X$ is compact, every filling has compact support. For a Morse function $f:X\to\mathbb R$, the sublevel set $\{f<t\}$ is empty when $t<\min_X f$ and equals $X$ when $t>\max_X f$. In particular,
+\[
+ 10\Per_h(U)\leq W_{\mathrm{good}}(U;h)\leq W_\partial(U;h)+\Per_h(U) .
+\]
+
+Fix a smooth function $0\leq\psi\leq1$ equal to one on $\overline U$, and fix $0<a<1/4$. For any metric $b$ on $X$ set $b_s=(1+s\psi)^{2/n}b$ for $0\leq s\leq a$. This change of metric multiplies every $n$-dimensional area element by $1+s\psi$.
+
+Choose $0<\eta<a\eps(U)/4$ and a good sweepout $\Phi_0$ of $U$ of $h$-height at most $W_{\mathrm{good}}(U;h)+\eta$. Here $\Phi_0(t)$ denotes the filling at time $t$. Use the following relative class $\Pi$ of $\Phi_0$ for the parameter pair $([0,1],\{0,1\})$. An element of $\Pi$ is a sequence of paths $\{\Phi_i\}$ of finite-perimeter sets. Each path is continuous in the topology of \ref{sw:continuity}, namely $L^1$ convergence of the fillings and varifold convergence of their interior boundaries. The homotopies through fillings to $\Phi_0$ are continuous in $L^1$, and, at each endpoint, the entire homotopy track converges uniformly in this stronger topology to the prescribed filling as $i\to\infty$. On compact $X$ this topology is independent of the smooth metric. The width of this fixed class for the metric $b$ is
+\begin{equation}\label{eq:fixed-class-width}
+ \mathbf L(\Pi;b)=
+ \inf_{\{\Phi_i\}\in\Pi}\ \limsup_{i\to\infty}\ \max_{t\in[0,1]}\Per_b(\Phi_i(t)).
+\end{equation}
+In \eqref{eq:fixed-class-width} the competitors stay fixed as $b$ varies. The competitors for $W_{\mathrm{good}}(U;h)$ range over all good sweepouts of $U$ in the background metric $h$.
+
+\begin{lemma}\label{lem:metric-width-gap}
+For $0\leq s\leq a$,
+\[
+ W_{\mathrm{good}}(U;h)+s\eps(U)\leq\mathbf L(\Pi;h_s)\leq(1+s)\bigl(W_{\mathrm{good}}(U;h)+\eta\bigr).
+\]
+In particular $\mathbf L(\Pi;h_a)>\mathbf L(\Pi;h)$, and $\mathbf L(\Pi;h_s)$ exceeds both endpoint perimeters in the metric $h_s$ for every $s\in[0,a]$.
+\end{lemma}
+\begin{proof}
+The constant sequence of paths $\Phi_0$ gives the upper bound. For the lower bound take any $\{\Phi_i\}\in\Pi$. Its two endpoint fillings converge to the corresponding endpoints of $\Phi_0$. By Lemma~\ref{lem:endpoint-connector} we can join them to those endpoints by paths of $h$-height at most $5\Per_h(U)+o(1)$. Append these paths to $\Phi_i$ and insert constant intervals at the endpoints of $\Phi_0$. The resulting path is a good sweepout for $h$.
+
+Proposition~\ref{prop:non-escape} gives a slice of this path of $h$-area at least $W_{\mathrm{good}}(U;h)$ with at least $\eps(U)$ of that area in $\overline U$. Since $5\Per_h(U)<W_{\mathrm{good}}(U;h)$, for all large $i$ this slice comes from $\Phi_i$ itself. Its $h_s$-area is at least $W_{\mathrm{good}}(U;h)+s\eps(U)$, because $\psi=1$ on $\overline U$ and $\psi\geq0$ elsewhere. Taking the limsup and then the infimum in \eqref{eq:fixed-class-width} proves the lower bound. Since $a\eps(U)>\eta$, the lower bound at $s=a$ exceeds the upper bound at $s=0$. The $h_s$-perimeter of each prescribed endpoint is at most $5(1+a)\Per_h(U)<W_{\mathrm{good}}(U;h)$.
+\end{proof}
+
+\subsubsection{Compact realization for prescribed endpoint fillings}\label{app:realization}
+
+Here $X^{n+1}$ is compact, connected and smooth with nonempty smooth boundary, $2\le n\le6$. Relative cycles have coefficients in $\mathbb Z_2$. Strong continuity of fillings means~\ref{sw:continuity}. We use the support index of Definition~\ref{def:morse-index}.
+
+\begin{theorem}\label{thm:prescribed-realization}
+There is a residual set of smooth metrics on $X$ for which all compact embedded free boundary minimal hypersurfaces are proper and nondegenerate. Let $k$ belong to this set and let $\Pi$ be the class of a strongly continuous path with prescribed endpoint fillings $E_0,E_1$, as in~\eqref{eq:fixed-class-width}. If
+\[
+ \mathbf L(\Pi;k)>\max\{\Per_k(E_0),\Per_k(E_1)\},
+\]
+then there are pairwise disjoint compact, connected, smoothly and properly embedded free boundary minimal hypersurfaces $\Sigma_1,\ldots,\Sigma_\ell$ and integers $m_i\ge1$ such that
+\[
+ \mathbf L(\Pi;k)=\sum_{i=1}^{\ell} m_i\,\mathcal H^n_k(\Sigma_i),
+ \qquad \sum_{i=1}^{\ell}\operatorname{index}_k(\Sigma_i)\le1.
+\]
+For every $H>0$, the set $S_H$ of all sums of this form at $k$ that are at most $H$, including the empty sum, is closed and countable.
+\end{theorem}
+
+\begin{proof}
+\emph{Endpoint fillings.}
+Fix the metric $k$. Write $P(E)=\Per_k(E)$, $|D|=\operatorname{Vol}_k(D)$,
+and $q(E)=[\partial\llrr{E}]$ for a finite-perimeter filling $E$, taken
+modulo volume zero. We use relative cycles with coefficients in $\mathbb Z_2$.
+For such a cycle $T$, write $|T|$ for the varifold of the unique
+representative with zero mass on $\partial X$. Thus $\mathbf M(q(E))=P(E)$.
+The two descriptions of relative cycles, by integral representatives and
+by rectifiable representatives, are isometric for the relative flat
+distance $\mathcal F$ (decompositions in $X$, modulo wall chains) and the relative mass norm $\mathbf M$ by
+Guang--Li--Wang--Zhou, \emph{Min-max theory for free boundary minimal
+hypersurfaces II: general Morse index bounds and applications},
+\cite[Proposition~3.2]{GLWZ20}. In particular the full
+boundary $\partial\llrr E$ is an integral representative of $q(E)$ even
+when its restriction to the interior has boundary of infinite mass.
+
+The map $q$ is a two-sheeted covering of the flat component of zero when
+fillings carry the $L^1$ topology. Indeed,
+$\mathcal F(q(E)-q(F))\le |E\triangle F|$. A top-dimensional mod-two
+integral chain in $X$ is a finite-perimeter set. If its boundary is
+supported on $\partial X$, its indicator has distributional derivative zero in every interior chart by Proposition~\ref{prop:cacc-cycle}. The indicator is constant on the connected interior, so the chain is zero or $\llrr X$. Thus the two preimages of $q(E)$ are $E$ and
+$X\setminus E$. By T.~Wang, \emph{Min-max theory for free boundary
+$G$-invariant minimal hypersurfaces},
+\cite[Lemma~3.9 and its proof]{WangEquiv},
+there are $\epsilon_X,C_X>0$ such that two relative cycles $S,T$ with
+$\mathcal F(S-T)<\epsilon_X$ have a top-dimensional filling $Q_{S,T}$
+of their difference modulo $\partial X$, of mass at most
+$C_X\mathcal F(S-T)$.
+
+We explain the use of Wang's results when $X$ is nonorientable.
+For orientable $X$ use the trivial action. Otherwise use the free deck
+action on the connected orientation double
+$\pi:\widehat X\to X$, as in \cite[\S2]{WangEquiv}.
+Lifting in evenly covered charts identifies mod-two relative cycles
+on $X$ with invariant ones upstairs, commutes with boundary and
+restriction, and doubles mass. Lifting a relative flat decomposition
+gives $\mathcal F(\widehat S-\widehat T)\le2\mathcal F(S-T)$.
+Lemma~3.9 upstairs gives an invariant small filling; descending it
+gives the asserted estimate on $X$. It also gives the reverse bound
+$\mathcal F(S-T)\le (C_{\widehat X}/2)
+\mathcal F(\widehat S-\widehat T)$ whenever the latter distance is
+sufficiently small. Lifting varifolds is a weak homeomorphism onto
+the invariant varifolds: tests upstairs are summed over the two lifts
+of each plane, and the inverse is half the pushforward. On bounded mass
+sets both directions are uniformly continuous for the varifold metrics.
+Thus the convergence criteria below hold on $X$ as well.
+
+Choose $2r<\epsilon_X$ and $4C_Xr<|X|$.
+For $S,T$ in the flat $r$-ball about $T_0=q(E)$,
+\[
+ Q_{S,T_0}+Q_{T,T_0}=Q_{S,T}.
+\]
+The difference has relative boundary zero and mass less than $|X|$.
+The local sections are therefore $E\triangle Q_{S,T_0}$ and its complement.
+Each is $C_X$-Lipschitz into $L^1$, and the two lie in disjoint $L^1$
+neighborhoods of $E$ and its complement. The image of $q$ is an open
+subgroup of the cycle group and is closed since its other cosets are
+open. It is path connected: choose increasing sublevels $D_s$ of one
+$\partial$-transverse Morse function, reparametrized from empty to full.
+Every $D_s$ has finite perimeter and every level has zero volume.
+The path $s\mapsto E\cap D_s$ is $L^1$-continuous and has finite-perimeter
+values by the perimeter inequality for intersections. Its projection
+joins zero to $q(E)$. This proves the covering assertion.
+
+In what follows, \emph{strong} convergence means $L^1$ convergence of
+the fillings and varifold convergence of their relative boundaries.
+Mass-continuous paths of cycles lift to strong paths of fillings:
+the covering gives $L^1$ continuity, and convergence in relative mass
+implies relative flat convergence and convergence of numerical masses.
+These last two convergences imply convergence of the canonical
+varifolds by \cite[Lemma~3.8]{WangEquiv}.
+
+The width $L=\mathbf L(\Pi;k)$ in \eqref{eq:fixed-class-width} equals
+the infimum of heights of strong paths with the exact ends $E_0,E_1$.
+Indeed any such path $E(t)$ is flat homotopic to any other $F(t)$ with
+these ends through the fillings
+\[
+       (E(t)\setminus D_s)\cup(F(t)\cap D_s).
+\]
+The lattice inequalities give finite perimeter, and the volume of the
+symmetric difference at two parameters is bounded by the sum of the
+three symmetric-difference volumes for $E$, $F$ and $D$. At $t=0,1$
+the filling is independent of $s$. Conversely, append the connectors
+of Lemma~\ref{lem:endpoint-connector} to each path in a sequence in
+$\Pi$. At end $j=0,1$ their heights are at most $P(E_j)+o(1)$.
+The limsup of the original heights is at least $\max_j P(E_j)$ by strong
+endpoint convergence. Appending preserves this limsup. Put
+$\gamma=L-\max_jP(E_j)>0$. For a minimizing sequence, the added pieces
+have heights bounded away from $L$. Hence the limits of varifolds of
+slices of mass tending to $L$ come from the original paths. We call the
+set of these limits the \emph{critical set} of the sequence.
+
+\smallskip\noindent\emph{Discretization with the two ends fixed.}
+We first establish a local construction. Write $d_{\mathrm s}(E,F)$
+for $|E\triangle F|+\mathbf F(|q(E)|,|q(F)|)$, using the varifold
+distance on the compact Grassmann bundle of $X$. For every filling $E$
+and $\eta>0$, two fillings sufficiently close to $E$ in $d_{\mathrm s}$
+can be joined by a finite chain of relative cycles, starting and ending
+at their projected cycles, of mass fineness less than $\eta$. The chain
+has a mass-continuous interpolation whose lift joins the given fillings
+and stays in the strong $\eta$-ball about $E$. Its height is at most
+$P(E)+\eta$.
+
+To prove this, suppose pairs $F_j,G_j\to E$ strongly violate the
+assertion. Fix $\delta>0$ smaller than the interpolation threshold below.
+The boundary measures of both samples converge weakly to
+$\|q(E)\|$, which has no atoms since it is $n$-rectifiable and $n\ge2$.
+For some $r_\delta>0$, all balls of radius $r_\delta$ have measure at
+most $\delta/4$ for both samples, eventually. Otherwise shrinking balls
+with convergent centers would give an atom of the limiting measure, by
+the upper bound on closed sets. Put $T=q(E)$. After taking a subsequence,
+the flat distances of both projected samples to $T$ are less than
+$\epsilon_j<1/j$. Their masses are bounded by $2B$ with
+$B>\mathbf M(T)$. Regard the pair as a map on the two vertices of
+$\partial[0,1]$. Liokumovich--Marques--Neves, \emph{Weyl law for the
+volume spectrum}, \cite[Appendix~A, Lemma~A.1]{LMN18}, applied with
+parameter dimension $m=1$, gives on a subsequence a chain from each
+vertex to $T$, entirely in its flat $\epsilon_j$-ball. Both chains
+have mass fineness at most $\delta$, and all vertices have mass at most
+\[
+          \max\{P(F_j),P(G_j)\}+\frac{\delta}{n+1}.
+\]
+In cycle dimension $n$ the homological hypothesis of \cite[\S2.1]{LMN18} is $H_{n+1}(X,\partial X;\mathbb Z_2)=\mathbb Z_2$, which holds for a compact connected manifold by mod-two Poincar\'e--Lefschetz duality (Hatcher, \emph{Algebraic Topology}, \cite[Theorem~3.43]{Hatcher02}). Reverse the second chain
+and concatenate. Apply \cite[Theorem~2.11]{LMN18} on each edge
+separately, regarding its two vertices as the ends of a unit interval.
+The resulting mass-continuous interpolations fix both vertices and
+have mass diameter at most $C_0$ times their individual step size,
+hence at most $C_0\delta$. Here $C_0\ge1$ and the positive interpolation
+threshold depend only on $(X,k)$ for parameter dimension one.
+
+Now take $\delta\downarrow0$, choosing on each resulting subsequence
+an index $j$ larger than all previously chosen ones. For every choice
+of points on the corresponding interpolated paths, their cycles $S_j$
+satisfy $\mathcal F(S_j-T)\to0$ and
+$\limsup\mathbf M(S_j)\le\mathbf M(T)$. Lower semicontinuity and
+\cite[Lemmas~3.5 and~3.8]{WangEquiv} give
+$\mathbf F(|S_j|,|T|)\to0$. The paths are eventually in one covering
+ball about $T$ and the two samples lie on its section through $E$, by
+$L^1$ convergence. The interpolations lift there, end at the specified
+fillings and converge uniformly in $d_{\mathrm s}$ to $E$. Their heights
+are at most $P(E)+o(1)$. This contradicts the choice of pairs and proves
+the local construction.
+
+For a fixed strong path cover its image by these input neighborhoods
+centered at slices of the path. Their inverse images cover the interval.
+A finite subdivision puts each subinterval in one of them. Join its
+two endpoint samples by the construction at the corresponding slice.
+The resulting chains and interpolations concatenate with exactly the
+prescribed filling at each junction. Use a tolerance $\eta_i\downarrow0$
+on path $i$, choosing its subdivision after fixing that path. This
+gives a finite path of vertices with mass fineness $f_i\to0$.
+Its height $H_i$ is at most the original height plus $\eta_i$, and each
+vertex varifold is within $\eta_i$ of a slice varifold of that path.
+The concatenation of the interpolated edges lifts to an exact-endpoint
+competitor and on each edge has mass oscillation at most $C_0 f_i$ by
+the separate edge interpolations above. A linear reparametrization on
+each edge and repetitions of a vertex put the finite path on a triadic
+interval if desired. Thus $L\le H_i+C_0f_i$.
+For a minimizing sequence $H_i\to L$, and every mass-$L$ vertex limit
+belongs to the critical set of that sequence.
+
+\smallskip\noindent\emph{Almost minimization with prescribed ends.}
+Start with \emph{any} minimizing sequence. Make its ends exact as above.
+On the compact space of varifolds of mass at most $C>L$, apply the
+flow constructed in the proof of Proposition~\ref{prop:pt-minimizing},
+with the inactive set comprising the stationary varifolds and those
+of mass at most $L-\gamma/2$. Discard finitely many paths to have
+heights below $C$. The flow fixes both ends. Its mass loss is bounded
+below away from the inactive set, and its diffeomorphisms tend to the
+identity in $C^1$ as the inactive set is approached. Thus the new
+mass-$L$ limits are stationary with free boundary and belong to the
+initial critical set. Discretize these tightened paths as above. The
+set $K$ of mass-$L$ vertex limits is nonempty and compact: it is the
+intersection of the closed tail limit set of all vertex varifolds with
+the mass-$L$ level, and $H_i\to L$. Each of its elements is stationary.
+
+Suppose no $V\in K$ is $\mathbb Z_2$-almost minimizing in small annuli
+with free boundary. Use extrinsic annuli about points of $X$ in a
+fixed isometric embedding, intersected with $X$, as permitted by
+\cite[Definition~4.17 and Remark~4.18]{WangEquiv}. For each $V$ there
+is a center with arbitrarily small bad annuli. Choose there three pairs
+$W_j\Subset O_j$, $1\le j\le3$, of concentric relative open annuli,
+with $V$ failing almost minimization in $W_j$. Choose the pairs
+successively smaller, leaving the inner radius of each $O_j$ greater
+than four times the outer radius of $O_{j+1}$. The point orbits
+downstairs and the two-point deck orbits upstairs are nonisolated on
+both positive-dimensional strata. On the double, apply Wang's
+implication to $\pi^{-1}(W_j)\Subset\pi^{-1}(O_j)$. Deformation chains
+upstairs and downstairs correspond, with supports related by inverse
+image, masses and mass steps doubled, and arbitrarily small flat steps
+in either direction by the preceding flat estimates. More explicitly, given the upstairs tolerance $\epsilon$, use in (c) a base tolerance at most $\epsilon/2$, small enough that the lifted varifold is within $\epsilon$ of the lifted target. A base mass-step tolerance $\delta$ then gives an upstairs mass-step tolerance $2\delta$, since an invariant lowering would descend with half its drop and half its overshoot. For witnesses $(\epsilon_i,\delta_i,\widehat T_i)$ to (d) upstairs, write $T_i$ for the descended cycles. Use base drop tolerances
+\[
+ \max\{\epsilon_i/2,\,\mathbf F(|T_i|,V)\}+1/i
+\]
+and flat-step tolerances $\delta_i/2$. A lowering on the base would lift to a forbidden lowering upstairs, and these two tolerances tend to zero. This proves (c)$\Rightarrow$(d) on the base. The
+contrapositive of \cite[Theorem~3.14(c)$\Rightarrow$(d)]{WangEquiv},
+with \cite[Definitions~3.11--3.12]{WangEquiv}, gives $e_j>0$ such
+that for \emph{every} $T$ with $\mathbf F(|T|,V)<e_j$ and \emph{every}
+$\delta>0$ there is a finite chain $T+A_\ell$ with
+\[
+\begin{gathered}
+ A_0=0,\qquad \spt A_\ell\subset O_j,\qquad
+ \mathbf M(A_\ell-A_{\ell-1})\le\delta,\qquad
+ \mathbf M(T+A_\ell)\le\mathbf M(T)+\delta,\\
+ \mathbf M(T+A_{\rm last})<\mathbf M(T)-e_j .
+\end{gathered}
+\]
+Here the support is that of a relative cycle, hence that of its
+canonical representative \cite[Lemma~3.3]{WangEquiv}. Taking a finite
+cover of $K$ by the varifold balls with radii $\min_j e_j$ gives a common
+positive lower bound $e$ on all drops. For some
+$0<\tau<\min(e,\gamma)/4$, all vertices of mass at least $L-\tau$ are
+in the cover for all large $i$. Otherwise a subsequence of uncovered
+vertices of mass tending to $L$ would have a limit in $K$ outside the
+cover. Call the covered vertices of mass at least $L-\tau$ high; the
+two endpoints are low.
+
+At each high vertex choose a covering ball containing its varifold and
+use its three candidate annuli. We can assign an annulus to each high
+vertex so that adjacent assignments have disjoint closures. Among all
+available choices at unassigned vertices take one of smallest outer
+radius $R$, assign it, and delete choices whose closures meet it at
+each unassigned neighbor. Every remaining candidate has outer radius
+at least $R$. Two candidates at one neighbor have radial gap greater
+than $3R$, while the assigned annulus has diameter at most $2R$.
+Hence at most one choice is lost per neighbor, and every vertex has
+at most two neighbors. This proves the assignment.
+
+Take $\delta_i\downarrow0$ below the interpolation threshold. At each
+high vertex choose a chain in its assigned annulus with step bound
+$\delta_i$; a low vertex uses the zero chain of differences. Interpolate
+the differences in mass by \cite[Theorem~2.11]{LMN18}. At a pair of
+neighbors $T,U$ denote these paths of differences by $a(t),b(t)$,
+with terminal values $A,B$. Let $p(t)$ be the old interpolated edge
+from $T$ to $U$. Replace it by the concatenation
+\[
+        p(t)+A,\qquad U+A+b(t),\qquad U+a(1-t)+B,
+        \qquad 0\le t\le1.
+\]
+For any difference $D$ put
+$\Delta_U(D)=\mathbf M(U+D)-\mathbf M(U)$. The triangle inequality
+gives $|\Delta_U(D)-\Delta_T(D)|\le2\mathbf M(T-U)$. For differences
+$D,D'$ with disjoint supports,
+$\Delta_U(D+D')=\Delta_U(D)+\Delta_U(D')$, by splitting the canonical
+representatives over the two supports and their complement.
+Apply additivity only at discrete chain values. Every intervening
+interpolated value is within $C_0\delta_i$ in mass of a chain value.
+
+On a high--high edge the first piece has mass at most
+$H_i-e+C_0f_i$. On the second piece use
+$\Delta_U(A)\le-e+2f_i$ and $\Delta_U(b_\ell)\le\delta_i$.
+On the third use $\Delta_U(B)\le-e$ and
+$\Delta_U(a_\ell)\le\delta_i+2f_i$. Both pieces thus have mass at most
+$H_i-e+2f_i+(1+C_0)\delta_i$. If either end is low, both old masses
+are at most $L-\tau+f_i$, and at most one difference chain is nonzero.
+Its discrete mass increment, measured at either old end, is at most
+$\delta_i+2f_i$. The three pieces are bounded by
+$L-\tau+(3+C_0)f_i+(1+C_0)\delta_i$. These bounds give a new path of
+height less than $L-\min(e,\tau)/2$ for large $i$.
+
+At progress $s$ the concatenation
+\[
+   p(t)+a(s),\qquad U+a(s)+b(st),\qquad U+a(s(1-t))+b(s)
+\]
+is a mass-continuous homotopy from the old edge with pauses to its
+replacement. Its two vertex tracks are $T+a(s)$ and $U+b(s)$, so
+the homotopies agree at shared vertices. Both endpoint tracks of the
+whole interval are constant. Lift this rectangle through $q$, starting
+with the lift of the old path. The last path lifts to a strong path
+with the prescribed fillings $E_0,E_1$, contradicting the definition of $L$.
+Thus the critical set of \emph{each} initial minimizing sequence
+contains a mass-$L$ varifold stationary with free boundary and
+$\mathbb Z_2$-almost minimizing in small annuli. In $2\le n\le6$,
+the regularity theorem \cite[Theorem~4.6]{GLWZ20} gives a finite sum
+of smooth compact connected almost properly embedded free boundary
+minimal components with positive integer multiplicities. These are components of a single locally embedded support: the interior and boundary regularity in the proof of that theorem gives one embedded germ at each support point, including the wall (Li--Zhou~\cite[Theorem~5.2, Step~4]{LZ17}). Distinct components are consequently disjoint.
+
+\medskip
+\noindent\emph{Generic metrics and the index bound.}
+Write \(N=\partial X\) and let \(Y\) be the smooth closed double of \(X\).
+Use arbitrary smooth metrics on \(Y\). Consider compact connected minimal
+embeddings in \(Y\) whose source boundary lies on \(N\) and meets \(N\)
+orthogonally. Their interiors may cross \(N\). For a residual set of
+metrics on \(Y\) every such embedding with nonempty boundary has trivial
+Jacobi kernel, by Guang--Wang--Zhou, \emph{Compactness and generic finiteness for free boundary minimal hypersurfaces, I},
+\cite[Theorem~2.8 and Remark~2.9]{GWZ21}. For closed embeddings use
+White, \emph{On the bumpy metrics theorem for minimal submanifolds}, \cite[Theorem~2.1]{White17}, with the trivial group. The Jacobi equation
+is on sections of the normal line bundle, with the free boundary Robin
+condition when the source has boundary.
+
+We also require that any such embedding contained in \(X\) meet \(N\)
+only along its source boundary. At a nondegenerate embedding the structure
+theorem gives a unique local branch over an open metric neighborhood.
+Indeed the metric projection is Fredholm of index zero with kernel the
+Jacobi fields, by the structure theorem of Ambrozio--Carlotto--Sharp~\cite[Theorem~35]{ACS18} for proper embeddings. Its normal-graph charts at the true edge and the Robin linearization also apply when the interior crosses the constraint, as explained in \cite[Remark~2.9]{GWZ21}. For closed embeddings use
+\cite[Theorem~2.3]{White17}. The branch condition that the image either
+has a point outside \(X\) or is properly embedded in \(X\) is open.
+For the latter assertion, orthogonality gives uniform transversality on
+a collar of the source boundary and the remaining compact part lies
+in the interior of \(X\).
+
+This open condition is dense on each smooth metric branch. If the
+embedded image \(S\subset X\) has interior contacts with \(N\), their
+set is compact and disjoint from \(\partial S\) by the collar just
+described and embeddedness. In a signed collar coordinate increasing
+outwards, flow in the outward coordinate direction with a nonnegative
+cutoff equal to one near the contacts and zero near \(\partial S\).
+For this flow \(F_t\), the pair \((F_t^*g,F_t^{-1}S)\) still satisfies the
+constrained equations. Its true boundary is fixed, each old interior
+contact moves inside \(X\), and the inward inverse flow takes interior
+points to interior points. Thus for all small \(t>0\) it belongs to the
+same local branch and satisfies the condition. This is the perturbation
+of \cite[Proposition~7.7]{GLWZ20}; it applies also when \(\partial S\)
+is empty. For each source type the regular moduli space is second
+countable, and the compact source types are countable
+\cite[Theorem~35 and Remark~36]{ACS18}.
+One may take countably many inverse-function charts in finite regularity
+and restrict their metric domains to smooth metrics. Elliptic regularity
+makes each solution there smooth. In each domain the exceptional set is
+relatively closed nowhere dense, hence nowhere dense in the full metric
+space. Intersecting these requirements with the preceding nondegeneracy
+conditions gives a residual set containing a dense \(G_\delta\)
+\(\bigcap_j G_j\) in the smooth metrics on \(Y\), where each \(G_j\)
+is open dense.
+
+The conclusion holds on a residual set \(\mathcal R\) of smooth metrics
+on \(X\) itself. Indeed, metric restriction \(r\) is an open
+surjection. Restriction of smooth symmetric tensors is a continuous
+linear surjection of Fr\'echet spaces by extension in collars and a
+partition of unity. It is open by Rudin's open mapping theorem (\emph{Functional Analysis}, \cite[Corollary~2.12(a)]{Rudin91}). Positive metrics form open subsets,
+and a positive extension near \(X\) can be joined to any positive metric
+off \(X\). Each fiber of \(r\) is Baire, being open in a closed affine
+Fr\'echet subspace. For each member \(O\) of a countable basis upstairs,
+\(r(O\cap G_j)\) is open dense in \(r(O)\). Intersect over \(O,j\) the
+open dense sets
+\[
+ \bigl(\operatorname{Met}(X)\setminus\overline{r(O)}\bigr)
+       \ \cup\ r(O\cap G_j).
+\]
+For each metric in the resulting \(\mathcal R\), every \(G_j\) is dense
+on its fiber, so there is an extension in \(\bigcap_jG_j\). Every
+almost properly embedded free boundary minimal hypersurface in \(X\)
+is a constrained solution for this extension. It is therefore proper and
+has trivial Jacobi kernel on its own normal bundle.
+
+Now take the previously fixed metric \(k\) in \(\mathcal R\). There are at most
+countably many connected embedded solutions for \(k\): each is isolated
+modulo reparametrization in the fixed-metric fiber of the preceding
+second-countable charts. Thus there are countably many finite
+positive-integer weighted unions of them of mass \(L\), with no bound on
+index needed for this count. This supplies directly the countability
+used in \cite[Proposition~5.3]{GLWZ20}, which is stated for bumpy metrics.
+For a disjoint union \(V=\sum_\alpha m_\alpha|S_\alpha|\), its support
+index is \(\sum_\alpha\operatorname{index}(S_\alpha)\). If this exceeds
+one, take two negative directions from the component negative
+eigenspaces, choosing a negative definite two-dimensional subspace.
+They extend to ambient vector fields tangent to \(N\): along a true
+edge the normal line of \(S_\alpha\) is tangent to \(N\), and extension
+can be made in boundary charts. Distinct components have disjoint
+tubular neighborhoods. The Hessian of the mass of \(V\) on this
+subspace is the direct sum of the component forms multiplied by their
+positive weights and remains negative definite. Their flows give
+two-instability in the sense of \cite[Definition~5.5 and Remark~5.6]{GLWZ20}.
+
+Enumerate the weighted mass-\(L\) candidates of support index at least
+two. Starting from a minimizing sequence apply
+\cite[Theorem~5.8]{GLWZ20} successively with one interval parameter.
+This theorem deforms a sequence away from a fixed ball about a
+stationary two-unstable varifold of its limiting height, without
+increasing that height, and retains avoidance of a previous closed set
+at positive distance from the candidate and from each sufficiently late
+path. Its proof uses maps \((F_{D_i(t)})_\#\) supported in an arbitrarily
+small varifold neighborhood of the candidate, with homotopy given by
+scaling the parameter \(D_i(t)\) to zero. Choose this neighborhood
+disjoint from the late endpoints by the strict mass gap. The same
+diffeomorphisms act on the fillings and their homotopy fixes both
+individual endpoint fillings at every stage. The paths still belong
+to the given class, so their limiting height remains \(L\).
+
+After each deformation keep a smaller closed excluded ball whose
+boundary contains no enumerated candidate. Skip centers already covered.
+The finite union of earlier balls is closed and has positive distance
+from the next center. The preceding deformation leaves every sufficiently
+late path at positive distance from this union, as required for the
+next application. Choose a diagonal sequence with heights \(\le L+1/j\)
+and with its \(j\)-th path avoiding the balls covering the first \(j\)
+centers, retaining the original endpoint convergence. Every center lies
+in the interior of one retained ball and is therefore absent from the
+diagonal critical set. The preceding annular argument applies to this
+minimizing sequence and supplies a regular integral varifold in that
+critical set. All its sheets are proper and its total support index is
+at most one.
+
+\medskip
+\noindent\emph{The bounded area spectrum.}
+For \(H>0\) let \(S_H\) consist of zero (the empty sum) and all numbers
+\[
+  \sum_{\alpha=1}^q m_\alpha\mathcal H^n_k(S_\alpha)\le H,\qquad
+  m_\alpha\in\mathbb N,\qquad
+  \sum_{\alpha=1}^q\operatorname{index}_k(S_\alpha)\le1,
+\]
+where \(S_\alpha\) are pairwise disjoint connected compact properly
+embedded free boundary minimal hypersurfaces. Countability follows from
+the fixed-metric count above. There is a common lower area bound
+\(c_k>0\) for each nonempty sheet. If it has true boundary, use free
+boundary monotonicity \cite[Theorem~2.3]{LZ17} at a boundary point at
+a fixed small radius and the density \(1/2\) there. A closed sheet is stationary in the fixed
+smooth extension, so ordinary interior monotonicity at fixed radius
+applies there. These are the lower bounds used in
+\cite[proof of Proposition~7.3]{GLWZ20}.
+
+Consider a convergent sequence of nonzero sums, written as the masses
+of \(V_j=\sum_\alpha m_{j,\alpha}|S_{j,\alpha}|\), and let \(T_j\) be
+the same unions with every weight equal to one. The number of sheets
+and all weights are bounded by \(H/c_k\). Each unweighted union is an
+embedded free boundary minimal hypersurface of area \(\le H\) and index
+\(\le1\), its index form being the direct sum over its components.
+By \cite[Theorems~1.1 and 4.1]{GWZ21}, a subsequence converges smoothly
+and graphically with finite multiplicity off at most one point to an
+almost properly embedded support \(S\) of index at most one on its
+proper subset. Each component of \(S\) is proper by the choice of \(k\),
+so the bound is for the full support index. In particular distinct
+components of this single limiting embedded support are disjoint.
+
+For clarity, any varifold limit \(T\) of \(T_j\) has no additional mass
+at an exceptional point \(p\). In a chart centered at \(p\), straightening
+the wall when \(p\in N\), test stationarity with
+\(Y_r(z)=\chi(|z|/r)z\), with \(\chi=1\) near zero and compactly
+supported. This field is tangent to the straightened wall, its derivative
+at zero is the identity, and its covariant derivatives are uniformly
+bounded. The mass of the shrinking punctured balls tends to zero, giving
+\(n\|T\|(\{p\})=0\). After further extraction \(V_j\to V\), with
+\(T\le V\le (H/c_k)T\) as varifold measures. On every small connected
+graphical patch in \(S^\circ\) off the exceptional point the limiting
+weight of \(V\) is a positive integer: each approximating graph carries
+a constant integer weight and their sums take only finitely many values.
+On a connected component these local weights agree, since removal of
+finitely many points from its interior leaves it connected for
+\(n\ge2\). The true edge and the exceptional point have zero \(T\)-mass.
+Thus \(V\) is a positive-integer weighted union of the components of
+\(S\), including the sum of the weights of any coincident limiting
+sheets. Testing against \(1\) on the compact Grassmann bundle gives
+\(\|V\|(X)=\lim_j\|V_j\|(X)\le H\). This limit belongs to \(S_H\),
+which proves closedness.
+
+\end{proof}
+
+\smallskip\noindent We now apply this realization along the local metric deformation.
+
+\begin{proposition}[Compact localization by perturbation]\label{prop:compact-detection}
+Arbitrarily close to $h$ there are smooth metrics $b$ such that, for some $s\in[0,a]$, the metric $b_s=(1+s\psi)^{2/n}b$ admits a connected, properly embedded free boundary minimal hypersurface meeting $\operatorname{spt}\psi$. Its index is at most one and its $b_s$-area is at most $(1+a)\bigl(W_{\mathrm{good}}(U;h)+\eta\bigr)+o(1)$ as $b\to h$.
+\end{proposition}
+\begin{proof}
+We vary the metric locally, as in Wang~\cite[Theorem~1.2]{WangFB22}. Uniform comparison of the area elements of two metrics gives the same multiplicative comparison of the widths of $\Pi$, by taking first the supremum on a path and then the defining infimum. Consequently $\mathbf L(\Pi;b_s)$ is continuous in $s$ and converges uniformly to $\mathbf L(\Pi;h_s)$ as $b\to h$. The strict endpoint gap and the strict inequality $\mathbf L(\Pi;b_a)>\mathbf L(\Pi;b)$ therefore persist for sufficiently close $b$.
+
+Let $D\subset[0,a]$ be countable and dense and contain $0,a$. For each $s\in D$ the operation $b\mapsto b_s$ is a homeomorphism of the space of smooth metrics on $X$. Intersect the inverse images of the residual set in Theorem~\ref{thm:prescribed-realization} over $s\in D$. This intersection is dense, so we can take $b$ in it as close to $h$ as needed for both strict gaps. For each $s\in D$ the theorem gives a realization of $\mathbf L(\Pi;b_s)$ by a finite sum of component areas with positive integer multiplicities and total support index at most one.
+
+Suppose each chosen collection misses $\operatorname{spt}\psi$. Then $b_s=b$ near every component of that collection, preserving its area, minimality, boundary condition and index. Choose $H$ larger than the uniform upper bound on $\mathbf L(\Pi;b_s)$. All the widths for $s\in D$ belong to the closed countable set $S_H$ for $b$ in Theorem~\ref{thm:prescribed-realization}. By continuity the whole image of $[0,a]$ lies in $S_H$. A connected countable subset of $\mathbb R$ is a singleton, contradicting $\mathbf L(\Pi;b_a)>\mathbf L(\Pi;b)$. An intersecting component therefore exists. Its area is at most $\mathbf L(\Pi;b_s)\le (1+a)\bigl(W_{\mathrm{good}}(U;h)+\eta\bigr)+o(1)$ and its index is at most one.
+\end{proof}
+
+\subsection{Passage to the complete manifold}\label{sec:main-proof}
+
+\begin{lemma}[Locality of the relative width]\label{lem:relative-local}
+Two ambient manifolds that agree isometrically on a neighborhood of $\overline U$, including the physical boundary there, give the same $W_\partial(U)$.
+\end{lemma}
+\begin{proof}
+Take a defining Morse function from either ambient manifold in general position. Extend its restriction near $\overline U$ to the other manifold, agreeing on a smaller neighborhood: apply a cutoff to join it to a proper, bounded-below exhaustion, then perturb off that neighborhood to make it Morse on both strata. Choose endpoints strictly outside the range of the function on $\overline U$, regular on both strata. Moving the endpoints this way adds no area inside $U$ since the original sweepout starts outside $U$ and ends containing $U$. The restricted levels and their areas are identical. Applying this operation in both directions and taking infima proves the lemma.
+\end{proof}
+
+On the compact models, Proposition~\ref{prop:compact-detection} gives
+hypersurfaces meeting successively smaller neighborhoods of $\overline U$.
+To pass to $M$, we need the limit of these intersection points to lie
+on the limiting hypersurface.
+
+For the next lemma, let $(M^{n+1},g)$ be complete with smooth boundary,
+$2\le n\le6$. Let $O_j\subset M$ be relatively open, with each compact
+subset of $M$ contained in $O_j$ for all large $j$. Identify each $O_j$
+with a relatively open subset of a smooth Riemannian manifold $(X_j,g_j)$
+with boundary, so that the physical boundaries agree on $O_j$.
+Assume $g_j\to g$ smoothly on compact subsets of $M$, up to the boundary.
+
+\begin{lemma}[Compactness on an exhaustion]\label{lem:local-compactness}
+Let $S_j\subset (X_j,g_j)$ be compact, properly embedded free boundary
+minimal hypersurfaces satisfying
+\[
+  \limsup_{j\to\infty}\mathcal H^n_{g_j}(S_j)\le H<\infty,
+  \qquad \operatorname{index}_{g_j}(S_j)\le1 .
+\]
+Suppose $x_j\in S_j\cap O_j$ converges to $x\in M$.
+Then, after passing to a subsequence, $S_j\cap O_j$ converges locally
+as varifolds in $M$ to a varifold $V$ stationary with free boundary.
+
+The support of $V$ is a smooth, almost properly embedded free boundary
+minimal hypersurface containing $x$. Its connected component through $x$
+is complete and has $g$-area at most $H$. Away from at most one point
+of the support, the convergence is smooth and graphical with positive
+integer multiplicity. The support index of $V$, and in particular the index of the component through $x$, is at most one in the sense of Definition~\ref{def:morse-index}.
+\end{lemma}
+
+\begin{proof}
+\emph{The limit contains $x$.}
+Fix relatively compact open sets $K\Subset K'$ in $M$. For large $j$,
+$O_j$ contains $\overline{K'}$. Cover $\overline K$ by finitely many
+coordinate balls in $K'$, using half-balls along $\partial M$. In these
+charts smooth convergence gives uniform ellipticity and uniform bounds
+on all derivatives of $g_j$. The area bound gives weak compactness of
+the varifolds on each compact set. A diagonal subsequence thus converges
+locally on $M$ to a varifold $V$. For any compactly supported vector
+field tangent to $\partial M$, the tangential divergences and area factors
+for $g_j$ converge uniformly over its support. Passing to the limit in
+the first variation shows that $V$ is stationary with free boundary.
+
+We use interior monotonicity at interior centers and the boundary
+monotonicity theorem of Li--Zhou~\cite[Theorem~2.3]{LZ17} at wall centers.
+To see why the constants are uniform on $K$, take normalized interior
+coordinates or Fermi coordinates at the wall. The radial field $Y(y)=y$
+has $n$-plane divergence $n+O(|y|)$,
+and $\langle\nabla^P |y|,Y\rangle\le(1+C|y|)|y|$ for every $n$-plane
+$P$, with tangential projection of $Y$ understood. At the wall $Y$ is
+tangent to it. Write $\mu_j(A)=\mathcal H^n_{g_j}(S_j\cap A)$.
+Testing with decreasing radial cutoffs on concentric coordinate balls gives
+\[
+ \frac{\mu_j(B_r)}{r^n}\le e^{C(R-r)}\frac{\mu_j(B_R)}{R^n},
+ \qquad 0<r<R .
+\]
+For balls centered in the interior use this estimate up to the wall
+distance. The chart radii and the comparison constants can be chosen
+uniformly on $K$.
+
+Fix a small $r>0$. At a point $x_j$ on the wall the density is $1/2$,
+so boundary monotonicity gives a lower area bound of order $r^n$.
+If $x_j$ is interior and its wall distance $d_j$ is at least $r/16$,
+interior monotonicity on a ball of radius $r/32$ gives the same bound.
+If $0<d_j<r/16$, the mass of the interior ball of radius $d_j/2$ is at
+least $c d_j^n$. A ball of radius comparable to $d_j$ about a nearest wall
+point contains it. Wall-centered monotonicity propagates this bound to a
+fixed multiple of $r$. Taking the charts sufficiently small and $j$
+large yields $\mu_j(\overline B_r^g(x))\ge c' r^n$ for every sufficiently
+small fixed $r$. Weak convergence on compact closed balls gives
+$\|V\|(\overline B_r^g(x))\ge\limsup_j\mu_j(\overline B_r^g(x))$.
+Thus every neighborhood of $x$ has positive limiting mass.
+
+The upper ratio bound also gives $\mu_j(B_r(y))\le C_K r^n$ uniformly at
+centers $y\in K$. At an interior center near the wall, first bound the
+ratio at its wall-distance scale by inclusion in a comparable wall ball,
+then use interior monotonicity at smaller scales. At larger scales use
+the wall ball directly. The upper bound passes to the limit on open balls.
+
+\smallskip\noindent\emph{Graphical convergence away from at most one point.}
+Pass to a further subsequence so that on each ball of a countable basis
+the hypersurfaces are either eventually stable or eventually unstable.
+If two distinct points had no eventually stable neighborhood, we could
+choose disjoint eventually unstable balls about them. For all large $j$,
+a negative variation in each ball would give two independent negative
+directions on $S_j$, contrary to the index bound.
+
+On the stable balls we use the local curvature estimates of
+Guang--Wang--Zhou~\cite[Theorem~1.4 and proof of Theorem~4.1]{GWZ21}
+and Ambrozio--Carlotto--Sharp, \emph{Compactness analysis for free boundary
+minimal hypersurfaces}, \cite[Theorems~18--19]{ACS18}.
+If curvature were unbounded on a smaller ball, the product of curvature
+and distance to the relative boundary of the larger ball would tend to
+infinity along a sequence of points. Point selection and dilation by the curvature there,
+as in \cite[\S3]{GWZ21}, give metrics converging smoothly on bounded
+sets to the Euclidean metric, with the wall absent or converging to a
+plane. Monotonicity in the larger chart gives uniform Euclidean area
+growth after dilation. The stable full-space or reflected half-space
+limit is flat by the curvature argument in the cited proofs, contrary
+to the normalized curvature one.
+
+With bounded curvature the sheets
+are graphs on interior disks or half-disks of uniform size. The area
+bound controls their number. The minimal graph equation and its
+orthogonality condition in Fermi coordinates have uniformly controlled
+coefficients, giving smooth subsequential convergence on smaller disks.
+
+The limiting support off the exceptional point is embedded.
+A transverse crossing of two interior sheets would persist for large
+$j$, and ordered tangent sheets agree by the maximum principle. At a
+common true boundary the boundary point lemma gives the same conclusion
+for ordered free boundary graphs. A true-boundary sheet cannot meet a
+sheet tangent to the wall. In wall coordinates $z\ge0$ the latter is
+a graph $z=u(y)$ with $u\ge0$ and $Du=0$ at contact. On the approximating
+true-boundary sheet the difference $z-u_j(y)$ is nonpositive at the edge,
+positive a fixed small distance inward and has strictly positive inward
+derivative nearby. Its zero would be a transverse intersection of the
+approximants. A sheet tangent to the wall is consequently a smooth
+interior minimal sheet in a local extension of the metric.
+
+\smallskip\noindent\emph{Regularity at the exceptional point.}
+Suppose the exceptional point $p$ lies in the support. The upper mass
+ratio bound excludes an atom there, so the punctured support accumulates
+at $p$. In some punctured ball about $p$ the unweighted support is
+stable for the full normal index form, with the free boundary term on
+its true edge. Indeed, a compactly supported negative normal section
+on one component lifts to all converging sheets by graphical projection.
+Its quadratic form tends to the form on the component times its positive
+sheet number. This works for normal bundles without choosing a global
+unit normal. At a false contact the approximants have no true edge on a
+smaller chart, since their tangent planes at an edge contain the wall
+normal. At a true edge the free boundary index forms converge, including
+the wall second fundamental form. Properness of the approximants makes
+these variations admissible. Negative tests in arbitrarily small
+punctured balls would give two with disjoint supports and hence two
+negative variations of the same $S_j$.
+
+Choose a small outer sphere transverse to the punctured support and its
+true edge. If $p$ is interior, or no true edge accumulates at $p$, apply
+\cite[Theorem~28]{ACS18} in the smooth local extension. Its finite-area
+and first-eigenvalue hypotheses hold by the preceding paragraph, also
+when $n=2$ (see also Sharp~\cite[Theorem~2.1 and Remark~2.2]{Sharp17}).
+
+If true edges accumulate at $p\in\partial M$, use collar
+coordinates $z\ge0$. Let $F$ be the relative closure in the wall of
+these edges, together with $p$, on the working chart. Off $p$ an interior
+contact is disjoint from $F$ by local embeddedness. Enlarge the chart
+across the wall to $z\ge-b(y)$, with $b\ge0$ smooth, positive on the
+complement of $F$ and flat on $F$. Such a function is a sum of bumps
+supported in the complement with coefficients chosen for convergence in
+every $C^k$. The punctured support is now proper relative to this wall.
+The tangent space and second fundamental form of the wall are unchanged
+along the true edge, so orthogonality and the index form are preserved.
+Take a smaller transverse outer cut in the new half-chart. The finite
+area bound, stability and accumulation of the true edge give the
+hypotheses of \cite[Theorem~27]{ACS18}. It extends the support smoothly
+across $p$, meeting the original wall orthogonally there. Both local
+removal theorems concern the unweighted embedded hypersurface.
+The punctured disk or half-disk is connected for $n\ge2$, so the
+positive integer graphical multiplicity extends across $p$ as well.
+
+\emph{The index of the limit.}
+Write $S=\operatorname{spt}V$ with each component counted once. Suppose its index exceeds one. Choose two compactly supported admissible sections spanning a negative definite plane for $Q_g$. Their supports can overlap. Their union is compact and avoids the interior touching set.
+
+First cut both sections off near the exceptional point, if it meets their supports. Use the same smooth radial cutoff in an intrinsic coordinate disk or half-disk, with coordinate radius $r$. For $n>2$ let it rise from zero to one between radii $\epsilon$ and $2\epsilon$, with gradient bounded by $C/\epsilon$. Its Dirichlet energy is $O(\epsilon^{n-2})$. For $n=2$ use a smooth function of $\log(r/\epsilon^2)/|\log\epsilon|$, zero for $r\le\epsilon^2$ and one for $r\ge\epsilon$. The gradient is bounded by $C/(r|\log\epsilon|)$ on the annulus, so its energy is $O(1/|\log\epsilon|)$. In either case the cut sections converge in $W^{1,2}$ to the original sections, by the product rule and boundedness of the sections and their derivatives on their supports. Their boundary traces converge in $L^2$ by bounded convergence, since a point has zero boundary measure for $n\ge2$. The coefficients in the index form are bounded there. By polarization every entry of the two-by-two matrix of $Q_g$ converges. Fix the cutoff small enough that the matrix is still negative definite.
+
+Only finitely many components meet these compact supports, by local embeddedness. On each such component divide both cut sections by the square root of its graphical multiplicity. Extend the resulting sections to smooth ambient fields supported in a relatively compact neighborhood disjoint from the touching set and exceptional point. At the true boundary use charts straightening the hypersurface and the wall simultaneously. Extend the field coefficients constantly in the transverse coordinate parallel to the wall there, and patch by a partition of unity. This gives extensions tangent to the wall. On each approximant take their normal projections for $g_j$. These are admissible sections on every sheet, also when the normal bundle is nontrivial.
+
+The supports lie in one compact region where the metrics converge smoothly up to the wall. In graphical coordinates the projections and their first covariant derivatives converge sheet by sheet, as do the curvatures and the induced area measures. In half-charts the boundary graphs converge smoothly on the wall, including their induced measures and the wall second fundamental forms for $g_j$. Thus the bulk and boundary integrals of each polarized entry converge to the sums of their sheet limits. The sheet count cancels the two inverse square-root factors on each component. The limiting matrix is exactly the negative definite matrix of the two cut sections on the unweighted support. Hence for all large $j$ their projections span a negative definite plane on $S_j$, contrary to its index bound. Extension by zero from any component shows that its index also is at most one.
+
+For each relatively compact open $D\subset M$, lower semicontinuity
+gives $\|V\|(D)\le\liminf_j\mu_j(D)\le H$. Exhaustion gives
+$\|V\|(M)\le H$. The component through $x$ has area at most this mass.
+It is closed in $M$ as a component of a closed support. An intrinsic
+Cauchy sequence converges in the ambient complete metric to a point of
+the component, and a smooth embedded disk or half-disk there gives
+convergence in the induced length metric.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose compact domains exhausting $M$, cut out by successively larger values of a proper smooth exhaustion regular on $M$ and on $\partial M$. Take two copies of each domain and glue along the artificial level face only. A collar of this face generated by a transverse field tangent to $\partial M$ gives smooth charts for the double, including at its edge: doubling the collar parameter leaves a half-space chart with the physical boundary as its face. Make the metric a product in a smaller outer collar and reflect it across the seam. Taking the component containing $U$ yields smooth compact manifolds with boundary $(X_j,h_j)$ containing progressively larger relatively open regions of $(M,g)$ isometrically, with their physical boundary; for connected $M$ the components containing $U$ exhaust $M$. The collar and the gluing are outside these isometric regions. Discard initial terms so a fixed compact neighborhood of $\overline U$ is in every such region.
+
+By Lemma~\ref{lem:relative-local}, $W_\partial(U;h_j)=W_\partial(U;g)$ and $\Per_{h_j}(U)=\Per_g(U)$, so $U$ is good in every $(X_j,h_j)$. By \eqref{eq:direct-good-upper} the good widths $W_{\mathrm{good}}(U;h_j)$ have the common upper bound $H=W_\partial(U;g)+\Per_g(U)$. Choose $0\leq\psi_j\leq1$ equal to one on $\overline U$ with compact support in $N_{1/j}(U)$, using the original metric on the fixed neighborhood. Choose $a_j\in(0,\min\{1/4,1/j\})$ so small that the factors $(1+s\psi_j)^{2/n}$ for $0\leq s\leq a_j$ approach one in $C^\infty$ on each compact set (for instance control the first $j$ derivatives by $1/j$). With $\varepsilon_j$ from Proposition~\ref{prop:non-escape} on $X_j$, choose $\eta_j<\min(1/j,a_j\varepsilon_j/4)$. No uniform lower bound for $\varepsilon_j$ is required.
+
+Proposition~\ref{prop:compact-detection} now supplies metrics $\widetilde h_j$ and connected properly embedded free boundary minimal hypersurfaces $\Sigma_j$ in $(X_j,\widetilde h_j)$ such that
+\[
+\begin{gathered}
+ \widetilde h_j\longrightarrow g\quad\text{smoothly on compact subsets of }M,\qquad
+ \mathcal H^n_{\widetilde h_j}(\Sigma_j)\leq H+o(1),\\
+ \operatorname{index}(\Sigma_j)\leq1,\qquad \Sigma_j\cap\operatorname{spt}\psi_j\ne\varnothing .
+\end{gathered}
+\]
+Indeed the background perturbation $b$ in the proposition can be taken arbitrarily close to $h_j$ after all strict width gaps have been fixed. Choose $p_j$ in the displayed intersection. A subsequence converges to $p\in\overline U$.
+
+Apply Lemma~\ref{lem:local-compactness} to the isometric cores with the restricted metrics $\widetilde h_j$ and the points $p_j\to p$. The component of the limiting support through $p$ is smooth, almost properly embedded and complete. The same lemma bounds its index by one and its area by $H=W_\partial(U;g)+\Per_g(U)$. The point $p\in\overline U$ belongs to this component.
+\end{proof}
+
+\begin{corollary}\label{cor:sublinear-existence}
+If $M$ is noncompact and has sublinear volume growth, it contains a complete, connected, smooth, finite-area, almost properly embedded free boundary minimal hypersurface. In particular this holds when $M$ has finite volume.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:main} to the good set supplied by Lemma~\ref{lem:good-set-existence}.
+\end{proof}

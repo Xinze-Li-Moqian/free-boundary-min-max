@@ -33,19 +33,14 @@ export const SECTIONS = [
     "number": "5"
   },
   {
-    "id": "no-escape-to-infinity",
-    "title": "No Escape to Infinity",
+    "id": "tightening",
+    "title": "Tightening Process",
     "number": "6"
   },
   {
     "id": "localization",
-    "title": "Localization and Passage to the Complete Manifold",
+    "title": "Localization and No Escape",
     "number": "7"
-  },
-  {
-    "id": "appendix",
-    "title": "Compact realization for prescribed endpoint fillings",
-    "number": "A"
   },
   {
     "id": "references",

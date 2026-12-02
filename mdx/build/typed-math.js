@@ -84,6 +84,7 @@ export function annotateMath(tex, scopeName, options) {
     if (Array.isArray(node)) {
       for (let i = 0; i < node.length; i++) {
         const atom = node[i];
+        if (atom == null) continue; // KaTeX alignment metadata can contain empty slots.
         const previous = node[i - 1];
         const canStartPair = !previous || ['open', 'punct', 'rel', 'bin'].includes(previous.family);
         const expression = scope.expressions.find(({ term, first, keys }) =>

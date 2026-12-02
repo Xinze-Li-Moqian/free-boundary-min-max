@@ -64,3 +64,10 @@ test('the compact model is one scoped pair with two independently referenceable 
   assert.doesNotMatch(annotateMath('F(X,h)', 'deformation'), /compact-background-model/);
   assert.throws(() => withMetric({ tex: 'X' }, compactBackgroundModel.metric, 'other'), /metric on the first/);
 });
+
+test('an aligned display preserves both rows and annotates the metric', () => {
+  const formula = tex`\begin{aligned}A_g&\le H,\\ I_g&\le1.\end{aligned}`;
+  const annotated = annotateMath(formula, 'ambient', options);
+  assert.equal(annotated, formula.replaceAll('_g', '_' + metric('g')));
+  assert.doesNotThrow(() => katex.renderToString(annotated, {...options, displayMode: true}));
+});

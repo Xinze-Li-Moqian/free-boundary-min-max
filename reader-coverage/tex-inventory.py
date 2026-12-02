@@ -40,6 +40,8 @@ def linearize(file):
         else:
             included = {'Equation':'equations','Setup':'contexts','Statement':'statements','PaperObject':'objects'}[kind]+'/'+name+'.mdx'
         contents = linearize(included)
+        if included=='contexts/localized-stationary-limit.mdx':
+            contents=linearize('proofs/prop-non-escape.mdx')+contents
         if kind=='Statement':
             if name=='cor-sublinear-existence':
                 contents = linearize('proofs/thm-main.mdx')+contents
@@ -52,8 +54,7 @@ def linearize(file):
         items.append((m.start(),contents))
     # The reader attaches a proof to its statement. Restore the manuscript's
     # order for occurrence-by-occurrence alignment with the TeX stream.
-    delayed = {'notes/no-escape-to-infinity.mdx':'proofs/prop-non-escape.mdx',
-               'notes/morse-foliations.mdx':'proofs/lem-morse-foliation-1.mdx',
+    delayed = {'notes/morse-foliations.mdx':'proofs/lem-morse-foliation-1.mdx',
                'notes/nested-sweepouts.mdx':'proofs/prop-nested-sweepout.mdx'}
     if file in delayed:
         tail=linearize(delayed[file])
@@ -99,6 +100,35 @@ for section,file in zip(sections,inputs):
         else:
             rows.append(row)
         tex_rows.append(row)
+    for match in re.finditer(r'\\input\{(tex/figures/[^}]+\.tikz)\}',source):
+        import xml.etree.ElementTree as ET
+        fig=next(f for a,b,f in figures if a<=match.start()<b)
+        drawing=Path(match[1]).read_text()
+        figure_mdx=(src/'objects'/(fig+'.mdx')).read_text()
+        exports=re.findall(r"from ['\"]\.\./figures/([^'\"]+\.svg)\?paper-diagram['\"]",figure_mdx)
+        groups=defaultdict(list)
+        for asset in exports:
+            for node in ET.parse(src/'figures'/asset).iter():
+                if node.get('data-object'):
+                    groups[node.get('data-object')].append(node)
+        markers=list(re.finditer(r'\\Diagram(?:Place|Object)\{([^}]+)\}\{',drawing))
+        assert set(groups)=={m[1] for m in markers},fig
+        for j,marker in enumerate(markers):
+            target=marker[1]
+            assert all(any(n.tag.endswith('}use') for n in group.iter()) for group in groups[target]),(fig,target)
+            marked=drawing[marker.end():markers[j+1].start() if j+1<len(markers) else None]
+            labels=list(re.finditer(r'\$([^$]+)\$',marked))
+            assert labels,(fig,target)
+            for label in labels:
+                token=label[1]
+                # The ellipsis and infinity sign together mark the open end.
+                lookup=r'\infty' if token==r'\cdots' and target=='notes-abstract-ambient-manifold' else token
+                offset=marker.end()+label.start()
+                candidates=[r for r in ledger if r['kind'] in ('inline','display') and r['whole']==target and lookup in r['original']]
+                assert candidates,(fig,token)
+                tex_rows.append(dict(key=f'{match[1]}:{offset}',file=match[1],section=section,line=drawing.count('\n',0,offset)+1,
+                    original=token,kind='diagram',scope=fig,targets=[target],matches=[candidates[0]['key']],status='verified',
+                    evidence='Shared TikZ label and its SVG group link to the same reading'))
     rendered=linearize('notes/'+section+'.mdx')
     lhs=[normalize(r['original']) for r in rows]
     rhs=[normalize(r['original']) for r in rendered]
@@ -122,11 +152,12 @@ for section,file in zip(sections,inputs):
         line=row['line']
         split={
             ('morse-foliations',37):('equations/eq-collar-projection.mdx',[0]),
-            ('no-escape-to-infinity',362):('proofs/prop-non-escape.mdx',[4,5,6]),
-            ('appendix',217):('proofs/thm-prescribed-realization.mdx',[4,5,6,7,8]),
         }.get((section,line))
-        if section=='localization':
-            for reader_file,positions in [('proofs/prop-pt-minimizing.mdx',[2]),('proofs/thm-main.mdx',[0,1,2,3])]:
+        if section in ('tightening','localization'):
+            grouped = [('proofs/prop-pt-minimizing.mdx',[2])] if section=='tightening' else [
+                ('proofs/prop-non-escape.mdx',[4,5,6]), ('proofs/thm-main.mdx',[0,1,2,3]),
+                ('proofs/thm-prescribed-realization.mdx',[4,5,6,7,8])]
+            for reader_file,positions in grouped:
                 displays=[r for r in by_file[reader_file] if r['kind']=='display']
                 if display_content(row['original'])==display_content(''.join(displays[j]['original'] for j in positions)):
                     split=(reader_file,positions)

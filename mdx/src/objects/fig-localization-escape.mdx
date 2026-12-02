@@ -1,0 +1,12 @@
+import Drawing from '../figures/fig-localization-escape.svg?paper-diagram';
+import labels from '../figures/localization-labels.json';
+
+export const meta = { kind: "Figure", number: labels["fig:localization-after-pull-tight"] + labels["sub@panel:localization-escape"], section: "tightening" };
+
+<figure className="localization-plate">
+<Drawing label="Four selected slices at increasing distances along the noncompact end" />
+<figcaption>
+
+<Ref to="fig-localization-after-pull-tight" />{labels["sub@panel:localization-escape"]}. Each cross-section represents a different member of the <Ref to="localization-escaping-slices">selected sequence</Ref>.
+</figcaption>
+</figure>

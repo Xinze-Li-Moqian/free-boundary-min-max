@@ -28,6 +28,10 @@ for (const [id, entry] of Object.entries(readings)) {
   }
 }
 
+export function objectSection(id) {
+  return objects.get(id)?.entry.meta.section;
+}
+
 export function getSetup(id) {
   const Body = setups[`./contexts/${id}.mdx`];
   if (!Body) throw Error('Unknown mathematical setup: ' + id);

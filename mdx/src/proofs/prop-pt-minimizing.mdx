@@ -25,7 +25,7 @@ $$
 
 is closed.
 
-For each $(V,m)\in\mathcal K\setminus\mathcal S$, we have $m>5\Per(U)$ and $V$ fails <Ref to="def-stationary#statement.free-boundary">free boundary stationarity</Ref>, by the definition of $\mathcal S$. Thus some smooth, compactly supported vector field $X$ tangent to $\partial M$ satisfies $\delta V(X)\ne 0$. By <Ref to="def-first-variation">linearity of the first variation</Ref>, replacing $X$ by $-X$ if necessary gives $\delta V(X)<0$.
+For each $(V,m)\in\mathcal K\setminus\mathcal S$, we have $m>5\Per(U)$ and $V$ fails <Ref to="def-stationary#statement.free-boundary">free boundary stationarity</Ref>, by the definition of $\mathcal S$. Thus some <Ref to="notes-preliminaries-wall-tangent-variations">smooth, compactly supported vector field</Ref> $X$ tangent to $\partial M$ satisfies $\delta V(X)\ne 0$. By <Ref to="def-first-variation">linearity of the first variation</Ref>, replacing $X$ by $-X$ if necessary gives $\delta V(X)<0$.
 
 Fix this $X$. The function $(x,L)\mapsto\operatorname{div}_L X(x)$ is continuous and compactly supported on $\mathrm{Gr}_n(M)$. Evaluating $V'$ on this test gives $\delta V'(X)$, so $V'\mapsto\delta V'(X)$ is continuous for <Ref to="local-varifold-convergence">local weak varifold convergence</Ref>. Since convergence in $d$ means local weak convergence of varifolds and <Ref to="usual-topology-real-line">ordinary convergence of recorded masses</Ref>, there is a ball about $(V,m)$ of radius $r>0$ such that every $(V',m')\in\mathcal K$ satisfies
 
@@ -41,7 +41,7 @@ $$
 \sup_M\bigl(|X(V,m)|+|\nabla X(V,m)|\bigr)\leq\min\{1,d((V,m),\mathcal S)\}.
 $$
 
-The first variation remains negative.
+Linearity preserves the strict sign of the <Ref to="def-first-variation">first variation</Ref>, and this bound makes the field and its first derivative tend to zero at the <Ref to="proofs-prop-pt-minimizing-inactive-or-stationary-pairs">fixed set</Ref>.
 
 <PaperObject id="proofs-prop-pt-minimizing-flow-for-the-chosen-pair" />
 
@@ -51,7 +51,7 @@ $$
 D(V,m,s)=\int_{\mathrm{Gr}_n(M)}(J_S F_s^{V,m}(x)-1)\,dV(x,S).
 $$
 
-Its time derivative is continuous, by locally common compact support, and $\partial_sD(V,m,0)<0$. Thus each pair has a neighborhood on which a common positive time guarantees mass decrease. A partition-of-unity average of these times gives a continuous choice $0<T(V,m)\leq1$ with $D(V,m,s)<0$ for $0<s\leq T(V,m)$, since each contributing time is admissible for that pair. On every nonempty compact subset of $\mathcal K\setminus\mathcal S$ the loss $-D(V,m,T(V,m))$ has a positive minimum.
+Its time derivative is continuous, by locally common compact support, and the first variation formula gives $\partial_sD(V,m,0)=\delta V(X(V,m))<0$. Thus each pair has a neighborhood on which a common positive time guarantees mass decrease. A partition-of-unity average of these times gives a continuous choice $0<T(V,m)\leq1$ with $D(V,m,s)<0$ for $0<s\leq T(V,m)$, since each contributing time is admissible for that pair. On every nonempty compact subset of $\mathcal K\setminus\mathcal S$ the loss $-D(V,m,T(V,m))$ has a positive minimum.
 
 <em>Construction.</em> By the definition of the <Ref to="def-good-sweepout">good width</Ref>, choose <Ref to="def-good-sweepout">good sweepouts</Ref> $S_j=\{\Omega_t^j\}_{t\in[0,1]}$ such that
 

@@ -4,19 +4,22 @@ import { toEstree } from 'hast-util-to-estree';
 import { toJs, jsx } from 'estree-util-to-js';
 import { figureInk, forScreen } from './figure-palette.js';
 
-function prepareGroup(node) {
+function prepareGroup(node, marked = false) {
   if (node.type !== 'element') return;
-  node.children.forEach(prepareGroup);
   const target = node.properties.dataObject;
+  const interactive = marked || Boolean(target);
+  node.children = node.children.flatMap(child => {
+    prepareGroup(child, interactive);
+    if (!interactive || child.tagName !== 'path' || child.properties.fill !== 'none') return [child];
+    const hit = { type: 'element', tagName: 'path', properties: {
+      d: child.properties.d, transform: child.properties.transform, className: ['diagram-hit'],
+    }, children: [] };
+    return [hit, child];
+  });
   if (!target) return;
   if (node.tagName !== 'g') throw Error('A diagram object must be an SVG group: ' + target);
-  // Keep TikZ's group (including clipping and transforms) inside the link.
   const { dataObject, dataPlace, ...properties } = node.properties;
-  const hits = node.children.filter(n => n.tagName === 'path' && n.properties.fill === 'none')
-    .map(n => ({ type: 'element', tagName: 'path', properties: {
-      d: n.properties.d, transform: n.properties.transform, className: ['diagram-hit'],
-    }, children: [] }));
-  const drawing = { ...node, properties, children: [...hits, ...node.children] };
+  const drawing = { ...node, properties };
   node.tagName = 'Ref';
   node.properties = { to: target, diagram: true };
   if (dataPlace) node.properties.place = dataPlace;

@@ -11,7 +11,7 @@ npm ci
 npm start
 ```
 
-The chapters, appendix, macros and bibliography are in [`tex/`](tex/). To compile the paper, run `latexmk -pdf main.tex`. The PDF is written to `tex/main.pdf`.
+The chapters, macros and bibliography are in [`tex/`](tex/). To compile the paper, run `latexmk -pdf main.tex`. The PDF is written to `tex/main.pdf`.
 
 ## Editing the reader
 

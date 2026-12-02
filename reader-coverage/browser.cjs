@@ -3,7 +3,12 @@ const path = require('node:path');
 const fs = require('node:fs');
 const {pathToFileURL} = require('node:url');
 const puppeteer = require(process.env.PUPPETEER_MODULE || 'puppeteer-core');
+const { projectBoundaryFieldRevision, checkBoundaryFieldFigure } = require('./boundary-field.cjs');
+const {projectLocalizationFigure, checkLocalizationFigure} = require('./localization-figure.cjs');
+const {projectNumbers,projectOrder,checkLegacyRoutes} = require('./chapter-migration.cjs');
+const {projectIndexRevision}=require('./index-migration.cjs');
 const baseline = process.argv.includes('--baseline');
+const outputDir=path.resolve('reader-coverage/current');
 const url = pathToFileURL(path.resolve(baseline?'reader-coverage/baseline/index.html':'mdx/dist/index.html')).href;
 async function chapter(page,id) {
   await page.evaluate(id=>{location.hash='/s/'+id},id);
@@ -42,6 +47,41 @@ async function snapshot(page) {
     };
   });
 }
+async function projectNoEscapeNotation(page) {
+  const macros = require('../mdx/math-macros.json');
+  const katex = require('katex');
+  const formulas = await page.$$eval('article .note-body .katex', nodes=>nodes.map(n=>({
+    source:n.querySelector('annotation').textContent, display:!!n.closest('.katex-display'),
+  })));
+  const changes = formulas.map(({source,display})=>{
+    if (source===String.raw`\omega=W_{\mathrm{good}}(U)`) return {remove:true};
+    const expanded=source.replace(/^P_U=(?=\\Per\(U\)=)/,'')
+      .replace(/P_U\b/g,String.raw`\Per(U)`).replace(/\\omega\b/g,String.raw`W_{\mathrm{good}}(U)`);
+    if (expanded===source) return null;
+    return {html:katex.renderToString(expanded,{macros,displayMode:display})};
+  });
+  await page.evaluate(changes=>{
+    const math=[...document.querySelectorAll('article .note-body .katex')];
+    const setup=math.find(el=>el.querySelector('annotation').textContent.startsWith('P_U='));
+    const lead=setup.previousSibling;
+    if (!lead.textContent.endsWith(' and write ')) throw Error('Unexpected Section 6 convention');
+    lead.textContent=lead.textContent.replace(/ and write $/,'. Its relative perimeter satisfies ');
+    for (const [i,change] of changes.entries()) {
+      if (!change) continue;
+      const old=math[i].closest('.katex-display')??math[i];
+      if (change.remove) {
+        if (old.previousSibling.textContent!==' and ') throw Error('Missing conjunction before the width alias');
+        old.previousSibling.remove();
+        old.remove();
+      } else {
+        const t=document.createElement('template');
+        t.innerHTML=change.html;
+        old.replaceWith(t.content);
+      }
+    }
+  },changes);
+}
+
 async function checkOriginalOperands(page, original) {
   await page.evaluate(async original=>{
     const formulas=document.querySelectorAll('article .note-body .katex');
@@ -82,7 +122,7 @@ async function interactions(page,browser,sections) {
     assert.deepEqual(await state(page),original);
   }
   await chapter(page,'abstract');
-  // Theorem 1.1 defines the pair; Lemma 2.26 uses an alias with a TeX space.
+  // Theorem 1.1 defines the pair; Lemma 2.27 uses an alias with a TeX space.
   for (const [section, source] of [['preliminaries','lem-good-set-existence'],['introduction','thm-main']]) {
     await chapter(page,section);
     const pair=await page.$('#'+source+' a[data-object="statements-thm-main-ambient-riemannian-manifold"]');
@@ -156,7 +196,7 @@ async function interactions(page,browser,sections) {
   async function checkGoodWidth(panel) {
     assert.equal(await panel.evaluate(p=>p.dataset.kind),'Definition');
     assert.equal(await panel.$eval('.reading-toolbar a',a=>a.hash),definitionHash);
-    assert.match(await panel.evaluate(p=>p.textContent),/Definition 2\.21 \(Good sweepout\)/);
+    assert.match(await panel.evaluate(p=>p.textContent),/Definition 2\.22 \(Good sweepout\)/);
     assert.match(await panel.evaluate(p=>p.textContent),/infimum of the heights of all good sweepouts/);
     assert.ok(await panel.$('a[data-object="def-sweepout"]'));
   }
@@ -168,18 +208,32 @@ async function interactions(page,browser,sections) {
   await checkGoodWidth(await page.waitForSelector('.reading-card[data-depth="1"]'));
   await page.keyboard.press('Escape'); await page.waitForSelector('.reading-card[data-depth="1"]',{hidden:true});
   await page.keyboard.press('Escape'); await page.waitForSelector('.reading-card',{hidden:true});
-  await chapter(page,'no-escape-to-infinity');
-  const word=await page.$('article a[data-object="'+goodWidth+'"]');
+  await chapter(page,'localization');
+  const word=await page.$('article #notes-no-escape-to-infinity-good-width-of-the-fixed-set[data-object="'+goodWidth+'"]');
+  assert.ok(word,'The old width address opens the canonical definition');
   await reveal(word); await word.hover();
   await checkGoodWidth(await page.waitForSelector('.reading-card[data-depth="0"]'));
   await page.keyboard.press('Escape'); await page.waitForSelector('.reading-card',{hidden:true});
+  const chain=await page.$('#eq-width-chain a.formula-link');
+  await reveal(chain); await chain.click();
+  const chainCard=await page.waitForSelector('.reading-card[data-depth="0"]');
+  for(const id of [goodWidth,'notes-no-escape-to-infinity-interior-face-mass']) {
+    const term=await chainCard.$('.katex a[data-object="'+id+'"]');
+    assert.ok(term,'Missing operand of (7.1): '+id);
+    await term.click();
+    await page.waitForSelector('.reading-card[data-depth="1"]');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.reading-card[data-depth="1"]',{hidden:true});
+  }
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('.reading-card',{hidden:true});
   await chapter(page,'localization');
   const eq=await page.$('#eq-fixed-class-width a.formula-link:has(.tag)');
   await reveal(eq);
   const original=await state(page);
   await eq.focus(); await page.keyboard.press('Enter');
   await page.waitForSelector('.reading-card[data-kind="Equation"]');
-  await page.screenshot({path:'reader-coverage/baseline/width-card.png'});
+  await page.screenshot({path:path.join(outputDir,'width-card.png')});
   const panel='.reading-card[data-depth="0"]';
   for(const id of ['contexts-metric-deformation-fixed-class-of-filling-paths','competing-path-filling','def-relative-perimeter']) {
     const child=await page.$(panel+' a[data-object="'+id+'"]'); assert.ok(child,id);
@@ -191,7 +245,11 @@ async function interactions(page,browser,sections) {
   const filling=await page.$(panel+' a[data-object="competing-path-filling"]');
   await filling.focus(); await page.keyboard.press('Enter');
   const backToWidth=await page.waitForSelector('.reading-card[data-depth="1"] a[data-object="eq-fixed-class-width"]');
-  await backToWidth.focus(); await page.keyboard.press('Enter');
+  // Let the newly opened child finish its initial keyboard focus handoff.
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  await backToWidth.focus();
+  assert.ok(await backToWidth.evaluate(a=>a===document.activeElement));
+  await page.keyboard.press('Enter');
   await page.waitForSelector('.reading-card[data-depth="1"]',{hidden:true});
   assert.equal(await page.$$eval('.reading-card',cards=>cards.length),1);
   await page.keyboard.press('Escape'); await page.waitForSelector('.reading-card',{hidden:true});
@@ -223,7 +281,7 @@ async function interactions(page,browser,sections) {
   await pair.tap();
   const space=await phone.waitForSelector('.reading-card a[data-object="localization-space"]');
   await space.tap(); await phone.waitForSelector('.reading-card[data-depth="1"]');
-  await phone.screenshot({path:'reader-coverage/baseline/mobile-pair.png'});
+  await phone.screenshot({path:path.join(outputDir,'mobile-pair.png')});
   const controls=await phone.$$eval('.reading-card[data-depth="1"] .reading-toolbar > *',els=>els.map(el=>{
     const box=el.getBoundingClientRect();
     return {name:el.getAttribute('aria-label'),iconOnly:!el.textContent.trim() && !!el.querySelector('svg[aria-hidden="true"]'),
@@ -294,6 +352,7 @@ async function checkCardGraph(page, chapters) {
 }
 
 async function run() {
+  if (!baseline) fs.mkdirSync(outputDir,{recursive:true});
   const browser=await puppeteer.launch({executablePath:process.env.CHROME_BIN||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,pipe:true,args:['--disable-background-networking','--no-first-run']});
   try {
     const page=await browser.newPage();
@@ -303,7 +362,7 @@ async function run() {
     await page.setOfflineMode(true);
     await page.goto(url);
     const sections=await page.$$eval('select option',es=>es.map(e=>e.value));
-    assert.equal(sections.length,10);
+    assert.equal(sections.length,baseline ? 10 : 9);
     const chapters={};
     for(const section of sections) {
       await chapter(page,section);
@@ -317,8 +376,14 @@ async function run() {
       const originalPage=await browser.newPage();
       await originalPage.setOfflineMode(true);
       await originalPage.goto(pathToFileURL(path.resolve('reader-coverage/baseline/index.html')).href);
-      for(const section of sections) {
+      await chapter(originalPage,'appendix');
+      await projectNumbers(originalPage,'appendix');
+      const realized=await originalPage.$eval('#thm-prescribed-realization',n=>n.outerHTML);
+      let sliceChapter;
+      for(const section of Object.keys(old)) {
         await chapter(originalPage,section);
+        await projectBoundaryFieldRevision(originalPage,section);
+        if(section==='no-escape-to-infinity') await projectNoEscapeNotation(originalPage);
         // The reader groups Def. 2.22's two supplementary notes at the end.
         // Move only the nested-sweepout clause of the frozen original to its
         // expected reading position before comparing text, TeX, and links.
@@ -337,6 +402,7 @@ async function run() {
         // Project the revised passages of Prop. 7.1 onto the frozen
         // original. All other wording and formula comparisons remain exact.
         if (section==='localization') {
+          await projectLocalizationFigure(originalPage);
           const katex=require('katex');
           const sequence=katex.renderToString(String.raw`S_j=\{\Omega_t^j\}_{t\in[0,1]},\qquad j=1,2,\ldots,`,{displayMode:true});
           const height=katex.renderToString('F(S_j)');
@@ -403,7 +469,7 @@ async function run() {
           },metricPassage);
           // The tightening construction now names the varifold and mass explicitly.
           // Compare that passage with the manuscript, preserving the surrounding baseline.
-          const manuscript=fs.readFileSync('tex/7-convergence-of-min-max.tex','utf8');
+          const manuscript=fs.readFileSync('tex/6-tightening-process.tex','utf8');
           const tightening=manuscript.match(/\bis closed\.\n\nFor each \$\(V,m\)[\s\S]*?(?=\n\\end\{proof\})/);
           assert.ok(tightening,'Missing tightening construction in the manuscript');
           const macros=require('../mdx/math-macros.json');
@@ -428,14 +494,24 @@ async function run() {
             range.insertNode(template.content);
           },html);
         }
-        Object.assign(old[section],await snapshot(originalPage));
+        await projectNumbers(originalPage,section);
+        await projectIndexRevision(originalPage,section,realized);
+        if(section==='no-escape-to-infinity') sliceChapter=await originalPage.$eval('article .note-body',n=>n.innerHTML);
+        if(section==='localization') Object.assign(old,await projectOrder(originalPage,sliceChapter,snapshot));
+        else Object.assign(old[section],await snapshot(originalPage));
       }
       await originalPage.close();
       const targetIds=Object.fromEntries(sections.map(s=>[s,new Set(chapters[s].ids)]));
       for(const section of sections) {
         const before=old[section], after=chapters[section];
 
-        for(const key of ['text','numbers','math']) assert.ok(JSON.stringify(before[key])===JSON.stringify(after[key]),section+' changed '+key);
+        for(const key of ['text','numbers','math']) {
+          const a=JSON.stringify(before[key]), b=JSON.stringify(after[key]);
+          if(a!==b){
+            let i=0; while(a[i]===b[i]) i++;
+            assert.fail(section+' changed '+key+' at '+i+'\\nExpected: '+a.slice(Math.max(0,i-60),i+120)+'\\nActual:   '+b.slice(Math.max(0,i-60),i+120));
+          }
+        }
         for(const id of before.ids.filter(id=>!/_r_/i.test(id))) assert.ok(targetIds[section].has(id),'lost '+id);
         assert.equal(targetIds[section].size,after.ids.length,'duplicate id in '+section);
         let index=0;
@@ -454,12 +530,15 @@ async function run() {
       fs.writeFileSync('reader-coverage/browser-targets.json',JSON.stringify(chapters,(k,v)=>['math','numbers','text','proseLinks','operands'].includes(k)?undefined:v));
       assert.deepEqual([...new Set(failures)],[]);
       assert.deepEqual(requests,[]);
-      console.log('All ten sections preserve text, TeX, numbers, links and anchors.');
+      console.log('All nine sections preserve text, TeX, numbers, links and anchors.');
     }
     if(!baseline) {
+      await checkLegacyRoutes(page,url);
+      await checkBoundaryFieldFigure(page);
+      await checkLocalizationFigure(page);
       await interactions(page,browser,sections);
       const reached=await checkCardGraph(page,chapters);
-      fs.writeFileSync('reader-coverage/baseline/reached.json',JSON.stringify(reached));
+      fs.writeFileSync(path.join(outputDir,'reached.json'),JSON.stringify(reached));
       assert.deepEqual(failures,[]);
       assert.deepEqual(requests,[]);
     }

@@ -5,6 +5,8 @@ import 'katex/dist/katex.min.css';
 import './site/base.css';
 import './site/site.css';
 import './site/notes.css';
+import { canonicalChapter } from './pages/chapter-route.js';
+import { objectSection } from './paperObjects.js';
 import { Docs } from './pages/Docs.jsx';
 import { SECTIONS } from './notes/index.js';
 import { components } from './components/mdx.jsx';
@@ -14,12 +16,21 @@ import { components } from './components/mdx.jsx';
 //   #/s/id/place    a place in it: a heading or a statement
 //   anything else   the first section that is written
 
-const segments = () => window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+function segments() {
+  const [kind,section,place] = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  return kind === 's' ? [kind, ...canonicalChapter(section, place, objectSection)] : [kind];
+}
 
 function App() {
   const [route, setRoute] = useState(segments);
   useEffect(() => {
-    const onHash = () => setRoute(segments());
+    const onHash = () => {
+      const route = segments();
+      const canonical = '#/' + route.filter(Boolean).join('/');
+      if (route[0] === 's' && canonical !== window.location.hash) window.history.replaceState(null, '', canonical);
+      setRoute(route);
+    };
+    onHash();
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);

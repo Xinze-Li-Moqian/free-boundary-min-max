@@ -3,10 +3,21 @@
 Let $(M^{n+1}, g)$ be a smooth, connected, complete Riemannian manifold with nonempty smooth boundary $\partial M$. We assume $2\le n\le6$ throughout. The main theorem concerns noncompact $M$. The sweepout arguments through Section~\ref{ch:no-escape-to-infinity} also apply on a compact ambient manifold for a nonempty proper smooth domain $U$. We fix once and for all a smooth $(n+1)$-dimensional Riemannian manifold $(M_{\mathrm{ext}},g_{\mathrm{ext}})$ without boundary which contains $M$ as a closed subset and satisfies $g_{\mathrm{ext}}|_M=g$ (for instance, $M$ with an open collar attached along $\partial M$). We write $\nu_{\partial M}$ for the inward unit normal to $\partial M$. For details on Fermi coordinates near $\partial M$, see \cite[Appendix~A, Definition~A.1 and Lemma~A.2]{LZ17}.
 
 We denote by $\mathcal{H}^k$ the $k$-dimensional Hausdorff measure and by $\mathbf{M}(T)$ the mass of a current $T$. We assume that $M_{\mathrm{ext}}$, and hence $M$, is isometrically embedded in some $\mathbb{R}^L$. For first variations, $\mathfrak X_c(M)$ denotes smooth sections of $TM$ with compact support in $M$. They admit smooth extensions to an ambient neighborhood on which the tangential divergence may equivalently be computed.
-The subspace of vector fields additionally tangent to the boundary is
-\[
-\mathfrak{X}_{\mathrm{tan}}(M) := \{X \in \mathfrak{X}_c(M) : X(p) \in T_p(\partial M) \text{ for all } p \in \partial M\}.
-\]
+
+The smooth, compactly supported vector fields on $M$ tangent to the physical boundary form the space
+\begin{equation}\label{eq:boundary-tangent-fields}
+\mathfrak X_{\mathrm{tan}}(M):=
+\{X\in\mathfrak X_c(M): X(x)\in T_x(\partial M)
+\text{ for every }x\in\partial M\}.
+\end{equation}
+At an interior point the field may point in any direction (Figure~\ref{fig:boundary-tangent-fields}).
+
+\begin{figure}[H]
+\centering
+\input{tex/figures/boundary-tangent-fields.tikz}
+\caption{The two arrows illustrate only the boundary tangency condition in \eqref{eq:boundary-tangent-fields}. The field itself must be smooth and compactly supported.}
+\label{fig:boundary-tangent-fields}
+\end{figure}
 
 \begin{remark}[Role of the isometric embedding]\label{rem:isometric-embedding}
 The embedding furnished by Nash's theorem~\cite{Nash56} lets us use the Euclidean notation for currents of Simon~\cite[\S26--27]{Sim84} and Li--Zhou~\cite[\S3]{LZ17}. We take supports and closures of currents intrinsically in $M_{\mathrm{ext}}$, including for unbounded sets of finite volume.
@@ -30,7 +41,7 @@ for its topological boundary relative to $M$; in particular $\Omega\cap\partial 
 For relative cycles with coefficients in $\mathbb Z_2$ we use Guang--Li--Wang--Zhou~\cite[\S3.1, Proposition~3.2]{GLWZ20}. We write $\mathcal{R}_k(M;\mathbb{Z}_2)$ for the space of rectifiable mod~$2$ chains of finite mass supported in $M$, with mass norm $\mathbf{M}$ and flat topology.
 
 \begin{remark}[Coefficient group]\label{rmk:Z2}
-We use mod~$2$ chains, so a set and its boundary determine currents independently of ambient orientability. The compact realization for these coefficients and prescribed endpoint fillings is proved in Appendix~\ref{app:realization}.
+We use mod~$2$ chains, so a set and its boundary determine currents independently of ambient orientability. The compact realization for these coefficients and prescribed endpoint fillings is proved in Theorem~\ref{thm:prescribed-realization}.
 \end{remark}
 
 \begin{definition}[Relative cycles and equivalence classes]\label{def:relative-cycle}
@@ -174,7 +185,7 @@ where $\operatorname{div}_S X(x) := \sum_{i=1}^n \langle \nabla_{e_i} X, e_i \ra
 A varifold $V \in \mathcal{V}_n(M)$ is:
 \begin{enumerate}[label=\textup{(\roman*)}]
     \item \emph{stationary in $\operatorname{int}(M)$} if $\delta V(X) = 0$ for all $X \in \mathfrak{X}_c(\operatorname{int}(M))$;
-    \item \emph{stationary with free boundary} if $\delta V(X) = 0$ for all $X \in \mathfrak{X}_{\mathrm{tan}}(M)$.
+    \item \emph{stationary with free boundary} if $\delta V(X) = 0$ for all \hyperref[eq:boundary-tangent-fields]{$X \in \mathfrak{X}_{\mathrm{tan}}(M)$}.
 \end{enumerate}
 \end{definition}
 
@@ -192,13 +203,34 @@ Finally, we recall the class of hypersurfaces produced by the min-max theorem, i
 
 \begin{definition}[Almost properly embedded hypersurface {\cite{LZ17}}]\label{def:almost-proper}
 Let $(\Sigma, \partial\Sigma)$ be a smooth $n$-dimensional manifold with (possibly empty) boundary, embedded in $M$ with $\partial\Sigma \subset \partial M$. We say $\Sigma$ is \emph{almost properly embedded} in $(M, \partial M)$, written $(\Sigma, \partial\Sigma) \subset (M, \partial M)$, if at every point $p \in (\Sigma \setminus \partial\Sigma) \cap \partial M$ the tangent plane of $\Sigma$ coincides with that of $\partial M$ and $\Sigma$ touches $\partial M$ from the interior of $M$. Such points are called \emph{false boundary points}. We call $\Sigma$ \emph{properly embedded} when its inclusion is proper (inverse images of compact sets are compact) and $\Sigma\cap\partial M=\partial\Sigma$. For compact $\Sigma$ the inclusion is automatically proper.
+A smooth almost properly embedded hypersurface is \emph{free boundary minimal} if its mean curvature vanishes and it meets the physical boundary orthogonally along its true boundary, which may be empty.
+\end{definition}
+
+\begin{definition}[Morse index]\label{def:morse-index}
+For a smooth free boundary minimal hypersurface $\Sigma$ in the fixed metric $g$, take smooth sections $v$ of its normal line bundle with compact support in the proper subset
+\[
+\Sigma\setminus\bigl(\operatorname{int}(\Sigma)\cap\partial M\bigr).
+\]
+Their support may meet $\partial\Sigma$. There the normal line is tangent to the wall, so the true boundary can slide along it. With the outward wall normal $N=-\nu_{\partial M}$, set $\mathrm{II}_{\partial M}(Y,Z)=\langle\nabla_Y N,Z\rangle$. The second variation of area in the direction $v$ is
+\[
+\begin{aligned}
+Q_g(v,v)={}&\int_\Sigma
+  \bigl(|\nabla^\perp v|^2-\operatorname{Ric}_g(v,v)-|A_\Sigma|^2|v|^2\bigr)\,d\mu_g\\
+ &-\int_{\partial\Sigma}\mathrm{II}_{\partial M}(v,v)\,d\sigma_g .
+\end{aligned}
+\]
+Here $\nabla^\perp$ is the normal connection and $A_\Sigma$ the second fundamental form of the hypersurface. The Robin condition arises in the Jacobi eigenvalue problem and imposes no restriction on these test sections.
+
+The \emph{Morse index} $\operatorname{index}_g(\Sigma)$ is the supremum of the dimensions of subspaces of these sections on which $Q_g$ is negative definite. This includes noncompact and one-sided hypersurfaces and allows infinite index. We use the proper-subset convention of Guang--Wang--Zhou~\cite[\S2.1]{GWZ21}. Allowing sections supported at interior touching points gives a different test space. The two conventions agree for a proper hypersurface.
+
+The \emph{support index} of a disjoint collection is the sum of the indices of its distinct connected components. Each contributes once, irrespective of its multiplicity in the varifold area.
 \end{definition}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Sweepouts, Width, and Good Sets}\label{sec:sweepouts}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers--Liokumovich~\cite{CL20} and De Lellis--Tasnady~\cite{DLT13}. Their interior boundaries give relative cycles as in Proposition~\ref{prop:sweepout-cycle}. The same topology on fillings and their interior boundary varifolds is used in Appendix~\ref{app:realization}.
+We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers--Liokumovich~\cite{CL20} and De Lellis--Tasnady~\cite{DLT13}. Their interior boundaries give relative cycles as in Proposition~\ref{prop:sweepout-cycle}. The same topology on fillings and their interior boundary varifolds is used in Theorem~\ref{thm:prescribed-realization}.
 
 \begin{definition}[Sweepout]\label{def:sweepout}
 Let $U \subset M$ be a bounded open set. A \emph{sweepout of $U$} (more precisely, of the pair $(U, \partial_F U)$) is a family $\{\Omega_t\}_{t \in [0,1]}$ of Caccioppoli sets, all contained in a fixed compact subset of $M$, satisfying:

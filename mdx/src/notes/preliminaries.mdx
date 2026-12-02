@@ -2,14 +2,13 @@ export const notation = "ambient";
 
 <span id="ch-preliminaries" />
 
-Let $(M^{n+1}, g)$ be a smooth, connected, complete Riemannian manifold with nonempty smooth boundary $\partial M$. We assume $2\le n\le6$ throughout. The main theorem concerns noncompact $M$. The sweepout arguments through Section <a href="#/s/no-escape-to-infinity/ch-no-escape-to-infinity">6</a> also apply on a compact ambient manifold for a nonempty proper smooth domain $U$. We fix once and for all a smooth $(n+1)$-dimensional Riemannian manifold $(M_{\mathrm{ext}},g_{\mathrm{ext}})$ without boundary which contains $M$ as a closed subset and satisfies $g_{\mathrm{ext}}|_M=g$ (for instance, $M$ with an open collar attached along $\partial M$). We write $\nu_{\partial M}$ for the inward unit normal to $\partial M$. For details on Fermi coordinates near $\partial M$, see [<Citation work="LZ17">LZ21</Citation>, Appendix A, Definition A.1 and Lemma A.2].
+Let $(M^{n+1}, g)$ be a smooth, connected, complete Riemannian manifold with nonempty smooth boundary $\partial M$. We assume $2\le n\le6$ throughout. The main theorem concerns noncompact $M$. The sweepout arguments through Section <a href="#/s/localization/ch-no-escape-to-infinity">7.1</a> also apply on a compact ambient manifold for a nonempty proper smooth domain $U$. We fix once and for all a smooth $(n+1)$-dimensional Riemannian manifold $(M_{\mathrm{ext}},g_{\mathrm{ext}})$ without boundary which contains $M$ as a closed subset and satisfies $g_{\mathrm{ext}}|_M=g$ (for instance, $M$ with an open collar attached along $\partial M$). We write $\nu_{\partial M}$ for the inward unit normal to $\partial M$. For details on Fermi coordinates near $\partial M$, see [<Citation work="LZ17">LZ21</Citation>, Appendix A, Definition A.1 and Lemma A.2].
 
 We denote by $\mathcal{H}^k$ the $k$-dimensional Hausdorff measure and by $\mathbf{M}(T)$ the mass of a current $T$. We assume that $M_{\mathrm{ext}}$, and hence $M$, is isometrically embedded in some $\mathbb{R}^L$. For first variations, $\mathfrak X_c(M)$ denotes smooth sections of $TM$ with compact support in $M$. They admit smooth extensions to an ambient neighborhood on which the tangential divergence may equivalently be computed.
-The subspace of vector fields additionally tangent to the boundary is
 
-$$
-\mathfrak{X}_{\mathrm{tan}}(M) := \{X \in \mathfrak{X}_c(M) : X(p) \in T_p(\partial M) \text{ for all } p \in \partial M\}.
-$$
+<PaperObject id="notes-preliminaries-wall-tangent-variations" />
+
+<PaperObject id="fig-boundary-tangent-fields" />
 
 <Statement id="rem-isometric-embedding" />
 
@@ -62,11 +61,11 @@ When cutting a filling by coordinate balls, <Ref to="lem-coarea">we use coarea</
 
 <Statement id="lem-coarea" />
 
-The relative isoperimetric inequality below counts only perimeter in the open interior of the ambient manifold. It will be used in Section <a href="#/s/no-escape-to-infinity/ch-no-escape-to-infinity">6</a>.
+The relative isoperimetric inequality below counts only perimeter in the open interior of the ambient manifold. It will be used in Section <a href="#/s/localization/ch-no-escape-to-infinity">7.1</a>.
 
 <Statement id="lem-relative-isoperimetric" />
 
-<Ref to="def-varifold">A varifold</Ref> records area and unoriented tangent planes and has a weak topology suited to limits of sweepout slices. Section <a href="#/s/localization/sec-pull-tight">7.1</a> tightens minimizing sequences, and Section <a href="#/s/localization/sec-compact-detection">7.2</a> uses compact realizations to obtain a smooth hypersurface. We use the conventions of Pitts [<Citation work="Pit81">Pit81</Citation>], Simon [<Citation work="Sim84">Sim84</Citation>], Colding–De Lellis [<Citation work="CL03">CDL03</Citation>], and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>].
+<Ref to="def-varifold">A varifold</Ref> records area and unoriented tangent planes and has a weak topology suited to limits of sweepout slices. Section <a href="#/s/tightening/sec-pull-tight">6</a> tightens minimizing sequences, and Section <a href="#/s/localization/sec-compact-detection">7.2</a> uses compact realizations to obtain a smooth hypersurface. We use the conventions of Pitts [<Citation work="Pit81">Pit81</Citation>], Simon [<Citation work="Sim84">Sim84</Citation>], Colding–De Lellis [<Citation work="CL03">CDL03</Citation>], and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>].
 
 <Statement id="def-varifold" />
 
@@ -82,11 +81,13 @@ Finally, we recall the class of hypersurfaces produced by the min-max theorem, i
 
 <Statement id="def-almost-proper" />
 
+<Statement id="def-morse-index" />
+
 ## 2.2. Sweepouts, Width, and Good Sets.
 
 <span id="sec-sweepouts" />
 
-We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers–Liokumovich [<Citation work="CL20">CL20</Citation>] and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>]. Their interior boundaries give relative cycles as in <Ref to="prop-sweepout-cycle" />. The same topology on fillings and their interior boundary varifolds is used in Appendix <a href="#/s/appendix/app-realization">A</a>.
+We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers–Liokumovich [<Citation work="CL20">CL20</Citation>] and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>]. Their interior boundaries give relative cycles as in <Ref to="prop-sweepout-cycle" />. The same topology on fillings and their interior boundary varifolds is used in <Ref to="thm-prescribed-realization" />.
 
 <Statement id="def-sweepout" />
 
