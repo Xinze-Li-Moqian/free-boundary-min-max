@@ -1,3 +1,5 @@
+import {readFileSync, readdirSync} from 'node:fs';
+import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
@@ -6,6 +8,50 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import {viteSingleFile} from 'vite-plugin-singlefile';
+
+const leanPaper = 'free-boundary-min-max';
+const leanSource = 'https://github.com/Xinze-Li-Moqian/free-boundary-min-max/blob/main/lean/';
+const declaration = /^(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|protected|private)\s+)*(?:theorem|lemma|def|abbrev|class|structure|instance)\s+([^\s({\[:]+)/;
+
+// A Lean docstring opening with "Card: `id`, `id`." links its declaration to those cards.
+function leanDeclarations(root) {
+  const cards = {};
+  for (const file of readdirSync(join(root, 'FBMinMax'), {recursive: true}).filter(f => f.endsWith('.lean'))) {
+    const path = 'FBMinMax/' + file;
+    const lines = readFileSync(join(root, path), 'utf8').split('\n');
+    let namespace = '', owner = '';
+    for (let i = 0; i < lines.length; i++) {
+      namespace = lines[i].match(/^namespace (\S+)/)?.[1] ?? (lines[i].startsWith('end ' + namespace) ? '' : namespace);
+      owner = lines[i].match(declaration)?.[1] ?? owner;
+      if (!lines[i].trimStart().startsWith('/--')) continue;
+      let end = i;
+      while (!lines[end].includes('-/')) end++;
+      const ids = lines.slice(i, end + 1).join(' ').match(/Card:((?:\s*`[\w-]+`,?)+)/)?.[1].match(/[\w-]+/g);
+      const line = end + 1 + lines.slice(end + 1).findIndex(l => l.trim());
+      const name = lines[line].match(declaration)?.[1]
+        ?? owner + '.' + lines[line].match(/^\s+([\w']+)\s*:/)?.[1];
+      for (const id of ids ?? []) {
+        (cards[id] ??= []).push({name: (namespace ? namespace + '.' : '') + name, href: leanSource + path + '#L' + (line + 1)});
+      }
+      i = end;
+    }
+  }
+  return cards;
+}
+
+function leanCards(root, paper) {
+  const id = 'virtual:lean-cards';
+  return {
+    name: 'lean-cards',
+    resolveId: source => source === id ? '\0' + id : null,
+    load(source) {
+      if (source !== '\0' + id) return;
+      const prefix = paper === leanPaper ? '' : leanPaper + ':';
+      const cards = Object.fromEntries(Object.entries(leanDeclarations(root)).map(([card, list]) => [prefix + card, list]));
+      return 'export default ' + JSON.stringify(cards);
+    },
+  };
+}
 
 export function paperReader(paperUrl, {katex, plugins = [], remark = [], rehype = []}) {
   const urlPath = (path, base) => fileURLToPath(new URL(path, base));
@@ -19,6 +65,7 @@ export function paperReader(paperUrl, {katex, plugins = [], remark = [], rehype 
     server: {fs: {allow: [urlPath('../', import.meta.url)]}},
     plugins: [
       ...plugins,
+      leanCards(urlPath('../lean', import.meta.url), slug),
       {enforce: 'pre', ...mdx({
         providerImportSource: '@mdx-js/react',
         remarkPlugins: [remarkGfm, remarkMath, ...remark],
