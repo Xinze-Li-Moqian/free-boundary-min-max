@@ -9,7 +9,10 @@ const excerpt = (s,start,end) => {
   if(a<0||b<0) throw Error('Missing manuscript passage: '+start);
   return s.slice(a,b).trim();
 };
-const render = s => s.replace(/\\emph\{([^{}]*)\}/g,'<em>$1</em>')
+const render = s => s.replace(/\\hypertarget\{[^}]*\}\{\}/g,'')
+  .replace(/\\hyperlink\{[^}]*\}\{([^{}]*)\}/g,'$1')
+  .replace('\\cite[Definition~2.4]{GWZ21}','Guang–Wang–Zhou [GWZ21, Definition 2.4]')
+  .replace(/\\emph\{([^{}]*)\}/g,'<em>$1</em>')
   .replace(/\\hyperref\[[^\]]+\]\{([^{}]+)\}/g,'$1')
   .replace(/Definition~\\ref\{support-index\}/g,'Definition 2.18')
   .replace(/Definition~\\ref\{def:morse-index\}/g,'Definition 2.17')
@@ -62,7 +65,7 @@ async function projectIndexRevision(page,section,formerTheorem){
       const lead=a.previousSibling;
       if(!lead.textContent.match(/Appendix\s*$/)) throw Error('Unexpected appendix reference');
       lead.textContent=lead.textContent.replace(/Appendix\s*$/,'');
-      a.textContent='Theorem 7.6';a.href='#/s/localization/thm-prescribed-realization';
+      a.textContent='Theorem 7.9';a.href='#/s/localization/thm-prescribed-realization';
     }
     if(section==='abstract')replaceText(find('with area at most'),'with area at most','with Morse index at most one and area at most');
     if(section==='introduction'){

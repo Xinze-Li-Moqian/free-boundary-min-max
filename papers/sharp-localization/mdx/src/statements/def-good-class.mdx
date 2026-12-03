@@ -1,5 +1,10 @@
-export const meta = {"kind": "Definition", "number": "4.9", "section": "sharp-non-escape"};
+export const meta = {"kind": "Definition", "number": "4.8", "section": "sharp-non-escape"};
 
-<b className="note-def-title">Definition 4.9.</b>
+<b className="note-def-title">Definition 4.8.</b>
 
-A <em>good path</em> is an ordinary path for $C$ whose endpoints satisfy $\Per(E_0),\Per(E_1)\le b$. We write $\good$ for the set of good paths. Different good paths may have different endpoints.
+A good path for $C$ is a <Ref to="free-boundary-min-max:filling-path">filling path</Ref> $S=\{\Omega_t\}$ with common compact support, $\Omega_0\cap C=\varnothing$ and $C\subseteq\Omega_1$, whose endpoints satisfy
+$$
+\max\{\Per(\Omega_0),\Per(\Omega_1)\}
+\le \Word(C)-\frac{\Win(C)-\Per(C)}{2}.
+$$
+Write $\good$ for these paths. This bound applies at $t=0,1$; the endpoints may be nonsmooth and may vary from path to path. In Free Boundary the <Ref to="free-boundary-min-max:def-good-sweepout">good-sweepout bound</Ref> $5\Per(C)$ instead holds on a whole parameter interval near each smooth endpoint.

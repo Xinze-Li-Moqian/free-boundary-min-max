@@ -1,7 +1,7 @@
 // Both scoped terms and explicit object references use the same reader links.
 const scheme = 'paper-object:';
 export const allowMathObject = context => context.command === '\\href'
-  && /^paper-object:[\w-]+(?:#[\w.-]+)?$/.test(context.url);
+  && /^paper-object:(?:[\w-]+:)?[\w-]+(?:#[\w.-]+)?$/.test(context.url);
 
 export function mathObjects() {
   return (tree, file) => {

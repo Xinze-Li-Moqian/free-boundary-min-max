@@ -1,7 +1,7 @@
 We may assume $x\in\operatorname{int}(M)$, since the hypothesis does not depend on the base point. Fix a geodesic ball $D=B_{\rho_0}(x)\Subset\operatorname{int}(M)$ of radius smaller than the injectivity radius at $x$. By <Ref to="lem-relative-isoperimetric" /> applied to $D$,
 
 $$
-C_I := \inf\bigl\{\Per(E,D) : E \subset M \text{ a Caccioppoli set},\ \mathcal{H}^{n+1}(E\cap D) = \tfrac{1}{2}\,\mathcal{H}^{n+1}(D)\bigr\} > 0.
+C_I := \inf\bigl\{\Per(E;D) : E \subset M \text{ a Caccioppoli set},\ \mathcal{H}^{n+1}(E\cap D) = \tfrac{1}{2}\,\mathcal{H}^{n+1}(D)\bigr\} > 0.
 $$
 
 Let $d_x$ be the distance function from $x$, and let $\varrho\colon M\to\mathbb{R}$ be a smooth function with $|\varrho-d_x|\leq1$ and $|\nabla\varrho|\leq2$, obtained by a standard smoothing of $d_x$. Applying the coarea inequality (<Ref to="lem-coarea" />) to $\varrho$ on $\{\varrho<S\}\subset B_{S+1}(x)$, we obtain
@@ -18,5 +18,5 @@ $$
 
 We take $S$ so large that $R-1>\rho_0+\dist(x,\partial M)$. Let $U$ be the connected component of $\{\varrho<R\}$ containing $x$. Then $U$ is bounded, connected and open, its boundary is smooth and contained in $\varrho^{-1}(R)$, so $\mathbf{M}(\partial_I U) \leq C_I/10$; and $U$ contains the metric ball $B_{R-1}(x)$, which is connected and contained in $\{\varrho<R\}$, so $D\subset U$ and $\overline U\cap\partial M\neq\varnothing$.
 
-It remains to show $W_\partial(U)\geq C_I$. Let $\{\Omega_t\}$ be a sweepout of $U$. The function $t\mapsto\mathcal{H}^{n+1}(\Omega_t\cap D)$ is continuous and takes the values $0$ and $\mathcal{H}^{n+1}(D)$, so for some $t$ the set $\Omega_t$ bisects $D$, and then $\mathcal{H}^n(\Gamma_t\cap U)\geq\Per(\Omega_t,D)\geq C_I$. Hence $\mathbf{M}(\partial_I U) \leq \frac{1}{10} W_\partial(U)$, and $U$ is a good set.
+It remains to show $W_\partial(U)\geq C_I$. Let $\{\Omega_t\}$ be a sweepout of $U$. The function $t\mapsto\mathcal{H}^{n+1}(\Omega_t\cap D)$ is continuous and takes the values $0$ and $\mathcal{H}^{n+1}(D)$, so for some $t$ the set $\Omega_t$ bisects $D$, and then $\mathcal{H}^n(\Gamma_t\cap U)\geq\Per(\Omega_t;D)\geq C_I$. Hence $\mathbf{M}(\partial_I U) \leq \frac{1}{10} W_\partial(U)$, and $U$ is a good set.
 <span className="qed">□</span>

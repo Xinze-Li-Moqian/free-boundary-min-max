@@ -23,7 +23,7 @@
     "V_k\\rightharpoonup V": "local-varifold-convergence",
     "V": "def-varifold",
     "S_j=\\{\\Omega_t^j\\}_{t\\in[0,1]},\\qquad j=1,2,\\ldots,": "tightening-original-heights",
-    "F(S_j)": "statements-def-sweepout-sweepout-height",
+    "\\mathcal H(S_j)": "statements-def-sweepout-sweepout-height",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
     "5\\Per(U)<W_{\\mathrm{good}}(U)<\\infty": [
       "statements-prop-pt-minimizing-the-finite-good-width-strictly-exceeds-the",
@@ -87,7 +87,7 @@
       "A uniform loss along a subsequence",
       "Every pair on this subsequence stays a fixed positive distance from the [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs). The full-time loss then has one positive lower bound for all of them."
     ],
-    "\\|\\widetilde V_k\\|(M)\\leq F(S_{j_k})-c.": [
+    "\\|\\widetilde V_k\\|(M)\\leq \\mathcal H(S_{j_k})-c.": [
       "tightening-loss-contradiction",
       "Why a uniform loss is impossible",
       "The original slice has area at most the height of its sweepout. Subtracting a [fixed positive loss](@tightening-uniform-loss-floor) would leave the selected deformed slices strictly below the limiting width."
@@ -170,19 +170,19 @@
       "Original good sweepout",
       "Fix $j$ to select one [good sweepout](@def-good-sweepout). Its parameter $t$ runs from zero to one. Each slice below is compared with the deformed slice at the same $j$ and $t$."
     ],
-    "F(S_j)<C,\\qquad F(S_j)\\longrightarrow W_{\\mathrm{good}}(U).": [
+    "\\mathcal H(S_j)<C,\\qquad \\mathcal H(S_j)\\longrightarrow W_{\\mathrm{good}}(U).": [
       "tightening-original-heights",
       "Minimizing sequence of good sweepouts",
       {
         "template": "tightening-minimizing-sequence.mdx"
       }
     ],
-    "V_t^j:=|\\partial_I\\Omega_t^j|,\\qquad m_t^j:=\\Per(\\Omega_t^j).": [
+    "V_t^j:=V_{\\Omega_t^j},\\qquad m_t^j:=\\Per(\\Omega_t^j).": [
       "tightening-original-slice-pair",
       "Original slice and its recorded mass",
       "The first coordinate is the multiplicity-one varifold of the interior boundary of the original filling. The second is its [relative perimeter](@def-relative-perimeter). For an actual slice this equals the total mass of the first coordinate. The two coordinates are kept separately when taking a local limit."
     ],
-    "\\|V_t^j\\|(M)=m_t^j\\leq F(S_j)<C": [
+    "\\|V_t^j\\|(M)=m_t^j\\leq \\mathcal H(S_j)<C": [
       "tightening-slice-mass-ceiling",
       "Why each slice gives an admissible pair",
       "The mass of each [original slice](@tightening-original-slice-pair) is bounded by the largest perimeter in its sweepout. The [chosen heights](@tightening-original-heights) are below the ceiling of the [compact space of pairs](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss)."
@@ -340,14 +340,14 @@
   "proofs/claim-tightening-stationary-limits.mdx": {
     "\\widetilde S_{j_k}": "subsequence-of-tightened-sweepouts",
     "t_k\\in[0,1]": "selected-sweepout-times",
-    "\\widetilde V_k:=|\\partial_I\\widetilde\\Omega_{t_k}^{j_k}|": [
+    "\\widetilde V_k:=V_{\\widetilde\\Omega_{t_k}^{j_k}}": [
       "tightening-selected-deformed-slice",
       "Deformed slice on the chosen subsequence",
       "Choose any strictly increasing sweepout indices and one slice time in each. The tilde marks the varifold of the [deformed filling](@tightening-deformed-filling). This is the [selected slice in the statement](@selected-slice-varifold). The original slice used for comparison has exactly the same two indices."
     ],
     "V": "proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
-    "\\|\\widetilde V_k\\|(M)\\leq m_{t_k}^{j_k}\\leq F(S_{j_k}),": [
+    "\\|\\widetilde V_k\\|(M)\\leq m_{t_k}^{j_k}\\leq \\mathcal H(S_{j_k}),": [
       "tightening-selected-mass-bounds",
       "Squeezing the original slice masses",
       "The left side is the deformed perimeter at the chosen time. The middle is the original perimeter at that time. The right side is the maximum over every time in the original sweepout. Both outer quantities tend to the good width, so the middle one does too."
@@ -440,7 +440,7 @@
     "1/(2j)": "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
     "\\mathcal S": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
     "1/j": "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
-    "W_{\\mathrm{good}}(U)\\leq F(\\widetilde S_j)\\leq F(S_j)\\longrightarrow W_{\\mathrm{good}}(U).": [
+    "W_{\\mathrm{good}}(U)\\leq \\mathcal H(\\widetilde S_j)\\leq \\mathcal H(S_j)\\longrightarrow W_{\\mathrm{good}}(U).": [
       "tightening-deformed-heights",
       "Why the deformed sequence is minimizing",
       "The [good width](@def-good-sweepout) bounds the height of every good sweepout from below, including the deformed one. Taking the maximum in the [slice-by-slice area comparison](@tightening-slice-perimeter-bound) gives the upper bound. Both bounds converge to the good width."

@@ -2,24 +2,36 @@ export const meta = {"kind": "Definition", "number": "2.6", "section": "prelimin
 
 <b className="note-def-title">Definition 2.6.</b>
 
-An <em>admissible path</em> is a map $t\mapsto E_t$, $t\in[0,1]$, into Caccioppoli sets such that
+An admissible path is a <Ref to="free-boundary-min-max:filling-path">filling path</Ref> with <Ref to="free-boundary-min-max:statements-lem-sweepout-consequences-common-compact-support">common compact support</Ref>.
 
-<ol type="a">
-<li>
+Write $S=\{\Omega_t\}_{t\in[0,1]}$ and $\Gamma_t=\partial^*\Omega_t\cap\intM$. Its <Ref to="free-boundary-min-max:statements-def-sweepout-sweepout-height">height</Ref> is
 
-all $E_t$ lie in one compact set $K$;
+$$
+\objref{free-boundary-min-max:statements-def-sweepout-sweepout-height}{\mathcal H(S)}=\max_{t\in[0,1]}\objref{free-boundary-min-max:def-relative-perimeter}{\Per(\Omega_t)}.
+$$
 
-</li>
-<li>
+An <Ref to="free-boundary-min-max:def-sweepout">ordinary sweepout</Ref> of $U$ also satisfies <Ref to="free-boundary-min-max:def-sweepout#statement.boundary">(sw1)</Ref>. Its endpoints are smooth relatively open sets with $\Omega_0\cap U=\varnothing$ and $U\subseteq\Omega_1$. Finite-perimeter endpoints are allowed where explicitly specified.
 
-$t\mapsto E_t$ is continuous in $L^1(M)$;
+<div className="definition-notes">
 
-</li>
-<li>
+<details>
+<summary>Continuity, mass and concentration</summary>
 
-$t\mapsto|\partial_IE_t|$ is continuous for the weak topology of Radon measures on $G_n(M)$.
+One compact set $K\subset M$ contains every $\Omega_t$. Condition <Ref to="free-boundary-min-max:def-sweepout#statement.continuity">(sw2)</Ref> gives <Ref to="free-boundary-min-max:statements-rem-free-boundary-cost-convergence-of-fillings-in-volume">$L^1$ continuity</Ref> of the fillings and continuity of their <Ref to="free-boundary-min-max:notes-preliminaries-varifold-of-a-slice">boundary varifolds $V_{\Omega_t}$</Ref> in the <Ref to="free-boundary-min-max:def-F-metric">$\mathbf F$ distance</Ref>. On this common support the latter is weak varifold continuity. Testing with a function equal to one over $K$ gives <Ref to="free-boundary-min-max:def-sweepout#statement.finite-mass">mass continuity (sw3)</Ref>, so the maximum exists. <Ref to="free-boundary-min-max:lem-sweepout-consequences">Lemma 2.21</Ref> also gives <Ref to="free-boundary-min-max:def-sweepout#statement.no-concentration">no concentration (sw4)</Ref> at each point.
 
-</li>
-</ol>
+</details>
 
-Since all varifolds in (c) are supported over $K$, testing with a function equal to one near $K$ shows that $t\mapsto\Per(E_t)$ is continuous, and (c) is continuity in the $\mathbf F$-metric on varifolds over a fixed compact set. The <em>height</em> of the path is $\mathcal H(E)=\max_t\Per(E_t)$. The path is <em>nested</em> if $E_s\subset E_t$ for $s\le t$. A <em>raw path</em> satisfies (a) and (b) and has $\sup_t\Per(E_t)<\infty$. A path <em>changes only in</em> $K'$ if every $E_t\triangle E_0$ lies in $K'$. Admissible homotopies are defined in the same way, with the parameter in $[0,1]^2$. Concatenation and reversal of admissible paths with matching endpoints are admissible, and the height of a concatenation is the maximum of the heights.
+<details>
+<summary>Path conventions and operations</summary>
+
+A path is <em>monotone</em> if $\Omega_s\subset \Omega_t$ whenever $s\le t$.
+
+A <em>raw path</em> has common compact support, is $L^1$-continuous, and satisfies $\sup_t\Per(\Omega_t)<\infty$.
+
+A path <em>changes only in</em> $K'$ if $\Omega_t\triangle \Omega_0\subset K'$ for every $t$.
+
+Admissible homotopies satisfy the same support and continuity conditions on the parameter square $[0,1]^2$. Reversing a path replaces $E_t$ by $E_{1-t}$. To concatenate $E$ and $F$ with $E_1=F_0$, use $E_{2t}$ for $0\le t\le 1/2$ and $F_{2t-1}$ for $1/2\le t\le1$. The two pieces agree at $t=1/2$, so the concatenation is admissible and the height is $\max\{\mathcal H(E),\mathcal H(F)\}$.
+
+</details>
+
+</div>

@@ -35,6 +35,13 @@ For relative cycles with coefficients in $\mathbb Z_2$ we use Guang–Li–Wang�
 
 <Statement id="def-relative-cycle" />
 
+For a set $E$ of finite perimeter, take $D\chi_E$ in $M_{\mathrm{ext}}$ after extension by zero. The outward Gauss–Green measure is $-D\chi_E$: for every smooth compactly supported field $Y$ on $M_{\mathrm{ext}}$,
+$$
+\int_E\operatorname{div}Y\,d\operatorname{Vol}
+=-\int\langle Y,dD\chi_E\rangle .
+$$
+The wall term of $D\chi_E$ is $(\operatorname{Tr}\chi_E)\nu_{\partial M}\,\mathcal H^n\llcorner\partial M$, with $\nu_{\partial M}$ pointing into $M$. Restricting to $\operatorname{int}(M)$ removes this term.
+
 <Statement id="prop-cacc-cycle" />
 
 We use <Ref to="def-mass-equivalence-class">the mass of a relative class</Ref> when measuring the boundary of a filling.
@@ -130,7 +137,7 @@ $$
 \Gamma_t := \partial^*\Omega_t \cap \operatorname{int}(M)
 $$
 
-for its <Ref to="notes-preliminaries-sweepout-slice"><em>slices</em></Ref>, so that $|\Gamma_t|=|\partial_I\Omega_t|$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by <Ref to="prop-cacc-cycle" />; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $F(\{\Gamma_t\}) := F(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
+for its <Ref to="notes-preliminaries-sweepout-slice"><em>slices</em></Ref>, so that $|\Gamma_t|=V_{\Omega_t}$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by <Ref to="prop-cacc-cycle" />; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $\mathcal H(\{\Gamma_t\}) := \mathcal H(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
 
 The following proposition provides the bridge between the Caccioppoli sweepout framework and the mod-two cycle-valued maps of Guang–Li–Wang–Zhou [<Citation work="GLWZ20">GLWZ21</Citation>, §3.1].
 
@@ -142,7 +149,7 @@ The following proposition provides the bridge between the Caccioppoli sweepout f
 
 <Statement id="def-relative-sweepout" />
 
-The height defining $W_\partial(U)$ counts $\Per(\Omega_t,U)$ inside $U$. The heights defining $W(U)$, $W_{\mathrm{nest}}(U)$ and $W_{\mathrm{good}}(U)$ count $\Per(\Omega_t)$ in all of $M$. When the metric varies, we write it as a second argument, for example $W_\partial(U;b)$ and $W_{\mathrm{good}}(U;b)$.
+The height defining $W_\partial(U)$ counts $\Per(\Omega_t;U)$ inside $U$. The heights defining $W(U)$, $W_{\mathrm{nest}}(U)$ and $W_{\mathrm{good}}(U)$ count $\Per(\Omega_t)$ in all of $M$. When the metric varies, we write it as a second argument, for example $W_\partial(U;b)$ and $W_{\mathrm{good}}(U;b)$.
 
 <Statement id="prop-width-inequalities" />
 

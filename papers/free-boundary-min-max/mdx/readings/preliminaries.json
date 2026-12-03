@@ -39,7 +39,7 @@
     "\\{\\Omega_t\\}": "def-sweepout",
     "\\Gamma_t": "notes-preliminaries-sweepout-slice",
     "W_\\partial(U)": "def-relative-sweepout",
-    "\\Per(\\Omega_t,U)": "def-relative-perimeter",
+    "\\Per(\\Omega_t;U)": "def-relative-perimeter",
     "W(U)": "def-width",
     "W_{\\mathrm{nest}}(U)": "def-nested-sweepout",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
@@ -241,7 +241,7 @@
       "Sweepout class",
       "The collection of all [sweepouts](@def-sweepout) of the given domain."
     ],
-    "|\\Gamma_t|=|\\partial_I\\Omega_t|": [
+    "|\\Gamma_t|=V_{\\Omega_t}": [
       "notes-preliminaries-varifold-of-a-slice",
       "Varifold of a slice",
       "The rectifiable slice and the interior boundary of its filling induce the same [varifold](@def-varifold)."
@@ -266,7 +266,7 @@
       "Slice family",
       "The time-indexed family of [reduced interior boundaries](@notes-preliminaries-sweepout-slice) of the fillings."
     ],
-    "F(\\{\\Gamma_t\\}) := F(\\{\\Omega_t\\})": [
+    "\\mathcal H(\\{\\Gamma_t\\}) := \\mathcal H(\\{\\Omega_t\\})": [
       "notes-preliminaries-height-of-a-slice-family",
       "Height of a slice family",
       "Use the height of the associated filling family, the maximum [relative perimeter](@def-relative-perimeter) over time."
@@ -306,7 +306,32 @@
       "Positive interior face area",
       "The mass of the interior face equals the area of the relative boundary and is strictly positive for the smooth domain under consideration."
     ],
-    "\\Sigma": "statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have"
+    "\\Sigma": "statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have",
+    "D\\chi_E": [
+      "indicator-distributional-derivative",
+      "Distributional derivative",
+      "Take the vector-valued derivative of the indicator extended by zero. Its total variation on the ambient interior gives the [relative perimeter](@def-relative-perimeter)."
+    ],
+    "-D\\chi_E": [
+      "outward-gauss-green-measure",
+      "Outward Gauss–Green measure",
+      "Orient the normal out of the filling. The resulting vector measure is the negative of the [distributional derivative](@indicator-distributional-derivative)."
+    ],
+    "Y": [
+      "gauss-green-test-field",
+      "Gauss–Green test field",
+      "A smooth field with compact support in the boundaryless extension. Its normal component on the physical wall may be nonzero."
+    ],
+    "\\int_E\\operatorname{div}Y\\,d\\operatorname{Vol}\n=-\\int\\langle Y,dD\\chi_E\\rangle .": [
+      "gauss-green-flux",
+      "Flux of the zero-extended filling",
+      "Integrating divergence over the filling pairs the test field with the [outward normal measure](@outward-gauss-green-measure), including the trace on the wall."
+    ],
+    "(\\operatorname{Tr}\\chi_E)\\nu_{\\partial M}\\,\\mathcal H^n\\llcorner\\partial M": [
+      "zero-extension-wall-term",
+      "Wall term of the zero extension",
+      "Multiplying wall area by the interior trace and the inward wall normal gives the wall restriction of the [distributional derivative](@indicator-distributional-derivative). The [interior boundary](@def-boundary-decomposition) omits it."
+    ]
   },
   "statements/def-F-metric.mdx": {
     "\\mathbf{F}(V, V') := \\sup\\biggl\\{\\int f \\, dV - \\int f \\, dV' : f \\in C_c(\\mathrm{Gr}_n(M)),\\ |f| \\leq 1,\\ \\operatorname{Lip}(f) \\leq 1\\biggr\\}.": [
@@ -391,6 +416,14 @@
       "statements-def-boundary-decomposition-this-intersection-contains-the-support-of-the",
       "Notation in Definition 2.7",
       "This intersection contains the support of the wall part. It may include edge points of zero hypersurface area."
+    ],
+    "E": "notes-preliminaries-caccioppoli-set",
+    "\\partial_I E": "statements-def-boundary-decomposition-interior-boundary-current",
+    "\\partial^*E\\cap\\operatorname{int}(M)": "statements-def-boundary-decomposition-this-rectifiable-set-carries-the-interior-boundary",
+    "V_E:=|\\partial_I E|.": [
+      "filling-boundary-varifold",
+      "Interior boundary varifold of a filling",
+      "Place multiplicity one on the interior reduced boundary with its unoriented approximate tangent planes. Its [weight measure](@def-varifold) gives the [relative perimeter](@def-relative-perimeter)."
     ]
   },
   "statements/def-first-variation.mdx": {
@@ -514,7 +547,7 @@
       "Notation in Definition 2.25",
       "The collection of all [nested sweepouts](@def-nested-sweepout) of the given domain."
     ],
-    "W_{\\mathrm{nest}}(U) := \\inf_{S \\in \\mathcal{S}_{\\mathrm{nest}}(U)} F(S)": [
+    "W_{\\mathrm{nest}}(U) := \\inf_{S \\in \\mathcal{S}_{\\mathrm{nest}}(U)} \\mathcal H(S)": [
       "statements-def-nested-sweepout-nested-width",
       "Nested width",
       "Take the infimum of the full [heights](@def-sweepout) over the collection of nested sweepouts of the domain."
@@ -604,14 +637,8 @@
     ]
   },
   "statements/def-relative-perimeter.mdx": {
-    "\\Per(\\Omega) := \\mass{(\\partial_I \\Omega)} = \\mass{\\bigl(\\partial\\llrr{\\Omega} \\llcorner \\operatorname{int}(M)\\bigr)},\n\\allowbreak\\qquad\n\\Per(\\Omega, A) := \\mass{(\\partial_I \\Omega \\llcorner A)} \\allowbreak\\quad \\text{for open } A \\subset M.": [
-      "statements-def-relative-perimeter-relative-perimeter-and-restriction",
-      "Relative perimeter and restriction",
-      "Take the mass of the boundary current in the ambient interior. For the perimeter in an open set, first restrict that interior current to the set and then take its mass. The [wall part](@def-boundary-decomposition) contributes zero."
-    ],
     "\\Omega \\subset M": "notes-preliminaries-caccioppoli-set",
     "\\mass{(\\partial\\llrr{\\Omega})} < \\infty": "statements-prop-cacc-cycle-the-full-boundary-current-of-the-filling",
-    "\\Omega": "notes-preliminaries-caccioppoli-set",
     "\\Per(\\Omega)": "statements-def-relative-perimeter-relative-perimeter-and-restriction",
     "\\partial\\llrr{\\Omega}": "notes-preliminaries-full-boundary-current",
     "\\mathbf{Z}_n(M, \\partial M; \\Z_2)": "def-relative-cycle",
@@ -625,7 +652,19 @@
       "statements-def-relative-perimeter-the-wall-part-is-a-relative-cycle",
       "Notation in Definition 2.8",
       "The wall part is a relative cycle carried by the wall and disappears in the relative quotient."
-    ]
+    ],
+    "\\begin{aligned}\n\\Per(\\Omega)&:=\\mathbf M(\\partial_I\\Omega)=\\|V_\\Omega\\|(M),\\\\\n\\Per(\\Omega;B)&:=\\|V_\\Omega\\|(B)=|D\\chi_\\Omega|(B\\cap\\operatorname{int}(M)).\n\\end{aligned}": [
+      "statements-def-relative-perimeter-relative-perimeter-and-restriction",
+      "Relative perimeter and restriction",
+      "Evaluate the [mass measure](@def-varifold) of the interior boundary varifold on any Borel set. On open sets this agrees with the mass of the restricted interior current. The [wall part](@def-boundary-decomposition) contributes zero."
+    ],
+    "B\\subset M": [
+      "perimeter-borel-set",
+      "Borel test set",
+      "A Borel subset of the ambient manifold on which the [weight](@def-varifold) of the interior boundary is measured."
+    ],
+    "A": "perimeter-borel-set",
+    "\\Per(\\Omega;A)=\\mathbf M(\\partial_I\\Omega\\llcorner A)": "statements-def-relative-perimeter-relative-perimeter-and-restriction"
   },
   "statements/def-relative-sweepout.mdx": {
     "W_\\partial(U) := \\inf\\Bigl\\{\\max_{t\\in[0,1]}\\mathcal{H}^n(\\Gamma_t\\cap U) : \\{\\Omega_t\\}\\in\\mathcal{S}_{\\mathrm{nest}}(U) \\text{ in general position}\\Bigr\\}.": [
@@ -664,7 +703,7 @@
     ]
   },
   "statements/def-width.mdx": {
-    "W(U) := \\inf\\bigl\\{ F(\\{\\Omega_t\\}) : \\{\\Omega_t\\} \\text{ is a sweepout of } U \\bigr\\}.": [
+    "W(U) := \\inf\\bigl\\{ \\mathcal H(S) : S \\text{ is a sweepout of } U \\bigr\\}.": [
       "statements-def-width-ordinary-width",
       "Ordinary width",
       "Take the infimum of the [heights](@def-sweepout) of all sweepouts of the domain. Each height counts the largest perimeter in the entire ambient manifold."
@@ -716,7 +755,7 @@
       "Cycle of a filling",
       "The boundary of the mod-two current carried by a finite-perimeter filling is a [relative cycle representative](@def-relative-cycle) in the manifold with its physical wall."
     ],
-    "\\abs{\\mu_\\Omega}(M_{\\mathrm{ext}}) = \\mass{(\\partial\\llrr{\\Omega})}.": [
+    "\\abs{D\\chi_\\Omega}(M_{\\mathrm{ext}}) = \\mass{(\\partial\\llrr{\\Omega})}.": [
       "statements-prop-cacc-cycle-variation-equals-boundary-mass",
       "Variation equals boundary mass",
       "The total variation of the indicator extended by zero to the ambient extension equals the mass of the entire boundary current, including any contribution on the wall."
@@ -724,7 +763,7 @@
     "2": "rmk-Z2",
     "\\Omega \\subset M": "notes-preliminaries-caccioppoli-set",
     "\\Omega": "notes-preliminaries-caccioppoli-set",
-    "\\abs{\\mu_\\Omega}(M_{\\mathrm{ext}})": "statements-prop-cacc-cycle-variation-equals-boundary-mass",
+    "\\abs{D\\chi_\\Omega}(M_{\\mathrm{ext}})": "statements-prop-cacc-cycle-variation-equals-boundary-mass",
     "\\mathbf{1}_\\Omega": "notes-preliminaries-indicator-function",
     "M_{\\mathrm{ext}}": "notes-preliminaries-boundaryless-extension",
     "\\llrr{\\Omega} \\in \\mathcal{R}_{n + 1}(M; \\Z_2)": "notes-preliminaries-filling-current",
@@ -791,7 +830,7 @@
     "\\Phi": "statements-prop-sweepout-cycle-boundary-map-of-a-sweepout"
   },
   "statements/rem-free-boundary-cost.mdx": {
-    "\\Per(E\\cap F,A)+\\Per(E\\cup F,A)\\leq\\Per(E,A)+\\Per(F,A)": [
+    "\\Per(E\\cap F;A)+\\Per(E\\cup F;A)\\leq\\Per(E;A)+\\Per(F;A)": [
       "statements-rem-free-boundary-cost-perimeter-of-intersection-and-union",
       "Perimeter of intersection and union",
       "In the same open set, the sum of the [relative perimeters](@def-relative-perimeter) of the intersection and the union is at most the sum of the two original relative perimeters."
@@ -823,7 +862,7 @@
     ]
   },
   "proofs/lem-good-set-existence.mdx": {
-    "C_I := \\inf\\bigl\\{\\Per(E,D) : E \\subset M \\text{ a Caccioppoli set},\\ \\mathcal{H}^{n+1}(E\\cap D) = \\tfrac{1}{2}\\,\\mathcal{H}^{n+1}(D)\\bigr\\} > 0.": [
+    "C_I := \\inf\\bigl\\{\\Per(E;D) : E \\subset M \\text{ a Caccioppoli set},\\ \\mathcal{H}^{n+1}(E\\cap D) = \\tfrac{1}{2}\\,\\mathcal{H}^{n+1}(D)\\bigr\\} > 0.": [
       "proofs-lem-good-set-existence-cost-of-bisecting-the-interior-ball",
       "Cost of bisecting the interior ball",
       "Take the infimum of perimeter inside the fixed ball over finite-perimeter fillings occupying exactly half its volume. [Relative isoperimetry](@lem-relative-isoperimetric) makes this number positive."
@@ -978,7 +1017,7 @@
       "A time at which the filling occupies exactly half the test ball."
     ],
     "\\Omega_t": "notes-preliminaries-time-filling",
-    "\\mathcal{H}^n(\\Gamma_t\\cap U)\\geq\\Per(\\Omega_t,D)\\geq C_I": [
+    "\\mathcal{H}^n(\\Gamma_t\\cap U)\\geq\\Per(\\Omega_t;D)\\geq C_I": [
       "proofs-lem-good-set-existence-at-the-bisecting-time-the-slice-area",
       "In the proof of Lemma 2.29",
       "At the bisecting time the slice area in the domain dominates the perimeter inside the test ball, which is at least the bisecting cost."
@@ -986,7 +1025,7 @@
     "\\mathbf{M}(\\partial_I U) \\leq \\frac{1}{10} W_\\partial(U)": "def-good-set"
   },
   "proofs/lem-relative-isoperimetric.mdx": {
-    "\\min\\{|U_i\\cap\\Omega|,|U_i\\setminus\\Omega|\\}^{n/(n+1)}\n\\le C_i\\,\\Per(\\Omega,U_i).": [
+    "\\min\\{|U_i\\cap\\Omega|,|U_i\\setminus\\Omega|\\}^{n/(n+1)}\n\\le C_i\\,\\Per(\\Omega;U_i).": [
       "proofs-lem-relative-isoperimetric-isoperimetry-in-one-patch",
       "Isoperimetry in one patch",
       "On each patch raise the smaller of the two phase volumes to the exponent n divided by n plus one. The result is bounded by the patch constant times the perimeter in that patch."
@@ -1017,7 +1056,7 @@
       "Choose a positive minority-volume threshold below half the volume of every patch and every nonempty overlap."
     ],
     "\\delta": "proofs-lem-relative-isoperimetric-choose-a-positive-minority-volume-threshold-below-half",
-    "\\Per(\\Omega,U)": "def-relative-perimeter",
+    "\\Per(\\Omega;U)": "def-relative-perimeter",
     "(\\sum_i v_i)^{n/(n+1)}\\le\\sum_i v_i^{n/(n+1)}": [
       "proofs-lem-relative-isoperimetric-the-exponent-lies-between-zero-and-one",
       "In the proof of Lemma 2.11",
@@ -1031,7 +1070,7 @@
     ]
   },
   "proofs/prop-cacc-cycle.mdx": {
-    "\\mass{(\\partial\\llrr{\\Omega})} = \\abs{\\mu_\\Omega}(M_{\\mathrm{ext}}) = \\mathcal{H}^n(\\partial^*\\Omega),": [
+    "\\mass{(\\partial\\llrr{\\Omega})} = \\abs{D\\chi_\\Omega}(M_{\\mathrm{ext}}) = \\mathcal{H}^n(\\partial^*\\Omega),": [
       "proofs-prop-cacc-cycle-mass-of-the-full-boundary",
       "Mass of the full boundary",
       "The full boundary mass equals the total variation on the extension and the area of the reduced boundary of the zero-extended filling."
@@ -1057,7 +1096,7 @@
     ],
     "\\partial\\llrr{\\Omega} \\in \\mathcal{Z}_n(M, \\partial M; \\Z_2)": "statements-prop-cacc-cycle-cycle-of-a-filling",
     "M_{\\mathrm{ext}}": "notes-preliminaries-boundaryless-extension",
-    "\\abs{\\mu_\\Omega} = \\mathcal{H}^n \\llcorner \\partial^*\\Omega": [
+    "\\abs{D\\chi_\\Omega} = \\mathcal{H}^n \\llcorner \\partial^*\\Omega": [
       "proofs-prop-cacc-cycle-the-total-variation-measure-of-the-indicator",
       "In the proof of Proposition 2.4",
       "The total variation measure of the indicator is hypersurface area restricted to the reduced boundary."
@@ -1121,7 +1160,7 @@
     "\\operatorname{int}(M)": "notes-preliminaries-ambient-interior"
   },
   "proofs/prop-width-inequalities.mdx": {
-    "\\Per(E_t)\\leq W_\\partial(U)+\\eta+P_U .": [
+    "\\Per(E_t)\\leq W_\\partial(U)+\\eta+\\Per(U) .": [
       "proofs-prop-width-inequalities-cost-of-clipping-a-sublevel",
       "Cost of clipping a sublevel",
       "Intersecting the sublevel with the domain leaves at most the relative width plus the chosen tolerance in level area, and adds at most the interior face mass. Their sum bounds each clipped perimeter."
@@ -1135,12 +1174,12 @@
     "W_{\\mathrm{nest}}(U)=W(U)": "prop-width-inequalities",
     "\\{\\Omega_t\\}": "def-sweepout",
     "W(U)": "def-width",
-    "P_U=\\mathbf M(\\partial_IU)": [
+    "\\Per(U)=\\mathbf M(\\partial_IU)": [
       "proofs-prop-width-inequalities-interior-face-budget",
       "Interior face budget",
       "The mass of the domain's [interior face](@good-set-interior-face) is the extra cost allowed when clipping a near-optimal sweepout."
     ],
-    "P_U": [
+    "\\Per(U)": [
       "proofs-prop-width-inequalities-the-mass-of-the-domain-s-interior-face",
       "In the proof of Proposition 2.27",
       "The mass of the domain's [interior face](@good-set-interior-face) is the extra cost allowed when clipping a near-optimal sweepout."
@@ -1237,12 +1276,12 @@
       "In the proof of Proposition 2.27",
       "At the comparison time the area inside the domain strictly exceeds relative width minus the tolerance."
     ],
-    "\\mathcal H^n(\\Gamma_{t_*}\\setminus U)\\le P_U+2\\eta": [
+    "\\mathcal H^n(\\Gamma_{t_*}\\setminus U)\\le \\Per(U)+2\\eta": [
       "proofs-prop-width-inequalities-at-that-same-time-at-most-the",
       "In the proof of Proposition 2.27",
       "At that same time at most the face mass plus twice the tolerance lies outside the domain."
     ],
-    "2P_U+2\\eta": [
+    "2\\Per(U)+2\\eta": [
       "proofs-prop-width-inequalities-both-endpoint-cuts-have-perimeter-at-most",
       "In the proof of Proposition 2.27",
       "Both endpoint cuts have perimeter at most twice the face mass plus twice the tolerance."
@@ -1272,7 +1311,7 @@
       "In the proof of Proposition 2.27",
       "Lower and upper obstacles for the final smooth near-minimizer."
     ],
-    "\\Per(G_i)\\le 2P_U+3\\eta": [
+    "\\Per(G_i)\\le 2\\Per(U)+3\\eta": [
       "proofs-prop-width-inequalities-each-smoothed-obstacle-has-perimeter-at-most",
       "In the proof of Proposition 2.27",
       "Each smoothed obstacle has perimeter at most twice the face mass plus three tolerances."
@@ -1292,12 +1331,12 @@
       "In the proof of Proposition 2.27",
       "Initial perimeter is controlled by the initial smooth obstacle perimeter plus one tolerance."
     ],
-    "4\\eta<P_U": [
+    "4\\eta<\\Per(U)": [
       "proofs-prop-width-inequalities-taking-four-tolerances-below-the-positive-face",
       "In the proof of Proposition 2.27",
       "Taking four tolerances below the positive face mass ensures the strict endpoint budget."
     ],
-    "5P_U": [
+    "5\\Per(U)": [
       "proofs-prop-width-inequalities-five-times-the-face-mass-is-the",
       "In the proof of Proposition 2.27",
       "Five times the face mass is the endpoint height ceiling for a [good sweepout](@def-good-sweepout)."
@@ -1366,7 +1405,7 @@
     ]
   },
   "equations/eq-direct-good-upper.mdx": {
-    "W(U)\\le W_{\\mathrm{good}}(U)\\le W_\\partial(U)+P_U .\\tag{2.4}": [
+    "W(U)\\le W_{\\mathrm{good}}(U)\\le W_\\partial(U)+\\Per(U) .\\tag{2.4}": [
       "eq-direct-good-upper",
       "Comparison with the good width",
       "The ordinary width is at most the good width. Clipping near-optimal relative sweepouts gives the upper bound of the [relative width](@def-relative-sweepout) plus the mass of the [interior face](@good-set-interior-face)."
@@ -1380,7 +1419,7 @@
     ]
   },
   "parts/def-sweepout/no-concentration.mdx": {
-    "\\lim_{r \\to 0} \\sup_{t \\in [0,1]} \\Per(\\Omega_t, B_r(x)) = 0.": [
+    "\\lim_{r \\to 0} \\sup_{t \\in [0,1]} \\Per(\\Omega_t;B_r(x)) = 0.": [
       "parts-def-sweepout-no-concentration-uniform-small-ball-perimeter",
       "Uniform small-ball perimeter",
       "Fix a center. The greatest perimeter in its ball over all sweepout times tends to zero as the radius tends to zero. This follows from [sweepout continuity](@def-sweepout#statement.continuity) and rectifiability."
@@ -1486,13 +1525,13 @@
       "Notation in Definition 2.20",
       "The domain together with its closed wall face is the pair being swept."
     ],
-    "\\{\\Omega_t\\}_{t \\in [0,1]}": [
+    "S=\\{\\Omega_t\\}_{t \\in [0,1]}": [
       "statements-def-sweepout-a-time-indexed-family-of-finite-perimeter-fillings-with",
       "Notation in Definition 2.20",
       "A time-indexed family of finite-perimeter fillings with one common compact support and the specified endpoint and continuity conditions."
     ],
     "M": "notes-preliminaries-ambient-space",
-    "F(\\{\\Omega_t\\}) := \\max_{t \\in [0,1]} \\Per(\\Omega_t)": [
+    "\\mathcal H(S) := \\max_{t \\in [0,1]} \\Per(\\Omega_t)": [
       "statements-def-sweepout-sweepout-height",
       "Sweepout height",
       "Maximize the full [relative perimeter](@def-relative-perimeter) of the time fillings over the closed unit interval."
@@ -1587,7 +1626,7 @@
       "Take the indicator of each filling. This map is continuous in the integral norm."
     ],
     "L^1(M)": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
-    "t\\mapsto|\\partial_I\\Omega_t|\\in\\mathcal{V}_n(M)": [
+    "t\\mapsto V_{\\Omega_t}\\in\\mathcal{V}_n(M)": [
       "parts-def-sweepout-continuity-take-the-varifold-of-each-interior-boundary",
       "Sweepout notation",
       "Take the varifold of each interior boundary. This second map is continuous in the [bounded Lipschitz distance](@def-F-metric)."
@@ -1621,7 +1660,7 @@
     "2": "rmk-Z2"
   },
   "proofs/lem-sweepout-consequences.mdx": {
-    "V_t:=|\\partial_I\\Omega_t|": [
+    "V_t:=V_{\\Omega_t}": [
       "proofs-lem-sweepout-consequences-slice-varifold",
       "Slice varifold",
       "Give the interior boundary of the time filling its rectifiable [varifold](@def-varifold)."
@@ -1981,7 +2020,7 @@
   },
   "objects/filling-distance.mdx": {
     "E,F": "notes-preliminaries-caccioppoli-set",
-    "\\mathbf F(E,F):=\\objref{fillings-modulo-null-sets}{\\operatorname{Vol}(E\\triangle F)}+\\objref{def-F-metric}{\\mathbf F\\bigl(|\\partial_I E|,|\\partial_I F|\\bigr)}.": "filling-distance",
+    "\\mathbf F(E,F):=\\objref{fillings-modulo-null-sets}{\\operatorname{Vol}(E\\triangle F)}+\\objref{def-F-metric}{\\mathbf F\\bigl(V_E,V_F\\bigr)}.": "filling-distance",
     "\\mathcal F": "proofs-thm-prescribed-realization-relative-flat-distance"
   },
   "parts/def-annular-almost-minimizing/open-set.mdx": {

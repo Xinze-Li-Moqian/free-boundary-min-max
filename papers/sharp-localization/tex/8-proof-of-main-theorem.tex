@@ -1,18 +1,18 @@
 \section{Proof of the main theorem}\label{ch:proof}
 
-We keep Notation~\ref{not:target}. First we produce, for each $r>0$, a free boundary minimal hypersurface meeting $\overline{N_r(C)}$; then we let $r\to0$.
+First we produce, for each $r>0$, a free boundary minimal hypersurface meeting $\overline{N_r(C)}$; then we let $r\to0$.
 
 \begin{proposition}[Localization at fixed radius]\label{prop:fixed-r}
 For every $r>0$ there is a free boundary minimal hypersurface $\Sigma_r$ with
 \[
-\mathcal H^n(\Sigma_r)\le L,\qquad \inda(\Sigma_r)\le1,\qquad \Sigma_r\cap\overline{N_r(C)}\ne\varnothing .
+\mathcal H^n(\Sigma_r)\le \Word(C),\qquad \inda(\Sigma_r)\le1,\qquad \Sigma_r\cap\overline{N_r(C)}\ne\varnothing .
 \]
 \end{proposition}
 
 \begin{proof}
-By Corollary~\ref{cor:good-width} there is a sequence $S\subset\good$ with $\mathcal H\to L$. By Proposition~\ref{prop:pull-tight} we may assume $\crit(S)\subset\statL$, and by Proposition~\ref{prop:index} that, in addition, every $(V,L)\in\crit(S)$ has $\inda(V)\le1$. Neither deformation is mass-continuous, so we now apply Proposition~\ref{prop:mass-preparation} to the $j$-th path with $\epsilon<1/j$ and $\xi=\xi_j$. The functions $f_i$ in the metric $d$ may be taken Lipschitz, and then $|\int f_i\,d(V-W)|$ is bounded by a constant depending on $f_i$ times the $\mathbf F$-distance of $V$ and $W$. Hence $\xi_j$ can be chosen so that the prepared slices satisfy $d(s(\widetilde E^j_t),s(E^j_t))<1/j$ for all $t$. The prepared paths are mass-continuous good paths with the same endpoints, their heights tend to $L$, and their critical set is contained in the previous one. Its states are stationary with index at most one.
+By Corollary~\ref{cor:good-width} there is a sequence $\mathscr P=(S_j)_j$ in $\good$ with $\mathcal H(S_j)\to \Word(C)$. By Proposition~\ref{prop:pull-tight} we may assume $\crit(\mathscr P)\subset\statL$, and by Proposition~\ref{prop:index} that, in addition, every $(V,\Word(C))\in\crit(\mathscr P)$ has $\inda(V)\le1$. Neither deformation is mass-continuous, so we now apply Proposition~\ref{prop:mass-preparation} to the $j$-th path with $\epsilon<1/j$ and $\xi=\xi_j$. The functions $\varphi_i$ in the metric $\mathfrak d$ are Lipschitz, and then $|(V-W)(\varphi_i)|$ is bounded by a constant depending on $\varphi_i$ times the $\mathbf F$-distance of $V$ and $W$. Hence $\xi_j$ can be chosen so that the prepared slices satisfy $\mathfrak d(s(\widetilde\Omega^j_t),s(\Omega^j_t))<1/j$ for all $t$. The prepared paths are mass-continuous good paths with the same endpoints, their heights tend to $\Word(C)$, and their critical set is contained in the previous one. Its states are stationary with index at most one.
 
-Apply Corollary~\ref{cor:am-annuli} to the prepared sequence, with $\epsilon_j\to0$ satisfying $\mathcal H(\widetilde E^j)\le L+\epsilon_j/8$ and $\epsilon_j<\min\{\eta,\Delta/4\}$. It gives a critical state $(V,L)$, so $V$ is stationary with $\inda(V)\le1$ and $|V|(M)\le L$, together with $|V|(\overline{N_r(C)})\ge\eta/2$ and the almost minimizing property in small annuli. By Proposition~\ref{prop:regularity}, $V=\sum_\alpha m_\alpha|\Sigma_\alpha|$ with $\Sigma_r=\operatorname{spt}V$ nonempty, and $\Sigma_r$ meets $\overline{N_r(C)}$. Lemma~\ref{lem:multiplicity} gives $\inda(\Sigma_r)=\inda(V)\le1$, and $\mathcal H^n(\Sigma_r)\le|V|(M)\le L$.
+Apply Corollary~\ref{cor:am-annuli} to the prepared sequence, with $\epsilon_j\to0$ satisfying $\mathcal H(\widetilde S_j)\le \Word(C)+\epsilon_j/8$ and $\epsilon_j<\min\{\eta,\frac{\Win(C)-\Per(C)}{4}\}$. It gives a critical state $(V,\Word(C))$, so $V$ is stationary with $\inda(V)\le1$ and $\|V\|(M)\le \Word(C)$, together with $\|V\|(\overline{N_r(C)})\ge\eta/2$ and the almost minimizing property in small annuli. By Proposition~\ref{prop:regularity}, $V=\sum_\alpha m_\alpha|\Sigma_\alpha|$ with $\Sigma_r=\operatorname{spt}V$ nonempty, and $\Sigma_r$ meets $\overline{N_r(C)}$. Lemma~\ref{lem:multiplicity} gives $\inda(\Sigma_r)=\inda(V)\le1$, and $\mathcal H^n(\Sigma_r)\le\|V\|(M)\le \Word(C)$.
 \end{proof}
 
 \begin{lemma}\label{lem:lower-density}
@@ -27,26 +27,30 @@ At centers on $\partial M$ this is the boundary monotonicity formula~\cite[Theor
 \end{proof}
 
 \begin{proposition}[Local compactness with an index bound]\label{prop:index-compactness}
-Let $\Sigma_j$ be free boundary minimal hypersurfaces with $\mathcal H^n(\Sigma_j)\le L$ and $\inda(\Sigma_j)\le1$. After passing to a subsequence, $|\Sigma_j|$ converges locally to $V=\sum_\alpha m_\alpha|\Sigma_\alpha|$, $m_\alpha\in\N$, whose support is empty or a free boundary minimal hypersurface, with $|V|(M)\le L$ and $\inda(\operatorname{spt}V)\le1$.
+Let $H<\infty$ and let $\Sigma_j$ be free boundary minimal hypersurfaces with $\mathcal H^n(\Sigma_j)\le H$ and $\inda(\Sigma_j)\le1$. After passing to a subsequence, $|\Sigma_j|$ converges locally to $V=\sum_\alpha m_\alpha|\Sigma_\alpha|$, $m_\alpha\in\N$, whose support is empty or a free boundary minimal hypersurface, with $\|V\|(M)\le H$ and $\inda(\operatorname{spt}V)\le1$.
 \end{proposition}
 
 \begin{proof}
 Let $v$ be a compactly supported normal section of $\Sigma_j$ whose support avoids the touching set $\operatorname{int}\Sigma_j\cap\partial M$. At a true boundary point the unit normal of $\Sigma_j$ is tangent to $\partial M$ by orthogonality, so in Fermi coordinates $v$ extends, constantly in the normal direction, to a field $X\in\Xtan$ with $X^\perp=v$ on $\Sigma_j$; away from $\partial M$ use a tubular neighbourhood. For a free boundary minimal hypersurface the second variation along $X$ is the Jacobi form of $X^\perp$~\cite[\S2.1]{GWZ21}, and fields with disjoint supports are $Q$-orthogonal. Hence, for any two disjoint open sets, $\Sigma_j$ is stable for such sections in at least one of them. A diagonal argument over a countable basis gives a subsequence and a set $Y$ of at most one point such that every point of $M\setminus Y$ has a neighbourhood in which the $\Sigma_j$ are eventually stable for sections avoiding the touching set.
 
-On such neighbourhoods the curvature estimate~\cite[Theorem~1.4]{GWZ21} and graphical compactness give smooth local convergence with finite multiplicity to a smooth almost properly embedded free boundary minimal hypersurface; at $Y$, the analysis of~\cite[\S4]{GWZ21}, which relies on the removable singularity theorems~\cite[Theorems~27 and~28]{ACS18}, shows that the limit extends smoothly. This is the argument of~\cite[Theorem~1.1]{GWZ21}; all its estimates are local, in charts around the point under consideration, so it applies on the noncompact $M$ on every compact set, and a diagonal sequence over an exhaustion gives the local limit $V$. The mass bound follows from lower semicontinuity on compact sets. By Lemma~\ref{lem:index-lsc}, $\inda(V)\le1$, and Lemma~\ref{lem:multiplicity} gives $\inda(\operatorname{spt}V)\le1$.
+On such neighbourhoods the curvature estimate~\cite[Theorem~1.4]{GWZ21} and graphical compactness give smooth local convergence with finite multiplicity to a smooth almost properly embedded free boundary minimal hypersurface; at $Y$, the analysis of~\cite[\S4]{GWZ21}, which relies on the removable singularity theorems~\cite[Theorems~27 and~28]{ACS18}, shows that the limit extends smoothly. This is the argument of~\cite[Theorem~1.1]{GWZ21}; all its estimates are local, in charts around the point under consideration, so it applies on the noncompact $M$ on every compact set, and a diagonal sequence over an exhaustion gives the local limit $V$. Testing against compactly supported functions with values in $[0,1]$ and then exhausting $M$ gives the same mass bound for the limit. By Lemma~\ref{lem:index-lsc}, $\inda(V)\le1$, and Lemma~\ref{lem:multiplicity} gives $\inda(\operatorname{spt}V)\le1$.
 \end{proof}
 
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-By Remark~\ref{rmk:cracks} we may assume that $U$ is a smooth domain. Proposition~\ref{prop:target} gives a connected component $C$ of $U$ with $L=\Word(C)\le W(U)$. For $j\in\N$ let $\Sigma_j$ be given by Proposition~\ref{prop:fixed-r} with $r=1/j$, and choose $p_j\in\Sigma_j\cap\overline{N_{1/j}(C)}$. These points lie in the compact set $\overline{N_1(C)}$, so after passing to a subsequence $p_j\to p\in\overline C$, and by Proposition~\ref{prop:index-compactness} $|\Sigma_j|\to V$ locally.
+By Remark~\ref{rmk:cracks} we may assume that $U$ is a smooth domain. The proof of Proposition~\ref{prop:target}, applied under~\eqref{eq:main-hypothesis}, gives a connected component $C$ with $\Win(C)>\Per(C)$. Every exact-endpoint path for the smooth target $U$ is a sweepout of $U$, so $\Word(C)\le W(U)\le \inf_{\substack{S:\,\Omega_0=\varnothing\\ \Omega_1=U}}\mathcal H(S)$. For $j\in\N$ let $\Sigma_j$ be given by Proposition~\ref{prop:fixed-r} with $r=1/j$, and choose $p_j\in\Sigma_j\cap\overline{N_{1/j}(C)}$. These points lie in the compact set $\overline{N_1(C)}$, so after passing to a subsequence $p_j\to p\in\overline C$, and by Proposition~\ref{prop:index-compactness} $|\Sigma_j|\to V$ locally.
 
 Let $\rho>0$ be small. For large $j$, $B_{\rho/2}(p_j)\subset\overline B_\rho(p)$, and Lemma~\ref{lem:lower-density} with $K=\overline{N_1(C)}$ and upper semicontinuity of weak convergence on the compact set $\overline B_\rho(p)$ give
 \[
-|V|\bigl(\overline B_\rho(p)\bigr)\ge\limsup_j\mathcal H^n\bigl(\Sigma_j\cap\overline B_\rho(p)\bigr)\ge c_K(\rho/2)^n>0 .
+\|V\|\bigl(\overline B_\rho(p)\bigr)\ge\limsup_j\mathcal H^n\bigl(\Sigma_j\cap\overline B_\rho(p)\bigr)\ge c_K(\rho/2)^n>0 .
 \]
 Hence $p\in\operatorname{spt}V$, so $\Sigma=\operatorname{spt}V$ is a free boundary minimal hypersurface with
 \[
-\mathcal H^n(\Sigma)\le|V|(M)\le L\le W(U),\qquad \inda(\Sigma)\le1,\qquad p\in\Sigma\cap\overline C\subset\Sigma\cap\overline U .
+\begin{aligned}
+\mathcal H^n(\Sigma)&\le\|V\|(M)\le\Word(C),\\
+\inda(\Sigma)&\le 1,\\
+p&\in\Sigma\cap\overline C\subset\Sigma\cap\overline U .
+\end{aligned}
 \]
 The connected component of $\Sigma$ through $p$ is complete, and by the remark after Definition~\ref{def:fbmh} it satisfies the area and index bounds of Theorem~\ref{thm:main}.
 \end{proof}

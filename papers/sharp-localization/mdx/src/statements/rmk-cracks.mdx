@@ -2,4 +2,14 @@ export const meta = {"kind": "Remark", "number": "2.3", "section": "preliminarie
 
 <b className="note-def-title">Remark 2.3.</b>
 
-If $U$ is a bounded open set whose boundary is a compact smooth hypersurface transverse to $\partial M$, but $U$ may lie on both sides of some components of $\partial U$, then $\widehat U=\operatorname{int}_M\overline U$ is a smooth domain. It differs from $U$ by a null set, has the same closure, and satisfies $\partial_I\widehat U\subset\partial_IU$. The widths below depend only on the measure class of the target. Hence <Ref to="thm-main">Theorem 1.1</Ref> for $\widehat U$ implies <Ref to="thm-main">Theorem 1.1</Ref> for $U$, and we assume from now on that $U$ is a smooth domain.
+Let $U$ be a bounded relatively open set whose boundary is a compact smooth hypersurface transverse to $\partial M$. If $U$ occupies both sides of some boundary components, take $\widehat U=\operatorname{int}_M(\overline U)$. Then $\widehat U$ is a <Ref to="def-smooth-domain">smooth domain</Ref> and
+
+$$
+\begin{aligned}
+\Vol(U\triangle\widehat U)&=0,\\
+\overline{\widehat U}&=\overline U,\\
+\partial_I\widehat U&\subset\partial_I U.
+\end{aligned}
+$$
+
+Since the prescribed endpoint filling depends only on its measure class, the interior face can only lose area, and the closure is unchanged, <Ref to="thm-main">Theorem 1.1</Ref> for $\widehat U$ gives the conclusion for $U$.

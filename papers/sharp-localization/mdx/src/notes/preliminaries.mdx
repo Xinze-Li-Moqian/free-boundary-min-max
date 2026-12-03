@@ -1,6 +1,6 @@
 <Place id="ch-preliminaries" />
 
-Throughout the paper $(M^{n+1},g)$ is a connected, complete, noncompact Riemannian manifold with smooth nonempty boundary $\partial M$, and $2\le n\le6$. We write $\intM=M\setminus\partial M$. Open sets, closures and topological boundaries are taken relative to $M$. Distances are measured in the intrinsic length metric $d$ of $(M,g)$, and for $D\subset M$ and $r>0$ we put
+Throughout the paper $(M^{n+1},g)$ is a connected, complete, noncompact Riemannian manifold with smooth nonempty <Ref to="free-boundary-min-max:notes-introduction-physical-boundary">boundary $\partial M$</Ref>, and $2\le n\le6$. We write $\intM=M\setminus\partial M$. <Ref to="free-boundary-min-max:relatively-open-convention">Open sets</Ref>, closures and topological boundaries are taken relative to $M$. Distances are measured in the intrinsic length metric $d$ of $(M,g)$, and for $D\subset M$ and $r>0$ we put
 
 $$
 N_r(D)=\{x\in M:d(x,\overline D)<r\}.
@@ -14,15 +14,24 @@ For every bounded $D\subset M$ and $r>0$, <Ref to="lem-hopf-rinow" place="lem-ho
 
 <Statement id="rmk-cracks" />
 
+Henceforth we take $U$ to be a smooth domain.
+
 ## 2.2. Caccioppoli sets and relative perimeter
 
-A <em>Caccioppoli set</em> is a measurable set $E\subset M$ of compact closure, considered up to null sets, whose indicator has bounded variation in $\intM$. For a Borel set $B\subset M$ we write
+A <Ref to="free-boundary-min-max:notes-preliminaries-caccioppoli-set"><em>Caccioppoli set</em></Ref> in this paper is a measurable set $E\subset M$ with compact closure whose indicator $\chi_E$ has bounded variation in $\intM$. We identify sets that differ by a volume-zero set.
 
+The <Ref to="free-boundary-min-max:def-boundary-decomposition">interior boundary</Ref> $\partial_I E$ is the mod-two boundary current restricted to $\intM$. Its <Ref to="free-boundary-min-max:filling-boundary-varifold">associated varifold</Ref> $V_E:=|\partial_I E|$ has multiplicity one on $\partial^*E\cap\intM$ and records its approximate tangent planes in $\mathrm{Gr}_n(M)$.
+
+Its <Ref to="free-boundary-min-max:def-varifold">mass measure</Ref> gives the <Ref to="free-boundary-min-max:def-relative-perimeter">relative perimeter</Ref> on every Borel set $B\subset M$:
 $$
-\Per(E;B)=|D\chi_E|(B\cap\intM),\qquad \Per(E)=\Per(E;M),\qquad \mu_E=|D\chi_E|\llcorner\intM ,
+\begin{aligned}
+\|V_E\| &= \mathcal H^n\llcorner(\partial^*E\cap\intM),\\
+\Per(E;B)&:=\|V_E\|(B)=|D\chi_E|(B\cap\intM),\\
+\Per(E)&=\|V_E\|(M).
+\end{aligned}
 $$
 
-where $D\chi_E$ is the distributional derivative in $\intM$. By De Giorgi's theorem, $\mu_E=\mathcal H^n\llcorner(\partial^*E\cap\intM)$, where $\partial^*E$ is the reduced boundary <span>[<a href="#/s/references/bib-AFP00">AFP00</a>, Theorem 3.59]</span>. We denote by $|\partial_IE|$ the unoriented multiplicity-one varifold on the Grassmann bundle $G_n(M)$ associated with $\partial^*E\cap\intM$; its weight is $\mu_E$. The part of $\partial^*E$ on $\partial M$ is never counted. Since $E$ has compact closure, its extension by zero across $\partial M$ in a smooth local extension of $M$ also has finite perimeter.
+By De Giorgi’s theorem <span>[<a href="#/s/references/bib-AFP00">AFP00</a>, Theorem 3.59]</span>, the first identity uses the <Ref to="free-boundary-min-max:notes-preliminaries-reduced-boundary">reduced boundary</Ref> of $E$. For the zero extension, the <Ref to="free-boundary-min-max:outward-gauss-green-measure">outward Gauss–Green measure</Ref> is $\objref{free-boundary-min-max:outward-gauss-green-measure}{-D\chi_E}$, and its wall part is the interior trace times the outward wall normal and $\mathcal H^n\llcorner\partial M$. The restriction to $\intM$ discards this wall contribution.
 
 <Statement id="lem-lattice" />
 
@@ -34,18 +43,28 @@ where $D\chi_E$ is the distributional derivative in $\intM$. By De Giorgi's theo
 
 <Statement id="def-widths" />
 
-The width in <Ref to="thm-main">Theorem 1.1</Ref> is $W(U)$. All three widths are finite by <Ref to="lem-width-comparison">Lemma 4.1</Ref> below.
+These infima are finite by <Ref to="lem-width-comparison">Lemma 4.1</Ref>.
 
 ## 2.4. Variations, free boundary minimal hypersurfaces and index
 
-Let $\Xtan$ denote the space of smooth compactly supported vector fields on $M$ that are tangent to $\partial M$ along $\partial M$, and let $\varphi^X_s$ be the flow of $X\in\Xtan$. For an $n$-varifold $V$ on $M$ of locally finite mass and $X\in\Xtan$ we write
+Let $\Xtan$ be the space of <Ref to="free-boundary-min-max:eq-boundary-tangent-fields">smooth compactly supported vector fields tangent to $\partial M$</Ref> along the wall. For $X\in\Xtan$, let $\varphi_s^X$ be its <Ref to="free-boundary-min-max:vector-field-flow">flow</Ref>. For an $n$-<Ref to="free-boundary-min-max:def-varifold">varifold</Ref> $V$ of locally finite mass, its <Ref to="free-boundary-min-max:def-first-variation">first variation</Ref> and its second variation along this flow are
 
 $$
-\delta V(X)=\int\operatorname{div}_SX\,dV(x,S),\qquad
-Q_V(X)=\int\frac{d^2}{ds^2}\Big|_{s=0}J_S\varphi^X_s(x)\,dV(x,S),
+\begin{aligned}
+\delta V(X)&=\int\operatorname{div}_S X\,dV(x,S),\\
+Q_V(X)&=\int\left.\frac{d^2}{ds^2}\right|_{s=0}J_S\varphi_s^X(x)\,dV(x,S),
+\end{aligned}
 $$
 
-where $J_S$ is the Jacobian along the plane $S$. We call $V$ <em>stationary</em> if $\delta V(X)=0$ for all $X\in\Xtan$. For stationary $V$, $Q_V$ is a quadratic form on $\Xtan$, and the <em>index</em> $\inda(V)$ is the supremum of the dimensions of linear subspaces of $\Xtan$ on which $Q_V$ is negative definite. All integrands have compact support, so these quantities are defined without any assumption on the total mass of $V$.
+where $J_S$ is the Jacobian along the plane $S$. We call $V$ <Ref to="free-boundary-min-max:def-stationary#statement.free-boundary">stationary</Ref> if
+
+$$
+\delta V(X)=0\qquad\text{for every }X\in\Xtan.
+$$
+
+<PaperObject id="ambient-morse-index" />
+
+All integrands have compact support, so $V$ may have infinite total mass.
 
 <Statement id="def-fbmh" />
 

@@ -44,11 +44,11 @@ Let $r=1/(4C_K+4)$ and $\epsilon_k=\delta r^k$. Start with a chain from Lemma~\r
 By~\eqref{eq:mass-controls-F} and Lemma~\ref{lem:anchored}, a $\dmass$-continuous path in $K$ is admissible.
 
 \begin{lemma}\label{lem:strict-bv}
-Let $\{E_t\}$ be an admissible path in $K$. For every $\xi>0$ there is $\delta>0$ such that if $H\subset K$, $|s-t|<\delta$, $\Vol(H\triangle E_s)<\delta$ and $\Per(H)\le\max\{\Per(E_s),\Per(E_t)\}+\delta$, then $\mathbf F_K(|\partial_IH|,|\partial_IE_s|)<\xi$ and $|\Per(H)-\Per(E_s)|<\xi$.
+Let $\{E_t\}$ be an admissible path in $K$. For every $\xi>0$ there is $\delta>0$ such that if $H\subset K$, $|s-t|<\delta$, $\Vol(H\triangle E_s)<\delta$ and $\Per(H)\le\max\{\Per(E_s),\Per(E_t)\}+\delta$, then $\mathbf F_K(V_H,V_{E_s})<\xi$ and $|\Per(H)-\Per(E_s)|<\xi$.
 \end{lemma}
 
 \begin{proof}
-Otherwise there are violating $H_k$, $s_k,t_k\to s_*$ and $\delta_k\to0$. Then $H_k\to E:=E_{s_*}$ in $L^1$, and continuity of $\Per(E_t)$ with lower semicontinuity gives $\Per(H_k)\to\Per(E)$. A subsequential varifold limit $V$ satisfies $|V|\ge\mu_E$ on $\intM$ and has the same total mass, so $|V|=\mu_E$. Lift the boundary measures to their unit normals and pass to a limit $\lambda$. Its base measure is $\mu_E$, and distributional convergence of the indicators shows that the conditional measure $\lambda_x$ has barycenter $\nu_E(x)$ for $\mu_E$-a.e.\ $x$. A probability measure on the unit sphere with barycenter a unit vector is the Dirac mass at that vector, so $V=|\partial_IE|$, a contradiction.
+Otherwise there are violating $H_k$, $s_k,t_k\to s_*$ and $\delta_k\to0$. Then $H_k\to E:=E_{s_*}$ in $L^1$, and continuity of $\Per(E_t)$ with lower semicontinuity gives $\Per(H_k)\to\Per(E)$. A subsequential varifold limit $V$ satisfies $\|V\|\ge\|V_E\|$ on $\intM$ and has the same total mass, so $\|V\|=\|V_E\|$. Lift the interior perimeter measures to their outward unit normals and pass to a limit $\lambda$. Its base measure is $\|V_E\|$, and convergence of $-D\chi_{H_k}$ to $-D\chi_E$ against compactly supported fields in $\intM$ shows that the conditional measure $\lambda_x$ has barycenter $\nu_E(x)$ for $\|V_E\|$-a.e.\ $x$. A probability measure on the unit sphere with barycenter a unit vector is the Dirac mass at that vector, so $V=V_E$, a contradiction.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:mass-preparation}]

@@ -1,8 +1,9 @@
 export const meta = {"number": "4.4", "section": "sharp-non-escape"};
 
 $$
-\begin{gathered}
-q_0=\frac{\Delta}{64},\qquad \kappa=\kappa_{q_0},\qquad v_0=\min\Bigl\{\frac{\Vol(C)}8,\frac{\Delta}{128(\kappa+1)}\Bigr\},\\
-\eta=\min\Bigl\{\frac{\Delta}{64},\frac{m(v_0)}4\Bigr\},\qquad p=q_0+2\kappa v_0 .
-\end{gathered}\tag{4.4}
+\begin{aligned}
+q_0&=\frac{\Win(C)-\Per(C)}{64},\\
+v_0&=\min\left\{\frac{\Vol(C)}8,\frac{\Win(C)-\Per(C)}{128(\kappa_{q_0}+1)}\right\},\\
+\eta&=\min\bigl\{q_0,m(v_0)/4\bigr\}.
+\end{aligned}\tag{4.4}
 $$

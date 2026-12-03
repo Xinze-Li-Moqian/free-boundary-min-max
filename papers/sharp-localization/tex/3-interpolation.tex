@@ -1,28 +1,30 @@
 \section{Interpolation and monotonization}\label{ch:interpolation}
 
-This section collects the operations on paths used later: joining nearby sets, replacing $L^1$-continuous families by admissible paths, and making paths nested. The estimates are of the usual cut-and-paste type. The one feature that matters later is Lemma~\ref{lem:domination}, in which the error term does not depend on how the perimeter of the input sets is distributed.
+This section collects the operations on paths used later: joining nearby sets, replacing $L^1$-continuous families by admissible paths, and making paths monotone. The estimates are of the usual cut-and-paste type. The one feature that matters later is Lemma~\ref{lem:domination}, in which the error term does not depend on how the perimeter of the input sets is distributed.
 
 \subsection{Nonconcentration and generic slicing}
 
 A family $\mathscr C$ of Caccioppoli sets has \emph{uniformly nonconcentrating perimeters} if
 \[
-\lim_{r\to0}\ \sup_{E\in\mathscr C,\ x\in M}\mu_E(B_r(x))=0 .
+\lim_{r\to0}\ \sup_{E\in\mathscr C,\ x\in M}\|V_E\|(B_r(x))=0 .
 \]
 
 \begin{lemma}\label{lem:nonconcentration}
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item The slices of an admissible path have uniformly nonconcentrating perimeters.
-\item If $\mathscr C$ has uniformly nonconcentrating perimeters and $\nu$ is a finite Radon measure on $M$ without atoms, then so does every family of Caccioppoli sets $E'$, contained in a fixed compact set, such that $\mu_{E'}\le\mu_E+\nu$ for some $E\in\mathscr C$.
+\item If $\mathscr C$ has uniformly nonconcentrating perimeters and $\nu$ is a finite Radon measure on $M$ without atoms, then so does every family of Caccioppoli sets $E'$, contained in a fixed compact set, such that $\|V_{E'}\|\le\|V_E\|+\nu$ for some $E\in\mathscr C$.
 \end{enumerate}
 In particular, for an admissible path $\{E_t\}$ and fixed Caccioppoli sets $F_1,\dots,F_k$, all families obtained from $\{E_t\}$ by finitely many unions, intersections and differences with the $F_i$ have uniformly nonconcentrating perimeters.
 \end{lemma}
 
 \begin{proof}
-(a) Otherwise there are $c>0$, $t_j$, $x_j$ in the compact support $K$ of the path and $r_j\to0$ with $\mu_{E_{t_j}}(B_{r_j}(x_j))\ge c$. Pass to $t_j\to t$ and $x_j\to x$. For fixed $r>0$, eventually $B_{r_j}(x_j)\subset\overline B_r(x)$, and upper semicontinuity of weak convergence on the compact set $\overline B_r(x)$ gives $\mu_{E_t}(\overline B_r(x))\ge c$. Letting $r\to0$ gives an atom of the rectifiable measure $\mu_{E_t}$, which is impossible. (b) The same argument shows that $\sup_{x\in K}\nu(B_r(x))\to0$ for a finite measure without atoms. The last assertion follows from (a), (b) and the measure bounds in Lemma~\ref{lem:lattice}, because each $\mu_{F_i}$ is rectifiable and hence has no atoms.
+(a) Common compact support and (sw2) give nonconcentration at each fixed center by \cite[Lemma~2.21]{Li-I}. If the estimate failed uniformly, there would be $r_j\downarrow0$, centers $x_j$ and times $t_j$ with $\|V_{E_{t_j}}\|(B_{r_j}(x_j))\ge c>0$. The balls meet the common compact support $K$, so a subsequence has $x_j\to x\in K$. Since $B_{r_j}(x_j)\subset B_{r_j+d(x_j,x)}(x)$, this contradicts the fixed-center estimate at $x$.
+
+(b) For any fixed compact support, the same subsequence argument gives uniform nonconcentration of $\nu$ on balls meeting that support: a positive lower bound on shrinking balls would give an atom at the limiting center. The assumed measure inequality transfers the two uniform bounds to $E'$. The last assertion follows from (a), (b) and the measure bounds in Lemma~\ref{lem:lattice}, because each $\|V_{F_i}\|$ is rectifiable and hence has no atoms.
 \end{proof}
 
 \begin{lemma}\label{lem:generic-slicing}
-Let $\lambda_1,\dots,\lambda_k$ be finite $n$-rectifiable measures in a bounded coordinate chart of dimension $n+1$. There is a linear coordinate $\phi$ such that every level set of $\phi$ has $\lambda_i$-measure zero for all $i$. If $H$ is a Caccioppoli set compactly supported in the chart and $\mu_H$ is among the $\lambda_i$, the slices of $\chi_H$ along $\phi$ have an $L^1$-continuous representative.
+Let $\lambda_1,\dots,\lambda_k$ be finite $n$-rectifiable measures in a bounded coordinate chart of dimension $n+1$. There is a linear coordinate $\phi$ such that every level set of $\phi$ has $\lambda_i$-measure zero for all $i$. If $H$ is a Caccioppoli set compactly supported in the chart and $\|V_H\|$ is among the $\lambda_i$, the slices of $\chi_H$ along $\phi$ have an $L^1$-continuous representative.
 \end{lemma}
 
 \begin{proof}
@@ -44,24 +46,24 @@ If $E\subset F$ the path can be chosen increasing, if $F\subset E$ decreasing, a
 \end{lemma}
 
 \begin{proof}
-\emph{Boxes.} Cover $K$ by the relative interiors of finitely many coordinate boxes $Q^-_a$, with slightly larger boxes $Q^-_a\Subset Q^+_a$ in the same charts; at $\partial M$ use half-boxes with one face on $\partial M$, which is never counted in the perimeter. By nonconcentration we may take the boxes so small that $\mu_H(Q^+_a)\le q/3$ for all $H\in\mathscr C$, and that every linear coordinate hyperplane meets $Q^+_a$ in $n$-area at most $q/3$. For every movable face $f$ of a box fix an interval of positions of length $\ell_f>0$ between $Q^-_a$ and $Q^+_a$, let $G_f$ bound the norm of the gradient of the corresponding coordinate, and put
+\emph{Boxes.} Cover $K$ by the relative interiors of finitely many coordinate boxes $Q^-_a$, with slightly larger boxes $Q^-_a\Subset Q^+_a$ in the same charts; at $\partial M$ use half-boxes with one face on $\partial M$, which is never counted in the perimeter. By nonconcentration we may take the boxes so small that $\|V_H\|(Q^+_a)\le q/3$ for all $H\in\mathscr C$, and that every linear coordinate hyperplane meets $Q^+_a$ in $n$-area at most $q/3$. For every movable face $f$ of a box fix an interval of positions of length $\ell_f>0$ between $Q^-_a$ and $Q^+_a$, let $G_f$ bound the norm of the gradient of the corresponding coordinate, and put
 \begin{equation}\label{eq:face-constant}
 B=\sum_f\frac{2G_f}{\ell_f},\qquad \delta=\frac{q}{3(B+1)} .
 \end{equation}
 
-\emph{Cells.} Let $D=E\triangle F$. By the coarea formula, each face can be placed at a position where $\mathcal H^n(D\cap f)\le(2G_f/\ell_f)\Vol(D)$. This excludes at most half of the interval, so we may also require that the traces of $\chi_E,\chi_F$ exist on $f$ and that $\mu_E,\mu_F$ do not charge $f$. The chosen boxes $Q_a$ still cover $K$. Put $C_a=Q_a\setminus\bigcup_{b<a}Q_b$, $p_a=\mu_E(C_a)$ and $r_a=\mu_F(C_a)$, and reorder the cells so that those with $r_a\le p_a$ come first. Replacing $E$ by $F$ on all cells of an initial segment produces a set whose perimeter is
+\emph{Cells.} Let $D=E\triangle F$. By the coarea formula, each face can be placed at a position where $\mathcal H^n(D\cap f)\le(2G_f/\ell_f)\Vol(D)$. This excludes at most half of the interval, so we may also require that the traces of $\chi_E,\chi_F$ exist on $f$ and that $\|V_E\|,\|V_F\|$ do not charge $f$. The chosen boxes $Q_a$ still cover $K$. Put $C_a=Q_a\setminus\bigcup_{b<a}Q_b$, $p_a=\|V_E\|(C_a)$ and $r_a=\|V_F\|(C_a)$, and reorder the cells so that those with $r_a\le p_a$ come first. Replacing $E$ by $F$ on all cells of an initial segment produces a set whose perimeter is
 \[
 \Per(E)+\sum_{\text{processed}}(r_a-p_a)+J,\qquad J\le B\Vol(D),
 \]
 where $J$ bounds the area of $D$ on the faces between processed and unprocessed cells. By the ordering, the partial sums first decrease and then increase, so they never exceed $\max\{\Per(E),\Per(F)\}$.
 
-\emph{Moving one cell.} Within the current cell choose a linear coordinate $\phi$ by Lemma~\ref{lem:generic-slicing} for $\mu_E$, $\mu_F$, the cell faces and $\partial M$, and replace $E$ by $F$ on $C_a\cap\{\phi<s\}$ as $s$ increases. The perimeter in the current cell is at most $p_a+r_a\le p_a+q/3$, the moving interface $D\cap C_a\cap\{\phi=s\}$ has area at most $q/3$, and the fixed faces contribute at most $J$. Hence every intermediate set has perimeter at most
+\emph{Moving one cell.} Within the current cell choose a linear coordinate $\phi$ by Lemma~\ref{lem:generic-slicing} for $\|V_E\|$, $\|V_F\|$, the cell faces and $\partial M$, and replace $E$ by $F$ on $C_a\cap\{\phi<s\}$ as $s$ increases. The perimeter in the current cell is at most $p_a+r_a\le p_a+q/3$, the moving interface $D\cap C_a\cap\{\phi=s\}$ has area at most $q/3$, and the fixed faces contribute at most $J$. Hence every intermediate set has perimeter at most
 \[
 \max\{\Per(E),\Per(F)\}+\tfrac{2q}{3}+B\Vol(D)<\max\{\Per(E),\Per(F)\}+q .
 \]
 Every point of every intermediate set carries the value of $\chi_E$ or of $\chi_F$, which gives the inclusions in~\eqref{eq:cell-interpolation}. If $E\subset F$ only points are added and the path increases; if $F\subset E$ it decreases. In general we first remove $E\setminus F$ from the current cell and then add $F\setminus E$, with the same estimate for each step.
 
-\emph{Continuity.} Since no level of $\phi$ charges $\mu_E$, $\mu_F$, the faces or $\partial M$, the restrictions of $|\partial_IE|$ and $|\partial_IF|$ to the moving half-spaces vary continuously, the moving interface varies continuously by Lemma~\ref{lem:generic-slicing}, and the pieces on fixed faces vary by dominated convergence. This gives weak continuity of the varifolds, and $L^1$-continuity is clear.
+\emph{Continuity.} Since no level of $\phi$ charges $\|V_E\|$, $\|V_F\|$, the faces or $\partial M$, the restrictions of $V_E$ and $V_F$ to the moving half-spaces vary continuously, the moving interface varies continuously by Lemma~\ref{lem:generic-slicing}, and the pieces on fixed faces vary by dominated convergence. This gives weak continuity of the varifolds, and $L^1$-continuity is clear.
 \end{proof}
 
 The next lemma is the form in which interpolation enters the cap estimate of Section~\ref{ch:non-escape}. There the old set $E$ is arbitrary, and its perimeter may concentrate. The point is that the old perimeter is counted only once.
@@ -69,7 +71,7 @@ The next lemma is the form in which interpolation enters the cap estimate of Sec
 \begin{lemma}[Domination interpolation]\label{lem:domination}
 Let $K'\subset M$ be compact, let $\nu$ be a finite Radon measure on $M$ without atoms, and let $e>0$. There is $B=B(K',\nu,e)<\infty$ with the following property. If $E,F$ are Caccioppoli sets with $E\subset F$ or $F\subset E$, $E\triangle F\subset K'$, and
 \begin{equation}\label{eq:domination}
-\mu_F\le\mu_E+\nu ,
+\|V_F\|\le\|V_E\|+\nu ,
 \end{equation}
 then there is a monotone admissible path from $E$ to $F$, changing only in $E\triangle F$, of height at most
 \[
@@ -78,26 +80,26 @@ then there is a monotone admissible path from $E$ to $F$, changing only in $E\tr
 \end{lemma}
 
 \begin{proof}
-Choose boxes as in the proof of Lemma~\ref{lem:cell-interpolation}, covering only $K'$, with $\nu(Q^+_a)\le e$ and with all hyperplane sections of $Q^+_a$ of area at most $e$; let $B$ be the constant~\eqref{eq:face-constant} of this box system. It depends on $K'$, $\nu$ and $e$ only. Let $Q$ be the union of the boxes. Since $E=F$ near the outer faces of $Q$, switching labels creates no interface there, and $R=\mu_E(M\setminus\overline Q)=\mu_F(M\setminus\overline Q)$ is a common summand in all estimates. Run the construction of Lemma~\ref{lem:cell-interpolation}. In the current cell the old part and the new part are disjoint, so~\eqref{eq:domination} gives
+Choose boxes as in the proof of Lemma~\ref{lem:cell-interpolation}, covering only $K'$, with $\nu(Q^+_a)\le e$ and with all hyperplane sections of $Q^+_a$ of area at most $e$; let $B$ be the constant~\eqref{eq:face-constant} of this box system. It depends on $K'$, $\nu$ and $e$ only. Let $Q$ be the union of the boxes. Since $E=F$ near the outer faces of $Q$, switching labels creates no interface there, and $R=\|V_E\|(M\setminus\overline Q)=\|V_F\|(M\setminus\overline Q)$ is a common summand in all estimates. Run the construction of Lemma~\ref{lem:cell-interpolation}. In the current cell the old part and the new part are disjoint, so~\eqref{eq:domination} gives
 \[
-\mu_E(\text{old part})+\mu_F(\text{new part})\le\mu_E(C_a)+\nu(C_a)\le p_a+e .
+\|V_E\|(\text{old part})+\|V_F\|(\text{new part})\le\|V_E\|(C_a)+\nu(C_a)\le p_a+e .
 \]
-This replaces the use of nonconcentration of $\mu_E$ and $\mu_F$. The remaining estimates are unchanged.
+This replaces the use of nonconcentration of $\|V_E\|$ and $\|V_F\|$. The remaining estimates are unchanged.
 \end{proof}
 
 
 \begin{lemma}[Repair of raw paths]\label{lem:repair}
-Let $\{H_t\}$ be a raw path with uniformly nonconcentrating perimeters and $\sup_t\Per(H_t)\le H$. For every $q>0$ there is an admissible path with the same endpoints and height at most $H+q$. If the raw path is nested, the admissible path can be chosen nested. If all $H_t$ lie in a set $D$, or all contain a set $D'$, so do all sets of the admissible path.
+Let $\{H_t\}$ be a raw path with uniformly nonconcentrating perimeters and $\sup_t\Per(H_t)\le H$. For every $q>0$ there is an admissible path with the same endpoints and height at most $H+q$. If the raw path is monotone, the admissible path can be chosen monotone. If all $H_t$ lie in a set $D$, or all contain a set $D'$, so do all sets of the admissible path.
 \end{lemma}
 
 \begin{proof}
-Let $\delta$ be given by Lemma~\ref{lem:cell-interpolation} for the family $\{H_t\}$ and the error $q$. By uniform $L^1$-continuity there is a partition $0=t_0<\dots<t_N=1$ with $\Vol(H_{t_i}\triangle H_{t_{i+1}})<\delta$. Join consecutive samples by Lemma~\ref{lem:cell-interpolation} and concatenate. For a nested raw path the samples are ordered and the joins are monotone. The inclusions in~\eqref{eq:cell-interpolation} give the last assertion.
+Let $\delta$ be given by Lemma~\ref{lem:cell-interpolation} for the family $\{H_t\}$ and the error $q$. By uniform $L^1$-continuity there is a partition $0=t_0<\dots<t_N=1$ with $\Vol(H_{t_i}\triangle H_{t_{i+1}})<\delta$. Join consecutive samples by Lemma~\ref{lem:cell-interpolation} and concatenate. For a monotone raw path the samples are ordered and the joins are monotone. The inclusions in~\eqref{eq:cell-interpolation} give the last assertion.
 \end{proof}
 
 \subsection{Monotonization}
 
-\begin{lemma}[Nested splicing]\label{lem:splicing}
-Let $\{A_t\}$ and $\{B_t\}$ be nested admissible paths of height at most $H$ with $B_0\subset A_1$. For every $q>0$ there is a nested admissible path of height at most $H+q$ whose initial set is contained in $A_0$, whose terminal set contains $B_1$, and whose sets lie in $A_1\cup B_1$.
+\begin{lemma}[Monotone splicing]\label{lem:splicing}
+Let $\{A_t\}$ and $\{B_t\}$ be monotone admissible paths of height at most $H$ with $B_0\subset A_1$. For every $q>0$ there is a monotone admissible path of height at most $H+q$ whose initial set is contained in $A_0$, whose terminal set contains $B_1$, and whose sets lie in $A_1\cup B_1$.
 \end{lemma}
 
 \begin{proof}
@@ -105,15 +107,15 @@ By Lemma~\ref{lem:order-interval} choose $E$ minimizing $\Per$ among sets with $
 \[
 \Per(A_t\cap E)\le\Per(A_t),\qquad \Per(B_t\cup E)\le\Per(B_t).
 \]
-The raw paths $\{A_t\cap E\}$ from $A_0\cap E$ to $E$ and $\{B_t\cup E\}$ from $E$ to $B_1\cup E$ are nested and have uniformly nonconcentrating perimeters by Lemma~\ref{lem:nonconcentration}. Repair both with error $q$ by Lemma~\ref{lem:repair} and concatenate.
+The raw paths $\{A_t\cap E\}$ from $A_0\cap E$ to $E$ and $\{B_t\cup E\}$ from $E$ to $B_1\cup E$ are monotone and have uniformly nonconcentrating perimeters by Lemma~\ref{lem:nonconcentration}. Repair both with error $q$ by Lemma~\ref{lem:repair} and concatenate.
 \end{proof}
 
 \begin{proposition}[Monotonization]\label{prop:monotonization}
-Let $\{\Omega_t\}$ be an admissible path of height $H$. For every $q>0$ there is a nested admissible path $\{\Xi_t\}$ of height at most $H+q$ such that
+Let $\{\Omega_t\}$ be an admissible path of height $H$. For every $q>0$ there is a monotone admissible path $\{\Xi_t\}$ of height at most $H+q$ such that
 \[
 \Xi_0\subset\Omega_0,\qquad \Omega_1\subset\Xi_1 ,
 \]
-and all $\Xi_t$ lie in the union of finitely many sets $\Omega_t$. In particular, if $\Omega_0=\varnothing$, $\Omega_1=D$ and $\Omega_t\subset D$ for all $t$, then $\{\Xi_t\}$ is a nested path from $\varnothing$ to $D$ inside $D$.
+and all $\Xi_t$ lie in the union of finitely many sets $\Omega_t$. In particular, if $\Omega_0=\varnothing$, $\Omega_1=D$ and $\Omega_t\subset D$ for all $t$, then $\{\Xi_t\}$ is a monotone path from $\varnothing$ to $D$ inside $D$.
 \end{proposition}
 
 \begin{proof}

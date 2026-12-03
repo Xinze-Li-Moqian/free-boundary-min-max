@@ -30,12 +30,51 @@ async function projectRealizationClaims(frozen,current) {
   const now=await current.$eval(selector,proofSnapshot);
   assert.deepEqual(now.citations,old.citations,'A cited source moved out of its argument or disappeared');
   for(const id of old.ids) assert.ok(now.ids.includes(id),'Lost historical proof anchor '+id);
+  // The filling metric and the mass identity moved out of the proof. Verify
+  // both at their canonical places before counting the historical occurrences.
+  const {distance, mass, spectrum, weighted, finiteFamily} = await current.evaluate(() => {
+    const formulas = id => [...document.querySelectorAll('#'+id+' annotation')].map(n=>n.textContent);
+    return {
+      distance: !!document.querySelector('#claim-realization-local-interpolation a[data-object="filling-distance"]'),
+      mass: formulas('lem-critical-varifold-mass'),
+      spectrum: formulas('part-claim-realization-bounded-spectrum-bounded-spectrum'),
+      weighted: !!document.querySelector('#part-claim-realization-bounded-spectrum-bounded-spectrum a[data-object="proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by"]'),
+      finiteFamily: document.getElementById('proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by')?.textContent
+    };
+  });
+  assert.ok(distance && weighted);
+  assert.match(finiteFamily,/finite/);
+  assert.match(finiteFamily,/positive integers/);
+  assert.ok(mass.includes(String.raw`\|V\|(X)=\mathbf L(\Pi;k).`));
+  const formula = spectrum.find(s=>s.includes('\\begin{gathered}'));
+  const bounds = formula.replace(/\\objref\{[^{}]+\}\{/g,'\\mathord{');
+  assert.match(bounds,/A=\\sum_\\alpha \\mathord\{m_\\alpha\}\\mathord\{\\mathcal H\^n_k\(S_\\alpha\)\}\\le\\mathord\{H\}/);
+  assert.match(bounds,/\\mathord\{\\sum_\\alpha\\operatorname\{index\}_k\(S_\\alpha\)\}\\le1/);
+  const metricLink = await current.$eval('#claim-realization-local-interpolation a[data-object="filling-distance"]', el=>el.href);
+  const definitions = await current.browser().newPage();
+  try {
+    await definitions.setOfflineMode(true);
+    await definitions.goto(metricLink);
+    const metric = await definitions.waitForSelector('#filling-distance .katex-display annotation');
+    const tex = await metric.evaluate(el=>el.textContent);
+    const body = tex.replace(/\\objref\{[\w-]+\}\{((?:[^{}]|\{[^{}]*\})*)\}/g,'$1');
+    assert.equal(body, String.raw`\mathbf F(E,F):=\operatorname{Vol}(E\triangle F)+\mathbf F\bigl(V_E,V_F\bigr).`);
+  } finally {
+    await definitions.close();
+  }
   const counts=new Map();
   for (const tex of now.math.map(expand)) counts.set(tex,1+(counts.get(tex)||0));
   // These standing symbols recur fewer times in the new prose. Their
   // definitions survive; all quantitative formulas are checked with multiplicity.
-  const standing=new Set(['k','N','\\mathbbZ_2','E_0,E_1','d_{\\mathrms}']);
-  for (const tex of old.math.map(expand)) {
+  // One width identity is now in the mass lemma. The displayed spectrum
+  // separates its bounds from the definition of a finite weighted union.
+  const credit = tex => counts.set(tex,1+(counts.get(tex)||0));
+  credit(expand(String.raw`\mathbf L(\Pi;k)`));
+  credit(expand(String.raw`\sum_{\alpha=1}^q m_\alpha\mathcal H^n_k(S_\alpha)\le H,\qquad m_\alpha\in\mathbb N,\qquad \sum_{\alpha=1}^q\operatorname{index}_k(S_\alpha)\le1,`));
+  const standing=new Set(['k','N','\\mathbbZ_2','E_0,E_1','\\mathbfF']);
+  for (const oldTex of old.math.map(expand)) {
+    if (oldTex===String.raw`d_{\mathrms}(E,F)` || oldTex===String.raw`|E\triangleF|+\mathbfF(|\partial_IE|,|\partial_IF|)`) continue; // Checked in Preliminaries.
+    const tex = oldTex.replace('d_{\\mathrms}','\\mathbfF').replace('\\|\\partial_IE\\|','\\|V_E\\|');
     if(tex==='q') { assert.match(now.text,/relative boundary map/); continue; }
     if(standing.has(tex)) {assert.ok(now.math.some(m=>expand(m).includes(tex)),tex);continue;}
     assert.ok(counts.get(tex)>0,'Lost historical formula '+tex);

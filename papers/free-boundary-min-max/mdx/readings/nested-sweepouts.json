@@ -37,7 +37,7 @@
     ]
   },
   "proofs/lem-preliminary-modification.mdx": {
-    "\\int w\\,d\\|\\partial_I G_i\\|\\leq\\int w\\,d\\mu_s+3\\beta .": [
+    "\\int w\\,d\\|V_{G_i}\\|\\leq\\int w\\,d\\|V_{\\Omega_s}\\|+3\\beta .": [
       "proofs-lem-preliminary-modification-area-of-a-ball-replacement",
       "Area of a ball replacement",
       "For either weight, one or the cutoff, the weighted perimeter of the partially replaced filling is bounded by the weighted perimeter at the reference time plus three times the auxiliary error."
@@ -58,12 +58,12 @@
       "In the proof of Lemma 5.2",
       "Open neighborhood of the compact test region of the specified radius."
     ],
-    "\\mu_t=\\|\\partial_I\\Omega_t\\|": [
+    "\\|V_{\\Omega_t}\\|(M)=\\Per(\\Omega_t)": [
       "proofs-lem-preliminary-modification-slice-perimeter-measure",
       "Slice perimeter measure",
       "Take the weight measure of the interior boundary of the original time filling."
     ],
-    "\\mu_t": [
+    "\\|V_{\\Omega_t}\\|": [
       "proofs-lem-preliminary-modification-take-the-weight-measure-of-the-interior",
       "In the proof of Lemma 5.2",
       "Take the weight measure of the interior boundary of the original time filling."
@@ -109,7 +109,7 @@
       "In the proof of Lemma 5.2",
       "Reference time used to choose radii and compare nearby slices."
     ],
-    "\\mu_s": [
+    "\\|V_{\\Omega_s}\\|": [
       "proofs-lem-preliminary-modification-the-slice-perimeter-measure-evaluated-at-the",
       "In the proof of Lemma 5.2",
       "The [slice perimeter measure](@proofs-lem-preliminary-modification-slice-perimeter-measure) evaluated at the reference time."
@@ -326,12 +326,12 @@
       "In the proof of Lemma 5.2",
       "Total budget for the two fixed faces inside the closed active ball."
     ],
-    "\\int w\\,d\\mu_s+3\\beta": [
+    "\\int w\\,d\\|V_{\\Omega_s}\\|+3\\beta": [
       "proofs-lem-preliminary-modification-weighted-area-bound-for-a-partial-filling",
       "In the proof of Lemma 5.2",
       "Weighted area bound for a partial filling including the initial cell and sphere errors."
     ],
-    "\\int w\\,d\\mu_s+20\\beta": [
+    "\\int w\\,d\\|V_{\\Omega_s}\\|+20\\beta": [
       "proofs-lem-preliminary-modification-weighted-bound-including-the-costs-of-interpolating",
       "In the proof of Lemma 5.2",
       "Weighted bound including the costs of interpolating and smoothing one transition."
@@ -448,7 +448,7 @@
   },
   "proofs/lem-endpoint-connector.mdx": {
     "E": "statements-lem-endpoint-connector-the-limiting-finite-perimeter-endpoint-which-starts-every",
-    "|\\partial_I E|": [
+    "V_E": [
       "proofs-lem-endpoint-connector-use-the-varifold-of-the-limiting-filling-s",
       "In the proof of Lemma 5.3",
       "Use the varifold of the limiting filling's interior boundary as the reference in the two-sample construction."

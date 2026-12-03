@@ -1,17 +1,17 @@
-export const meta = {"kind": "Lemma", "number": "4.12", "section": "sharp-non-escape"};
+export const meta = {"kind": "Lemma", "number": "4.11", "section": "sharp-non-escape"};
 
-<b className="note-def-title">Lemma 4.12 (A subcritical transition interval).</b>
+<b className="note-def-title">Lemma 4.11 (A subcritical transition interval).</b>
 
 Let $\chi\in C_c(M;[0,1])$ with $\chi=1$ on $\overline C$, let $\{\Omega_t\}\in\good$, and put
 
 $$
-f(t)=\int\chi\,d\mu_{\Omega_t},\qquad v(t)=\Vol(\Omega_t\cap C).
+f(t)=\int\chi\,d\|V_{\Omega_t}\|,\qquad v(t)=\Vol(\Omega_t\cap C).
 $$
 
-If no $t$ satisfies $\Per(\Omega_t)\ge L$ and $f(t)\ge\eta$, then there are $0\le a<c\le1$ and $d>0$ such that
+If no $t$ satisfies $\Per(\Omega_t)\ge \Word(C)$ and $f(t)\ge\eta$, then there are $0\le a<c\le1$ and $d>0$ such that
 
 $$
-\max_{t\in[a,c]}\Per(\Omega_t)=L-d,
+\max_{t\in[a,c]}\Per(\Omega_t)=\Word(C)-d,
 $$
 
 and the set $D=C\cap(\Omega_c\setminus\Omega_a)$ satisfies

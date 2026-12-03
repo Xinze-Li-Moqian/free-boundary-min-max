@@ -58,14 +58,21 @@ equipped with the flat topology. The \emph{space of equivalence classes of relat
 Two cycles $T_1, T_2 \in \mathcal{Z}_n(A, B;\mathbb{Z}_2)$ represent the same class $\tau \in \mathbf{Z}_n(A, B;\mathbb{Z}_2)$ if and only if $T_1 - T_2 \in \mathcal{Z}_n(B, B;\mathbb{Z}_2)$, i.e., $T_1 - T_2$ is supported in $B$.
 \end{definition}
 
+For a set $E$ of finite perimeter, take $D\chi_E$ in $M_{\mathrm{ext}}$ after extension by zero. The outward Gauss--Green measure is $-D\chi_E$: for every smooth compactly supported field $Y$ on $M_{\mathrm{ext}}$,
+\[
+\int_E\operatorname{div}Y\,d\operatorname{Vol}
+=-\int\langle Y,dD\chi_E\rangle .
+\]
+The wall term of $D\chi_E$ is $(\operatorname{Tr}\chi_E)\nu_{\partial M}\,\mathcal H^n\llcorner\partial M$, with $\nu_{\partial M}$ pointing into $M$. Restricting to $\operatorname{int}(M)$ removes this term.
+
 \begin{proposition}[Caccioppoli sets and mod~$2$ cycles]\label{prop:cacc-cycle}
-Let $\Omega \subset M$ be a measurable subset of finite volume. Then $\Omega$ is a Caccioppoli set (i.e.\ the total variation $\abs{\mu_\Omega}(M_{\mathrm{ext}})$ of the distributional derivative of $\mathbf{1}_\Omega$ on $M_{\mathrm{ext}}$ is finite) if and only if the integration current $\llrr{\Omega} \in \mathcal{R}_{n + 1}(M; \Z_2)$ satisfies $\mass{(\partial\llrr{\Omega})} < \infty$. In this case,
+Let $\Omega \subset M$ be a measurable subset of finite volume. Then $\Omega$ is a Caccioppoli set (i.e.\ the total variation $\abs{D\chi_\Omega}(M_{\mathrm{ext}})$ of the distributional derivative of $\mathbf{1}_\Omega$ on $M_{\mathrm{ext}}$ is finite) if and only if the integration current $\llrr{\Omega} \in \mathcal{R}_{n + 1}(M; \Z_2)$ satisfies $\mass{(\partial\llrr{\Omega})} < \infty$. In this case,
 \begin{equation*}
     \partial\llrr{\Omega} \in \mathcal{Z}_n(M, \partial M;\Z_2)
 \end{equation*}
 is a mod~$2$ relative cycle with
 \begin{equation*}
-    \abs{\mu_\Omega}(M_{\mathrm{ext}}) = \mass{(\partial\llrr{\Omega})}.
+    \abs{D\chi_\Omega}(M_{\mathrm{ext}}) = \mass{(\partial\llrr{\Omega})}.
 \end{equation*}
 The current $\partial\llrr{\Omega}$ is supported on the reduced boundary: $\partial^*\Omega \subset \operatorname{spt}(\partial\llrr{\Omega})\subset\overline{\partial^*\Omega}$, and the varifold $\abs{\partial^*\Omega}$ induced by the reduced boundary agrees with the varifold $\abs{\partial\llrr{\Omega}}$ induced by the mod~$2$ current. Moreover, $\Omega$ and its complement have the same reduced boundary in the interior of $M$: $\partial^*\Omega\cap\operatorname{int}(M)=\partial^*(M\setminus\Omega)\cap\operatorname{int}(M)$.
 \end{proposition}
@@ -74,9 +81,9 @@ In an oriented coordinate chart the multiplicity-one top-dimensional mod~$2$ cha
 
 The chain complex axiom gives $\partial(\partial\llrr{\Omega}) = \partial^2\llrr{\Omega} = 0$, so $\operatorname{spt}(\partial(\partial\llrr{\Omega})) = \varnothing \subset \partial M$ and $\partial\llrr{\Omega} \in \mathcal{Z}_n(M, \partial M; \Z_2)$.
 
-By De~Giorgi's structure theorem (Maggi~\cite[Theorem~15.9]{Mag12}, applied in coordinate charts of $M_{\mathrm{ext}}$), the Gauss--Green measure satisfies $\abs{\mu_\Omega} = \mathcal{H}^n \llcorner \partial^*\Omega$, and the density $\Theta^n(\partial^*\Omega, x) = 1$ for every $x \in \partial^*\Omega$ (Maggi~\cite[Corollary~15.8]{Mag12}). Therefore
+By De~Giorgi's structure theorem (Maggi~\cite[Theorem~15.9]{Mag12}, applied in coordinate charts of $M_{\mathrm{ext}}$), the total variation satisfies $\abs{D\chi_\Omega} = \mathcal{H}^n \llcorner \partial^*\Omega$, and the density $\Theta^n(\partial^*\Omega, x) = 1$ for every $x \in \partial^*\Omega$ (Maggi~\cite[Corollary~15.8]{Mag12}). Therefore
 \[
-\mass{(\partial\llrr{\Omega})} = \abs{\mu_\Omega}(M_{\mathrm{ext}}) = \mathcal{H}^n(\partial^*\Omega),
+\mass{(\partial\llrr{\Omega})} = \abs{D\chi_\Omega}(M_{\mathrm{ext}}) = \mathcal{H}^n(\partial^*\Omega),
 \]
 and $\partial^*\Omega \subset \operatorname{spt}(\partial\llrr{\Omega}) \subset \overline{\partial^*\Omega}$. Note that the current $\partial\llrr{\Omega}$ is defined by first forming the integration current and then applying $\partial$, requiring no a priori knowledge of the reduced boundary. One could alternatively define an $n$-current $\llrr{\partial^*\Omega}$ by integrating directly over $\partial^*\Omega$; De~Giorgi's structure theorem identifies the two: $\partial\llrr{\Omega} = \llrr{\partial^*\Omega}$. Throughout this paper we write $\llbracket\partial\Omega\rrbracket := \partial\llrr{\Omega}$, with the understanding that $\partial\Omega$ refers to the reduced boundary $\partial^*\Omega$ in the context of currents.
 
@@ -113,6 +120,10 @@ where:
     \item $\partial_I \Omega := \partial \llrr{\Omega} \llcorner \operatorname{int}(M)$ is the \emph{interior boundary}, carried by $\partial^*\Omega\cap\operatorname{int}(M)$ (its support may meet $\partial M$);
     \item $\partial_F \Omega := \partial \llrr{\Omega} \llcorner \partial M$ is the \emph{free boundary part}, supported on $\overline{\partial^*\Omega} \cap \partial M$.
 \end{itemize}
+For a filling $E$, the interior boundary current $\partial_I E$ is carried with multiplicity one by $\partial^*E\cap\operatorname{int}(M)$. Its associated unoriented varifold is
+\[
+V_E:=|\partial_I E|.
+\]
 \end{definition}
 
 By a slight abuse of notation, when $\Omega$ is an open set with piecewise smooth boundary we use the same symbols for the underlying sets: $\partial_I \Omega=\partial\Omega\cap\operatorname{int}(M)$ also denotes the part of the boundary of $\Omega$ lying in $\operatorname{int}(M)$, and $\partial_F \Omega = \overline{\Omega} \cap \partial M$ the part lying on $\partial M$, as in the Introduction. With this convention
@@ -122,19 +133,22 @@ By a slight abuse of notation, when $\Omega$ is an open set with piecewise smoot
 because $\partial\Omega\cap\partial M$ is $\mathcal{H}^n$-null.
 
 \begin{definition}[Relative perimeter]\label{def:relative-perimeter}
-For a measurable set $\Omega \subset M$ with $\mass{(\partial\llrr{\Omega})} < \infty$, the \emph{(relative) perimeter} of $\Omega$ is
+For a measurable set $\Omega \subset M$ with $\mass{(\partial\llrr{\Omega})} < \infty$ and any Borel set $B\subset M$, define
 \[
-\Per(\Omega) := \mass{(\partial_I \Omega)} = \mass{\bigl(\partial\llrr{\Omega} \llcorner \operatorname{int}(M)\bigr)},
-\qquad
-\Per(\Omega, A) := \mass{(\partial_I \Omega \llcorner A)} \quad \text{for open } A \subset M.
+\begin{aligned}
+\Per(\Omega)&:=\mathbf M(\partial_I\Omega)=\|V_\Omega\|(M),\\
+\Per(\Omega;B)&:=\|V_\Omega\|(B)=|D\chi_\Omega|(B\cap\operatorname{int}(M)).
+\end{aligned}
 \]
+For an open set $A$, this gives $\Per(\Omega;A)=\mathbf M(\partial_I\Omega\llcorner A)$. The mass measure of the interior boundary assigns zero mass to the wall.
+
 Equivalently, $\Per(\Omega)$ is the mass (Definition~\ref{def:mass-equivalence-class}) of the equivalence class of $\partial\llrr{\Omega}$ in $\mathbf{Z}_n(M, \partial M; \Z_2)$: indeed, $\partial_I \Omega$ satisfies $\partial_I \Omega \llcorner \partial M = 0$ and differs from $\partial\llrr{\Omega}$ by $\partial_F \Omega \in \mathcal{Z}_n(\partial M, \partial M; \Z_2)$, so it is precisely the canonical representative (Definition~\ref{def:canonical-rep}) of that class.
 \end{definition}
 
 \begin{remark}[Free boundaries are cost-free]\label{rem:free-boundary-cost}
 Passing to the relative class discards the trace on $\partial M$ by Definition~\ref{def:canonical-rep}. For bounded $\Omega$, this trace has mass at most $\mathcal H^n(\partial M\cap\overline\Omega)<\infty$, so finite relative perimeter is equivalent to finite perimeter for the extension by zero to $M_{\mathrm{ext}}$. Throughout, $\Per(E)$ denotes relative perimeter, and $\Per_b(E)$ specifies the metric $b$ when it varies. We use lower semicontinuity under $L^1$ convergence and the inequality
 \[
- \Per(E\cap F,A)+\Per(E\cup F,A)\leq\Per(E,A)+\Per(F,A)
+ \Per(E\cap F;A)+\Per(E\cup F;A)\leq\Per(E;A)+\Per(F;A)
 \]
 for open $A$ \cite[Proposition~12.15 and Lemma~12.22]{Mag12}.
 \end{remark}
@@ -162,11 +176,11 @@ Let $U \subset M$ be a bounded, connected, nonempty open set with smooth boundar
 Cover $U\cap\operatorname{int}(M)$ by finitely many connected coordinate patches $U_i$, each bi-Lipschitz to an open Euclidean ball. Such a cover is obtained by taking interior balls and boundary charts of $\overline U$: a smooth face gives a half-ball, and its transverse intersection with the physical boundary gives a quarter-ball. Their interiors are bi-Lipschitz to balls. The connected interior has a connected overlap graph. Indeed paths in $U$ can be moved off the physical wall in local collars. Maggi's Euclidean ball inequality~\cite[Proposition~12.37]{Mag12}, transported by the charts, gives
 \[
  \min\{|U_i\cap\Omega|,|U_i\setminus\Omega|\}^{n/(n+1)}
-       \le C_i\,\Per(\Omega,U_i).
+       \le C_i\,\Per(\Omega;U_i).
 \]
 All patches here are open in the interior, so this estimate charges neither a wall face nor a chart face.
 
-Choose $\delta>0$ less than half the volume of every nonempty overlap and every patch. If $\Per(\Omega,U)$ is sufficiently small, the minority phase in each patch has volume less than $\delta$. Adjacent patches then have the same majority phase, since their overlap cannot be covered by two minorities. Summing the minority volumes and using $(\sum_i v_i)^{n/(n+1)}\le\sum_i v_i^{n/(n+1)}$ gives~\eqref{eq:rel-isoperimetric}. For perimeters above this fixed threshold the bound follows by increasing $c(U)$, since the left side is at most $(|U|/2)^{n/(n+1)}$.
+Choose $\delta>0$ less than half the volume of every nonempty overlap and every patch. If $\Per(\Omega;U)$ is sufficiently small, the minority phase in each patch has volume less than $\delta$. Adjacent patches then have the same majority phase, since their overlap cannot be covered by two minorities. Summing the minority volumes and using $(\sum_i v_i)^{n/(n+1)}\le\sum_i v_i^{n/(n+1)}$ gives~\eqref{eq:rel-isoperimetric}. For perimeters above this fixed threshold the bound follows by increasing $c(U)$, since the left side is at most $(|U|/2)^{n/(n+1)}$.
 \end{proof}
 
 A varifold records area and unoriented tangent planes and has a weak topology suited to limits of sweepout slices. Section~\ref{sec:pull-tight} tightens minimizing sequences, and Section~\ref{sec:compact-detection} uses compact realizations to obtain a smooth hypersurface. We use the conventions of Pitts~\cite{Pit81}, Simon~\cite{Sim84}, Colding--De Lellis~\cite{CL03}, and De Lellis--Tasnady~\cite{DLT13}.
@@ -205,7 +219,7 @@ This quantity can be infinite on $\mathcal V_n(M)$. On sets of varifolds of unif
 
 \hypertarget{filling-distance}{}For fillings $E,F$ in the background metric, set
 \[
-\mathbf F(E,F):=\operatorname{Vol}(E\triangle F)+\mathbf F\bigl(|\partial_I E|,|\partial_I F|\bigr).
+\mathbf F(E,F):=\operatorname{Vol}(E\triangle F)+\mathbf F\bigl(V_E,V_F\bigr).
 \]
 The first term measures the symmetric difference in volume. The second compares the interior boundary varifolds. On finite-volume fillings of finite perimeter, convergence in this distance is precisely the convergence in~\ref{sw:continuity}. Zhou~\cite[\S1, Notations]{Zho20} uses the flat norm of the difference of the top-dimensional filling currents and the varifold distance of their boundaries on a closed manifold. Here the boundary varifolds are relative to the physical wall. A filling and its complement have the same mod-two relative boundary, so the flat distance $\mathcal F$ between the boundary cycles alone cannot distinguish them.
 
@@ -282,20 +296,20 @@ obeys $\mathbf M(S_q)\ge\mathbf M(T_i)-\epsilon_i$. We use \hyperref[def:canonic
 We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers--Liokumovich~\cite{CL20} and De Lellis--Tasnady~\cite{DLT13}. Their interior boundaries give relative cycles as in Proposition~\ref{prop:sweepout-cycle}. The same topology on fillings and their interior boundary varifolds is used in Theorem~\ref{thm:prescribed-realization}.
 
 \begin{definition}[Sweepout]\label{def:sweepout}
-Let $U \subset M$ be a bounded open set. A \emph{sweepout of $U$} (more precisely, of the pair $(U, \partial_F U)$) is a family $\{\Omega_t\}_{t \in [0,1]}$ of Caccioppoli sets, all contained in a fixed compact subset of $M$, satisfying:
+Let $U \subset M$ be a bounded open set. A \emph{sweepout of $U$} (more precisely, of the pair $(U, \partial_F U)$) is a family $S=\{\Omega_t\}_{t \in [0,1]}$ of Caccioppoli sets, all contained in a fixed compact subset of $M$, satisfying:
 \begin{enumerate}[label=\textup{(sw\arabic*)}]
     \item\label{sw:boundary} \textbf{Boundary condition}: $\Omega_0$ and $\Omega_1$ are open sets with smooth boundary (possibly empty), $\Omega_0 \cap U = \varnothing$ and $U \subset \Omega_1$;
-    \item\label{sw:continuity} \textbf{Continuity}: the map $t \mapsto \mathbf{1}_{\Omega_t}$ is continuous in $L^1(M)$, and the map $t\mapsto|\partial_I\Omega_t|\in\mathcal{V}_n(M)$ is continuous with respect to the $\mathbf{F}$-metric.
+    \item\label{sw:continuity} \textbf{Continuity}: the map $t \mapsto \mathbf{1}_{\Omega_t}$ is continuous in $L^1(M)$, and the map $t\mapsto V_{\Omega_t}\in\mathcal{V}_n(M)$ is continuous with respect to the $\mathbf{F}$-metric.
 \end{enumerate}
 By Lemma~\ref{lem:sweepout-consequences} below, every sweepout also has the following two properties:
 \begin{enumerate}[label=\textup{(sw\arabic*)},resume]
     \item\label{sw:finite-mass} \textbf{Continuity of mass}: $t\mapsto\Per(\Omega_t)$ is continuous; in particular $\max_{t \in [0,1]} \Per(\Omega_t) < \infty$;
     \item\label{sw:no-concentration} \textbf{No mass concentration}: for every $x \in M$,
     \[
-    \lim_{r \to 0} \sup_{t \in [0,1]} \Per(\Omega_t, B_r(x)) = 0.
+    \lim_{r \to 0} \sup_{t \in [0,1]} \Per(\Omega_t;B_r(x)) = 0.
     \]
 \end{enumerate}
-The \emph{height} of the sweepout is $F(\{\Omega_t\}) := \max_{t \in [0,1]} \Per(\Omega_t)$.
+The \emph{height} of the sweepout is $\mathcal H(S) := \max_{t \in [0,1]} \Per(\Omega_t)$.
 \end{definition}
 
 A \hypertarget{filling-path}{\emph{filling path}} is a family $\Phi(t)=E_t$, $t\in[0,1]$, of Caccioppoli sets satisfying~\ref{sw:continuity}. Endpoint and support conditions are imposed separately. A sweepout additionally has common compact support and satisfies the endpoint condition~\ref{sw:boundary}.
@@ -304,14 +318,15 @@ A \hypertarget{filling-path}{\emph{filling path}} is a family $\Phi(t)=E_t$, $t\
 Let $\{\Omega_t\}_{t\in[0,1]}$ be a family of Caccioppoli sets contained in a fixed compact set $K\subset M$ and satisfying~\ref{sw:continuity}. Then~\ref{sw:finite-mass} and~\ref{sw:no-concentration} hold.
 \end{lemma}
 \begin{proof}
-Write $V_t:=|\partial_I\Omega_t|$, so that $\|V_t\|=\mathcal{H}^n\llcorner(\partial^*\Omega_t\cap\operatorname{int}(M))$ and $\|V_t\|(M)=\Per(\Omega_t)$. Testing~\ref{sw:continuity} against a Lipschitz function $f\in C_c(\mathrm{Gr}_n(M))$ with $0\leq f\leq1$ which equals $1$ over $K$ shows that $t\mapsto\|V_t\|(M)$ is continuous, which is~\ref{sw:finite-mass}. Suppose~\ref{sw:no-concentration} fails at some $x$: there are $\eta>0$, $r_j\to0$ and $t_j\in[0,1]$ with $\|V_{t_j}\|(B_{r_j}(x))\geq\eta$. Passing to a subsequence, $t_j\to t$. Since mass is upper semicontinuous on compact sets under varifold convergence, $\|V_t\|(\overline{B_r(x)})\geq\limsup_j\|V_{t_j}\|(\overline{B_r(x)})\geq\eta$ for every $r>0$, hence $\|V_t\|(\{x\})\geq\eta$. This is impossible, because $\mathcal{H}^n\llcorner\partial^*\Omega_t$ has no atoms.
+Write $V_t:=V_{\Omega_t}$, so that $\|V_t\|=\mathcal{H}^n\llcorner(\partial^*\Omega_t\cap\operatorname{int}(M))$ and $\|V_t\|(M)=\Per(\Omega_t)$. Testing~\ref{sw:continuity} against a Lipschitz function $f\in C_c(\mathrm{Gr}_n(M))$ with $0\leq f\leq1$ which equals $1$ over $K$ shows that $t\mapsto\|V_t\|(M)$ is continuous, which is~\ref{sw:finite-mass}. Suppose~\ref{sw:no-concentration} fails at some $x$: there are $\eta>0$, $r_j\to0$ and $t_j\in[0,1]$ with $\|V_{t_j}\|(B_{r_j}(x))\geq\eta$. Passing to a subsequence, $t_j\to t$. Since mass is upper semicontinuous on compact sets under varifold convergence, $\|V_t\|(\overline{B_r(x)})\geq\limsup_j\|V_{t_j}\|(\overline{B_r(x)})\geq\eta$ for every $r>0$, hence $\|V_t\|(\{x\})\geq\eta$. This is impossible, because $\mathcal{H}^n\llcorner\partial^*\Omega_t$ has no atoms.
 \end{proof}
 
 \begin{definition}[Width]\label{def:width}
 The \emph{width} of $U$ is
 \[
-W(U) := \inf\bigl\{ F(\{\Omega_t\}) : \{\Omega_t\} \text{ is a sweepout of } U \bigr\}.
+W(U) := \inf\bigl\{ \mathcal H(S) : S \text{ is a sweepout of } U \bigr\}.
 \]
+For a smooth target, prescribing the empty initial filling and the target itself as the terminal filling restricts these competitors.
 \end{definition}
 
 \medskip
@@ -320,7 +335,7 @@ We denote by $\mathcal{S}(U)$ the collection of all sweepouts of $U$. For a swee
 \[
 \Gamma_t := \partial^*\Omega_t \cap \operatorname{int}(M)
 \]
-for its \emph{slices}, so that $|\Gamma_t|=|\partial_I\Omega_t|$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by Proposition~\ref{prop:cacc-cycle}; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $F(\{\Gamma_t\}) := F(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
+for its \emph{slices}, so that $|\Gamma_t|=V_{\Omega_t}$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by Proposition~\ref{prop:cacc-cycle}; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $\mathcal H(\{\Gamma_t\}) := \mathcal H(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
 
 The following proposition provides the bridge between the Caccioppoli sweepout framework and the mod-two cycle-valued maps of Guang--Li--Wang--Zhou~\cite[\S3.1]{GLWZ20}.
 
@@ -352,7 +367,7 @@ A family of open sets $\{\Omega_t\}_{t\in[a,b]}$ is \emph{monotone} if $\Omega_s
 \[
 \Omega_t = f^{-1}((-\infty, t))\qquad\text{for all } t\in[a,b].
 \]
-The reduced interior boundary $\Gamma_t$ agrees with $f^{-1}(t)\cap\operatorname{int}(M)$ up to an $\mathcal H^n$-null set. The sets $\Omega_a$ and $\Omega_b$ have smooth boundary, and a nested family is continuous in the sense of~\ref{sw:continuity} (see Section~\ref{ch:morse-foliation}). A \emph{nested sweepout} of $U$ is a sweepout of $U$ which is a nested family on $[0,1]$. We denote the collection of nested sweepouts of $U$ by $\mathcal{S}_{\mathrm{nest}}(U)$, and write $W_{\mathrm{nest}}(U) := \inf_{S \in \mathcal{S}_{\mathrm{nest}}(U)} F(S)$.
+The reduced interior boundary $\Gamma_t$ agrees with $f^{-1}(t)\cap\operatorname{int}(M)$ up to an $\mathcal H^n$-null set. The sets $\Omega_a$ and $\Omega_b$ have smooth boundary, and a nested family is continuous in the sense of~\ref{sw:continuity} (see Section~\ref{ch:morse-foliation}). A \emph{nested sweepout} of $U$ is a sweepout of $U$ which is a nested family on $[0,1]$. We denote the collection of nested sweepouts of $U$ by $\mathcal{S}_{\mathrm{nest}}(U)$, and write $W_{\mathrm{nest}}(U) := \inf_{S \in \mathcal{S}_{\mathrm{nest}}(U)} \mathcal H(S)$.
 
 Increasing affine reparametrization preserves nestedness. At a common regular endpoint of two nested families one can join them with arbitrarily small height error. Indeed in an adapted collar of the common face the two defining functions, after shifting their common value to zero, are $s a_-(y,s)$ and $s a_+(y,s)$ with $a_\pm>0$. Replace each by $cs$ very near zero and interpolate to the original function farther out on its own side. A cutoff in $\log|s|$ can have $|s\chi'(s)|$ arbitrarily small, ensuring that the normal derivative stays positive. The tangential derivatives are $O(|s|)$, so these levels are graphs tending in $C^1$ to the common face. Their areas are uniformly within any prescribed error of its area. The collar respects the physical boundary and no critical level is introduced.
 \end{definition}
@@ -364,7 +379,7 @@ W_\partial(U) := \inf\Bigl\{\max_{t\in[0,1]}\mathcal{H}^n(\Gamma_t\cap U) : \{\O
 \]
 \end{definition}
 
-The height defining $W_\partial(U)$ counts $\Per(\Omega_t,U)$ inside $U$. The heights defining $W(U)$, $W_{\mathrm{nest}}(U)$ and $W_{\mathrm{good}}(U)$ count $\Per(\Omega_t)$ in all of $M$. When the metric varies, we write it as a second argument, for example $W_\partial(U;b)$ and $W_{\mathrm{good}}(U;b)$.
+The height defining $W_\partial(U)$ counts $\Per(\Omega_t;U)$ inside $U$. The heights defining $W(U)$, $W_{\mathrm{nest}}(U)$ and $W_{\mathrm{good}}(U)$ count $\Per(\Omega_t)$ in all of $M$. When the metric varies, we write it as a second argument, for example $W_\partial(U;b)$ and $W_{\mathrm{good}}(U;b)$.
 
 \begin{proposition}[Width inequalities]\label{prop:width-inequalities}
 Let $U\subset M$ be a nonempty proper bounded open set with smooth boundary. Then
@@ -377,23 +392,23 @@ Moreover $0<W_\partial(U)$ and $W(U)<\infty$ whenever $U$ is nonempty and connec
 \end{proposition}
 
 \begin{proof}
-Write $P_U=\mathbf M(\partial_IU)$. We first prove the upper bound directly for good sweepouts. Choose a nested sweepout in general position with defining function $f$ and relative height at most $W_\partial(U)+\eta$. Put $E_t=U\cap\{f<t\}$. These sets have endpoints $\varnothing$ and $U$. Up to an $\mathcal H^n$-null set their interior boundaries consist of the moving face $U\cap\{f=t\}\cap\operatorname{int}(M)$ and the fixed face $\partial_I U\cap\{f<t\}$. Indeed the intersection of the faces has zero $n$-measure at every level by general position. The perimeters thus satisfy
+Here $\Per(U)=\mathbf M(\partial_IU)$. We first prove the upper bound directly for good sweepouts. Choose a nested sweepout in general position with defining function $f$ and relative height at most $W_\partial(U)+\eta$. Put $E_t=U\cap\{f<t\}$. These sets have endpoints $\varnothing$ and $U$. Up to an $\mathcal H^n$-null set their interior boundaries consist of the moving face $U\cap\{f=t\}\cap\operatorname{int}(M)$ and the fixed face $\partial_I U\cap\{f<t\}$. Indeed the intersection of the faces has zero $n$-measure at every level by general position. The perimeters thus satisfy
 \[
- \Per(E_t)\leq W_\partial(U)+\eta+P_U .
+ \Per(E_t)\leq W_\partial(U)+\eta+\Per(U) .
 \]
-The sets vary continuously in $L^1$. On the moving face, varifold continuity follows from continuity of the full Morse levels and restriction to a set whose boundary has zero measure for the limiting level. On the fixed face it follows by dominated convergence, since $f|_{\partial U}$ has level sets of zero $n$-measure. The same assertions hold at the endpoints. Inserting constant intervals there gives a good sweepout, with endpoint perimeters $0$ and $P_U$. Letting $\eta\downarrow0$ proves
+The sets vary continuously in $L^1$. On the moving face, varifold continuity follows from continuity of the full Morse levels and restriction to a set whose boundary has zero measure for the limiting level. On the fixed face it follows by dominated convergence, since $f|_{\partial U}$ has level sets of zero $n$-measure. The same assertions hold at the endpoints. Inserting constant intervals there gives a good sweepout, with endpoint perimeters $0$ and $\Per(U)$. Letting $\eta\downarrow0$ proves
 \begin{equation}\label{eq:direct-good-upper}
- W(U)\le W_{\mathrm{good}}(U)\le W_\partial(U)+P_U .
+ W(U)\le W_{\mathrm{good}}(U)\le W_\partial(U)+\Per(U) .
 \end{equation}
 This estimate uses neither monotonization nor a comparison of different min-max homotopy classes.
 
 The lower comparison in~\textup{(i)} and the identity in~\textup{(ii)} use the nested replacement of Proposition~\ref{prop:nested-sweepout}. A nested sweepout can be put in general position by a small perturbation of its function. First enlarge its parameter interval slightly at both regular endpoints, so that the endpoint containments persist under perturbation. Continuity of the Morse levels controls the height on the added intervals. It follows that $W_\partial(U)\le W_{\mathrm{nest}}(U)$, and Proposition~\ref{prop:nested-sweepout} gives $W_{\mathrm{nest}}(U)=W(U)$.
 
-For the good-width identity, take a nested sweepout in general position of height at most $W(U)+\eta$, using (ii). A slight extension at both regular endpoints before the general-position perturbation ensures $\overline{\Omega_0}\cap\overline U=\varnothing$ and $\overline U\subset\Omega_1$, with an arbitrarily small error included in $\eta$. There is an interior regular time $t_*$, also regular on $\partial U$ and its edge, with $\mathcal H^n(\Gamma_{t_*}\cap U)>W_\partial(U)-\eta$, by the definition of relative width, continuity and Sard's theorem. Thus $\mathcal H^n(\Gamma_{t_*}\setminus U)\le P_U+2\eta$ by \eqref{eq:direct-good-upper}. The sets
+For the good-width identity, take a nested sweepout in general position of height at most $W(U)+\eta$, using (ii). A slight extension at both regular endpoints before the general-position perturbation ensures $\overline{\Omega_0}\cap\overline U=\varnothing$ and $\overline U\subset\Omega_1$, with an arbitrarily small error included in $\eta$. There is an interior regular time $t_*$, also regular on $\partial U$ and its edge, with $\mathcal H^n(\Gamma_{t_*}\cap U)>W_\partial(U)-\eta$, by the definition of relative width, continuity and Sard's theorem. Thus $\mathcal H^n(\Gamma_{t_*}\setminus U)\le \Per(U)+2\eta$ by \eqref{eq:direct-good-upper}. The sets
 \[
  B_0=\Omega_{t_*}\setminus\overline U,\qquad B_1=\Omega_{t_*}\cup U
 \]
-each have relative perimeter at most $2P_U+2\eta$. Use Lemma~\ref{lem:smooth-obstacles} to take smooth $\eta/4$-minimizers $G_0$ between $\Omega_0,B_0$ and $G_1$ between $B_1,\Omega_1$. In both cases the two obstacle faces are separated. In particular $\Per(G_i)\le 2P_U+3\eta$. First apply Lemma~\ref{lem:extension} II to $G_0$, preserving the final filling since $\overline{G_0}\subset\Omega_1$. Then apply I to $G_1$. The resulting family starts in $G_0$, ends at $G_1$, has height at most $W(U)+3\eta$ and initial perimeter at most $\Per(G_0)+\eta$. Each obstacle inequality follows since all its competitors lie between the original obstacles. For $4\eta<P_U$ the endpoint perimeters are below $5P_U$, and inserting constant end intervals gives a good sweepout. Thus $W_{\mathrm{good}}(U)\le W(U)$ on letting $\eta$ decrease to zero. The reverse inequality follows from inclusion of sweepout classes.
+each have relative perimeter at most $2\Per(U)+2\eta$. Use Lemma~\ref{lem:smooth-obstacles} to take smooth $\eta/4$-minimizers $G_0$ between $\Omega_0,B_0$ and $G_1$ between $B_1,\Omega_1$. In both cases the two obstacle faces are separated. In particular $\Per(G_i)\le 2\Per(U)+3\eta$. First apply Lemma~\ref{lem:extension} II to $G_0$, preserving the final filling since $\overline{G_0}\subset\Omega_1$. Then apply I to $G_1$. The resulting family starts in $G_0$, ends at $G_1$, has height at most $W(U)+3\eta$ and initial perimeter at most $\Per(G_0)+\eta$. Each obstacle inequality follows since all its competitors lie between the original obstacles. For $4\eta<\Per(U)$ the endpoint perimeters are below $5\Per(U)$, and inserting constant end intervals gives a good sweepout. Thus $W_{\mathrm{good}}(U)\le W(U)$ on letting $\eta$ decrease to zero. The reverse inequality follows from inclusion of sweepout classes.
 
 Finally, let $U$ be nonempty and connected. If $\{\Omega_t\}$ is any sweepout of $U$, then $t\mapsto\mathcal{H}^{n+1}(\Omega_t\cap U)$ is continuous and takes the values $0$ and $\mathcal{H}^{n+1}(U)$, so for some $t$ it equals $\frac12\mathcal{H}^{n+1}(U)$, and Lemma~\ref{lem:relative-isoperimetric} gives $\mathcal{H}^n(\Gamma_t\cap U)\geq c(U)^{-1}(\frac12\mathcal{H}^{n+1}(U))^{\frac{n}{n+1}}>0$; hence $W_\partial(U)>0$. For finiteness of $W(U)$, let $f$ be a proper $\partial$-transverse Morse function on $M$ which is bounded below. For suitable regular values $c_0<\inf f$ and $c_1$ with $\overline U\subset\{f<c_1\}$, the sets $\{f<c_0+t(c_1-c_0)\}$, $t\in[0,1]$, form a nested sweepout of $U$, whose height is finite.
 \end{proof}
@@ -421,7 +436,7 @@ where $B_R(x)\subset M$ is the metric ball. Then there exists a good set $U \sub
 \begin{proof}
 We may assume $x\in\operatorname{int}(M)$, since the hypothesis does not depend on the base point. Fix a geodesic ball $D=B_{\rho_0}(x)\Subset\operatorname{int}(M)$ of radius smaller than the injectivity radius at $x$. By Lemma~\ref{lem:relative-isoperimetric} applied to $D$,
 \[
-C_I := \inf\bigl\{\Per(E,D) : E \subset M \text{ a Caccioppoli set},\ \mathcal{H}^{n+1}(E\cap D) = \tfrac{1}{2}\,\mathcal{H}^{n+1}(D)\bigr\} > 0.
+C_I := \inf\bigl\{\Per(E;D) : E \subset M \text{ a Caccioppoli set},\ \mathcal{H}^{n+1}(E\cap D) = \tfrac{1}{2}\,\mathcal{H}^{n+1}(D)\bigr\} > 0.
 \]
 Let $d_x$ be the distance function from $x$, and let $\varrho\colon M\to\mathbb{R}$ be a smooth function with $|\varrho-d_x|\leq1$ and $|\nabla\varrho|\leq2$, obtained by a standard smoothing of $d_x$. Applying the coarea inequality (Lemma~\ref{lem:coarea}) to $\varrho$ on $\{\varrho<S\}\subset B_{S+1}(x)$, we obtain
 \[
@@ -433,5 +448,5 @@ for every $S > 0$. By the sublinear growth assumption there are arbitrarily larg
 \]
 We take $S$ so large that $R-1>\rho_0+\dist(x,\partial M)$. Let $U$ be the connected component of $\{\varrho<R\}$ containing $x$. Then $U$ is bounded, connected and open, its boundary is smooth and contained in $\varrho^{-1}(R)$, so $\mathbf{M}(\partial_I U) \leq C_I/10$; and $U$ contains the metric ball $B_{R-1}(x)$, which is connected and contained in $\{\varrho<R\}$, so $D\subset U$ and $\overline U\cap\partial M\neq\varnothing$.
 
-It remains to show $W_\partial(U)\geq C_I$. Let $\{\Omega_t\}$ be a sweepout of $U$. The function $t\mapsto\mathcal{H}^{n+1}(\Omega_t\cap D)$ is continuous and takes the values $0$ and $\mathcal{H}^{n+1}(D)$, so for some $t$ the set $\Omega_t$ bisects $D$, and then $\mathcal{H}^n(\Gamma_t\cap U)\geq\Per(\Omega_t,D)\geq C_I$. Hence $\mathbf{M}(\partial_I U) \leq \frac{1}{10} W_\partial(U)$, and $U$ is a good set.
+It remains to show $W_\partial(U)\geq C_I$. Let $\{\Omega_t\}$ be a sweepout of $U$. The function $t\mapsto\mathcal{H}^{n+1}(\Omega_t\cap D)$ is continuous and takes the values $0$ and $\mathcal{H}^{n+1}(D)$, so for some $t$ the set $\Omega_t$ bisects $D$, and then $\mathcal{H}^n(\Gamma_t\cap U)\geq\Per(\Omega_t;D)\geq C_I$. Hence $\mathbf{M}(\partial_I U) \leq \frac{1}{10} W_\partial(U)$, and $U$ is a good set.
 \end{proof}

@@ -2,14 +2,12 @@ export const meta = {"kind": "Definition", "number": "2.7", "section": "prelimin
 
 <b className="note-def-title">Definition 2.7.</b>
 
-Let $D$ be a Caccioppoli set. We define
+For a bounded relatively open target $U$, the <Ref to="free-boundary-min-max:def-width">ordinary width $W(U)$</Ref> is the infimum of $\mathcal H(S)$ over <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> with smooth endpoints satisfying <Ref to="free-boundary-min-max:def-sweepout#statement.boundary">(sw1)</Ref>. For a compactly supported <Ref to="free-boundary-min-max:notes-preliminaries-caccioppoli-set">Caccioppoli set</Ref> $D$, the following <Ref to="def-paths" navigate>paths</Ref> need only have finite-perimeter endpoints. Each row measures the full <Ref to="free-boundary-min-max:def-relative-perimeter">relative perimeter</Ref> in $M$.
 
-$$
-\begin{aligned}
-W(D)&=\inf\{\mathcal H(E):\ E_0=\varnothing,\ E_1=D\},\\
-\Win(D)&=\inf\{\mathcal H(E):\ E_0=\varnothing,\ E_1=D,\ E_t\subset D\text{ for all }t\},\\
-\Word(D)&=\inf\{\mathcal H(E):\ E_0\cap D=\varnothing,\ D\subset E_1\},
-\end{aligned}
-$$
+<div className="width-comparison">
+<span>Exact endpoints</span><div>$\inf\{\mathcal H(S):$ $\Omega_0=\varnothing,$ $\Omega_1=D\}$</div>
+<span>Inside</span><div>$\Win(D)=\inf\{\mathcal H(S):$ $\Omega_0=\varnothing,\ \Omega_1=D,$ $\Omega_t\subseteq D\text{ for all }t\}$</div>
+<span>Inclusion endpoints</span><div>$\Word(D)=\inf\{\mathcal H(S):$ $\Omega_0\cap D=\varnothing,\ D\subseteq\Omega_1\}$</div>
+</div>
 
-the infima being taken over admissible paths. Paths in the last class are called <em>ordinary</em> for $D$.
+Only the inside paths must stay in $D$. For smooth $U$, <Ref to="lem-width-comparison">Lemma 4.1</Ref> shows that $\Word(U)=W(U)$. The first row is the infimum in <Ref to="thm-main">Theorem 1.1</Ref>. The earlier <Ref to="free-boundary-min-max:def-relative-sweepout">relative width $W_\partial(U)$</Ref> uses Morse sublevel sweepouts in general position and counts only $\Per(\Omega_t;U)$.

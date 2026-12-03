@@ -15,7 +15,7 @@
   "\\pairs": "\\mathscr A_r",
   "\\aug": "\\mathcal K_\\Lambda",
   "\\crit": "\\mathcal C",
-  "\\statL": "\\mathcal S_L",
+  "\\statL": "\\mathcal S_{\\Word(C)}",
   "\\inda": "\\operatorname{ind}",
   "\\intM": "\\operatorname{int}M"
 }

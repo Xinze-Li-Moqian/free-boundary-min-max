@@ -33,3 +33,5 @@ python3 reader-coverage/reconcile.py
 ```
 
 Set `PUPPETEER_MODULE` to the installed module path on your machine. The browser check opens the offline HTML, compares chapter text, TeX, numbers and link destinations, and follows the card graph. The reconciliation checks the independently scanned MDX against the inventory and the reachable targets.
+
+With both papers served under the same site, run `node reader-coverage/shared-definitions.cjs` to check nested definitions, source links and return navigation on desktop and mobile. Set `PAPERS_URL` to override `http://localhost:3000/papers/`. Use `node reader-coverage/browser.cjs --cards` for the current Free Boundary card graph and interaction checks.

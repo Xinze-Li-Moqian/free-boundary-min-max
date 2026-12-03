@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { useContentId } from './ContentScope.jsx';
-import { getObject, getSetup, getStatementPart } from '../paperObjects.js';
+import { useContext, useState } from 'react';
+import { CurrentObject, useContentId } from './ContentScope.jsx';
+import { getObject, getSetup, getStatementPart, relativeObjectId } from '../paperObjects.js';
 
 export function Part({ of, name }) {
-  const { default: Body } = getStatementPart(of, name);
+  const owner = useContext(CurrentObject);
+  const { default: Body } = getStatementPart(relativeObjectId(owner, of), name);
   const id = useContentId(`part-${of}-${name}`);
   return <div id={id}><Body /></div>;
 }

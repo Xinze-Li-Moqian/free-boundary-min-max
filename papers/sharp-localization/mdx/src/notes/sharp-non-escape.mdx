@@ -1,6 +1,6 @@
 <Place id="ch-non-escape" />
 
-This section is the heart of the paper. We choose a connected component $C$ of $U$ and a class $\good$ of sweepouts of $C$ with width $L\le W(U)$, and we show that every sweepout in $\good$ has a slice of perimeter at least $L$ with area at least $\eta$ in $\overline C$, for a constant $\eta>0$ depending only on $C$ and $g$ (<Ref to="thm-non-escape">Theorem 4.13</Ref>).
+We select a connected component $C$ and prove that every good path has a slice at or above $\Word(C)$ carrying a uniform positive area on $\overline C$.
 
 ## 4.1. The target and the level
 
@@ -10,11 +10,11 @@ This section is the heart of the paper. We choose a connected component $C$ of $
 
 <Statement id="prop-target" />
 
-<Statement id="not-target" />
+Fix such a component $C$.
 
 ## 4.2. Endpoint caps with volume control
 
-Cutting a set $E$ along $S$ creates the part of $S$ on which the traces of $E$ do not jump; its area can be as large as $\mathcal H^n(S)$. The following estimate shows that, up to an arbitrarily small error, this new area is paid for by the perimeter of $E$ inside $C$, which is removed at the same time.
+Cutting a set $E$ along $\partial_I C$ creates the part of $\partial_I C$ on which the traces of $E$ do not jump; its area can be as large as $\mathcal H^n(\partial_I C)$. The following estimate shows that, up to an arbitrarily small error, this new area is paid for by the perimeter of $E$ inside $C$, which is removed at the same time.
 
 <Statement id="lem-trace-estimate" />
 
@@ -25,6 +25,13 @@ Cutting a set $E$ along $S$ creates the part of $S$ on which the traces of $E$ d
 ## 4.3. Paired ends and the good class
 
 <Statement id="lem-paired-ends" />
+
+For $D=C$, the estimate reads
+$$
+\max\{\Per(\Omega_-),\Per(\Omega_+)\}
+\le \mathcal H(S)+\Per(C)-\Win(C).
+$$
+Since $\Win(C)>\Per(C)$, both endpoints have perimeter strictly below the height of the original path.
 
 <Statement id="def-good-class" />
 

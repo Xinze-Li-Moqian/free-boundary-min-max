@@ -10,7 +10,10 @@ const {projectIndexRevision}=require('./index-migration.cjs');
 const {projectRealizationClaims,checkClaimDisclosures}=require('./realization-claims.cjs');
 const {checkBoundaryBehavior}=require('./boundary-behavior.cjs');
 const {projectTighteningClaims,checkTighteningClaims}=require('./tightening-claims.cjs');
+const {projectFillingRevision} = require('./filling-revision.cjs');
 const baseline = process.argv.includes('--baseline');
+const cardsOnly = process.argv.includes('--cards');
+if (cardsOnly && baseline) throw new Error('Use --cards with the current reader.');
 const outputDir=path.resolve('reader-coverage/current');
 const url = pathToFileURL(path.resolve(baseline?'reader-coverage/baseline/index.html':'mdx/dist/index.html')).href;
 async function chapter(page,id) {
@@ -199,7 +202,7 @@ async function interactions(page,browser,sections) {
   async function checkGoodWidth(panel) {
     assert.equal(await panel.evaluate(p=>p.dataset.kind),'Definition');
     assert.equal(await panel.$eval('.reading-toolbar a',a=>a.hash),definitionHash);
-    assert.match(await panel.evaluate(p=>p.textContent),/Definition 2\.23 \(Good sweepout\)/);
+    assert.match(await panel.evaluate(p=>p.textContent),/Definition 2\.24 \(Good sweepout\)/);
     assert.match(await panel.evaluate(p=>p.textContent),/infimum of the heights of all good sweepouts/);
     assert.ok(await panel.$('a[data-object="def-sweepout"]'));
   }
@@ -372,7 +375,7 @@ async function run() {
       chapters[section]=await snapshot(page);
       assert.equal(await page.$$eval('article .katex-error,article a a',els=>els.length),0,section+' invalid math or nested anchors');
     }
-    if (!baseline) {
+    if (!baseline && !cardsOnly) {
       const old=JSON.parse(fs.readFileSync('reader-coverage/baseline/chapters.json'));
       // Reproject the visible labels of the frozen original, including links
       // containing KaTeX's separate assistive and visual representations.
@@ -435,6 +438,7 @@ async function run() {
         }
         await projectNumbers(originalPage,section);
         await projectIndexRevision(originalPage,section,realized);
+        await projectFillingRevision(originalPage, section);
         if(section==='no-escape-to-infinity') sliceChapter=await originalPage.$eval('article .note-body',n=>n.innerHTML);
         if(section==='localization') Object.assign(old,await projectOrder(originalPage,sliceChapter,snapshot));
         else Object.assign(old[section],await snapshot(originalPage));
@@ -466,12 +470,12 @@ async function run() {
         }
       }
       await page.goto(url); // Reset disclosures opened during the occurrence audit.
-      fs.writeFileSync('reader-coverage/browser-targets.json',JSON.stringify(chapters,(k,v)=>['math','numbers','text','proseLinks','operands'].includes(k)?undefined:v));
       assert.deepEqual([...new Set(failures)],[]);
       assert.deepEqual(requests,[]);
       console.log('All nine sections preserve text, TeX, numbers, links and anchors.');
     }
     if(!baseline) {
+      fs.writeFileSync('reader-coverage/browser-targets.json',JSON.stringify(chapters,(k,v)=>['math','numbers','text','proseLinks','operands'].includes(k)?undefined:v));
       await checkBoundaryBehavior(page,url);
       await checkClaimDisclosures(page,url);
       await checkTighteningClaims(page,url);

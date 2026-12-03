@@ -62,7 +62,7 @@ function loadReadings() {
   }
 }
 
-export function formulaReadings() {
+export function formulaReadings({ include } = {}) {
   loadReadings();
   return {
     name:'manuscript-formula-readings',
@@ -82,7 +82,8 @@ export function formulaReadings() {
     },
     load(id) {
       if(id==='\0'+registry) {
-        const keys=[...records.keys()];
+        const keys=include ?? [...records.keys()];
+        for (const key of keys) if (!records.has(key)) throw Error('Unknown cited formula reading: '+key);
         return keys.map((k,i)=>'import * as r'+i+' from '+JSON.stringify(prefix+k+'.mdx')+';').join('\n')
           +'\nexport default {'+keys.map((k,i)=>JSON.stringify(k)+':r'+i).join(',')+'};';
       }

@@ -1,10 +1,10 @@
 <Place id="ch-min-max" />
 
-We now run the min-max construction in the class $\good$ of <Ref to="def-good-class">Definition 4.9</Ref>, keeping the notation of Notation <Ref to="not-target">4.4</Ref>. Since the paths have compact supports that need not be uniform along a minimizing sequence, area may escape to infinity, and we keep track of the lost area explicitly.
+We now run the min-max construction in the class $\good$ of <Ref to="def-good-class">Definition 4.8</Ref>. Since the paths have compact supports that need not be uniform along a minimizing sequence, area may escape to infinity, and we keep track of the lost area explicitly.
 
 ## 5.1. Relative boundaries and mass-continuous paths
 
-All currents have coefficients in $\Z_2$. For a Caccioppoli set $E$ let $T_E$ be the canonical representative of the relative boundary of $E$, namely the mod $2$ boundary of $\llrr E$ restricted to $\intM$, regarded as a relative cycle in $\fcy_n(M,\partial M;\Z_2)$ <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, §3]</span><span>[<a href="https://doi.org/10.1007/s00208-020-02096-0">GLWZ21</a>, §3.1]</span>. It has no mass on $\partial M$, and
+All currents have coefficients in $\Z_2$. For a Caccioppoli set $E$, $\partial_I E$ is the canonical representative of the relative boundary of $E$, namely the mod $2$ boundary of $\llrr E$ restricted to $\intM$, regarded as a relative cycle in $\fcy_n(M,\partial M;\Z_2)$ <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, §3]</span><span>[<a href="https://doi.org/10.1007/s00208-020-02096-0">GLWZ21</a>, §3.1]</span>. It has no mass on $\partial M$, and
 
 <PaperObject id="eq-relative-boundary" />
 
@@ -18,29 +18,29 @@ An admissible path is <em>mass-continuous</em> if it is continuous for $\dmass$.
 
 ## 5.2. Augmented states and pull-tight
 
-Fix $\Lambda=L+2$. An <em>augmented state</em> is a pair $(V,a)$ of a nonnegative $n$-varifold $V$ on $M$ and a number $a\ge|V|(M)$. The number $a$ records the total perimeter, including the part lost at infinity. Let
+Fix $\Lambda=\Word(C)+2$. An <em>augmented state</em> is a pair $(V,a)$ of a nonnegative $n$-varifold $V$ on $M$ and a number $a\ge\|V\|(M)$. The number $a$ records the total perimeter, including the part lost at infinity. Let
 
 $$
-\aug=\{(V,a):|V|(M)\le a\le\Lambda\},
+\aug=\{(V,a):\|V\|(M)\le a\le\Lambda\},
 $$
 
-with the local weak topology on $V$ and the usual topology on $a$. Choose a countable family of Lipschitz functions $\{f_i\}\subset C_c(G_n(M))$ which is dense in $C_c(G_n(K))$ for every compact $K\subset M$, and put
+with the local weak topology on $V$ and the usual topology on $a$. Choose compactly supported Lipschitz tests $\{\varphi_i\}_{i\ge1}$ dense in the supremum-norm unit ball of $C_0(\mathrm{Gr}_n(M))$. The <Ref to="free-boundary-min-max:proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs">pair distance</Ref> is
 
 $$
-d\bigl((V,a),(W,c)\bigr)=|a-c|+\sum_i2^{-i}\frac{|\int f_i\,d(V-W)|}{1+|\int f_i\,d(V-W)|}.
+\mathfrak d\bigl((V,a),(V',a')\bigr)=|a-a'|+\sum_{i=1}^\infty 2^{-i}\min\{1,|(V-V')(\varphi_i)|\}.
 $$
 
-A Caccioppoli set $E$ defines the state $s(E)=(|\partial_IE|,\Per(E))$. We call $E(V,a)=a$ the <em>energy</em>.
+A Caccioppoli set $E$ defines the state $s(E)=(V_E,\Per(E))$. We call $E(V,a)=a$ the <em>energy</em>.
 
 <Statement id="lem-augmented" />
 
-For a sequence $S=\{E^j\}$ of good paths with $\mathcal H(E^j)\to L$, its <em>critical set</em> $\crit(S)$ is the set of limits $(V,L)$ of states $s(E^{j_k}_{t_k})$ with $j_k\to\infty$. It is a compact subset of $\aug$. Let
+For a sequence $\mathscr P=(S_j)_{j\ge1}$ of good paths $S_j=\{\Omega_t^j\}$ with $\mathcal H(S_j)\to \Word(C)$, its <em>critical set</em> $\crit(\mathscr P)$ is the set of limits $(V,\Word(C))$ of states $s(\Omega^{j_k}_{t_k})$ with $j_k\to\infty$. It is a compact subset of $\aug$. Let
 
 $$
-\statL=\{(V,L)\in\aug: V\text{ is stationary}\},
+\statL=\{(V,\Word(C))\in\aug: V\text{ is stationary}\},
 $$
 
-which is compact by continuity of first variations, and contains $(0,L)$.
+which is compact by continuity of first variations, and contains $(0,\Word(C))$.
 
 <Statement id="prop-pull-tight" />
 

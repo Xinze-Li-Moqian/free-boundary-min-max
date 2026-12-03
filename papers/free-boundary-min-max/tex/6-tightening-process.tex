@@ -9,7 +9,7 @@ If $5\Per(U)<W_{\mathrm{good}}(U)<\infty$, there is a minimizing sequence of \hy
 \[
 S_j=\{\Omega_t^j\}_{t\in[0,1]},\qquad j=1,2,\ldots,
 \]
-whose heights $F(S_j)$ tend to $W_{\mathrm{good}}(U)$.
+whose heights $\mathcal H(S_j)$ tend to $W_{\mathrm{good}}(U)$.
 
 For any subsequence $S_{j_k}$, choose times $t_k\in[0,1]$ and let $V_k=|\Gamma^{j_k}_{t_k}|$ be the corresponding slice varifolds. If their total masses satisfy $\|V_k\|(M)\to W_{\mathrm{good}}(U)$ and $V_k\rightharpoonup V$ locally as varifolds, then $V$ is \hyperref[def:stationary]{stationary with free boundary}.
 \end{proposition}
@@ -17,7 +17,7 @@ For any subsequence $S_{j_k}$, choose times $t_k\in[0,1]$ and let $V_k=|\Gamma^{
 We deform a minimizing sequence of good sweepouts so that every local limit of its near-width slices is stationary with free boundary. If the original slice pairs stay a fixed positive distance from the fixed set, their deformations $\widetilde V_k$ eventually lose at least $c>0$ and satisfy
 
 \[
-\|\widetilde V_k\|(M)\leq F(S_{j_k})-c.
+\|\widetilde V_k\|(M)\leq \mathcal H(S_{j_k})-c.
 \]
 
 Since the heights of the original sweepouts $S_{j_k}$ tend to $W_{\mathrm{good}}(U)$, these deformed masses cannot approach the width.
@@ -65,7 +65,7 @@ We now have uniform loss wherever a compact set of pairs receives the full push.
 There are good sweepouts $S_j$ of height less than $C$ and deformed good sweepouts $\widetilde S_j$ with the same fillings on both end intervals. For the $j$-th sweepout, a pair at distance at most $1/(2j)$ from $\mathcal S$ is fixed. Other pairs flow for at most their stopping time from Claim~\ref{claim:tightening-uniform-loss}, with the full time used at distance at least $1/j$. Every deformed slice has perimeter at most its original perimeter, and
 
 \[
-W_{\mathrm{good}}(U)\leq F(\widetilde S_j)\leq F(S_j)\longrightarrow W_{\mathrm{good}}(U).
+W_{\mathrm{good}}(U)\leq \mathcal H(\widetilde S_j)\leq \mathcal H(S_j)\longrightarrow W_{\mathrm{good}}(U).
 \]
 \end{tighteningclaim}
 
@@ -107,13 +107,13 @@ The tangential Jacobian differs from one only on the common compact support in a
 \begin{proof}[Proof of Claim~\ref{claim:tightening-deformed-sweepouts}]
 By the definition of the good width, choose good sweepouts $S_j=\{\Omega_t^j\}_{t\in[0,1]}$ such that
 \[
-F(S_j)<C,\qquad F(S_j)\longrightarrow W_{\mathrm{good}}(U).
+\mathcal H(S_j)<C,\qquad \mathcal H(S_j)\longrightarrow W_{\mathrm{good}}(U).
 \]
 For each slice put
 \[
-V_t^j:=|\partial_I\Omega_t^j|,\qquad m_t^j:=\Per(\Omega_t^j).
+V_t^j:=V_{\Omega_t^j},\qquad m_t^j:=\Per(\Omega_t^j).
 \]
-Since $\|V_t^j\|(M)=m_t^j\leq F(S_j)<C$, the pair $(V_t^j,m_t^j)$ belongs to $\mathcal K$.
+Since $\|V_t^j\|(M)=m_t^j\leq \mathcal H(S_j)<C$, the pair $(V_t^j,m_t^j)$ belongs to $\mathcal K$.
 
 For sweepout $j$, stop the flow within distance $1/(2j)$ of $\mathcal S$ and restore its full duration by distance $1/j$. Define the continuous function $\eta_j:[0,\infty)\to[0,1]$ by
 \[
@@ -145,9 +145,9 @@ At positive cutoff the chosen time is positive and at most $T(V,m)$, so the slic
 \end{proof}
 
 \begin{proof}[Proof of Claim~\ref{claim:tightening-stationary-limits}]
-Take any subsequence $\widetilde S_{j_k}$ and times $t_k\in[0,1]$ for which the deformed slice varifolds $\widetilde V_k:=|\partial_I\widetilde\Omega_{t_k}^{j_k}|$ converge locally to $V$ and their total masses tend to $W_{\mathrm{good}}(U)$. Compare each with the original slice at the same time. Since
+Take any subsequence $\widetilde S_{j_k}$ and times $t_k\in[0,1]$ for which the deformed slice varifolds $\widetilde V_k:=V_{\widetilde\Omega_{t_k}^{j_k}}$ converge locally to $V$ and their total masses tend to $W_{\mathrm{good}}(U)$. Compare each with the original slice at the same time. Since
 \[
-\|\widetilde V_k\|(M)\leq m_{t_k}^{j_k}\leq F(S_{j_k}),
+\|\widetilde V_k\|(M)\leq m_{t_k}^{j_k}\leq \mathcal H(S_{j_k}),
 \]
 the original masses also tend to $W_{\mathrm{good}}(U)$, and the loss $m_{t_k}^{j_k}-\|\widetilde V_k\|(M)$ tends to zero.
 

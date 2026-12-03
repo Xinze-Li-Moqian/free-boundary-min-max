@@ -11,12 +11,12 @@ $$
 \mathcal A_+=\{F:\Omega_0\cup D\subset F\subset\Omega_1\},
 $$
 
-which exist by <Ref to="lem-order-interval">Lemma 2.5</Ref>. Since the path is nested, $\Omega_{t'}\setminus D\in\mathcal A_-$ and $\Omega_t\cup D\in\mathcal A_+$. By <Ref to="eq-submodular-diff">(2.2)</Ref> and <Ref to="eq-submodular">(2.1)</Ref>,
+which exist by <Ref to="lem-order-interval">Lemma 2.5</Ref>. Since the path is monotone, $\Omega_{t'}\setminus D\in\mathcal A_-$ and $\Omega_t\cup D\in\mathcal A_+$. By <Ref to="eq-submodular-diff">(2.2)</Ref> and <Ref to="eq-submodular">(2.1)</Ref>,
 
 $$
 m_-\le\Per(\Omega_{t'})+\Per(D)-\Per(D\setminus\Omega_{t'}),\qquad m_+\le\Per(\Omega_t)+\Per(D)-\Per(\Omega_t\cap D),
 $$
 
-so $m_\pm\le H+\Per(D)-\Win(D)+\epsilon$ for every $\epsilon>0$. If $E\in\mathcal A_-$ and $F\in\mathcal A_+$ are minimizers, then $E\cap F\in\mathcal A_-$ and $E\cup F\in\mathcal A_+$, and <Ref to="eq-submodular">(2.1)</Ref> forces $\Per(E\cap F)=m_-$ and $\Per(E\cup F)=m_+$. Put $E_-=E\cap F\subset E_+=E\cup F$.
+so $m_\pm\le \mathcal H(S)+\Per(D)-\Win(D)+\epsilon$ for every $\epsilon>0$. If $E\in\mathcal A_-$ and $F\in\mathcal A_+$ are minimizers, then $E\cap F\in\mathcal A_-$ and $E\cup F\in\mathcal A_+$, and <Ref to="eq-submodular">(2.1)</Ref> forces $\Per(E\cap F)=m_-$ and $\Per(E\cup F)=m_+$. Put $\Omega_-=E\cap F\subset \Omega_+=E\cup F$.
 
-Since $\Omega_t\cup E_+\in\mathcal A_+$, <Ref to="eq-submodular">(2.1)</Ref> gives $\Per(\Omega_t\cap E_+)\le\Per(\Omega_t)$. Since $(\Omega_t\cap E_+)\cap E_-\in\mathcal A_-$, it also gives $\Per((\Omega_t\cap E_+)\cup E_-)\le\Per(\Omega_t\cap E_+)$. The raw path $\{(\Omega_t\cap E_+)\cup E_-\}$ is nested, runs from $E_-$ to $E_+$, has height at most $H$ and uniformly nonconcentrating perimeters. <Ref to="lem-repair">Lemma 3.5</Ref> completes the proof.
+Since $\Omega_t\cup \Omega_+\in\mathcal A_+$, <Ref to="eq-submodular">(2.1)</Ref> gives $\Per(\Omega_t\cap \Omega_+)\le\Per(\Omega_t)$. Since $(\Omega_t\cap \Omega_+)\cap \Omega_-\in\mathcal A_-$, it also gives $\Per((\Omega_t\cap \Omega_+)\cup \Omega_-)\le\Per(\Omega_t\cap \Omega_+)$. The raw path $\{(\Omega_t\cap \Omega_+)\cup \Omega_-\}$ is monotone, runs from $\Omega_-$ to $\Omega_+$, has height at most $\mathcal H(S)$ and uniformly nonconcentrating perimeters. <Ref to="lem-repair">Lemma 3.5</Ref> completes the proof.

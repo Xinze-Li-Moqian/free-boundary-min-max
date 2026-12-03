@@ -1,1 +1,1 @@
-export {components} from '@reader/components/mdx.jsx';
+export {components} from '../../../../free-boundary-min-max/mdx/src/components/mdx.jsx';

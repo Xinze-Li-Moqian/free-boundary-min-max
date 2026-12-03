@@ -149,6 +149,21 @@
     text-align: right;
   }
 }
+
+/* Three aligned widths. Each endpoint or path constraint can wrap as a unit. */
+.note-body .width-comparison {
+  display: grid;
+  grid-template-columns: max-content minmax(0, max-content);
+  gap: .18em .25em;
+  justify-content: center;
+  align-items: baseline;
+  margin: 1em 0;
+}
+.trace-identities .trace-tag { grid-column: 1 / -1; justify-self: end; }
+.width-comparison > span { text-align: right; }
+.width-comparison > div { text-align: left; }
+.width-comparison .katex { white-space: nowrap; }
+
 .note-body .math-conditions {
   display: flex;
   flex-wrap: wrap;

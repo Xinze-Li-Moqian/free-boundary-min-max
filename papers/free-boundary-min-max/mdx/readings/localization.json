@@ -487,7 +487,7 @@
   "notes/localization.mdx": {
     "\\overline U": "notes-abstract-closure-of-the-good-set",
     "M": "notes-preliminaries-ambient-space",
-    "a_U(t) := \\mathcal{H}^n(\\Gamma_t\\cap U) = \\Per(\\Omega_t,U),\n\\qquad\nv_U(t) := \\mathcal{H}^{n+1}(\\Omega_t\\cap U),\\qquad t\\in[0,1].": [
+    "a_U(t) := \\mathcal{H}^n(\\Gamma_t\\cap U) = \\Per(\\Omega_t;U),\n\\qquad\nv_U(t) := \\mathcal{H}^{n+1}(\\Omega_t\\cap U),\\qquad t\\in[0,1].": [
       "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
       "Area and volume inside the domain",
       "At each sweepout time the first function measures the area of the [slice](@notes-preliminaries-sweepout-slice) inside the open domain, equivalently the localized [perimeter](@def-relative-perimeter). The second measures the volume occupied there by the filling."
@@ -2071,7 +2071,7 @@
       "Width and local mass on one slice",
       "[Slice non-escape](@prop-non-escape) gives these simultaneous bounds with the same positive constant for every sweepout."
     ],
-    "\\Per(\\Omega_j)\\le F(\\widetilde S_j)\\to W_{\\mathrm{good}}(U)": [
+    "\\Per(\\Omega_j)\\le \\mathcal H(\\widetilde S_j)\\to W_{\\mathrm{good}}(U)": [
       "localized-slice-height-squeeze",
       "Area of the selected slices",
       "The good width bounds the area from below and the [tightened sweepout heights](@tightening-deformed-heights) bound it from above."
@@ -2520,7 +2520,7 @@
       "In the proof of Theorem 7.9",
       "A positive step allowance chosen below the interpolation threshold."
     ],
-    "\\|\\partial_I E\\|": [
+    "\\|V_E\\|": [
       "proofs-thm-prescribed-realization-the-weight-measure-of-the-canonical-varifold",
       "In the proof of Theorem 7.9",
       "The weight measure of the canonical varifold of the reference filling's projected boundary."
@@ -3272,12 +3272,12 @@
     ]
   },
   "statements/critical-set-of-paths.mdx": {
-    "\\mathcal C(\\{\\Phi_i\\})=\n\\left\\{V:\\begin{gathered}\n\\text{there exist }i_j\\uparrow\\infty,\\ t_j\\in[0,1]\\text{ such that}\\\\\n|\\partial_I\\Phi_{i_j}(t_j)|\\rightharpoonup V,\\\\\n\\Per_k(\\Phi_{i_j}(t_j))\\longrightarrow\\mathbf L(\\Pi;k)\n\\end{gathered}\\right\\}.": "critical-set-of-paths",
+    "\\mathcal C(\\{\\Phi_i\\})=\n\\left\\{V:\\begin{gathered}\n\\text{there exist }i_j\\uparrow\\infty,\\ t_j\\in[0,1]\\text{ such that}\\\\\nV_{\\Phi_{i_j}(t_j)}\\rightharpoonup V,\\\\\n\\Per_k(\\Phi_{i_j}(t_j))\\longrightarrow\\mathbf L(\\Pi;k)\n\\end{gathered}\\right\\}.": "critical-set-of-paths",
     "\\varphi_i": "prescribed-discrete-cycle-path",
     "a_j": "prescribed-discrete-cycle-path",
     "t_j": "contexts-metric-deformation-the-time-in-the-unit-parameter-interval",
     "|\\varphi_{i_j}(a_j)|": "def-varifold",
-    "|\\partial_I\\Phi_{i_j}(t_j)|": "def-varifold",
+    "V_{\\Phi_{i_j}(t_j)}": "def-varifold",
     "\\mathbf M_k(\\varphi_{i_j}(a_j))": "notes-preliminaries-current-mass",
     "\\{\\Phi_i\\}\\in\\Pi": "minimizing-filling-path-sequence",
     "k": "riemannian-metric",
@@ -3297,7 +3297,7 @@
       "The path indices tend to infinity. One time is selected on each of these paths as in the [critical set](@critical-set-of-paths)."
     ],
     "t_j\\in[0,1]": "contexts-metric-deformation-the-time-in-the-unit-parameter-interval",
-    "|\\partial_I\\Phi_{i_j}(t_j)|\\rightharpoonup V,\\qquad\n\\Per_k(\\Phi_{i_j}(t_j))\\longrightarrow\\mathbf L(\\Pi;k).": "critical-set-of-paths",
+    "V_{\\Phi_{i_j}(t_j)}\\rightharpoonup V,\\qquad\n\\Per_k(\\Phi_{i_j}(t_j))\\longrightarrow\\mathbf L(\\Pi;k).": "critical-set-of-paths",
     "X": "notes-appendix-compact-ambient-manifold",
     "1": [
       "compact-constant-test",

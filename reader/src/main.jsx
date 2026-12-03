@@ -7,7 +7,7 @@ import './site/site.css';
 import './site/notes.css';
 import { revealPlace } from './pages/places.js';
 import { canonicalChapter } from '@paper/pages/chapter-route.js';
-import { objectSection } from './paperObjects.js';
+import { getObject, objectSection } from './paperObjects.js';
 import { Docs } from './pages/Docs.jsx';
 import { SECTIONS } from '@paper/notes/index.js';
 import { components } from '@paper/components/mdx.jsx';
@@ -19,6 +19,16 @@ import { components } from '@paper/components/mdx.jsx';
 
 function segments() {
   const [kind,section,place] = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  if (kind === 'o' && section) {
+    try {
+      const path = getObject(decodeURIComponent(section)).href;
+      if (!path.startsWith('#/s/')) return [];
+      const [, chapter, anchor] = path.slice(2).split('/');
+      return ['s', chapter, anchor];
+    } catch {
+      return [];
+    }
+  }
   return kind === 's' ? [kind, ...canonicalChapter(section, place, objectSection)] : [kind];
 }
 

@@ -2,12 +2,15 @@ export const meta = {"kind": "Definition", "number": "2.8", "section": "prelimin
 
 <b className="note-def-title">Definition 2.8 (Relative perimeter).</b>
 
-For a measurable set $\Omega \subset M$ with $\mass{(\partial\llrr{\Omega})} < \infty$, the <em>(relative) perimeter</em> of $\Omega$ is
+For a measurable set $\Omega \subset M$ with $\mass{(\partial\llrr{\Omega})} < \infty$ and any Borel set $B\subset M$, define
 
 $$
-\Per(\Omega) := \mass{(\partial_I \Omega)} = \mass{\bigl(\partial\llrr{\Omega} \llcorner \operatorname{int}(M)\bigr)},
-\allowbreak\qquad
-\Per(\Omega, A) := \mass{(\partial_I \Omega \llcorner A)} \allowbreak\quad \text{for open } A \subset M.
+\begin{aligned}
+\Per(\Omega)&:=\mathbf M(\partial_I\Omega)=\|V_\Omega\|(M),\\
+\Per(\Omega;B)&:=\|V_\Omega\|(B)=|D\chi_\Omega|(B\cap\operatorname{int}(M)).
+\end{aligned}
 $$
+
+For an open set $A$, this gives $\Per(\Omega;A)=\mathbf M(\partial_I\Omega\llcorner A)$. The <Ref to="def-varifold">mass measure</Ref> of the <Ref to="def-boundary-decomposition">interior boundary varifold</Ref> assigns zero mass to the wall.
 
 Equivalently, $\Per(\Omega)$ is the mass (<Ref to="def-mass-equivalence-class" />) of the equivalence class of $\partial\llrr{\Omega}$ in $\mathbf{Z}_n(M, \partial M; \Z_2)$: indeed, $\partial_I \Omega$ satisfies $\partial_I \Omega \llcorner \partial M = 0$ and differs from $\partial\llrr{\Omega}$ by $\partial_F \Omega \in \mathcal{Z}_n(\partial M, \partial M; \Z_2)$, so it is precisely the canonical representative (<Ref to="def-canonical-rep" />) of that class.

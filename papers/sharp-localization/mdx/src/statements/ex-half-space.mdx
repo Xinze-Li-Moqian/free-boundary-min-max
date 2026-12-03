@@ -6,13 +6,13 @@ Let $M=\{x\in\R^{n+1}:x_{n+1}\ge0\}$ with the Euclidean metric, and let $U$ be a
 
 $$
 \begin{aligned}
-\Per\bigl(U\cap\{x_1<t\}\bigr)
-&\le\mathcal H^n\bigl(\partial_IU\cap\{x_1<t\}\bigr)
-    +\mathcal H^n\bigl(\partial_IU\cap\{x_1>t\}\bigr)\\
+&\Per\bigl(U\cap\{x_1<t\}\bigr)\\
+&\le\mathcal H^n\bigl(\partial_IU\cap\{x_1<t\}\bigr)\\
+&\quad +\mathcal H^n\bigl(\partial_IU\cap\{x_1>t\}\bigr)\\
 &=\mathcal H^n(\partial_IU).
 \end{aligned}
 $$
 
-The raw path has uniformly nonconcentrating perimeters. Its fixed face is controlled by the boundary measure of $U$, and each moving face has at most the area of an affine hyperplane in any given ball. By $L^1$ continuity and lower semicontinuity of perimeter the bound holds at every parameter. <Ref to="lem-repair">Lemma 3.5</Ref> gives admissible paths with height arbitrarily close to this bound, so $W(U)=\mathcal H^n(\partial_IU)$.
+The raw path has uniformly nonconcentrating perimeters. Its fixed face is controlled by the boundary measure of $U$, and each moving face has at most the area of an affine hyperplane in any given ball. By $L^1$ continuity and lower semicontinuity of perimeter the bound holds at every parameter. <Ref to="lem-repair">Lemma 3.5</Ref> gives admissible paths with height arbitrarily close to this bound, so $\inf_{\substack{S:\,\Omega_0=\varnothing\\ \Omega_1=U}}\mathcal H(S)=\mathcal H^n(\partial_IU)$.
 
 If a free boundary minimal hypersurface of finite area existed in $M$, reflection across $\partial M$ would give a nonzero stationary integral varifold of finite mass in $\R^{n+1}$. At any point in its support, the monotonicity formula gives a mass lower bound of order $R^n$ in balls of radius $R$, a contradiction as $R\to\infty$.

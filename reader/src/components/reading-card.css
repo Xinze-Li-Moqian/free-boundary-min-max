@@ -38,6 +38,10 @@
   color: inherit;
   cursor: pointer;
 }
+.reading-toolbar .reading-close { margin-inline-start: auto; }
+.reading-toolbar a + .reading-close { margin-inline-start: 0; }
+.reading-source { display: block; width: fit-content; margin-top: .85rem; color: var(--muted); font-size: .88em; }
+.reading-source:is(:hover, :focus-visible) { color: var(--link); }
 .reading-toolbar a { margin-inline-start: auto; }
 .reading-toolbar svg {
   width: 20px;

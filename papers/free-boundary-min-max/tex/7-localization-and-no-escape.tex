@@ -182,7 +182,7 @@ The terminal set is $\Omega'\setminus\overline{U^+}$ or $\Omega'\cup U^+$ up to 
 
 For a sweepout $\br{\Omega_t}$ of $U$ we consider the two functions
 \begin{equation*}
-    a_U(t) := \mathcal{H}^n(\Gamma_t\cap U) = \Per(\Omega_t,U),
+    a_U(t) := \mathcal{H}^n(\Gamma_t\cap U) = \Per(\Omega_t;U),
     \qquad
     v_U(t) := \mathcal{H}^{n+1}(\Omega_t\cap U),\qquad t\in[0,1].
 \end{equation*}
@@ -411,7 +411,7 @@ By Proposition~\ref{prop:width-inequalities} and \eqref{eq:width-chain}, $5\Per(
 \Per(\Omega_j)\ge W_{\mathrm{good}}(U),\qquad
 \mathcal H^n(\Gamma_j\cap\overline U)\ge\eps(U)>0.
 \]
-Since $\Per(\Omega_j)\le F(\widetilde S_j)\to W_{\mathrm{good}}(U)$, the selected slices have total areas tending to the good width. The varifolds $V_j=|\Gamma_j|$ have uniformly bounded mass, so a subsequence converges locally weakly to a varifold $V$. Proposition~\ref{prop:pt-minimizing} gives its free boundary stationarity. The weight measures converge against compactly supported continuous functions. Completeness and the boundedness of $U$ make $\overline U$ compact, so the closed-set inequality gives
+Since $\Per(\Omega_j)\le \mathcal H(\widetilde S_j)\to W_{\mathrm{good}}(U)$, the selected slices have total areas tending to the good width. The varifolds $V_j=|\Gamma_j|$ have uniformly bounded mass, so a subsequence converges locally weakly to a varifold $V$. Proposition~\ref{prop:pt-minimizing} gives its free boundary stationarity. The weight measures converge against compactly supported continuous functions. Completeness and the boundedness of $U$ make $\overline U$ compact, so the closed-set inequality gives
 \[
 \|V\|(\overline U)\ge\limsup_j\|V_j\|(\overline U)\ge\eps(U)>0.
 \]
@@ -463,11 +463,11 @@ Fix a smooth metric $k$ on the compact model $X$. For a minimizing sequence of f
 \mathcal C(\{\Phi_i\})=
 \left\{V:\begin{gathered}
 \text{there exist }i_j\uparrow\infty,\ t_j\in[0,1]\text{ such that}\\
-|\partial_I\Phi_{i_j}(t_j)|\rightharpoonup V,\\
+V_{\Phi_{i_j}(t_j)}\rightharpoonup V,\\
 \Per_k(\Phi_{i_j}(t_j))\longrightarrow\mathbf L(\Pi;k)
 \end{gathered}\right\}.
 \]
-The arrow denotes weak varifold convergence. For discrete cycle paths $\varphi_i$, use vertices $a_j$ in place of $t_j$, $|\varphi_{i_j}(a_j)|$ in place of $|\partial_I\Phi_{i_j}(t_j)|$, and $\mathbf M_k(\varphi_{i_j}(a_j))$ for the mass.
+The arrow denotes weak varifold convergence. For discrete cycle paths $\varphi_i$, use vertices $a_j$ in place of $t_j$, $|\varphi_{i_j}(a_j)|$ in place of $V_{\Phi_{i_j}(t_j)}$, and $\mathbf M_k(\varphi_{i_j}(a_j))$ for the mass.
 \end{definition}
 
 \begin{lemma}[Mass of critical varifolds]\label{lem:critical-varifold-mass}
@@ -481,7 +481,7 @@ Let $X$ be compact and let $\{\Phi_i\}\in\Pi$ be a minimizing sequence for the m
 By Definition~\ref{critical-set-of-paths}, there are $i_j\to\infty$ and $t_j\in[0,1]$ such that
 
 \[
-|\partial_I\Phi_{i_j}(t_j)|\rightharpoonup V,\qquad
+V_{\Phi_{i_j}(t_j)}\rightharpoonup V,\qquad
 \Per_k(\Phi_{i_j}(t_j))\longrightarrow\mathbf L(\Pi;k).
 \]
 
@@ -778,7 +778,7 @@ $\Per_k(E)+\eta$.
 \begin{proof}[Proof of Claim~\ref{claim:realization-local-interpolation}]
 Suppose pairs $F_j,G_j\to E$ in the topology of~\ref{sw:continuity} violate the assertion. Fix $\delta>0$ smaller than the interpolation threshold below.
 The boundary measures of both samples converge weakly to
-$\|\partial_I E\|$, which has no atoms since it is $n$-rectifiable and $n\ge2$.
+$\|V_E\|$, which has no atoms since it is $n$-rectifiable and $n\ge2$.
 For some $r_\delta>0$, all balls of radius $r_\delta$ have measure at
 most $\delta/4$ for both samples, eventually. Otherwise shrinking balls
 with convergent centers would give an atom of the limiting measure, by

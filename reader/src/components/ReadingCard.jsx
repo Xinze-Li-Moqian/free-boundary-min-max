@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffe
 import { createPortal } from 'react-dom';
 import { revealPlace } from '../pages/places.js';
 import { CopyContext, CurrentObject, useContentId } from './ContentScope.jsx';
-import { getObject } from '../paperObjects.js';
+import {paperHref} from '../paperHref.js';
+import { getObject, hasObject, relativeObjectId } from '../paperObjects.js';
 import { ManuscriptLink } from './ManuscriptLink.jsx';
 import { ObjectContents } from './PaperObjects.jsx';
 import './reading-card.css';
@@ -11,7 +12,18 @@ import './equation.css';
 const Reading = createContext(null);
 const NextLayer = createContext(0);
 
-export function Ref({ to, children, place, appearance, diagram = false, symbol = false, equation = false, formula, operandPreview }) {
+export function Ref({to, children, ...props}) {
+  const target = relativeObjectId(useContext(CurrentObject), to);
+  if (target !== to && !hasObject(target)) {
+    // Less frequently used dependencies open in the full source reader.
+    const paper = target.slice(0, target.indexOf(':'));
+    return <ManuscriptLink href={paperHref(paper) + '#/o/' + encodeURIComponent(to)}
+      appearance={props.appearance}>{children ?? 'View in source'}</ManuscriptLink>;
+  }
+  return <ObjectRef to={target} {...props}>{children}</ObjectRef>;
+}
+
+function ObjectRef({ to, children, place, appearance, navigate = false, diagram = false, symbol = false, equation = false, formula, operandPreview }) {
   const { layers, request, cancelHover } = useContext(Reading);
   const depth = useContext(NextLayer);
   const id = useId();
@@ -33,7 +45,7 @@ export function Ref({ to, children, place, appearance, diagram = false, symbol =
     onPointerEnter={e => { if (e.pointerType === 'mouse') request({ id, to, anchor: e.currentTarget, operandPreview }, depth, false); }}
     onPointerLeave={cancelHover}
     onClick={e => {
-      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      if (navigate || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       request({ id, to, anchor: e.currentTarget, operandPreview }, depth, true);
     }}>{children ?? (equation ? `(${meta.number})` : label)}</ManuscriptLink>;
@@ -50,6 +62,7 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
   const { id, to, anchor, pinned, focusOnOpen } = layer;
   const object = getObject(to);
   const { label, href, part, meta } = object;
+  const inFreeBoundary = object.id.startsWith('free-boundary-min-max:');
   const panel = useRef(null), closeButton = useRef(null);
   const content = useRef(null), toolbar = useRef(null);
   const resizeTimer = useRef(null);
@@ -150,17 +163,19 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
         {depth > 0 && <button type="button" onClick={close} aria-label="Back to previous reference" title="Back to previous reference">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7" /></svg>
         </button>}
-        <a href={href} onClick={openSource} aria-label="Show passage in chapter" title="Show passage in chapter">
+        {!inFreeBoundary && <a href={href} onClick={openSource} aria-label="Show passage in chapter" title="Show passage in chapter">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M12 6.5C9.4 4.7 6.2 4.2 2.5 5v13c3.7-.8 6.9-.3 9.5 1.5 2.6-1.8 5.8-2.3 9.5-1.5V5c-3.7-.8-6.9-.3-9.5 1.5Zm0 0v13" />
           </svg>
-        </a>
+        </a>}
         <button ref={closeButton} type="button" className="reading-close" onClick={close} aria-label="Close reference" title="Close reference">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 6.5 11 11m0-11-11 11" /></svg>
         </button>
       </div>
       <div className="reading-page note-body" data-part={part} tabIndex="0" aria-label={label}>
-        <div className="reading-content" ref={content}><CurrentObject.Provider value={object.id}><ObjectContents object={object} operandPreview={layer.operandPreview} /></CurrentObject.Provider></div>
+        <div className="reading-content" ref={content}><CurrentObject.Provider value={object.id}><ObjectContents object={object} operandPreview={layer.operandPreview} /></CurrentObject.Provider>
+          {inFreeBoundary && <a className="reading-source" href={href} onClick={openSource}>Open in Free Boundary</a>}
+        </div>
       </div>
     </aside>
   </NextLayer.Provider>;

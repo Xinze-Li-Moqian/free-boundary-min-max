@@ -1,5 +1,6 @@
-import { getObject } from '../paperObjects.js';
-import { useContentId } from './ContentScope.jsx';
+import { useContext } from 'react';
+import { getObject, relativeObjectId } from '../paperObjects.js';
+import { CurrentObject, useContentId } from './ContentScope.jsx';
 import { ResultContents } from './Results.jsx';
 
 // MDX uses its normal display unless an occurrence supplies the same formula
@@ -18,6 +19,6 @@ export function ObjectContents({ object, operandPreview }) {
 }
 
 export function PaperObject({ id }) {
-  const { Body } = getObject(id);
+  const { Body } = getObject(relativeObjectId(useContext(CurrentObject), id));
   return <div id={useContentId(id)}><Body /></div>;
 }
