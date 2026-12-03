@@ -221,6 +221,4 @@
   .source-audit td:nth-child(5)::before { content: '核对结论　'; }
 }
 
-.detached-proof { display: block; padding: .5rem 1.2rem; }
-.statement-proof.detached { margin: 1.25rem 0; }
 ol[type="a"] > li::marker { content: "(" counter(list-item, lower-alpha) ") "; }

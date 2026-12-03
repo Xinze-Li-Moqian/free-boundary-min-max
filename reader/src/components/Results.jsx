@@ -20,8 +20,7 @@ export function Statement({ id }) {
   return (
     <section id={place} className="note-def" data-kind={meta.kind}>
       <div className="statement-body"><Body /></div>
-      {Proof && meta.proofSection && <a className="detached-proof" href={"#/s/" + meta.proofSection + "/proof-" + id}>Proof of {label} →</a>}
-      {Proof && !meta.proofSection && <details className="statement-proof" id={proofPlace}>
+      {Proof && <details className="statement-proof" id={proofPlace}>
         <summary aria-label={'Proof of ' + label}>Proof</summary>
         <div className="proof-body"><Proof /></div>
       </details>}
@@ -63,10 +62,7 @@ export function ResultContents({ object }) {
   </>;
 }
 
-export function ProofAt({ id }) {
-  const { Proof, label } = getObject(id);
-  return <details className="statement-proof detached" id={useContentId('proof-' + id)}>
-    <summary>Proof of {label}</summary>
-    <div className="proof-body"><Proof /></div>
-  </details>;
+export function ProofLink({ id }) {
+  const { href, label } = getObject(id + '#proof');
+  return <p><a href={href} data-link-appearance="color">Proof of {label} →</a></p>;
 }
