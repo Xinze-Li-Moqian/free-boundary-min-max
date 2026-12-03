@@ -1,0 +1,53 @@
+{"symbols":
+ {"set-interval": "E\\in [A,B]",
+  "path-interval": "{\\Omega}_{A}^{B}\\in [A,B]_I",
+  "path-height": "\\mathcal H_g({\\Omega}_{A}^{B};R)",
+  "monotone-path-interval": "{\\Omega}_{A}^{B}\\in [A,B]_I^{\\mathrm{mon}}",
+  "filling-path": "{\\Omega}_{A}^{B}",
+  "family-width": "W_g({\\mathcal A};R)"},
+ "statements":
+ [{"tex": "{R_1}\\le {R_2}\\implies \\Per_g(E;{R_1})\\le \\Per_g(E;{R_2})",
+   "name": "FBMinMax.FillingModel.per_mono",
+   "card": "height-region-monotone"},
+  {"tex":
+   "{\\Omega}_{A}^{B}\\in [A,B]_I,\\ {\\Omega}_{B}^{C}\\in [B,C]_I\\implies {\\Omega}_{A}^{B}\\star {\\Omega}_{B}^{C}\\in [A,C]_I",
+   "name": "FBMinMax.trans_mem_pathInterval",
+   "card": "path-interval-concatenation"},
+  {"tex": "W_g(\\{{\\Omega}_{A}^{B}\\};R)=\\mathcal H_g({\\Omega}_{A}^{B};R)",
+   "name": "FBMinMax.width_singleton",
+   "card": "path-singleton-width"},
+  {"tex":
+   "{R_1}\\le {R_2}\\implies \\mathcal H_g({\\Omega}_{A}^{B};{R_1})\\le \\mathcal H_g({\\Omega}_{A}^{B};{R_2})",
+   "name": "FBMinMax.height_mono_region",
+   "card": "height-region-monotone"},
+  {"tex":
+   "\\max\\{\\Per_g(A;R),\\Per_g(B;R)\\}\\le \\mathcal H_g({\\Omega}_{A}^{B};R)",
+   "name": "FBMinMax.per_endpoints_le_height",
+   "card": "path-endpoint-bound"},
+  {"tex":
+   "{\\mathcal A}\\subseteq {\\mathcal B}\\implies W_g({\\mathcal B};R)\\le W_g({\\mathcal A};R)",
+   "name": "FBMinMax.width_anti",
+   "card": "path-competitor-inclusion"},
+  {"tex":
+   "\\mathcal H_g({\\Omega}_{B}^{A};R)=\\mathcal H_g({\\Omega}_{A}^{B};R)",
+   "name": "FBMinMax.height_symm",
+   "card": "path-reversal-height"},
+  {"tex":
+   "\\mathcal H_g({\\Omega}_{A}^{B}\\star {\\Omega}_{B}^{C};R)=\\max\\{\\mathcal H_g({\\Omega}_{A}^{B};R),\\mathcal H_g({\\Omega}_{B}^{C};R)\\}",
+   "name": "FBMinMax.height_trans",
+   "card": "path-concatenation-height"},
+  {"tex":
+   "\\Per_g({\\Omega}_{A}^{B}(t);R)\\le \\mathcal H_g({\\Omega}_{A}^{B};R)",
+   "name": "FBMinMax.per_le_height",
+   "card": "path-endpoint-bound"},
+  {"tex":
+   "W_g({\\mathcal A}\\star {\\mathcal B};R)=\\max\\{W_g({\\mathcal A};R),W_g({\\mathcal B};R)\\}",
+   "name": "FBMinMax.width_join",
+   "card": "path-fixed-join-width"},
+  {"tex": "W_g([A,C]_I;R)\\le \\max\\{W_g([A,B]_I;R),W_g([B,C]_I;R)\\}",
+   "name": "FBMinMax.width_pathInterval_le",
+   "card": "inside-width"},
+  {"tex": "W_g([A,C]_I;R)\\le \\max\\{W_g([A,B]_I;R),W_g([B,C]_I;R)\\}",
+   "name": "FBMinMax.width_pathInterval_le",
+   "card": "path-fixed-join-width"}],
+ "skipped": ["FBMinMax.height_reparam"]}

@@ -1,0 +1,17 @@
+export const meta = {"kind": "Concept", "label": "Path interval", "section": "sweepout-notation", "order": 3, "symbol": "\\Omega_A^B\\in[A,B]_I", "summary": "Paths from $A$ to $B$ whose fillings stay in $[A,B]$.", "rules": ["path-interval-concatenation"], "entry": "notation"};
+
+For $I=[a,b]$ and a <Ref to="set-interval">set interval</Ref> $[A,B]$,
+$$
+\begin{aligned}
+[A,B]_I=\{\,\Omega:I\to[A,B]\mid{}&
+\ \Omega_a=A,\quad\Omega_b=B,\\
+&\ \Omega\text{ satisfies (sw2)}\,\}.
+\end{aligned}
+$$
+So a <Ref to="filling-path">filling path</Ref> $\Omega_A^B\in[A,B]_I$ starts at $A$, ends at $B$, and every filling lies between them.
+
+<Conventions>
+
+Keep the subscript $I$ even on the unit interval. If $B$ has compact support, it supplies a common compact support for every such path.
+
+</Conventions>

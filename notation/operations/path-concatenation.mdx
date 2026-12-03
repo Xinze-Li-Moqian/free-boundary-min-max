@@ -1,0 +1,14 @@
+export const meta = {"kind": "Concept", "label": "Concatenation", "section": "sweepout-notation", "order": 1, "symbol": "\\Omega_A^B\\star\\Omega_B^C", "summary": "Join two paths at a common filling.", "rules": ["path-interval-concatenation", "path-concatenation-height", "path-fixed-join-width"], "entry": "notation"};
+
+If the last filling of $\Omega_A^B$ equals the first filling of $\Omega_B^C$ in $L^1$, concatenate the paths at $B$. On the unit interval,
+$$
+(\Omega_A^B\star\Omega_B^C)(t)=
+\begin{cases}\Omega_A^B(2t),&0\le t\le 1/2,\\
+\Omega_B^C(2t-1),&1/2\le t\le1.\end{cases}
+$$
+
+<Remarks>
+
+Agreement of the fillings gives <Ref to="free-boundary-min-max:def-sweepout#statement.continuity">(sw2)</Ref> at the join; equality of their relative boundary cycles alone is insufficient. The union of two compact supports is compact. Taking relative boundaries commutes with the join: $\partial_I(\Omega_A^B\star\Omega_B^C)=\Phi_A^B\star\Phi_B^C$, where $\Phi_A^B(t)=\partial_I(\Omega_A^B(t))$. For <Ref to="free-boundary-min-max:def-nested-sweepout">Morse sublevel families</Ref>, joining at a regular endpoint uses the collar construction with arbitrarily small height error.
+
+</Remarks>

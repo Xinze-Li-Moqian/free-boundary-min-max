@@ -3,19 +3,7 @@ import { paperHref } from '@reader/paperHref.js';
 
 <CopyContext.Provider value={true}>
 
-<h2 id="fillings-and-sweepouts">Fillings, paths and targets</h2>
-
-Let $I=[a,b]$. The three expressions below distinguish a filling, a path with prescribed endpoints, and a sweepout of a target.
-
-| Notation | What it specifies |
-| --- | --- |
-| <Ref to="path-interval">$\Omega_t\in[A,B]$</Ref> | At time $t$, the filling contains $A$ and lies in $B$, up to volume zero. |
-| <Ref to="path-interval">$\Omega_A^B\in[A,B]_I$</Ref> | The chosen path starts at $A$, ends at $B$, and stays between them. The endpoint symbols $\Omega_A^B$ alone specify only the endpoints. |
-| <Ref to="def-sweepout">$\Omega\in\mathcal S_I(U)$</Ref> | The path sweeps out the target $U$ and has smooth inclusion endpoints. |
-
-<PaperObject id="filling-path" />
-
-A path with <Ref to="statements-lem-sweepout-consequences-common-compact-support">common compact support</Ref> sweeps out $U$ when <Ref to="def-sweepout#statement.inclusion">$U\subseteq\Omega_b\setminus\Omega_a$</Ref>. Keep the subscript $I$ in $[A,B]_I$ even when $I=[0,1]$. The superscript in <Ref to="path-interval">$[A,B]_I^{\mathrm{mon}}$</Ref> additionally requires $\Omega_s\subseteq\Omega_t$ for $s\le t$.
+<NotationIndex />
 
 <h2 id="slices-and-perimeter">From a filling to its slice</h2>
 
@@ -32,12 +20,6 @@ At time $t$ put $E=\Omega_A^B(t)$. The filling determines the following objects.
 <h2 id="sweepout-classes-and-widths">Sweepout classes and widths</h2>
 
 <PaperObject id="sweepout-classes" />
-
-<h2 id="path-operations">Path operations</h2>
-
-<PaperObject id="path-operations" />
-
-In <a href={paperHref('sharp-localization', 'sharp-non-escape', 'proof-claim-non-escape-inside-width')}>Sharp's comparison of inside widths</a>, the family $[\varnothing,D]_I\star\{\Omega_D^U\}$ varies the sweepout from $\varnothing$ to $D$ and holds the cap from $D$ to $U$ fixed. The two pieces join at the filling $D$. The <Ref to="path-fixed-join-width">fixed-join formula</Ref> therefore applies.
 
 <h2 id="sequences-and-limits">Path sequences and local limits</h2>
 

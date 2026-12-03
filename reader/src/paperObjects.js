@@ -1,6 +1,15 @@
 import {paperHref} from './paperHref.js';
 import {citedDefinitions, files, proofs, summaries, setups, parts, termDefinitions, readings} from '@paper/catalog.js';
-import {canonicalObjectId} from '@paper/pages/chapter-route.js';
+import {canonicalObjectId as paperCanonicalId} from '@paper/pages/chapter-route.js';
+import notation from 'virtual:notation-index';
+
+// Notation cards come from the shared upstream package; a paper prefix on them is redundant.
+const upstream = new Set(notation.ids);
+const withoutPaper = id => id.slice(id.indexOf(':') + 1);
+const isUpstream = id => upstream.has(withoutPaper(id).split('#')[0]);
+// A reference qualified by the current paper's own name is a local reference.
+const ownPrefix = __PAPER__ + ':';
+const canonicalObjectId = id => isUpstream(id) || id.startsWith(ownPrefix) ? paperCanonicalId(withoutPaper(id)) : paperCanonicalId(id);
 
 const objects = new Map();
 for (const [path, entry] of [...Object.entries(files), ...Object.entries(termDefinitions)]) {
@@ -17,6 +26,7 @@ for (const [id, {directory, entry}] of Object.entries(citedDefinitions)) {
 
 // Resolve unqualified references inside a borrowed card in its author's namespace.
 export function relativeObjectId(owner, to) {
+  if (isUpstream(to)) return withoutPaper(to);
   const colon = owner?.indexOf(':') ?? -1;
   return colon < 0 || to.includes(':') ? to : owner.slice(0, colon + 1) + to;
 }

@@ -1,0 +1,42 @@
+.notation-category + .notation-category { margin-top: 2.2rem; }
+.notation-rows { border-top: 1px solid var(--rule); }
+.notation-row {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, 13rem) 1fr auto;
+  gap: .2rem 1.2rem;
+  align-items: baseline;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.notation-symbol { white-space: nowrap; }
+.notation-text { display: flex; flex-direction: column; gap: .1rem; }
+.notation-name { color: var(--paper); font-weight: 600; }
+/* The website's revision marker, reused for formalized cards. */
+:root { --phosphor: #adff70; }
+.lean-mark { position: relative; display: inline-block; padding: 0 3px; color: var(--phosphor); font-family: KaTeX_Main, serif; font-size: 1.05em; line-height: 1; cursor: help; animation: lean-glow 2.6s ease-in-out infinite; }
+.lean-mark:focus-visible { outline: 1px solid var(--phosphor); outline-offset: 2px; border-radius: 3px; }
+.lean-mark:is(:hover, :focus-visible)::after {
+  content: attr(data-tip); position: absolute; z-index: 5; top: calc(100% + 7px); right: 0;
+  width: max-content; max-width: 15rem; padding: 7px 11px;
+  border: 1px solid #314132; border-radius: 5px; background: #101610; color: #e3ece1;
+  box-shadow: 0 4px 16px #0008; font-family: inherit; font-size: 13px; font-style: normal; line-height: 1.4; white-space: normal;
+}
+@keyframes lean-glow {
+  0%, 48%, 100% { opacity: .7; text-shadow: none; }
+  20% { opacity: 1; text-shadow: 0 0 5px #9cff6859; }
+}
+@media (prefers-reduced-motion: reduce) { .lean-mark { animation: none; opacity: .9; } }
+.reading-disclosure[data-part="lean"] > summary { color: var(--phosphor); font-family: KaTeX_Typewriter, ui-monospace, monospace; font-style: normal; }
+.note-body ul.notation-rules { margin: .9rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.notation-rules > li { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; border-bottom: 1px solid var(--rule); }
+.notation-block-title { display: block; margin-top: .9rem; color: var(--muted); font-size: .85em; font-style: italic; }
+.notation-block { margin-top: .4rem; }
+.notation-block > :is(p, ul):first-of-type { margin-top: .2rem; }
+.notation-card-symbol { margin: .35rem 0 .6rem; font-size: 1.15em; }
+@media (max-width: 34rem) {
+  .notation-row { grid-template-columns: 1fr auto; }
+  .notation-row > .notation-text { grid-column: 1 / -1; grid-row: 2; }
+  .notation-symbol { white-space: normal; }
+}
+.notation-generated .notation-block-title code { color: var(--phosphor); font-family: KaTeX_Typewriter, ui-monospace, monospace; font-style: normal; }
+.notation-generated > div { overflow-x: auto; }

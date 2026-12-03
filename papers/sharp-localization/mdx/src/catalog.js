@@ -6,7 +6,12 @@ import sourceReadings from 'virtual:formula-readings';
 
 import {placements} from 'virtual:sharp-numbering';
 
-const localModules = import.meta.glob(['./statements/*.mdx', './equations/*.mdx', './objects/*.mdx'], { eager: true });
+// Notation cards live in the shared package and register as ordinary objects.
+const notation = import.meta.glob('../../../../notation/*/*.mdx', { eager: true });
+const localModules = {
+  ...import.meta.glob(['./statements/*.mdx', './equations/*.mdx', './objects/*.mdx'], { eager: true }),
+  ...Object.fromEntries(Object.entries(notation).map(([path, entry]) => ['./objects/' + path.split('/').pop(), entry])),
+};
 export const files = Object.fromEntries(Object.entries(localModules).map(([path, entry]) => {
   const id = path.split('/').pop().slice(0, -4);
   return [path, {...entry, meta: {...entry.meta, ...placements[id]}}];

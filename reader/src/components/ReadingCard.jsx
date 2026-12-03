@@ -15,7 +15,7 @@ const NextLayer = createContext(0);
 
 export function Ref({to, children, ...props}) {
   const target = relativeObjectId(useContext(CurrentObject), to);
-  if (target !== to && !hasObject(target)) {
+  if (target.includes(':') && !hasObject(target)) {
     // Less frequently used dependencies open in the full source reader.
     const paper = target.slice(0, target.indexOf(':'));
     return <ManuscriptLink href={paperHref(paper) + '#/o/' + encodeURIComponent(to)}
@@ -177,7 +177,7 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
         <div className="reading-content" ref={content}><CurrentObject.Provider value={object.id}><ObjectContents object={object} operandPreview={layer.operandPreview} /></CurrentObject.Provider>
           {inFreeBoundary && <a className="reading-source" href={href} onClick={openSource}>Open in Free Boundary</a>}
           {object.part === 'body' && leanCards[object.id] && <details className="reading-disclosure" data-part="lean">
-            <summary>Lean</summary>
+            <summary>lean</summary>
             <div>{leanCards[object.id].map(({name, html, file, line, href}) => <div className="reading-lean" key={name}>
               <div className="reading-lean-code" dangerouslySetInnerHTML={{__html: html}} />
               <a href={href} target="_blank" rel="noreferrer">{file}:{line}</a>

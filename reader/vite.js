@@ -1,6 +1,7 @@
-import {readFileSync, readdirSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import katexRender from 'katex';
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 import mdx from '@mdx-js/rollup';
@@ -11,7 +12,7 @@ import {viteSingleFile} from 'vite-plugin-singlefile';
 
 const leanPaper = 'free-boundary-min-max';
 const leanSource = 'https://github.com/Xinze-Li-Moqian/free-boundary-min-max/blob/main/lean/';
-const declaration = /^(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|protected|private)\s+)*(?:theorem|lemma|def|abbrev|class|structure|instance)\s+([^\s({\[:]+)/;
+const declaration = /^(?:@\[.*?\]\s+(?=(?:noncomputable|protected|private|theorem|lemma|def|abbrev|class|structure|instance)\b))?(?:(?:noncomputable|protected|private)\s+)*(?:theorem|lemma|def|abbrev|class|structure|instance)\s+([^\s({\[:]+)/;
 
 // A Lean docstring opening with "Card: `id`, `id`." links its declaration to those cards.
 function leanDeclarations(root) {
@@ -44,7 +45,7 @@ function leanDeclarations(root) {
   return cards;
 }
 
-function leanCards(root, paper) {
+function leanCards(root, paper, notationRoot) {
   const id = 'virtual:lean-cards';
   return {
     name: 'lean-cards',
@@ -52,13 +53,53 @@ function leanCards(root, paper) {
     async load(source) {
       if (source !== '\0' + id) return;
       const {codeToHtml} = await import('shiki');
-      const prefix = paper === leanPaper ? '' : leanPaper + ':';
+      // Notation cards belong to the shared package, so every paper uses their bare ids.
+      const upstream = new Set(readdirSync(notationRoot, {recursive: true}).filter(f => f.endsWith('.mdx')).map(f => f.split('/').pop().slice(0, -4)));
+      const prefix = card => paper === leanPaper || upstream.has(card) ? '' : leanPaper + ':';
       const cards = {};
       for (const [card, list] of Object.entries(leanDeclarations(root))) {
-        cards[prefix + card] = await Promise.all(list.map(async ({code, ...entry}) =>
+        cards[prefix(card) + card] = await Promise.all(list.map(async ({code, ...entry}) =>
           ({...entry, html: await codeToHtml(code, {lang: 'lean4', theme: 'github-dark-dimmed'})})));
       }
       return 'export default ' + JSON.stringify(cards);
+    },
+  };
+}
+
+// The notation package: one card per file, grouped by category directory. Each notation card's
+// meta lists the rows it contributes to the appendix index; TeX is rendered here at build time.
+// Lean is the source of a card's symbol and of its rules' statements once they are exported
+// (lean/scripts/Export.lean); the hand-written meta.symbol remains the fallback.
+function notationIndex(root, katex, leanTexFile) {
+  const id = 'virtual:notation-index';
+  const tex = (source, displayMode = false) => katexRender.renderToString(source, {...katex, displayMode});
+  const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const inline = text => text.split(/\$([^$]+)\$/).map((part, i) => i % 2 ? tex(part) : escape(part)).join('');
+  return {
+    name: 'notation-index',
+    resolveId: source => source === id ? '\0' + id : null,
+    load(source) {
+      if (source !== '\0' + id) return;
+      const categories = JSON.parse(readFileSync(join(root, 'categories.json'), 'utf8'));
+      const symbols = {}, owners = {}, ids = [], statements = {};
+      const lean = existsSync(leanTexFile) ? JSON.parse(readFileSync(leanTexFile, 'utf8')) : {symbols: {}, statements: []};
+      this.addWatchFile(leanTexFile);
+      for (const {card, name, tex: source} of lean.statements) {
+        (statements[card] ??= []).push({name: name.replace(/^FBMinMax\./, ''), html: tex(source, true)});
+      }
+      for (const category of categories) {
+        const directory = join(root, category.id);
+        this.addWatchFile(directory);
+        const cards = readdirSync(directory).filter(f => f.endsWith('.mdx')).map(file => ({id: file.slice(0, -4),
+          ...JSON.parse(readFileSync(join(directory, file), 'utf8').match(/^export const meta = (\{.*\});$/m)[1])}));
+        ids.push(...cards.map(card => card.id));
+        category.entries = cards.filter(c => c.entry === 'notation').sort((a, b) => a.order - b.order).map(card => {
+          symbols[card.id] = tex(lean.symbols[card.id] ?? card.symbol);
+          for (const rule of card.rules ?? []) (owners[rule] ??= []).push(card.id);
+          return {id: card.id, name: card.label, symbol: symbols[card.id], summary: inline(card.summary)};
+        });
+      }
+      return 'export default ' + JSON.stringify({categories, symbols, owners, ids, statements});
     },
   };
 }
@@ -68,6 +109,7 @@ export function paperReader(paperUrl, {katex, plugins = [], remark = [], rehype 
   const slug = new URL('../', paperUrl).pathname.split('/').filter(Boolean).at(-1);
   return defineConfig({
     cacheDir: urlPath('../node_modules/.vite/' + slug, import.meta.url),
+    define: {__PAPER__: JSON.stringify(slug)},
     resolve: {alias: {
       '@reader': urlPath('./src', import.meta.url),
       '@paper': urlPath('./src', paperUrl),
@@ -75,7 +117,8 @@ export function paperReader(paperUrl, {katex, plugins = [], remark = [], rehype 
     server: {fs: {allow: [urlPath('../', import.meta.url)]}},
     plugins: [
       ...plugins,
-      leanCards(urlPath('../lean', import.meta.url), slug),
+      leanCards(urlPath('../lean', import.meta.url), slug, urlPath('../notation', import.meta.url)),
+      notationIndex(urlPath('../notation', import.meta.url), katex, urlPath('../lean/notation-tex.json', import.meta.url)),
       {enforce: 'pre', ...mdx({
         providerImportSource: '@mdx-js/react',
         remarkPlugins: [remarkGfm, remarkMath, ...remark],

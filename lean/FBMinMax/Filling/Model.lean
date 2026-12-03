@@ -1,4 +1,5 @@
 import Mathlib.Topology.Path
+import FBMinMax.Tex
 import Mathlib.Basic.ENNReal.Basic
 
 /-!
@@ -26,7 +27,18 @@ The perimeter of a filling measured in a region, monotone in the region. -/
 class FillingModel (F R : Type*) [PartialOrder F] [TopologicalSpace F] [Preorder R] where
   /-- `Per_g(E; r)`: the perimeter of the filling `E` measured in the region `r`. -/
   per : R → F → ℝ≥0∞
-  /-- Card: `path-endpoint-bound`. Monotonicity of the perimeter measure in the region. -/
-  per_mono : ∀ {r r' : R}, r ≤ r' → ∀ E, per r E ≤ per r' E
+  /-- Card: `height-region-monotone`. Monotonicity of the perimeter measure in the region. -/
+  per_mono : ∀ {R₁ R₂ : R}, R₁ ≤ R₂ → ∀ E, per R₁ E ≤ per R₂ E
+
+tex_notation Eq "#1=#2"
+tex_notation LE.le "#1\\le #2"
+tex_notation Max.max "\\max\\{#1,#2\\}"
+tex_notation Membership.mem "#2\\in #1"
+tex_notation HasSubset.Subset "#1\\subseteq #2"
+tex_notation Singleton.singleton "\\{#1\\}"
+tex_notation FillingModel.per "\\Per_g(#2;#1)"
+tex_notation Bot.bot "\\varnothing"
+tex_notation DFunLike.coe "#1(#2)"
+tex_notation Path.trans "#1\\star #2"
 
 end FBMinMax

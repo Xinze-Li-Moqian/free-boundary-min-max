@@ -1,0 +1,18 @@
+export const meta = {"kind": "Concept", "label": "Height", "section": "sweepout-notation", "order": 1, "symbol": "\\mathcal H_g(\\Omega;R)", "summary": "The largest perimeter of a filling along the path, measured in $R$.", "rules": ["path-concatenation-height", "path-reversal-height", "path-reparametrization-height", "path-endpoint-bound", "height-region-monotone"], "entry": "notation"};
+
+For a <Ref to="filling-path">filling path</Ref> $\Omega$ on $I$, a metric $g$ and a Borel region $R$,
+$$
+\mathcal H_g(\Omega;R)=\sup_{t\in I}\Per_g(\Omega_t;R).
+$$
+
+<Conventions>
+
+Omit $R$ for the full perimeter and $g$ for the fixed metric.
+
+</Conventions>
+
+<Remarks>
+
+Full perimeter is continuous on a filling path with common compact support, so its supremum is a maximum.
+
+</Remarks>
