@@ -13,8 +13,10 @@ const bareId = id => id.slice(id.indexOf(':') + 1);
 export function LeanMark({ id }) {
   const lean = leanCards[relativeObjectId(useContext(CurrentObject), id)];
   if (!lean) return null;
-  const tip = 'Formalized in Lean: ' + lean.map(d => d.name.replace(/^FBMinMax\./, '')).join(', ');
-  return <span className="lean-mark" tabIndex="0" role="img" aria-label={tip} data-tip={tip}>⊢</span>;
+  const fields = notation.assumptions[bareId(id)];
+  const tip = 'Formalized in Lean: ' + lean.map(d => d.name.replace(/^FBMinMax\./, '')).join(', ')
+    + (fields ? '. Rests on the abstract model fields ' + fields.join(', ') + '.' : '. Proved from the definitions alone.');
+  return <span className={'lean-mark' + (fields ? ' lean-mark-assumed' : '')} tabIndex="0" role="img" aria-label={tip} data-tip={tip}>⊢</span>;
 }
 
 export function NotationIndex({ only, headings = true }) {
@@ -32,19 +34,21 @@ export function NotationIndex({ only, headings = true }) {
             <LeanMark id={id} />
           </div>)}
       </div>
-      {category.chains && <Chains chains={category.chains} />}
+      {category.chains && <Chains chains={category.chains} rule={category.chainRule} />}
     </section>);
 }
 
 // Inclusions between families, and the reversed inequalities between their widths.
-function Chains({ chains }) {
+function Chains({ chains, rule }) {
   const link = (id, html) => <Ref to={id}><span dangerouslySetInnerHTML={{ __html: html }} /></Ref>;
   const joined = (items, relation) => items.map((item, i) => <span key={item.id}>
     {i > 0 && <span className="notation-relation" dangerouslySetInnerHTML={{ __html: notation.relations[relation] }} />}
     {link(item.id, item.html)}
   </span>);
   return <div className="notation-chains">
-    <span className="notation-block-title">Inclusions</span>
+    <span className="notation-block-title notation-chains-title">
+      {rule ? <Ref to={rule}>Inclusions</Ref> : 'Inclusions'}{rule && <LeanMark id={rule} />}
+    </span>
     {chains.map(chain => {
       const widths = chain.filter(id => notation.widths[id]).reverse().map(id => ({ id, html: notation.widths[id] }));
       return <div className="notation-chain" key={chain.join()}>

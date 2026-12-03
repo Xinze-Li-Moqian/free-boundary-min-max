@@ -43,3 +43,5 @@
 .notation-chains { margin-top: 1rem; }
 .notation-chain { display: flex; flex-wrap: wrap; gap: .3rem 2.5rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
 .notation-relation { margin: 0 .45em; color: var(--muted); }
+.lean-mark-assumed { opacity: .5; animation: none; }
+.notation-chains-title { display: flex; align-items: baseline; gap: .4rem; }

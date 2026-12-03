@@ -95,6 +95,7 @@ partial def explicitArgs (opts : Render) (f : Expr) (args : Array Expr) : MetaM 
   for i in [0:args.size] do
     if h : i < info.paramInfo.size then
       unless info.paramInfo[i].binderInfo.isExplicit do continue
+    if ← isProof args[i]! then continue
     out := out.push (← texOf opts args[i]!)
   return out
 
@@ -107,13 +108,22 @@ partial def texOf (opts : Render) (e : Expr) : MetaM String := do
   | _ =>
     let f := e.getAppFn
     let args := e.getAppArgs
+    if let .fvar id := f then
+      let rendered ← args.mapM (texOf opts)
+      return (← texVar opts id) ++ "(" ++ ", ".intercalate rendered.toList ++ ")"
     let .const c _ := f | opts.incomplete.set true; return toString (← ppExpr e)
     if c == ``OfNat.ofNat && args.size ≥ 2 then return ← texOf opts args[1]!
+    -- `⨆ t, f t` and `⨅ t, f t`: the bound variable becomes the subscript.
+    if (c == `iSup || c == `iInf) && args.size > 0 then
+      if let .lam n ty body _ := args.back! then
+        return ← withLocalDeclD n ty fun x => do
+          let op := if c == `iSup then "\\sup_{" else "\\inf_{"
+          return op ++ (← texVar opts x.fvarId!) ++ "}" ++ (← texOf opts (body.instantiate1 x))
     -- Inclusion of sets is `≤` once elaborated; the paper writes `⊆`.
     if c == ``LE.le && args.size == 4 && args[0]!.isAppOf `Set then
       return (← texOf opts args[2]!) ++ "\\subseteq " ++ (← texOf opts args[3]!)
-    -- The reverse of a chosen path from `A` to `B` is written with its endpoints exchanged.
-    if c == `Path.symm && args.size > 0 then
+    -- The template `#reversed` writes a chosen path with its endpoints exchanged.
+    if (← templateOf c) == some "#reversed" && args.size > 0 then
       if let .fvar id := args.back! then return ← texVar opts id (reversed := true)
     -- `image2 f 𝒜 ℬ` joins every pair; it renders through the template of `f`.
     if c == `Set.image2 && args.size == 6 then
@@ -121,6 +131,8 @@ partial def texOf (opts : Render) (e : Expr) : MetaM String := do
         if let some t ← templateOf g then
           return fill t #["", ← texOf opts args[4]!, ← texOf opts args[5]!]
     let rendered ← explicitArgs opts f args
+    -- A coercion to a function, not yet applied, is the function itself.
+    if c == `DFunLike.coe && rendered.size == 1 then return rendered[0]!
     match ← templateOf c with
     | some t => return fill t (#["" ] ++ rendered)
     | none =>

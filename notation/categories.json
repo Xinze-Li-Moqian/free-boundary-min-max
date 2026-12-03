@@ -28,6 +28,7 @@
         "inside-sweepout",
         "exact-endpoint-width"
       ]
-    ]
+    ],
+    "chainRule": "sweepout-class-inclusions"
   }
 ]

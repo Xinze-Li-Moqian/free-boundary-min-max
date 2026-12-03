@@ -40,5 +40,9 @@ tex_notation FillingModel.per "\\Per_g(#2;#1)"
 tex_notation Bot.bot "\\varnothing"
 tex_notation DFunLike.coe "#1(#2)"
 tex_notation Path.trans "#1\\star #2"
+tex_notation Path.symm "#reversed"
+tex_notation Path.reparam "#1\\circ #2"
+tex_notation Continuous "#1\\text{ continuous}"
+tex_notation Top.top "M"
 
 end FBMinMax

@@ -2,7 +2,8 @@ import FBMinMax
 
 /-!
 Write `notation-tex.json` for the reader: the TeX symbol of every card declared with
-`card_symbol`, and the rendered statement of every theorem whose docstring names a card.
+`card_symbol`, the rendered statement of every theorem whose docstring names a card, and the
+abstract model fields each such declaration rests on.
 Statements that use a constant without a TeX template are listed as skipped instead.
 
 Run from `lean/` with `lake env lean scripts/Export.lean`.
@@ -21,18 +22,49 @@ def cardIds (doc : String) : List String :=
   | _ :: rest :: _ => odds (((rest.splitOn ". ").headD rest).splitOn "`")
   | _ => []
 
+/-- The fields of the abstract model that a declaration rests on: the analytic conditions of
+`SweepoutConditions`, the currents and varifolds of `FillingCurrents` and `VarifoldWeights`,
+and the monotonicity of the perimeter, found by following the
+declaration's constants through this library. -/
+def modelFields (env : Environment) (root : Name) : Array String := Id.run do
+  let assumed := fun (c : Name) =>
+    ([`FBMinMax.SweepoutConditions, `FBMinMax.FillingCurrents, `FBMinMax.VarifoldWeights].any
+        (·.isPrefixOf c) || c == `FBMinMax.FillingModel.per_mono) &&
+      (env.getProjectionFnInfo? c).isSome
+  let mut seen : NameSet := {}
+  let mut stack := #[root]
+  let mut out : Array String := #[]
+  while !stack.isEmpty do
+    let n := stack.back!
+    stack := stack.pop
+    if seen.contains n then continue
+    seen := seen.insert n
+    if assumed n then
+      out := out.push (match n with | .str _ s => s | _ => toString n)
+      continue
+    let some info := env.find? n | continue
+    for c in info.getUsedConstantsAsSet do
+      if (`FBMinMax).isPrefixOf c then stack := stack.push c
+  return out.qsort (· < ·)
+
 #eval show MetaM Unit from do
   let env ← getEnv
   let mut statements : Array Json := #[]
   let mut skipped : Array Json := #[]
+  let mut assumptions : Array Json := #[]
   let modules := env.header.moduleNames
   for i in [0:modules.size] do
     unless (`FBMinMax).isPrefixOf modules[i]! do continue
     for name in env.header.moduleData[i]!.constNames do
-      let some (.thmInfo info) := env.find? name | continue
       let some doc ← findDocString? env name | continue
       let cards := cardIds doc
       if cards.isEmpty then continue
+      let fields := modelFields env name
+      unless fields.isEmpty do
+        for card in cards do
+          assumptions := assumptions.push <| Json.mkObj
+            [("card", card), ("name", toString name), ("fields", toJson fields)]
+      let some (.thmInfo info) := env.find? name | continue
       match ← statementTex info.type with
       | some tex =>
         for card in cards do
@@ -41,6 +73,7 @@ def cardIds (doc : String) : List String :=
       | none => skipped := skipped.push (toString name)
   let symbols := (symbolExt.getState env).toList.map fun (card, tex) => (card, Json.str tex)
   let out := Json.mkObj
-    [("symbols", Json.mkObj symbols), ("statements", Json.arr statements), ("skipped", Json.arr skipped)]
+    [("symbols", Json.mkObj symbols), ("statements", Json.arr statements),
+     ("assumptions", Json.arr assumptions), ("skipped", Json.arr skipped)]
   IO.FS.writeFile "notation-tex.json" (out.pretty ++ "\n")
-  IO.println s!"{symbols.length} symbols, {statements.size} statements, {skipped.size} skipped"
+  IO.println s!"{symbols.length} symbols, {statements.size} statements, {assumptions.size} assumption records, {skipped.size} skipped"
