@@ -1,5 +1,33 @@
 [
-  {"id": "paths", "title": "Paths"},
-  {"id": "operations", "title": "Path operations"},
-  {"id": "functionals", "title": "Height and width"}
+  {
+    "id": "paths",
+    "title": "Paths"
+  },
+  {
+    "id": "slices",
+    "title": "From a filling to its slice"
+  },
+  {
+    "id": "operations",
+    "title": "Path operations"
+  },
+  {
+    "id": "functionals",
+    "title": "Height and width"
+  },
+  {
+    "id": "classes",
+    "title": "Sweepout classes",
+    "chains": [
+      [
+        "nested-sweepout-class",
+        "monotone-sweepout-class",
+        "sweeps-out"
+      ],
+      [
+        "inside-sweepout",
+        "exact-endpoint-width"
+      ]
+    ]
+  }
 ]

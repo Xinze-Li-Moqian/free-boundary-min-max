@@ -1,0 +1,13 @@
+export const meta = {"kind": "Concept", "label": "Finite-perimeter inclusion endpoints", "section": "sweepout-notation", "order": 2, "symbol": "\\mathcal S_I^{\\mathrm{fp}}(U)", "width": "W_{\\mathrm{ord}}(U)", "summary": "Inclusion endpoints of finite perimeter, full height; width $W_{\\mathrm{ord}}(U)$.", "entry": "notation"};
+import { paperHref } from '@reader/paperHref.js';
+
+For a compactly supported Caccioppoli target $U$, $\mathcal S_I^{\mathrm{fp}}(U)$ consists of the <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> with <Ref to="free-boundary-min-max:def-sweepout#statement.inclusion">inclusion endpoints</Ref> of finite perimeter. Every filling may move in $M$, and the height counts the entire slice:
+$$
+W_{\mathrm{ord}}(U)=\inf_{\Omega\in\mathcal S_I^{\mathrm{fp}}(U)}\mathcal H(\Omega).
+$$
+
+<Remarks>
+
+For a smooth target, <a href={paperHref('sharp-localization', 'sweepout-constructions', 'lem-width-comparison')}>Sharp's endpoint approximation</a> identifies this infimum with the <Ref to="free-boundary-min-max:def-width">ordinary width</Ref>.
+
+</Remarks>

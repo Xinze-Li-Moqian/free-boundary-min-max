@@ -24,7 +24,13 @@ export function indexDocument(src, chapterList = chapters) {
   const trees = new Map();
   const proofChapters = new Map();
   const claims = new Map();
-  const pathFor = (dir, id) => join(src, dir, id + '.mdx');
+  // Notation cards live in the shared package beside the papers.
+  const notation = join(src, '../../../../notation');
+  const upstream = id => readdirSync(notation).map(category => join(notation, category, id + '.mdx')).find(existsSync);
+  const pathFor = (dir, id) => {
+    const local = join(src, dir, id + '.mdx');
+    return dir === 'objects' && !existsSync(local) ? upstream(id) ?? local : local;
+  };
   function read(dir, id) {
     const file = pathFor(dir, id);
     if (!trees.has(file)) trees.set(file, processor.parse(readFileSync(file, 'utf8')));

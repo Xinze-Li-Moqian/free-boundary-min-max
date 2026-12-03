@@ -85,7 +85,7 @@ theorem width_join (R : Region) (𝒜 : Set (FillingPath A B)) (ℬ : Set (Filli
   simp only [width, iInf_image2, height_trans, iInf_sup_eq, sup_iInf_eq]
   exact iInf₂_comm _
 
-/-- Card: `inside-width`, `path-fixed-join-width`. Applied to path intervals:
+/-- Card: `path-fixed-join-width`. Applied to path intervals:
 `W([A,B]_I ⋆ [B,C]_I) = max {W([A,B]_I), W([B,C]_I)}`, and the joined family lies in
 `[A,C]_I`, so `W([A,C]_I) ≤ max {W([A,B]_I), W([B,C]_I)}`. -/
 theorem width_pathInterval_le (R : Region) :

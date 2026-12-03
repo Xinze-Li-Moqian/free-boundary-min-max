@@ -17,13 +17,13 @@ export function LeanMark({ id }) {
   return <span className="lean-mark" tabIndex="0" role="img" aria-label={tip} data-tip={tip}>⊢</span>;
 }
 
-export function NotationIndex({ only }) {
+export function NotationIndex({ only, headings = true }) {
   return notation.categories.filter(c => !only || only.includes(c.id)).map(category =>
     <section key={category.id} className="notation-category">
-      <h2 id={'notation-' + category.id}>{category.title}</h2>
+      {headings && <h2 id={'notation-' + category.id}>{category.title}</h2>}
       <div className="notation-rows">
         {category.entries.map(({ id, name, symbol, summary }) =>
-          <div className="notation-row" key={id} id={id}>
+          <div className="notation-row" key={id} id={headings ? id : undefined}>
             <Ref to={id}><span className="notation-symbol" dangerouslySetInnerHTML={{ __html: symbol }} /></Ref>
             <div className="notation-text">
               <span className="notation-name">{name}</span>
@@ -32,7 +32,27 @@ export function NotationIndex({ only }) {
             <LeanMark id={id} />
           </div>)}
       </div>
+      {category.chains && <Chains chains={category.chains} />}
     </section>);
+}
+
+// Inclusions between families, and the reversed inequalities between their widths.
+function Chains({ chains }) {
+  const link = (id, html) => <Ref to={id}><span dangerouslySetInnerHTML={{ __html: html }} /></Ref>;
+  const joined = (items, relation) => items.map((item, i) => <span key={item.id}>
+    {i > 0 && <span className="notation-relation" dangerouslySetInnerHTML={{ __html: notation.relations[relation] }} />}
+    {link(item.id, item.html)}
+  </span>);
+  return <div className="notation-chains">
+    <span className="notation-block-title">Inclusions</span>
+    {chains.map(chain => {
+      const widths = chain.filter(id => notation.widths[id]).reverse().map(id => ({ id, html: notation.widths[id] }));
+      return <div className="notation-chain" key={chain.join()}>
+        <div>{joined(chain.map(id => ({ id, html: notation.symbols[id] })), 'subseteq')}</div>
+        {widths.length > 1 && <div>{joined(widths, 'le')}</div>}
+      </div>;
+    })}
+  </div>;
 }
 
 // The fixed frame of a notation or rule card: symbol above the body, rules or owners below it.

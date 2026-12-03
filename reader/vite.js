@@ -81,7 +81,7 @@ function notationIndex(root, katex, leanTexFile) {
     load(source) {
       if (source !== '\0' + id) return;
       const categories = JSON.parse(readFileSync(join(root, 'categories.json'), 'utf8'));
-      const symbols = {}, owners = {}, ids = [], statements = {};
+      const symbols = {}, owners = {}, ids = [], statements = {}, widths = {};
       const lean = existsSync(leanTexFile) ? JSON.parse(readFileSync(leanTexFile, 'utf8')) : {symbols: {}, statements: []};
       this.addWatchFile(leanTexFile);
       for (const {card, name, tex: source} of lean.statements) {
@@ -95,11 +95,13 @@ function notationIndex(root, katex, leanTexFile) {
         ids.push(...cards.map(card => card.id));
         category.entries = cards.filter(c => c.entry === 'notation').sort((a, b) => a.order - b.order).map(card => {
           symbols[card.id] = tex(lean.symbols[card.id] ?? card.symbol);
+          if (card.width) widths[card.id] = tex(card.width);
           for (const rule of card.rules ?? []) (owners[rule] ??= []).push(card.id);
           return {id: card.id, name: card.label, symbol: symbols[card.id], summary: inline(card.summary)};
         });
       }
-      return 'export default ' + JSON.stringify({categories, symbols, owners, ids, statements});
+      const relations = {subseteq: tex('\\subseteq'), le: tex('\\le')};
+      return 'export default ' + JSON.stringify({categories, symbols, owners, ids, statements, widths, relations});
     },
   };
 }

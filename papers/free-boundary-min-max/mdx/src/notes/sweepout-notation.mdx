@@ -5,22 +5,6 @@ import { paperHref } from '@reader/paperHref.js';
 
 <NotationIndex />
 
-<h2 id="slices-and-perimeter">From a filling to its slice</h2>
-
-At time $t$ put $E=\Omega_A^B(t)$. The filling determines the following objects.
-
-| Notation | Object |
-| --- | --- |
-| $\llbracket E\rrbracket$ | The mod-two current of integration over the filling. |
-| <Ref to="def-boundary-decomposition">$\Gamma_t=\partial^*E\cap\operatorname{int}M$</Ref> | The geometric slice in the interior of $M$. |
-| <Ref to="def-boundary-decomposition">$\Phi_A^B(t)=\partial_I E$</Ref> | The canonical representative of the relative boundary cycle. The cycle path starts at $\partial_I A$ and ends at $\partial_I B$. |
-| <Ref to="def-varifold">$V_E=\lvert\Phi_A^B(t)\rvert$</Ref> | The varifold induced by the slice. Its mass measure is $\lVert V_E\rVert$. |
-| <Ref to="def-relative-perimeter">$\operatorname{Per}_g(E;R)=\lVert V_E\rVert_g(R)$</Ref> | The perimeter measured in the Borel region $R$. Omit $R$ for the full perimeter. |
-
-<h2 id="sweepout-classes-and-widths">Sweepout classes and widths</h2>
-
-<PaperObject id="sweepout-classes" />
-
 <h2 id="sequences-and-limits">Path sequences and local limits</h2>
 
 On the compact manifold $X$ in Free Boundary, an element of the <Ref to="def-filling-path-class">relative class $\mathcal S[\Omega^{\mathrm{ref}}]$</Ref> is an entire sequence of filling paths. Each path satisfies <Ref to="def-sweepout#statement.continuity">(sw2)</Ref>. The comparison homotopies are jointly $L^1$-continuous on the parameter square, and their two endpoint tracks converge uniformly in the <Ref to="filling-distance">filling distance</Ref> to the prescribed endpoint fillings. The width <Ref to="eq-fixed-class-width">$W_b(\mathcal S[\Omega^{\mathrm{ref}}])$</Ref> is the infimum, over these sequences, of the limit superior of their $b$-heights. Varying the metric changes the heights and leaves the class fixed.

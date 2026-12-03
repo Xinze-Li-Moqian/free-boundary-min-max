@@ -40,3 +40,6 @@
 }
 .notation-generated .notation-block-title code { color: var(--phosphor); font-family: KaTeX_Typewriter, ui-monospace, monospace; font-style: normal; }
 .notation-generated > div { overflow-x: auto; }
+.notation-chains { margin-top: 1rem; }
+.notation-chain { display: flex; flex-wrap: wrap; gap: .3rem 2.5rem; padding: .5rem 0; border-bottom: 1px solid var(--rule); }
+.notation-relation { margin: 0 .45em; color: var(--muted); }
