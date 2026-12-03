@@ -42,9 +42,10 @@
 .reading-toolbar a + .reading-close { margin-inline-start: 0; }
 .reading-source { display: block; width: fit-content; margin-top: .85rem; color: var(--muted); font-size: .88em; }
 .reading-source:is(:hover, :focus-visible) { color: var(--link); }
-.reading-lean { margin: .85rem 0 0; color: var(--muted); font-size: .88em; }
-.reading-lean a { color: inherit; }
-.reading-lean a:is(:hover, :focus-visible) { color: var(--link); }
+.reading-lean + .reading-lean { margin-top: .9rem; }
+.reading-lean > a { color: var(--muted); font-size: .8em; }
+.reading-lean > a:is(:hover, :focus-visible) { color: var(--link); }
+.reading-lean-code pre { margin: 0 0 .3rem; padding: .55rem .7rem; overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--ground) !important; font-size: .74em; line-height: 1.5; }
 .reading-toolbar a { margin-inline-start: auto; }
 .reading-toolbar svg {
   width: 20px;

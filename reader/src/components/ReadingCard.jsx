@@ -176,8 +176,13 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
       <div className="reading-page note-body" data-part={part} tabIndex="0" aria-label={label}>
         <div className="reading-content" ref={content}><CurrentObject.Provider value={object.id}><ObjectContents object={object} operandPreview={layer.operandPreview} /></CurrentObject.Provider>
           {inFreeBoundary && <a className="reading-source" href={href} onClick={openSource}>Open in Free Boundary</a>}
-          {object.part === 'body' && leanCards[object.id] && <p className="reading-lean">Lean: {leanCards[object.id].map(({name, href}, i) =>
-            <span key={name}>{i > 0 && ', '}<a href={href} target="_blank" rel="noreferrer"><code>{name.replace(/^FBMinMax\./, '')}</code></a></span>)}</p>}
+          {object.part === 'body' && leanCards[object.id] && <details className="reading-disclosure" data-part="lean">
+            <summary>Lean</summary>
+            <div>{leanCards[object.id].map(({name, html, file, line, href}) => <div className="reading-lean" key={name}>
+              <div className="reading-lean-code" dangerouslySetInnerHTML={{__html: html}} />
+              <a href={href} target="_blank" rel="noreferrer">{file}:{line}</a>
+            </div>)}</div>
+          </details>}
         </div>
       </div>
     </aside>

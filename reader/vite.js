@@ -30,8 +30,13 @@ function leanDeclarations(root) {
       const line = end + 1 + lines.slice(end + 1).findIndex(l => l.trim());
       const name = lines[line].match(declaration)?.[1]
         ?? owner + '.' + lines[line].match(/^\s+([\w']+)\s*:/)?.[1];
+      const whole = /^(?:class|structure)\b/.test(lines[line]);
+      let last = line;
+      while (lines[last + 1]?.trim() && (whole || !/^\s*(?:\/--|end\b)/.test(lines[last + 1]))) last++;
+      const code = lines.slice(line, last + 1).join('\n');
       for (const id of ids ?? []) {
-        (cards[id] ??= []).push({name: (namespace ? namespace + '.' : '') + name, href: leanSource + path + '#L' + (line + 1)});
+        (cards[id] ??= []).push({name: (namespace ? namespace + '.' : '') + name, code,
+          file: path, line: line + 1, href: leanSource + path + '#L' + (line + 1)});
       }
       i = end;
     }
@@ -44,10 +49,15 @@ function leanCards(root, paper) {
   return {
     name: 'lean-cards',
     resolveId: source => source === id ? '\0' + id : null,
-    load(source) {
+    async load(source) {
       if (source !== '\0' + id) return;
+      const {codeToHtml} = await import('shiki');
       const prefix = paper === leanPaper ? '' : leanPaper + ':';
-      const cards = Object.fromEntries(Object.entries(leanDeclarations(root)).map(([card, list]) => [prefix + card, list]));
+      const cards = {};
+      for (const [card, list] of Object.entries(leanDeclarations(root))) {
+        cards[prefix + card] = await Promise.all(list.map(async ({code, ...entry}) =>
+          ({...entry, html: await codeToHtml(code, {lang: 'lean4', theme: 'github-dark-dimmed'})})));
+      }
       return 'export default ' + JSON.stringify(cards);
     },
   };
