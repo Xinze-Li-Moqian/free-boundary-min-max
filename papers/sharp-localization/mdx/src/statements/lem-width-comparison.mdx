@@ -1,12 +1,12 @@
-export const meta = {"kind": "Lemma", "number": "4.1", "section": "sharp-non-escape"};
+export const meta = {"kind": "Lemma", "number": "3.6", "section": "sweepout-constructions"};
 
-<b className="note-def-title">Lemma 4.1.</b>
+<b className="note-def-title">Lemma 3.6.</b>
 
 For every Caccioppoli set $D$,
 
 $$
-\Per(D)\le\Win(D),\qquad
-\Word(D)\le \inf_{\substack{S:\,\Omega_0=\varnothing\\ \Omega_1=D}}\mathcal H(S)\le\Win(D)\le\Word(D)+\Per(D)<\infty .
+\Per(D)\le\objref{inside-width}{\Win(D)},\qquad
+\Word(D)\le \objref{exact-endpoint-width}{\Wex(D)}\le\objref{inside-width}{\Win(D)}\le\Word(D)+\Per(D)<\infty .
 $$
 
 For a smooth domain $D$, <Ref to="free-boundary-min-max:def-width">$W(D)$</Ref> equals $\Word(D)$.

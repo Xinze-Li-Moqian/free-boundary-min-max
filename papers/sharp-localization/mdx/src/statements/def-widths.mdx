@@ -1,13 +1,28 @@
+import './widths.css';
+
 export const meta = {"kind": "Definition", "number": "2.7", "section": "preliminaries"};
 
-<b className="note-def-title">Definition 2.7.</b>
+<b className="note-def-title">Definition 2.7 (Widths).</b>
 
-For a bounded relatively open target $U$, the <Ref to="free-boundary-min-max:def-width">ordinary width $W(U)$</Ref> is the infimum of $\mathcal H(S)$ over <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> with smooth endpoints satisfying <Ref to="free-boundary-min-max:def-sweepout#statement.boundary">(sw1)</Ref>. For a compactly supported <Ref to="free-boundary-min-max:notes-preliminaries-caccioppoli-set">Caccioppoli set</Ref> $D$, the following <Ref to="def-paths" navigate>paths</Ref> need only have finite-perimeter endpoints. Each row measures the full <Ref to="free-boundary-min-max:def-relative-perimeter">relative perimeter</Ref> in $M$.
+Let $D$ be a compactly supported <Ref to="free-boundary-min-max:notes-preliminaries-caccioppoli-set">Caccioppoli set</Ref>. In each class of <Ref to="def-paths">admissible paths</Ref>, take the infimum of the <Ref to="free-boundary-min-max:statements-def-sweepout-sweepout-height">height</Ref>
 
-<div className="width-comparison">
-<span>Exact endpoints</span><div>$\inf\{\mathcal H(S):$ $\Omega_0=\varnothing,$ $\Omega_1=D\}$</div>
-<span>Inside</span><div>$\Win(D)=\inf\{\mathcal H(S):$ $\Omega_0=\varnothing,\ \Omega_1=D,$ $\Omega_t\subseteq D\text{ for all }t\}$</div>
-<span>Inclusion endpoints</span><div>$\Word(D)=\inf\{\mathcal H(S):$ $\Omega_0\cap D=\varnothing,\ D\subseteq\Omega_1\}$</div>
-</div>
+$$
+\mathcal H(S)=\max_{t\in[0,1]}\objref{free-boundary-min-max:def-relative-perimeter}{\Per(\Omega_t;M)}.
+$$
 
-Only the inside paths must stay in $D$. For smooth $U$, <Ref to="lem-width-comparison">Lemma 4.1</Ref> shows that $\Word(U)=W(U)$. The first row is the infimum in <Ref to="thm-main">Theorem 1.1</Ref>. The earlier <Ref to="free-boundary-min-max:def-relative-sweepout">relative width $W_\partial(U)$</Ref> uses Morse sublevel sweepouts in general position and counts only $\Per(\Omega_t;U)$.
+<table className="sharp-path-widths">
+  <thead><tr><th scope="col">Width</th><th scope="col">Endpoints</th></tr></thead>
+  <tbody>
+    <tr>
+      <th scope="row">$\objref{exact-endpoint-width}{\Wex(D)}$</th>
+      <td><span>$\Omega_0=\varnothing$,</span> <span>$\Omega_1=D$</span></td>
+    </tr>
+    <tr>
+      <th scope="row">$\Word(D)$</th>
+      <td><span>$\Omega_0\cap D=\varnothing$,</span> <span>$D\subseteq\Omega_1$</span></td>
+    </tr>
+  </tbody>
+
+</table>
+
+Both classes allow finite-perimeter endpoints and intermediate fillings anywhere in $M$. For bounded relatively open $D$, the <Ref to="free-boundary-min-max:def-width">ordinary width $W(D)$</Ref> is the last infimum restricted to smooth endpoints, as in <Ref to="free-boundary-min-max:def-sweepout#statement.boundary">(sw1)</Ref>.

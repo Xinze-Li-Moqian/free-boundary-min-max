@@ -112,22 +112,22 @@ A path \emph{changes only in} $K'$ if $\Omega_t\triangle \Omega_0\subset K'$ for
 Admissible homotopies satisfy the same support and continuity conditions on the parameter square $[0,1]^2$. Reversing a path replaces $E_t$ by $E_{1-t}$. To concatenate $E$ and $F$ with $E_1=F_0$, use $E_{2t}$ for $0\le t\le 1/2$ and $F_{2t-1}$ for $1/2\le t\le1$. The two pieces agree at $t=1/2$, so the concatenation is admissible and the height is $\max\{\mathcal H(E),\mathcal H(F)\}$.
 \end{definition}
 
-\begin{definition}\label{def:widths}
-For a bounded relatively open target $U$, $W(U)$ is the infimum of $\mathcal H(S)$ over ordinary sweepouts of $U$, with smooth endpoints as in (sw1). For a compactly supported Caccioppoli set $D$, the following competitors need only have finite-perimeter endpoints. All three rows measure the full relative perimeter in $M$.
+\begin{definition}[Widths]\label{def:widths}
+Let $D$ be a compactly supported Caccioppoli set. In each class of admissible paths, take the infimum of the height
 \[
-\begin{aligned}
-&\inf_{S:\,\Omega_0=\varnothing,\;\Omega_1=D}\mathcal H(S)
-&&\text{no restriction on intermediate fillings},\\
-&\Win(D)=\inf_{\substack{S:\,\Omega_0=\varnothing,\;\Omega_1=D\\\Omega_t\subseteq D\ \text{for all }t}}\mathcal H(S)
-&&\text{all fillings inside }D,\\
-&\Word(D)=\inf_{\substack{S:\,\Omega_0\cap D=\varnothing\\D\subseteq\Omega_1}}\mathcal H(S)
-&&\text{no restriction on intermediate fillings}.
-\end{aligned}
+\mathcal H(S)=\max_{t\in[0,1]}\Per(\Omega_t;M).
 \]
-For smooth $U$, Lemma~\ref{lem:width-comparison} shows that $\Word(U)=W(U)$. The first row is the infimum in Theorem~\ref{thm:main}. The relative width $W_\partial(U)$ in~\cite[Definition~2.26]{Li-I} uses Morse sublevel sweepouts in general position and counts only $\Per(\Omega_t;U)$.
+\begin{center}
+\begin{tabular}{@{}l@{\qquad}l@{}}
+\emph{Width} & \emph{Endpoints} \\[2pt]
+$\hyperref[def:exact-endpoint-width]{\Wex(D)}$ & $\Omega_0=\varnothing$, $\Omega_1=D$ \\
+$\Word(D)$ & $\Omega_0\cap D=\varnothing$, $D\subseteq\Omega_1$
+\end{tabular}
+\end{center}
+Both classes allow finite-perimeter endpoints and intermediate fillings anywhere in $M$. For bounded relatively open $D$, the ordinary width $W(D)$ is the last infimum restricted to smooth endpoints, as in (sw1).
 \end{definition}
 
-These infima are finite by Lemma~\ref{lem:width-comparison}.
+Lemma~\ref{lem:width-comparison} gives finiteness of these infima and $W(D)=\Word(D)$ for smooth domains $D$.
 
 \subsection{Variations, free boundary minimal hypersurfaces and index}
 

@@ -3,17 +3,28 @@
 
 On compact manifolds with boundary, Li--Zhou~\cite{LZ17} obtain free boundary minimal hypersurfaces by min-max. On a noncompact manifold the critical slices can lose their area at infinity. Chambers--Liokumovich~\cite{CL20} prevent this loss in the boundaryless setting by assuming a quantitative gap between the width of a target region and the area of its boundary. We establish a localization criterion at the natural lower bound for the width in the free boundary setting.
 
-For a bounded smooth target $U$, write $\partial_I U=\partial U\cap\intM$. The next theorem uses paths $S=\{\Omega_t\}$ with the exact endpoints $\varnothing$ and $U$. Intermediate fillings may leave $U$. The height $\mathcal H(S)$ counts the whole slice in $M$, so it is at least $\Per(U)=\mathcal H^n(\partial_I U)$ (Definition~\ref{def:paths} and Definition~\ref{def:widths}).
+\phantomsection\label{def:exact-endpoint-width}
+For a bounded open set $U$ with smooth boundary, write $\partial_I U=\partial U\cap\intM$.
+The \emph{exact-endpoint width} of $U$ is the infimum over admissible paths $S=\{\Omega_t\}_{t\in[0,1]}$ (Definition~\ref{def:paths}).
+
+\[
+\Wex(U)=\inf\bigl\{\mathcal H(S):\ \Omega_0=\varnothing,\ \Omega_1=U\bigr\}.
+\]
+
+Intermediate fillings may extend outside $U$.
 
 \begin{theorem}[Sharp localized free boundary min-max]\label{thm:main}
 Let $(M^{n+1},g)$ be a connected, complete, noncompact Riemannian manifold with smooth nonempty boundary, $2\le n\le6$. Let $U\subset M$ be a nonempty bounded open set with smooth boundary such that
 \begin{equation}\label{eq:main-hypothesis}
-\mathcal H^n(\partial_IU)<\inf_{\substack{S:\,\Omega_0=\varnothing\\ \Omega_1=U}}\mathcal H(S).
+\mathcal H^n(\partial_IU)<\Wex(U).
 \end{equation}
-Then there exists a complete, connected, smooth, almost properly embedded free boundary minimal hypersurface $(\Sigma,\partial\Sigma)\subset(M,\partial M)$ meeting $\overline U$ and satisfying
+Then there exists a complete, connected, smooth, almost properly embedded free boundary minimal hypersurface $(\Sigma,\partial\Sigma)\subset(M,\partial M)$ satisfying
 \[
-\mathcal H^n(\Sigma)\le \inf_{\substack{S:\,\Omega_0=\varnothing\\ \Omega_1=U}}\mathcal H(S),\qquad \inda(\Sigma)\le1.
+\Sigma\cap\overline U\ne\varnothing,\qquad
+\mathcal H^n(\Sigma)\le\Wex(U),\qquad
+\inda(\Sigma)\le1.
 \]
+
 \end{theorem}
 
 Here $\inda(\Sigma)$ is the Morse index for ambient deformations tangent to $\partial M$ (Definition~\ref{def:fbmh}); the boundary of $\Sigma$ may be empty, and $\Sigma$ may touch $\partial M$ at interior points. No orientability of $M$, no connectedness of $U$ and no contact between $\overline U$ and $\partial M$ is assumed.
@@ -28,7 +39,7 @@ Let $M=\{x\in\R^{n+1}:x_{n+1}\ge0\}$ with the Euclidean metric, and let $U$ be a
 &\quad +\mathcal H^n\bigl(\partial_IU\cap\{x_1>t\}\bigr)\\
 &=\mathcal H^n(\partial_IU).
 \end{align*}
-The raw path has uniformly nonconcentrating perimeters. Its fixed face is controlled by the boundary measure of $U$, and each moving face has at most the area of an affine hyperplane in any given ball. By $L^1$ continuity and lower semicontinuity of perimeter the bound holds at every parameter. Lemma~\ref{lem:repair} gives admissible paths with height arbitrarily close to this bound, so $\inf_{\substack{S:\,\Omega_0=\varnothing\\ \Omega_1=U}}\mathcal H(S)=\mathcal H^n(\partial_IU)$.
+The raw path has uniformly nonconcentrating perimeters. Its fixed face is controlled by the boundary measure of $U$, and each moving face has at most the area of an affine hyperplane in any given ball. By $L^1$ continuity and lower semicontinuity of perimeter the bound holds at every parameter. Lemma~\ref{lem:repair} gives admissible paths with height arbitrarily close to this bound, so $\Wex(U)=\mathcal H^n(\partial_IU)$.
 
 If a free boundary minimal hypersurface of finite area existed in $M$, reflection across $\partial M$ would give a nonzero stationary integral varifold of finite mass in $\R^{n+1}$. At any point in its support, the monotonicity formula gives a mass lower bound of order $R^n$ in balls of radius $R$, a contradiction as $R\to\infty$.
 \end{example}
@@ -38,27 +49,29 @@ If a free boundary minimal hypersurface of finite area existed in $M$, reflectio
 
 The earlier result~\cite{Li-I} assumes $10\Per(U)\le W_\partial(U)$ for a connected target with $\overline U\cap\partial M\ne\varnothing$. Here $W_\partial(U)$ counts the area of sweepout slices only inside $U$. On the common class of smooth domains,
 \[
-W_\partial(U)\le \inf_{\substack{S:\,\Omega_0=\varnothing\\ \Omega_1=U}}\mathcal H(S)\le W_\partial(U)+\Per(U).
+W_\partial(U)\le \Wex(U)\le W_\partial(U)+\Per(U).
 \]
 For the first inequality, each path from $\varnothing$ to $U$ is an ordinary sweepout in the earlier sense, whose width is bounded below by $W_\partial(U)$. For the second, intersect a nested sweepout in general position with $U$. Its moving face costs at most the relative height of that sweepout, and its fixed face costs at most $\Per(U)$. The clipped path has the exact endpoints $\varnothing$ and $U$, with continuity given by the general-position condition. Taking infima gives the stated bound. Thus the earlier width hypothesis implies~\eqref{eq:main-hypothesis}, and the new area bound is at least as strong.
 
 \subsection*{Proof outline}
 
 \paragraph{The target and the min-max level.}
-The proof of Proposition~\ref{prop:target} selects a component $C$ of $U$ with $\Win(C)>\Per(C)$. At the level $\Word(C)$ we impose the endpoint bound of Definition~\ref{def:good-class}. The paired-ends construction lowers both endpoint perimeters by at least $\Win(C)-\Per(C)$ from the original height. Thus the good paths have the same infimum as all paths with inclusion endpoints (Corollary~\ref{cor:good-width}).
+The proof of Proposition~\ref{prop:target} selects a component $C$ of $U$ for which the paired-ends construction gives good paths approaching the ordinary width of $C$. Both endpoint perimeters stay uniformly below that width (Corollary~\ref{cor:good-width}).
+
+\paragraph{Pull-tight.} Pull-tight fixes the endpoints and makes each near-width limit stationary. A second deformation excludes critical states with ambient index at least two. Both steps use the endpoint gap and precede the selection of a slice near $C$.
 
 \paragraph{Completing nearly full or nearly empty fillings.}
 When $E$ is completed to $E\cup C$, new boundary can appear on $\partial_I C$, and the old boundary inside $C$ disappears. The trace inequality of Lemma~\ref{lem:trace-estimate} compares these two contributions. Proposition~\ref{prop:caps} then gives an admissible path to $E\cup C$ of height at most
 \[
 \Per(E)+\kappa_q\Vol(C\setminus E)+q,
 \]
-with $\kappa_q$ depending only on $C$, $g$ and $q>0$. The corresponding path to $E\setminus C$ costs at most $\kappa_q\Vol(E\cap C)+q$ above $\Per(E)$. Fixing $q$ first and then taking the changed volume sufficiently small brings both costs within the positive gap $(\Win(C)-\Per(C))$.
+with $\kappa_q$ depending only on $C$, $g$ and $q>0$. The corresponding path to $E\setminus C$ costs at most $\kappa_q\Vol(E\cap C)+q$ above $\Per(E)$. Fixing $q$ first and then taking the changed volume sufficiently small brings both costs within the saving from the paired-ends construction.
 
 \paragraph{Selecting a localized critical slice.}
-If all slices of perimeter at least $\Word(C)$ carried very little area near $\overline C$, the part of a good path that fills most of $C$ would lie strictly below $\Word(C)$. The endpoint construction and the cap estimates would turn that part into a good path of height below $\Word(C)$. This proves non-escape at level $\Word(C)$ (Theorem~\ref{thm:non-escape}). In the subsequent pull-tight, an augmented state $(V,a)$ records both the local varifold limit $V$ and the limiting total perimeter $a$. The almost-minimizing selection uses deformations supported either away from $\overline C$ or inside $N_r(C)$, so that non-escape can be reapplied to the deformed path (Proposition~\ref{prop:selection}).
+If all slices of perimeter at least $\Word(C)$ carried very little area near $\overline C$, the part of a good path that fills most of $C$ would lie strictly below $\Word(C)$. The endpoint construction and the cap estimates would turn that part into a good path of height below $\Word(C)$. This proves non-escape at level $\Word(C)$ (Theorem~\ref{cor:closed-non-escape}). The almost-minimizing selection uses deformations supported either away from $\overline C$ or inside $N_r(C)$, so that non-escape can be reapplied to the deformed path (Proposition~\ref{prop:selection}).
 
 \paragraph{Regularity and the limit.}
-The one-parameter deformation in Section~\ref{ch:index} gives the index bound. Appendix~\ref{app:norm-bridge} passes from almost-minimizing paths of sets to relative cycles, and Section~\ref{ch:regularity} describes the use of free boundary replacement theory in local charts. For each $r>0$ this gives a regular hypersurface meeting $\overline{N_r(C)}$. A local compactness argument as $r\downarrow0$ produces the component meeting $\overline U$ (Section~\ref{ch:proof}). All these min-max steps use the original metric $g$.
+Appendix~\ref{app:norm-bridge} passes from almost-minimizing paths of sets to relative cycles, and Section~\ref{ch:regularity} describes the use of free boundary replacement theory in local charts. For each $r>0$ this gives a regular hypersurface meeting $\overline{N_r(C)}$. A local compactness argument as $r\downarrow0$ produces the component meeting $\overline U$ (see the \hyperref[ch:proof]{proof of Theorem~\ref*{thm:main}}). All these min-max steps use the original metric $g$.
 
 \setcounter{tocdepth}{1}
 \tableofcontents

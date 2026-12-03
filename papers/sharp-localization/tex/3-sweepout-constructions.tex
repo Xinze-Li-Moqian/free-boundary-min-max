@@ -1,6 +1,6 @@
-\section{Interpolation and monotonization}\label{ch:interpolation}
+\section{Sweepout constructions}\label{ch:interpolation}
 
-This section collects the operations on paths used later: joining nearby sets, replacing $L^1$-continuous families by admissible paths, and making paths monotone. The estimates are of the usual cut-and-paste type. The one feature that matters later is Lemma~\ref{lem:domination}, in which the error term does not depend on how the perimeter of the input sets is distributed.
+Interpolation lets us compare the endpoint conditions and choose a component of the target. Monotonization and splicing then give paths approaching its ordinary width with both endpoint perimeters uniformly below that level.
 
 \subsection{Nonconcentration and generic slicing}
 
@@ -96,6 +96,67 @@ Let $\{H_t\}$ be a raw path with uniformly nonconcentrating perimeters and $\sup
 Let $\delta$ be given by Lemma~\ref{lem:cell-interpolation} for the family $\{H_t\}$ and the error $q$. By uniform $L^1$-continuity there is a partition $0=t_0<\dots<t_N=1$ with $\Vol(H_{t_i}\triangle H_{t_{i+1}})<\delta$. Join consecutive samples by Lemma~\ref{lem:cell-interpolation} and concatenate. For a monotone raw path the samples are ordered and the joins are monotone. The inclusions in~\eqref{eq:cell-interpolation} give the last assertion.
 \end{proof}
 
+\subsection{Choosing the target component}
+
+\phantomsection\label{def:inside-width}
+For a compactly supported Caccioppoli set $D$, take admissible paths $S=\{\Omega_t\}$ from $\varnothing$ to $D$. The inside width restricts the intermediate fillings to $D$.
+
+\[
+\Win(D)=\inf\bigl\{\mathcal H(S):\ \Omega_t\subseteq D\ \text{for all }t\bigr\}.
+\]
+
+The height counts the full perimeter in $M$. The relative width $W_\partial(D)$ of~\cite[Definition~2.26]{Li-I}, when defined, counts only $\Per(\Omega_t;D)$ along its relative sweepouts.
+
+\begin{lemma}\label{lem:width-comparison}
+For every Caccioppoli set $D$,
+\[
+\Per(D)\le\Win(D),\qquad
+\Word(D)\le \Wex(D)\le\Win(D)\le\Word(D)+\Per(D)<\infty .
+\]
+For a smooth domain $D$, $W(D)=\Word(D)$.
+\end{lemma}
+
+\begin{proof}
+An inside path ends at $D$, which gives the first inequality. A path from $\varnothing$ to $D$ is ordinary for $D$, and an inside path is a path from $\varnothing$ to $D$, which gives the next two. Lemma~\ref{lem:domination} with $E=\varnothing$, $F=D$ and $\nu=\|V_D\|$ gives an increasing path from $\varnothing$ to $D$ inside $D$ of finite height, so $\Win(D)<\infty$. Finally, let $\{E_t\}$ be an ordinary path for $D$ of height $H$. The raw path $\{E_t\cap D\}$ runs from $\varnothing$ to $D$ inside $D$, has $\Per(E_t\cap D)\le H+\Per(D)$ by~\eqref{eq:submodular}, and has uniformly nonconcentrating perimeters by Lemma~\ref{lem:nonconcentration}. Lemma~\ref{lem:repair} gives $\Win(D)\le H+\Per(D)+q$ for every $q>0$.
+For smooth $D$, smooth endpoints give $\Word(D)\le W(D)$. Conversely, fix a path with inclusion endpoints and an arbitrary allowed height excess $q>0$. In boundary charts, transversality gives a vector tangent to the physical wall and strictly outward across $\partial D$. A partition of unity gives a compactly supported smooth field with these properties along the whole face. After a sufficiently short positive time its flow $F$ gives $\overline D\subset F(D)$ and increases the height by less than $q/3$ by the area formula. On a relative neighborhood of $\overline D$, the pushed initial filling is empty and the pushed terminal filling is full, up to null sets.
+
+Smooth each of these two fillings strictly in relative $BV$ on a fixed compact neighborhood of its support. Reflect across the wall in boundary charts, mollify, and patch with a partition of unity as in the proof of \cite[Lemma~4.2]{Li-I}. On a smaller neighborhood of $\overline D$ the approximations retain the constant endpoint value. Coarea and lower semicontinuity give regular superlevels converging in volume and perimeter; take values regular on both strata so their relative boundaries are smooth and transverse to the wall. For each endpoint the perimeter measures converge weakly on the common compact support: lower semicontinuity on interior open sets and convergence of total mass exclude excess mass, including at the wall. The limiting measure has no atoms. Consequently the endpoint and its approximations have uniformly nonconcentrating perimeters, by the shrinking-ball argument in Lemma~\ref{lem:nonconcentration}(a). Apply Lemma~\ref{lem:cell-interpolation} to each such family with tolerance $q/3$. For sufficiently large approximation indices both smooth endpoint perimeters are within $q/3$ of their pushed values and both volume errors are below the interpolation threshold. Prepend the first connector and append the second. The resulting sweepout has smooth endpoints satisfying (sw1) and height at most the original height plus $q$. Taking infima gives $W(D)\le\Word(D)$.
+\end{proof}
+
+\begin{lemma}\label{lem:components}
+Let $U$ be a smooth domain. Its connected components $C_1,\dots,C_N$ are finitely many smooth domains with pairwise disjoint closures, $\Per(U)=\sum_i\Per(C_i)$, and $\Win(C_i)\le\Win(U)$ for every $i$.
+\end{lemma}
+
+\begin{proof}
+A component of $U$ with empty boundary would be open and closed in the connected noncompact $M$, and bounded, which is impossible. Near a point of $\partial U$, $U$ is one side of $\partial U$, which lies in a single component of $U$; hence each component of the compact hypersurface $\partial U$ bounds exactly one component of $U$, and each component of $U$ is bounded by at least one of them. So there are finitely many components. If two closures met at a point of $\partial U$, both components would contain the one side of $\partial U$ at that point. Thus the closures are disjoint compact sets at positive distance, and their reduced boundaries are disjoint.
+
+Let $\{E_t\}$ be an inside path of $U$, and let $\theta_i$ be a smooth function equal to one near $\overline C_i$ and to zero near the other closures. Then $V_{E_t\cap C_i}=\theta_iV_{E_t}$, so $\{E_t\cap C_i\}$ is an admissible inside path of $C_i$, with $\Per(E_t\cap C_i)\le\Per(E_t)$.
+\end{proof}
+
+Under the exact-endpoint hypothesis of Theorem~\ref{thm:main}, every inside path is an exact-endpoint competitor. Hence $\Win(U)>\Per(U)$, the inequality used to find a component with $\Win(C)>\Per(C)$.
+
+\begin{proposition}\label{prop:target}
+Let $U$ be a smooth domain with $\mathcal H^n(\partial_I U)<W(U)$. Then $U$ has a connected component $C$ such that
+\begin{equation}\label{eq:target}
+\Per(C)<\Win(C)\qquad\text{and}\qquad\Word(C)\le W(U).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $C_1,\dots,C_N$ be the components of $U$. By Lemmas~\ref{lem:width-comparison} and~\ref{lem:components},
+\[
+\Win(U)\ge W(U)>\mathcal H^n(\partial_IU)\ge\Per(U)=\sum_i\Per(C_i),
+\]
+and $\Win(C_i)\ge\Per(C_i)$. Suppose $\Win(C_i)=\Per(C_i)$ for all $i$. For $q>0$ choose inside paths $\{E^i_t\}$ of $C_i$ of height at most $\Per(C_i)+q$, and run them one after another, keeping the components already swept: on the $i$-th piece use $\bigcup_{j<i}C_j\cup E^i_t$. The closures are disjoint, so the varifolds of these sets are the sums of the varifolds of the pieces, and the concatenation is an inside path of $U$ of height at most $\sum_i\Per(C_i)+q$. Letting $q\to0$ contradicts the display. Hence some component $C$ satisfies $\Win(C)>\Per(C)$.
+
+Every path with inclusion endpoints for $U$ also has inclusion endpoints for $C$. Thus $\Word(C)\le W(U)$, regardless of its endpoint perimeters. The component argument used only $\Win(U)>\Per(U)$, so it also applies under the exact-endpoint hypothesis of Theorem~\ref{thm:main}: inside paths are a subclass of the exact-endpoint paths. Finally, applying Lemma~\ref{lem:width-comparison} to $C$ gives the two estimates used below,
+\[
+\Win(C)-\Per(C)\le\Word(C)\le\Win(C).
+\]
+\end{proof}
+
+Fix such a component $C$.
+
 \subsection{Monotonization}
 
 \begin{lemma}[Monotone splicing]\label{lem:splicing}
@@ -121,3 +182,75 @@ and all $\Xi_t$ lie in the union of finitely many sets $\Omega_t$. In particular
 \begin{proof}
 Apply Lemma~\ref{lem:cell-interpolation} with error $q/2$ to finitely many samples of the path. This gives a concatenation of $N$ monotone pieces of height at most $H+q/2$, all contained in the union of the samples. Replace every decreasing piece by the constant path at its terminal set, and discard constant pieces. The remaining increasing pieces run from $A^i_0$ to $A^i_1$ with $A^{i+1}_0\subset A^i_1$, the first initial set is contained in $\Omega_0$, and $\Omega_1$ is contained in the last terminal set. Splice the pieces successively by Lemma~\ref{lem:splicing} with errors $q/(4N)$. After each splice the initial set can only shrink, the terminal set contains the previous terminal sets, and the next splicing condition persists. The final height is at most $H+q/2+q/4<H+q$. Every comparison set in Lemma~\ref{lem:splicing} lies in an existing terminal set, so no new support is created. In the inside case all sets stay in $D$, the initial set is empty and the terminal set equals $D$.
 \end{proof}
+
+\subsection{Paired ends and the good class}
+
+\begin{lemma}[Paired ends]\label{lem:paired-ends}
+Let $D$ be a Caccioppoli set and $S=\{\Omega_t\}$ a monotone path with $\Omega_0\cap D=\varnothing$ and $D\subseteq\Omega_1$. There are Caccioppoli sets $\Omega_-\subset \Omega_+$ with
+\[
+\Omega_0\subset \Omega_-\subset\Omega_1\setminus D,\qquad \Omega_0\cup D\subset \Omega_+\subset\Omega_1,
+\]
+\begin{equation}\label{eq:paired-ends}
+\max\{\Per(\Omega_-),\Per(\Omega_+)\}\le \mathcal H(S)+\Per(D)-\Win(D),
+\end{equation}
+and, for every $q>0$, a monotone admissible path from $\Omega_-$ to $\Omega_+$ of height at most $\mathcal H(S)+q$.
+\end{lemma}
+
+\begin{proof}
+The raw paths $\{\Omega_t\cap D\}$ and $\{D\setminus\Omega_{1-t}\}$ run from $\varnothing$ to $D$ inside $D$, because $\Omega_0\cap D=\varnothing$ and $D\subset\Omega_1$. By Lemmas~\ref{lem:nonconcentration} and~\ref{lem:repair}, for every $\epsilon>0$ there are parameters $t,t'$ with
+\[
+\Per(\Omega_t\cap D)\ge\Win(D)-\epsilon,\qquad \Per(D\setminus\Omega_{t'})\ge\Win(D)-\epsilon .
+\]
+Let $m_-$ and $m_+$ be the minima of $\Per$ over the order intervals
+\[
+\mathcal A_-=\{E:\Omega_0\subset E\subset\Omega_1\setminus D\},\qquad
+\mathcal A_+=\{F:\Omega_0\cup D\subset F\subset\Omega_1\},
+\]
+which exist by Lemma~\ref{lem:order-interval}. Since the path is monotone, $\Omega_{t'}\setminus D\in\mathcal A_-$ and $\Omega_t\cup D\in\mathcal A_+$. By~\eqref{eq:submodular-diff} and~\eqref{eq:submodular},
+\[
+m_-\le\Per(\Omega_{t'})+\Per(D)-\Per(D\setminus\Omega_{t'}),\qquad m_+\le\Per(\Omega_t)+\Per(D)-\Per(\Omega_t\cap D),
+\]
+so $m_\pm\le \mathcal H(S)+\Per(D)-\Win(D)+\epsilon$ for every $\epsilon>0$. If $E\in\mathcal A_-$ and $F\in\mathcal A_+$ are minimizers, then $E\cap F\in\mathcal A_-$ and $E\cup F\in\mathcal A_+$, and~\eqref{eq:submodular} forces $\Per(E\cap F)=m_-$ and $\Per(E\cup F)=m_+$. Put $\Omega_-=E\cap F\subset \Omega_+=E\cup F$.
+
+Since $\Omega_t\cup \Omega_+\in\mathcal A_+$, \eqref{eq:submodular} gives $\Per(\Omega_t\cap \Omega_+)\le\Per(\Omega_t)$. Since $(\Omega_t\cap \Omega_+)\cap \Omega_-\in\mathcal A_-$, it also gives $\Per((\Omega_t\cap \Omega_+)\cup \Omega_-)\le\Per(\Omega_t\cap \Omega_+)$. The raw path $\{(\Omega_t\cap \Omega_+)\cup \Omega_-\}$ is monotone, runs from $\Omega_-$ to $\Omega_+$, has height at most $\mathcal H(S)$ and uniformly nonconcentrating perimeters. Lemma~\ref{lem:repair} completes the proof.
+\end{proof}
+
+
+For $D=C$, the estimate reads
+\[
+\max\{\Per(\Omega_-),\Per(\Omega_+)\}
+\le \mathcal H(S)+\Per(C)-\Win(C).
+\]
+Since $\Win(C)>\Per(C)$, both endpoints have perimeter strictly below the height of the original path.
+
+\begin{definition}\label{def:good-class}
+A good path for $C$ is a filling path $S=\{\Omega_t\}$ with common compact support, $\Omega_0\cap C=\varnothing$ and $C\subseteq\Omega_1$, whose endpoints satisfy
+\[
+\max\{\Per(\Omega_0),\Per(\Omega_1)\}
+\le \Word(C)-\frac{\Win(C)-\Per(C)}{2}.
+\]
+Write $\good$ for these paths. This bound applies at $t=0,1$; the endpoints may be nonsmooth and may vary from path to path. In Free Boundary the good-sweepout bound $5\Per(C)$ instead holds on a whole parameter interval near each smooth endpoint.
+\end{definition}
+
+\begin{corollary}\label{cor:good-width}
+The class $\good$ is nonempty, and $\inf\{\mathcal H(S):S\in\good\}=\Word(C)$.
+\end{corollary}
+
+\begin{proof}
+Every path in $\good$ has height at least $\Word(C)$. Choose $0<r<(\Win(C)-\Per(C))/4$. Start with inclusion endpoints and height at most $\Word(C)+r/3$. Proposition~\ref{prop:monotonization} with error $r/3$ preserves the endpoint inclusions. The paired ends in Lemma~\ref{lem:paired-ends} then have maximum perimeter at most
+\[
+\Word(C)+2r/3+\Per(C)-\Win(C)
+< \Word(C)-\frac{\Win(C)-\Per(C)}{2}.
+\]
+Joining them with error $r/3$ gives a good path of height at most $\Word(C)+r$. Let $r$ decrease to zero.
+\end{proof}
+
+For the component $C$ fixed above, choose good paths $S_j=\{\Omega_t^j\}$ with
+\[
+\begin{gathered}
+\mathcal H(S_j)\longrightarrow \Word(C),\\
+\max_{i=0,1}\Per(\Omega_i^j)
+\le \Word(C)-\frac{\Win(C)-\Per(C)}{2}<\Word(C).
+\end{gathered}
+\]
+Here $\Word(C)=W(C)$ since $C$ is smooth. The gap is independent of $j$. It protects both endpoints during pull-tight.

@@ -60,7 +60,8 @@ export function getObject(to) {
   const { directory, entry, paper, sourceId = id } = object;
   const { default: Body } = entry;
   const meta = paper && entry.meta.setup ? {...entry.meta, setup: paper + ':' + entry.meta.setup} : entry.meta;
-  const sourceHref = anchor => paper ? paperHref(paper, meta.section, anchor) : `#/s/${meta.section}/${anchor}`;
+  const section = requested === 'proof' ? (meta.proofSection ?? meta.section) : meta.section;
+  const sourceHref = anchor => paper ? paperHref(paper, section, anchor) : `#/s/${section}/${anchor}`;
 
   if (directory !== 'statements') {
     if (requested !== undefined) throw Error('Unknown object part: ' + to);

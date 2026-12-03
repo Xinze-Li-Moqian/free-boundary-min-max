@@ -1,8 +1,8 @@
-By <Ref to="rmk-cracks">Remark 2.3</Ref> we may assume that $U$ is a smooth domain. The proof of <Ref to="prop-target">Proposition 4.3</Ref>, applied under <Ref to="eq-main-hypothesis">(1.1)</Ref>, gives a connected component $C$ with $\Win(C)>\Per(C)$. Every exact-endpoint path for the smooth target $U$ is a sweepout of $U$, so $\Word(C)\le W(U)\le \inf_{\substack{S:\,\Omega_0=\varnothing\\ \Omega_1=U}}\mathcal H(S)$. We first localize at each positive radius and then pass to the limit as the radius tends to zero.
+By <Ref to="rmk-cracks">Remark 2.3</Ref> we may assume that $U$ is a smooth domain. The proof of <Ref to="prop-target">Proposition 3.8</Ref>, applied under <Ref to="eq-main-hypothesis">(1.1)</Ref>, gives a connected component $C$ with $\Win(C)>\Per(C)$. Every exact-endpoint path for the smooth target $U$ is a sweepout of $U$, so $\Word(C)\le W(U)\le \objref{exact-endpoint-width}{\Wex(U)}$. We first localize at each positive radius and then pass to the limit as the radius tends to zero.
 
-For $j\in\N$ let $\Sigma_j$ be given by <Ref to="prop-fixed-r">Proposition 8.1</Ref> with $r=1/j$, and choose $p_j\in\Sigma_j\cap\overline{N_{1/j}(C)}$. These points lie in the <Ref to="lem-hopf-rinow">compact set $\overline{N_1(C)}$</Ref>, so after passing to a subsequence $p_j\to p\in\overline C$, and by <Ref to="prop-index-compactness">Proposition 8.3</Ref> $|\Sigma_j|\to V$ locally.
+For $j\in\N$ let $\Sigma_j$ be given by <Ref to="prop-fixed-r">Proposition 6.5</Ref> with $r=1/j$, and choose $p_j\in\Sigma_j\cap\overline{N_{1/j}(C)}$. These points lie in the <Ref to="lem-hopf-rinow">compact set $\overline{N_1(C)}$</Ref>, so after passing to a subsequence $p_j\to p\in\overline C$, and by <Ref to="prop-index-compactness">Proposition 6.7</Ref> $|\Sigma_j|\to V$ locally.
 
-Let $\rho>0$ be small. For large $j$, $B_{\rho/2}(p_j)\subset\overline B_\rho(p)$, and <Ref to="lem-lower-density">Lemma 8.2</Ref> with $K=\overline{N_1(C)}$ and upper semicontinuity of weak convergence on the compact set $\overline B_\rho(p)$ give
+Let $\rho>0$ be small. For large $j$, $B_{\rho/2}(p_j)\subset\overline B_\rho(p)$, and <Ref to="lem-lower-density">Lemma 6.6</Ref> with $K=\overline{N_1(C)}$ and upper semicontinuity of weak convergence on the compact set $\overline B_\rho(p)$ give
 
 $$
 \|V\|\bigl(\overline B_\rho(p)\bigr)\ge\limsup_j\mathcal H^n\bigl(\Sigma_j\cap\overline B_\rho(p)\bigr)\ge c_K(\rho/2)^n>0 .
@@ -19,16 +19,3 @@ p&\in\Sigma\cap\overline C\subset\Sigma\cap\overline U .
 $$
 
 The connected component of $\Sigma$ through $p$ is complete, and by the remark after <Ref to="def-fbmh">Definition 2.8</Ref> it satisfies the area and index bounds of <Ref to="thm-main">Theorem 1.1</Ref>.
-
-<div className="definition-notes">
-<details>
-<summary>Supporting results</summary>
-
-<Statement id="prop-fixed-r" />
-
-<Statement id="lem-lower-density" />
-
-<Statement id="prop-index-compactness" />
-
-</details>
-</div>

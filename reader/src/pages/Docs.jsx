@@ -20,13 +20,14 @@ const slug = (text) =>
     .replace(/^-|-$/g, '');
 
 function Sidebar({ current }) {
+  const contents = SECTIONS.filter(section => section.inContents !== false);
   const onPersonalSite = window.location.pathname.startsWith('/papers/');
   return (
     <nav className="docs-side" aria-label="Paper contents">
       {onPersonalSite && <a className="docs-home" href="/" aria-label="Home">← Home</a>}
       <span className="nav-label">Contents</span>
       <ol>
-        {SECTIONS.map(section => (
+        {contents.map(section => (
           <li key={section.id}>
             <a href={`#/s/${section.id}`} aria-current={section.id === current ? 'page' : undefined}>
               <span>{section.number}</span>{section.nav ?? section.title}
@@ -35,7 +36,8 @@ function Sidebar({ current }) {
         ))}
       </ol>
       <select aria-label="Choose a chapter" value={current} onChange={e => { window.location.hash = '/s/' + e.target.value; }}>
-        {SECTIONS.map(section => (
+        {!contents.some(section => section.id === current) && <option value={current} hidden>{SECTIONS.find(section => section.id === current)?.nav}</option>}
+        {contents.map(section => (
           <option key={section.id} value={section.id}>
             {section.number && section.number + '. '}{section.nav ?? section.title}
           </option>
@@ -143,14 +145,14 @@ export function Docs({ section, n, place }) {
             <a className="font-source" href={fontSource} download="CM-Super-font-sources.zip">CM-Super font sources &amp; license</a>
           </article>
       </main>
-      <nav className="docs-toc" aria-label="On this page">
+      {!section.chapterOnlyNavigation && <nav className="docs-toc" aria-label="On this page">
         {items.length > 0 && <span className="nav-label">On this page</span>}
         {items.map((item) => (
           <a key={item.id} href={`#/s/${section.id}/${item.id}`} className={`${item.kind}${item.id === at ? ' on' : ''}`}>
             {item.text}
           </a>
         ))}
-      </nav>
+      </nav>}
     </div>
   );
 }

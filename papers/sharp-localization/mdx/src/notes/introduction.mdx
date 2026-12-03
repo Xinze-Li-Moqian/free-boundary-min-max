@@ -4,7 +4,9 @@ import { paperHref } from '@reader/paperHref.js';
 
 On compact manifolds with boundary, Li–Zhou <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>]</span> obtain free boundary minimal hypersurfaces by min-max. On a noncompact manifold the critical slices can lose their area at infinity. Chambers–Liokumovich <span>[<a href="https://doi.org/10.1007/s00222-019-00903-3">CL20</a>]</span> prevent this loss in the boundaryless setting by assuming a quantitative gap between the width of a target region and the area of its boundary. We establish a localization criterion at the natural lower bound for the width in the free boundary setting.
 
-For a bounded smooth target $U$, write $\partial_I U=\partial U\cap\intM$. The next theorem uses paths $S=\{\Omega_t\}$ with the exact endpoints $\varnothing$ and $U$. Intermediate fillings may leave $U$. The height $\mathcal H(S)$ counts the whole slice in $M$, so it is at least $\Per(U)=\mathcal H^n(\partial_I U)$ (<Ref to="def-paths">Definition 2.6</Ref> and <Ref to="def-widths">Definition 2.7</Ref>).
+For a bounded open set $U$ with smooth boundary, write $\partial_I U=\partial U\cap\intM$.
+
+<PaperObject id="exact-endpoint-width" />
 
 <Statement id="thm-main" />
 
@@ -19,7 +21,7 @@ The strict inequality in <Ref to="eq-main-hypothesis">(1.1)</Ref> cannot be rel
 The <a href={paperHref('free-boundary-min-max', 'introduction', 'thm-main')}>earlier result [Li26, Theorem 1.1]</a> assumes the <Ref to="free-boundary-min-max:def-good-set">good-set inequality</Ref> $10\Per(U)\le W_\partial(U)$ for a connected target with $\overline U\cap\partial M\ne\varnothing$. The <Ref to="free-boundary-min-max:def-relative-sweepout">relative width $W_\partial(U)$</Ref> counts the area of sweepout slices only inside $U$. On the common class of smooth domains,
 
 $$
-W_\partial(U)\le \inf_{\substack{S:\,\Omega_0=\varnothing\\ \Omega_1=U}}\mathcal H(S)\le W_\partial(U)+\Per(U).
+W_\partial(U)\le \objref{exact-endpoint-width}{\Wex(U)}\le W_\partial(U)+\Per(U).
 $$
 
 For the first inequality, each path from $\varnothing$ to $U$ is an <Ref to="free-boundary-min-max:def-sweepout">ordinary sweepout in the earlier sense</Ref>, whose width is bounded below by $W_\partial(U)$. For the second, intersect a nested sweepout in general position with $U$. Its moving face costs at most the relative height of that sweepout, and its fixed face costs at most $\Per(U)$. The clipped path has the exact endpoints $\varnothing$ and $U$, with continuity given by the general-position condition. Taking infima gives the stated bound. Thus the earlier width hypothesis implies <Ref to="eq-main-hypothesis">(1.1)</Ref>, and the new area bound is at least as strong.
@@ -27,19 +29,21 @@ For the first inequality, each path from $\varnothing$ to $U$ is an <Ref to="fre
 ## Proof outline
 
 <strong>The target and the min-max level.</strong>
-The proof of <Ref to="prop-target">Proposition 4.3</Ref> selects a component $C$ of $U$ with $\Win(C)>\Per(C)$. At the level $\Word(C)$ we impose the endpoint bound of <Ref to="def-good-class">Definition 4.8</Ref>. The paired-ends construction lowers both endpoint perimeters by at least $\Win(C)-\Per(C)$ from the original height. Thus the good paths have the same infimum as all paths with inclusion endpoints (<Ref to="cor-good-width">Corollary 4.9</Ref>).
+The proof of <Ref to="prop-target">Proposition 3.8</Ref> selects a component $C$ of $U$ for which the paired-ends construction gives good paths approaching the ordinary width of $C$. Both endpoint perimeters stay uniformly below that width (<Ref to="cor-good-width">Corollary 3.13</Ref>).
+
+<strong>Pull-tight.</strong> Pull-tight fixes the endpoints and makes each near-width limit stationary. A second deformation excludes critical states with ambient index at least two. Both steps use the endpoint gap and precede the selection of a slice near $C$.
 
 <strong>Completing nearly full or nearly empty fillings.</strong>
-When $E$ is completed to $E\cup C$, new boundary can appear on $\partial_I C$, and the old boundary inside $C$ disappears. The trace inequality of <Ref to="lem-trace-estimate">Lemma 4.4</Ref> compares these two contributions. <Ref to="prop-caps">Proposition 4.5</Ref> then gives an admissible path to $E\cup C$ of height at most
+When $E$ is completed to $E\cup C$, new boundary can appear on $\partial_I C$, and the old boundary inside $C$ disappears. The trace inequality of <Ref to="lem-trace-estimate">Lemma 5.2</Ref> compares these two contributions. <Ref to="prop-caps">Proposition 5.3</Ref> then gives an admissible path to $E\cup C$ of height at most
 
 $$
 \Per(E)+\kappa_q\Vol(C\setminus E)+q,
 $$
 
-with $\kappa_q$ depending only on $C$, $g$ and $q>0$. The corresponding path to $E\setminus C$ costs at most $\kappa_q\Vol(E\cap C)+q$ above $\Per(E)$. Fixing $q$ first and then taking the changed volume sufficiently small brings both costs within the positive gap $(\Win(C)-\Per(C))$.
+with $\kappa_q$ depending only on $C$, $g$ and $q>0$. The corresponding path to $E\setminus C$ costs at most $\kappa_q\Vol(E\cap C)+q$ above $\Per(E)$. Fixing $q$ first and then taking the changed volume sufficiently small brings both costs within the saving from the paired-ends construction.
 
 <strong>Selecting a localized critical slice.</strong>
-If all slices of perimeter at least $\Word(C)$ carried very little area near $\overline C$, the part of a good path that fills most of $C$ would lie strictly below $\Word(C)$. The endpoint construction and the cap estimates would turn that part into a good path of height below $\Word(C)$. This proves non-escape at level $\Word(C)$ (<Ref to="thm-non-escape">Theorem 4.12</Ref>). In the subsequent pull-tight, an augmented state $(V,a)$ records both the local varifold limit $V$ and the limiting total perimeter $a$. The almost-minimizing selection uses deformations supported either away from $\overline C$ or inside $N_r(C)$, so that non-escape can be reapplied to the deformed path (<Ref to="prop-selection">Proposition 5.6</Ref>).
+If all slices of perimeter at least $\Word(C)$ carried very little area near $\overline C$, the part of a good path that fills most of $C$ would lie strictly below $\Word(C)$. The endpoint construction and the cap estimates would turn that part into a good path of height below $\Word(C)$. This proves non-escape at level $\Word(C)$ (<Ref to="cor-closed-non-escape">Theorem 5.1</Ref>). The almost-minimizing selection uses deformations supported either away from $\overline C$ or inside $N_r(C)$, so that non-escape can be reapplied to the deformed path (<Ref to="prop-selection">Proposition 5.12</Ref>).
 
 <strong>Regularity and the limit.</strong>
-The one-parameter deformation in <a href="#/s/index/ch-index">Section 6</a> gives the index bound. <a href="#/s/appendix-norm-bridge/app-norm-bridge">Appendix B</a> passes from almost-minimizing paths of sets to relative cycles, and <a href="#/s/regularity/ch-regularity">Section 7</a> describes the use of free boundary replacement theory in local charts. For each $r>0$ this gives a regular hypersurface meeting $\overline{N_r(C)}$. A local compactness argument as $r\downarrow0$ produces the component meeting $\overline U$ (see the <Ref to="thm-main#proof">proof of Theorem 1.1</Ref>). All these min-max steps use the original metric $g$.
+<Ref to="prop-norm-bridge" navigate>Proposition B.4</Ref> passes from almost-minimizing sets to almost-minimizing relative cycles on smaller annuli, and <a href="#/s/regularity/ch-regularity">Section 6</a> describes the use of free boundary replacement theory in local charts. For each $r>0$ this gives a regular hypersurface meeting $\overline{N_r(C)}$. A local compactness argument as $r\downarrow0$ produces the component meeting $\overline U$ (see the <a href="#/s/regularity/proof-thm-main">proof of Theorem 1.1</a>). All these min-max steps use the original metric $g$.

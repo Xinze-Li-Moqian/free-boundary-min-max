@@ -1,4 +1,26 @@
-Let $D_K=C_K+1$ and let $\delta_*$ be given by <Ref to="lem-strict-bv">Lemma A.4</Ref> for the error $\xi/8$. Choose
+Throughout, $K\subset M$ is compact and $\dmass(E,F)=\Per(E\triangle F)$.
+
+<Statement id="lem-anchored" />
+
+Testing the trace of $\chi_D$ on $\partial M$ with a compactly supported extension $Z$ of the outward normal of $\partial M$ near $K$ gives
+
+<PaperObject id="eq-full-perimeter" />
+
+so the perimeter of the extension of $D$ by zero across $\partial M$ is bounded by a multiple of $\Per(D)$.
+
+<Statement id="lem-fine-chains" />
+
+<Statement id="prop-mass-path" />
+
+By <Ref to="eq-mass-controls-F">(5.6)</Ref> and <Ref to="lem-anchored" navigate>Lemma A.1</Ref>, a $\dmass$-continuous path in $K$ is admissible.
+
+<Statement id="lem-strict-bv" />
+
+<Place id="proof-of-mass-preparation" />
+
+**Approximation of the given path.**
+
+Let $D_K=C_K+1$ and let $\delta_*$ be given by <Ref to="lem-strict-bv" navigate>Lemma A.4</Ref> for the error $\xi/8$. Choose
 
 $$
 0<\nu<\min\Bigl\{\frac{\epsilon}{2(1+3D_K)},\ \frac{\delta_*}4,\ \frac{\xi}{48D_K},\ \frac{\xi}{48(1+a_K)D_K}\Bigr\}.
@@ -10,4 +32,4 @@ $$
 \Per(F_k)\le H+\nu,\qquad \dmass(F_k,F_{k+1})<3\nu .
 $$
 
-Join consecutive vertices by <Ref to="prop-mass-path">Proposition A.3</Ref>. Along these bridges the height is at most $H+(1+3D_K)\nu<H+\epsilon$, the $\dmass$-distance to the nearest vertex is at most $3D_K\nu$, and the volume distance is at most $3a_KD_K\nu$. <Ref to="lem-strict-bv">Lemma A.4</Ref> applies to the vertices, and <Ref to="eq-mass-controls-F">(5.2)</Ref> transfers its conclusion to the bridges. Together with the oscillation bound this gives the estimate of <Ref to="prop-mass-preparation">Proposition 5.1</Ref>. The endpoints and the compact set $K$ are unchanged.
+Join consecutive vertices by <Ref to="prop-mass-path" navigate>Proposition A.3</Ref>. Along these bridges the height is at most $H+(1+3D_K)\nu<H+\epsilon$, the $\dmass$-distance to the nearest vertex is at most $3D_K\nu$, and the volume distance is at most $3a_KD_K\nu$. <Ref to="lem-strict-bv" navigate>Lemma A.4</Ref> applies to the vertices, and <Ref to="eq-mass-controls-F">(5.6)</Ref> transfers its conclusion to the bridges. Together with the oscillation bound this gives the estimate of <Ref to="prop-mass-preparation" navigate>Proposition 5.9</Ref>. The endpoints and the compact set $K$ are unchanged.

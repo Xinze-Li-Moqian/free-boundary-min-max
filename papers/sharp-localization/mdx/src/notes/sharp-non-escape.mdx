@@ -1,18 +1,10 @@
 <Place id="ch-non-escape" />
 
-We select a connected component $C$ and prove that every good path has a slice at or above $\Word(C)$ carrying a uniform positive area on $\overline C$.
+<Statement id="cor-closed-non-escape" />
 
-## 4.1. The target and the level
+We first test the local area against a cutoff equal to one on $\overline C$. If each slice crossing the width has too little local area, a segment of the path that changes the phase in $C$ lies below the width. The caps below complete this segment to a competing path. Their cost must fit inside the saving $\Win(C)-\Per(C)$.
 
-<Statement id="lem-width-comparison" />
-
-<Statement id="lem-components" />
-
-<Statement id="prop-target" />
-
-Fix such a component $C$.
-
-## 4.2. Endpoint caps with volume control
+## 5.1. Endpoint caps with volume control
 
 Cutting a set $E$ along $\partial_I C$ creates the part of $\partial_I C$ on which the traces of $E$ do not jump; its area can be as large as $\mathcal H^n(\partial_I C)$. The following estimate shows that, up to an arbitrarily small error, this new area is paid for by the perimeter of $E$ inside $C$, which is removed at the same time.
 
@@ -22,22 +14,7 @@ Cutting a set $E$ along $\partial_I C$ creates the part of $\partial_I C$ on whi
 
 <Statement id="remark-4-7" />
 
-## 4.3. Paired ends and the good class
-
-<Statement id="lem-paired-ends" />
-
-For $D=C$, the estimate reads
-$$
-\max\{\Per(\Omega_-),\Per(\Omega_+)\}
-\le \mathcal H(S)+\Per(C)-\Win(C).
-$$
-Since $\Win(C)>\Per(C)$, both endpoints have perimeter strictly below the height of the original path.
-
-<Statement id="def-good-class" />
-
-<Statement id="cor-good-width" />
-
-## 4.4. The non-escape theorem
+## 5.2. Phase transition and the width contradiction
 
 <Statement id="lem-mixed-phase" />
 
@@ -55,6 +32,44 @@ They depend only on $C$ and $g$, and satisfy
 
 <PaperObject id="fig-low-core" />
 
-<Statement id="cor-closed-non-escape" />
-
 <Statement id="remark-4-15" />
+
+<Place id="localized-selection" />
+
+## 5.3. Localized almost-minimizing selection
+
+Fix $r>0$. We now require the same selected slices to retain area in $\overline{N_r(C)}$ and to be almost minimizing in small annuli.
+
+**Mass preparation.**
+
+All currents have coefficients in $\Z_2$. For a Caccioppoli set $E$, $\partial_I E$ is the canonical representative of the relative boundary of $E$, namely the mod $2$ boundary of $\llrr E$ restricted to $\intM$, regarded as a relative cycle in $\fcy_n(M,\partial M;\Z_2)$ <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, §3]</span><span>[<a href="https://doi.org/10.1007/s00208-020-02096-0">GLWZ21</a>, §3.1]</span>. It has no mass on $\partial M$, and
+
+<PaperObject id="eq-relative-boundary" />
+
+Common pieces of $\partial^*E$ and $\partial^*F$ cancel, so
+
+<PaperObject id="eq-mass-controls-F" />
+
+An admissible path is <em>mass-continuous</em> if it is continuous for $\dmass$. The <Ref to="prop-mass-preparation" navigate>mass-continuous approximation</Ref> lets us <Ref to="lem-extension">extend a local deformation of one slice to nearby parameters</Ref>.
+
+<Statement id="prop-mass-preparation" />
+
+**Selection in annuli.**
+
+<Statement id="def-am" />
+
+The paths in <Ref to="def-am">Definition 5.10</Ref> may change the topology of $E$; this is more information than almost minimality with respect to isotopies.
+
+<Statement id="lem-extension" />
+
+<Statement id="prop-selection" />
+
+At a point $p\in\intM$ we use metric annuli $A(p;s,t)=B_t(p)\setminus\overline{B_s(p)}$ with $t<d(p,\partial M)$, and at $p\in\partial M$ the relative annuli of Fermi coordinates <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, §2]</span>.
+
+<Statement id="cor-am-annuli" />
+
+<Place id="selected-sequence" />
+
+Take the index-controlled sequence from <Ref to="prop-index">Proposition 4.5</Ref>. Its paths need not be mass-continuous. Apply <Ref to="prop-mass-preparation" navigate>Proposition 5.9</Ref> to the $j$-th path with $\epsilon<1/j$ and $\xi=\xi_j$. The functions $\varphi_i$ in the metric $\mathfrak d$ are Lipschitz, and then $|(V-W)(\varphi_i)|$ is bounded by a constant depending on $\varphi_i$ times the $\mathbf F$-distance of $V$ and $W$. Hence $\xi_j$ can be chosen so that the prepared slices satisfy $\mathfrak d(s(\widetilde\Omega^j_t),s(\Omega^j_t))<1/j$ for all $t$. The prepared paths are mass-continuous good paths with the same endpoints, their heights tend to $\Word(C)$, and their critical set is contained in the previous one. Its states are stationary with index at most one.
+
+Apply <Ref to="cor-am-annuli">Corollary 5.13</Ref> to the prepared sequence, discarding finitely many terms and choosing $\epsilon_j\to0$ satisfying $\mathcal H(\widetilde S_j)\le \Word(C)+\epsilon_j/8$ and $\epsilon_j<\min\{\eta,\frac{\Win(C)-\Per(C)}{4}\}$. It gives a critical state $(V,\Word(C))$, so $V$ is stationary with $\inda(V)\le1$ and $\|V\|(M)\le \Word(C)$, together with $\|V\|(\overline{N_r(C)})\ge\eta/2$ and the almost minimizing property in small annuli.

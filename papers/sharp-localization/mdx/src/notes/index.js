@@ -5,7 +5,8 @@ export const SECTIONS = [
     "id": "abstract",
     "title": "A Sharp Localized Min-Max Theorem for Free Boundary Minimal Hypersurfaces",
     "nav": "Abstract",
-    "number": ""
+    "number": "",
+    "inContents": false
   },
   {
     "id": "introduction",
@@ -18,43 +19,28 @@ export const SECTIONS = [
     "number": "2"
   },
   {
-    "id": "interpolation",
-    "title": "Interpolation and monotonization",
+    "id": "sweepout-constructions",
+    "title": "Sweepout constructions",
     "number": "3"
+  },
+  {
+    "id": "pull-tight",
+    "title": "Pull-tight",
+    "number": "4"
   },
   {
     "id": "sharp-non-escape",
     "title": "Sharp non-escape",
-    "number": "4"
-  },
-  {
-    "id": "min-max",
-    "title": "Min-max in the good class",
     "number": "5"
   },
   {
-    "id": "index",
-    "title": "The index bound",
-    "number": "6"
-  },
-  {
     "id": "regularity",
-    "title": "Regularity",
-    "number": "7"
-  },
-  {
-    "id": "appendix-mass-continuous",
-    "title": "Mass-continuous paths",
-    "number": "A"
-  },
-  {
-    "id": "appendix-norm-bridge",
-    "title": "From almost minimizing sets to almost minimizing cycles",
-    "number": "B"
+    "title": "Regularity and proof of the main theorem",
+    "number": "6"
   },
   {
     "id": "references",
     "title": "References",
     "number": ""
   }
-].map(section => ({...section, Body: files['./' + section.id + '.mdx']}));
+].map(section => ({...section, chapterOnlyNavigation: true, Body: files['./' + section.id + '.mdx']}));

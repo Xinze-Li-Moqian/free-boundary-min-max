@@ -21,10 +21,10 @@ export function Statement({ id }) {
   return (
     <section id={place} className="note-def" data-kind={meta.kind}>
       <div className="statement-body"><Body /></div>
-      {Proof && <details className="statement-proof" id={proofPlace}>
+      {Proof && (meta.proofSection ? <ProofLink id={id} /> : <details className="statement-proof" id={proofPlace}>
         <summary aria-label={'Proof of ' + label}>Proof</summary>
         <div className="proof-body"><Proof /></div>
-      </details>}
+      </details>)}
     </section>
   );
 }

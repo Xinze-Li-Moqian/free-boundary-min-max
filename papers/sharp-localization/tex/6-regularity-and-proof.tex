@@ -1,0 +1,120 @@
+\section{Regularity and proof of the main theorem}\label{ch:regularity}
+
+\subsection{From sets to relative cycles}
+
+At each fixed radius the selected fillings retain area near $\overline C$. To obtain a hypersurface there, we pass from these fillings to their relative boundary cycles and apply local regularity.
+
+The mod $2$ free boundary regularity theorem of Guang--Li--Wang--Zhou~\cite[Theorem~4.6]{GLWZ20} is stated on a compact ambient manifold. We use its replacement argument in local charts, following Li--Zhou~\cite{LZ17}. The point to check is that local varifold convergence suffices for the replacements, even when the masses of the approximating cycles need not converge to the total mass of their limit.
+
+For an open set $B$, a relative cycle $\tau\in\fcy_n(M,\partial M;\Z_2)$ is \emph{$(\epsilon,\delta)$-almost minimizing in $B$ with respect to the flat norm} if there is no finite sequence $\tau=\tau_0,\tau_1,\dots,\tau_m$ with all $\tau_i-\tau$ supported in a compact subset of $B$,
+\[
+\mathcal F(\tau_i-\tau_{i-1})\le\delta,\qquad \mathbf M(\tau_i)\le\mathbf M(\tau)+\delta,\qquad \mathbf M(\tau_m)<\mathbf M(\tau)-\epsilon ,
+\]
+where $\mathcal F$ is the relative flat norm~\cite[\S4]{LZ17}\cite[\S4]{GLWZ20}. We write $\tau\in\mathscr A_n(B;\epsilon,\delta;\mathcal F)$. The notion of Definition~\ref{def:am} implies this one on slightly smaller annuli (Proposition~\ref{prop:norm-bridge}).
+
+\subsection{Local regularity}
+
+\begin{proposition}[Local regularity in the free boundary setting]\label{prop:regularity}
+Let $E_j$ be Caccioppoli sets with $\Per(E_j)\le\Lambda$ and $\epsilon_j\to0$, such that $V_{E_j}$ converges locally to a stationary varifold $V$. Assume that every $p\in M$ has $r_{\mathrm{am}}(p)>0$ such that for every annulus $A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$, $E_j$ is $\epsilon_j$-almost minimizing in $A$ for $j\ge J(A)$. Then
+\[
+V=\sum_\alpha m_\alpha|\Sigma_\alpha|,\qquad m_\alpha\in\N ,
+\]
+where the support $\Sigma=\bigcup_\alpha\Sigma_\alpha$ is empty or a free boundary minimal hypersurface in the sense of Definition~\ref{def:fbmh} with connected components $\Sigma_\alpha$. The decomposition is locally finite.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the input of the regularity theory.} Fix $p$ and annuli $A_0\Subset A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$. By Proposition~\ref{prop:norm-bridge} there are $\delta_j\to0$ such that $\partial_I E_j\in\mathscr A_n(A_0;\epsilon_j,\delta_j;\mathcal F)$ for large $j$. The currents $\partial_I E_j$ are the same for all annuli, have mass $\Per(E_j)\le\Lambda$, and their varifolds converge to $V$ on every compact subset of $M$. Thus, near every point, $V$ satisfies the hypotheses of~\cite[Theorem~4.6]{GLWZ20}: it is stationary with free boundary and $\Z_2$-almost minimizing in small annuli, with approximating cycles that converge only locally.
+
+\emph{Step 2: localization of the proof.} The proof of~\cite[Theorem~4.6]{GLWZ20} follows~\cite[\S5]{LZ17}: replacements are constructed in compact annular regions~\cite[Proposition~5.3]{LZ17}, they are regular~\cite[Lemma~5.5]{LZ17}, density bounds and tangent cones are analysed~\cite[Lemmas~5.6, 5.8 and Proposition~5.10]{LZ17}, and successive replacements are glued and the center is removed~\cite[\S5.3]{LZ17}. The mod $2$ coefficients enter only through the regularity of locally mass minimizing currents, which~\cite[Theorem~4.6]{GLWZ20} supplies. All these arguments take place in a fixed small chart around $p$, with three exceptions, which we handle as follows.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Constrained minimization.} For fixed $j$, the replacement $\tau^*_j$ minimizes mass among the endpoints of $\delta_j$-fine chains starting at $\partial_I E_j$, with ceiling $\mathbf M(\partial_I E_j)+\delta_j$ and changes in a fixed compact annular region $K$. All competitors differ from $\partial_I E_j$ only in $K$. They are boundaries of Caccioppoli sets contained in the compact set $\overline{E_j}\cup K$ (Lemma~\ref{lem:filling}), so $BV$ compactness gives a minimizer for each $j$. No support bound uniform in $j$ is needed. The minimizer is locally mass minimizing in the interior of $K$ and is still $(\epsilon_j,\delta_j)$-almost minimizing, as in~\cite[Proposition~5.3]{LZ17}.
+\item \emph{Mass identities.} The identity $\|V^*\|(M)=\|V\|(M)$ for the replacement $V^*$ in~\cite[Proposition~5.3]{LZ17} is replaced by a local one. Let $\psi\in C_c(M)$ be equal to one near $K$. Since $\tau^*_j$ and $\partial_I E_j$ agree outside $K$, and $\mathbf M(\partial_I E_j)-\epsilon_j\le\mathbf M(\tau^*_j)\le\mathbf M(\partial_I E_j)$,
+\[
+\int\psi\,d\bigl(\|\tau^*_j\|-\|V_{E_j}\|\bigr)=\mathbf M(\tau^*_j)-\mathbf M(\partial_I E_j)\to0 .
+\]
+Hence $V^*=V$ outside $K$ and $\|V^*\|(B)=\|V\|(B)$ for every open $B$ containing a neighbourhood of $K$. This is the only form of the mass identity used in the subsequent analysis of tangent cones and gluing. Stationarity of $V^*$ across $\partial K$ follows from the almost minimality inherited by $\tau^*_j$.
+\item \emph{Compactness of stable hypersurfaces.} The regularity and compactness of the replacements in the interior of $K$ use the stable compactness theorem~\cite[Theorem~2.13]{LZ17} on simply connected relative open sets, with curvature estimates for stable free boundary minimal hypersurfaces~\cite[Theorem~1.1]{GLZ20}. These are local estimates in a chart with bounded geometry; annular regions in dimension $n+1\ge3$ are simply connected, and Fermi half-annuli are contractible. Two-sidedness of the local minimizers comes from their set phases in the chart (Lemma~\ref{lem:filling}), so no orientation of $M$ is needed.
+\end{enumerate}
+With these modifications the proof of~\cite[Theorem~4.6]{GLWZ20} shows that every point of $M$ has a neighbourhood in which $\operatorname{spt}V$ is empty or a smooth almost properly embedded free boundary minimal hypersurface carrying $V$ with locally constant positive integer multiplicity. These local descriptions agree on overlaps, $\operatorname{spt}V$ is closed, and the monotonicity formula and local finiteness of $\|V\|$ show that only finitely many sheets meet each compact set.
+\end{proof}
+
+
+\begin{remark}\label{remark:7-2}
+Since mass may escape to infinity, $\|V\|(M)$ may be strictly smaller than $\lim_j\Per(E_j)$. The proof above never identifies the two; it uses only the convergence of $V_{E_j}$ on compact sets and the compactly supported identity in~(b).
+\end{remark}
+
+\subsection{Realization at a fixed radius}
+
+\begin{lemma}\label{lem:index-lsc}
+If stationary varifolds $V_j$ converge locally to $V$, then $V$ is stationary and $\inda(V)\le\liminf_j\inda(V_j)$.
+\end{lemma}
+
+\begin{proof}
+First variations and the entries of second variation matrices are integrals of continuous compactly supported functions on $\mathrm{Gr}_n(M)$, so they converge. A negative definite limiting matrix is negative definite for all large $j$.
+\end{proof}
+
+\begin{lemma}\label{lem:multiplicity}
+Let $V=\sum_\alpha m_\alpha|\Sigma_\alpha|$ be a stationary varifold, where $\Sigma=\bigcup_\alpha\Sigma_\alpha$ is a free boundary minimal hypersurface with connected components $\Sigma_\alpha$, possibly one-sided, and $m_\alpha\in\N$. Then $|\Sigma|$ is stationary and $\inda(|\Sigma|)=\inda(V)$.
+\end{lemma}
+
+\begin{proof}
+Only finitely many components meet the support of finitely many fields in $\Xtan$, and their compact parts meeting that support are pairwise at positive distance. Let $f$ be a positive smooth function equal to the constant $m_\alpha^{-1/2}$ near the relevant compact part of $\Sigma_\alpha$ and to one far away. For $X$ in a finite-dimensional space of fields, $fX\in\Xtan$, and $f$ is constant wherever $X$ meets $\Sigma$, so
+\[
+Q_V(fX)=\sum_\alpha m_\alpha m_\alpha^{-1}Q_{|\Sigma_\alpha|}(X)=Q_{|\Sigma|}(X).
+\]
+Multiplication by $f$ is injective, so negative spaces of $|\Sigma|$ give negative spaces of $V$ of the same dimension; using $m_\alpha^{1/2}$ instead gives the converse. Using $m_\alpha^{-1}$ and first variations gives stationarity of $|\Sigma|$. No global normal is used.
+\end{proof}
+
+\begin{proposition}[Localization at fixed radius]\label{prop:fixed-r}
+For every $r>0$ there is a free boundary minimal hypersurface $\Sigma_r$ with
+\[
+\mathcal H^n(\Sigma_r)\le \Word(C),\qquad \inda(\Sigma_r)\le1,\qquad \Sigma_r\cap\overline{N_r(C)}\ne\varnothing .
+\]
+\end{proposition}
+
+\begin{proof}
+The selection in Section~\ref{sec:localized-selection} gives slices almost minimizing in small annuli. Their local limit $V$ is stationary with ambient index at most one, mass at most $\Word(C)$, and positive mass on $\overline{N_r(C)}$. By Proposition~\ref{prop:regularity}, $V=\sum_\alpha m_\alpha|\Sigma_\alpha|$ with $\Sigma_r=\operatorname{spt}V$ nonempty, and $\Sigma_r$ meets $\overline{N_r(C)}$. Lemma~\ref{lem:multiplicity} gives $\inda(\Sigma_r)=\inda(V)\le1$, and $\mathcal H^n(\Sigma_r)\le\|V\|(M)\le \Word(C)$.
+\end{proof}
+
+\subsection{Passing to the target closure}
+
+\begin{lemma}\label{lem:lower-density}
+For every compact $K\subset M$ there are $c_K,r_K>0$ such that every free boundary minimal hypersurface $\Gamma$ satisfies
+\[
+\mathcal H^n(\Gamma\cap B_\rho(x))\ge c_K\rho^n\qquad(x\in\Gamma\cap K,\ 0<\rho<r_K).
+\]
+\end{lemma}
+
+\begin{proof}
+At centers on $\partial M$ this is the boundary monotonicity formula~\cite[Theorem~2.3]{LZ17}, since the density of $|\Gamma|$ at such a point is at least $\omega_n/2$. At interior centers far from $\partial M$ compared with $\rho$, use the interior monotonicity formula. If $x$ has distance $h$ to $\partial M$ with $h$ small compared with $\rho$, interior monotonicity gives area at least $c\,h^n$ in a ball of radius $h/2$ around $x$. This ball lies in the boundary-centered ball of radius $2h$ around a nearest point $q\in\partial M$, and boundary monotonicity centered at $q$, which does not require $q\in\Gamma$, propagates the ratio to radius comparable to $\rho$. The constants are uniform on a fixed chart cover of a neighbourhood of $K$.
+\end{proof}
+
+\begin{proposition}[Local compactness with an index bound]\label{prop:index-compactness}
+Let $H<\infty$ and let $\Sigma_j$ be free boundary minimal hypersurfaces with $\mathcal H^n(\Sigma_j)\le H$ and $\inda(\Sigma_j)\le1$. After passing to a subsequence, $|\Sigma_j|$ converges locally to $V=\sum_\alpha m_\alpha|\Sigma_\alpha|$, $m_\alpha\in\N$, whose support is empty or a free boundary minimal hypersurface, with $\|V\|(M)\le H$ and $\inda(\operatorname{spt}V)\le1$.
+\end{proposition}
+
+\begin{proof}
+Let $v$ be a compactly supported normal section of $\Sigma_j$ whose support avoids the touching set $\operatorname{int}\Sigma_j\cap\partial M$. At a true boundary point the unit normal of $\Sigma_j$ is tangent to $\partial M$ by orthogonality, so in Fermi coordinates $v$ extends, constantly in the normal direction, to a field $X\in\Xtan$ with $X^\perp=v$ on $\Sigma_j$; away from $\partial M$ use a tubular neighbourhood. For a free boundary minimal hypersurface the second variation along $X$ is the Jacobi form of $X^\perp$~\cite[\S2.1]{GWZ21}, and fields with disjoint supports are $Q$-orthogonal. Hence, for any two disjoint open sets, $\Sigma_j$ is stable for such sections in at least one of them. A diagonal argument over a countable basis gives a subsequence and a set $Y$ of at most one point such that every point of $M\setminus Y$ has a neighbourhood in which the $\Sigma_j$ are eventually stable for sections avoiding the touching set.
+
+On such neighbourhoods the curvature estimate~\cite[Theorem~1.4]{GWZ21} and graphical compactness give smooth local convergence with finite multiplicity to a smooth almost properly embedded free boundary minimal hypersurface; at $Y$, the analysis of~\cite[\S4]{GWZ21}, which relies on the removable singularity theorems~\cite[Theorems~27 and~28]{ACS18}, shows that the limit extends smoothly. This is the argument of~\cite[Theorem~1.1]{GWZ21}; all its estimates are local, in charts around the point under consideration, so it applies on the noncompact $M$ on every compact set, and a diagonal sequence over an exhaustion gives the local limit $V$. Testing against compactly supported functions with values in $[0,1]$ and then exhausting $M$ gives the same mass bound for the limit. By Lemma~\ref{lem:index-lsc}, $\inda(V)\le1$, and Lemma~\ref{lem:multiplicity} gives $\inda(\operatorname{spt}V)\le1$.
+\end{proof}
+
+\subsection{Proof of the main theorem}\label{ch:proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Remark~\ref{rmk:cracks} we may assume that $U$ is a smooth domain. The proof of Proposition~\ref{prop:target}, applied under~\eqref{eq:main-hypothesis}, gives a connected component $C$ with $\Win(C)>\Per(C)$. Every exact-endpoint path for the smooth target $U$ is a sweepout of $U$, so $\Word(C)\le W(U)\le \Wex(U)$. For $j\in\N$ let $\Sigma_j$ be given by Proposition~\ref{prop:fixed-r} with $r=1/j$, and choose $p_j\in\Sigma_j\cap\overline{N_{1/j}(C)}$. These points lie in the compact set $\overline{N_1(C)}$, so after passing to a subsequence $p_j\to p\in\overline C$, and by Proposition~\ref{prop:index-compactness} $|\Sigma_j|\to V$ locally.
+
+Let $\rho>0$ be small. For large $j$, $B_{\rho/2}(p_j)\subset\overline B_\rho(p)$, and Lemma~\ref{lem:lower-density} with $K=\overline{N_1(C)}$ and upper semicontinuity of weak convergence on the compact set $\overline B_\rho(p)$ give
+\[
+\|V\|\bigl(\overline B_\rho(p)\bigr)\ge\limsup_j\mathcal H^n\bigl(\Sigma_j\cap\overline B_\rho(p)\bigr)\ge c_K(\rho/2)^n>0 .
+\]
+Hence $p\in\operatorname{spt}V$, so $\Sigma=\operatorname{spt}V$ is a free boundary minimal hypersurface with
+\[
+\begin{aligned}
+\mathcal H^n(\Sigma)&\le\|V\|(M)\le\Word(C),\\
+\inda(\Sigma)&\le 1,\\
+p&\in\Sigma\cap\overline C\subset\Sigma\cap\overline U .
+\end{aligned}
+\]
+The connected component of $\Sigma$ through $p$ is complete, and by the remark after Definition~\ref{def:fbmh} it satisfies the area and index bounds of Theorem~\ref{thm:main}.
+\end{proof}

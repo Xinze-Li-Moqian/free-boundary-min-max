@@ -1,0 +1,21 @@
+.sharp-path-widths {
+  width: 100%;
+  border-collapse: collapse;
+  margin: .85em 0 1em;
+  line-height: 1.4;
+}
+.sharp-path-widths :is(th, td) {
+  padding: .3em .75em .3em 0;
+  text-align: left;
+  vertical-align: baseline;
+}
+.sharp-path-widths thead th {
+  color: var(--muted);
+  font-size: .85em;
+  font-weight: normal;
+  border-bottom: 1px solid var(--rule);
+}
+.sharp-path-widths tbody th { font-weight: normal; }
+.sharp-path-widths tr > :last-child { padding-inline-end: 0; }
+
+.sharp-path-widths td > span { display: inline-block; white-space: nowrap; }
