@@ -203,3 +203,20 @@
 .boundary-behavior-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6em 1.4em; text-align: center; }
 .boundary-behavior-panels .object-diagram { display: block; width: 100%; max-width: 19rem; height: auto; }
 @media print { .boundary-behavior-figure { color-scheme: light; } }
+
+.source-audit { margin-block: 1.5em; }
+.source-audit summary { color: var(--link); cursor: pointer; }
+.source-audit > div { overflow-wrap: anywhere; }
+.source-audit table { width: 100%; border-collapse: collapse; }
+.source-audit :is(th, td) { text-align: start; vertical-align: top; }
+.source-audit tbody tr { border-block-start: 1px solid currentColor; }
+.source-audit td { padding: .4em; }
+@media (max-width: 1600px) {
+  .source-audit thead { position: absolute; clip-path: inset(50%); }
+  .source-audit tbody, .source-audit tr, .source-audit td { display: block; }
+  .source-audit td:first-child { font-weight: bold; }
+  .source-audit td:nth-child(2)::before { content: '原文位置　'; }
+  .source-audit td:nth-child(3)::before { content: '假设如何满足　'; }
+  .source-audit td:nth-child(4)::before { content: '本文适配或缺口　'; }
+  .source-audit td:nth-child(5)::before { content: '核对结论　'; }
+}
