@@ -43,11 +43,6 @@ export const SECTIONS = [
     "number": "7"
   },
   {
-    "id": "proof-of-main-theorem",
-    "title": "Proof of the main theorem",
-    "number": "8"
-  },
-  {
     "id": "appendix-mass-continuous",
     "title": "Mass-continuous paths",
     "number": "A"

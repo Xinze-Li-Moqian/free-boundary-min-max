@@ -262,9 +262,10 @@ export function ReadingProvider({ children }) {
 
   const openSource = e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    trim(0);
+    if (!e.currentTarget.getAttribute('href').startsWith('#')) return;
     e.preventDefault();
     const hash = e.currentTarget.hash;
-    trim(0);
     if (hash !== window.location.hash) window.location.hash = hash;
     else revealPlace(hash.split('/').at(-1));
   };

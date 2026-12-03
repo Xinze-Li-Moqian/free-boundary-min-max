@@ -1,4 +1,5 @@
-import {files, proofs, summaries, setups, parts, termDefinitions, readings} from '@paper/catalog.js';
+import {paperHref} from './paperHref.js';
+import {citedDefinitions, files, proofs, summaries, setups, parts, termDefinitions, readings} from '@paper/catalog.js';
 import {canonicalObjectId} from '@paper/pages/chapter-route.js';
 
 const objects = new Map();
@@ -7,6 +8,11 @@ for (const [path, entry] of [...Object.entries(files), ...Object.entries(termDef
   const id = filename.slice(0, -'.mdx'.length);
   if (objects.has(id)) throw Error('Duplicate paper object: ' + id);
   objects.set(id, { directory, entry });
+}
+
+for (const [id, entry] of Object.entries(citedDefinitions)) {
+  const [paper, anchor] = id.split(':');
+  objects.set(id, { directory: 'statements', entry, sourceHref: paperHref(paper, entry.meta.section, anchor) });
 }
 
 for (const [id, entry] of Object.entries(readings)) {
@@ -66,5 +72,5 @@ export function getObject(to) {
     throw Error('Unknown reference: ' + to);
   }
   return { id, part, piece, meta, Body, Proof, Summary: summaries[`./summaries/${id}.mdx`],
-    label: `${meta.kind} ${meta.number}`, href: `#/s/${meta.section}/${anchor}` };
+    label: `${meta.kind} ${meta.number}`, href: object.sourceHref ?? `#/s/${meta.section}/${anchor}` };
 }

@@ -7,3 +7,5 @@ export const parts = import.meta.glob('./parts/*/*.mdx', { eager: true });
 
 export {default as readings} from 'virtual:formula-readings';
 export {default as termDefinitions} from 'virtual:paper-term-cards';
+
+export const citedDefinitions = {};

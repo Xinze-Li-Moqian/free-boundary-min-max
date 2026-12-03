@@ -1,3 +1,5 @@
+import { paperHref } from '@reader/paperHref.js';
+
 <Place id="ch-intro" />
 
 On compact manifolds with boundary, Li–Zhou <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>]</span> obtain free boundary minimal hypersurfaces by min-max. On a noncompact manifold the critical slices can lose their area at infinity. Chambers–Liokumovich <span>[<a href="https://doi.org/10.1007/s00222-019-00903-3">CL20</a>]</span> prevent this loss in the boundaryless setting by assuming a quantitative gap between the width of a target region and the area of its boundary. We establish a localization criterion at the natural lower bound for the width in the free boundary setting.
@@ -21,13 +23,13 @@ The strict inequality in <Ref to="eq-main-hypothesis">(1.1)</Ref> cannot be rel
 
 ## Comparison with the earlier width bound
 
-The earlier result <span>[<a href="#/s/references/bib-Li-I">Li26</a>]</span> assumes $10\Per(U)\le W_\partial(U)$ for a connected target with $\overline U\cap\partial M\ne\varnothing$. Here $W_\partial(U)$ counts the area of sweepout slices only inside $U$. On the common class of smooth domains,
+The <a href={paperHref('free-boundary-min-max', 'introduction', 'thm-main')}>earlier result [Li26, Theorem 1.1]</a> assumes the <Ref to="free-boundary-min-max:def-good-set">good-set inequality</Ref> $10\Per(U)\le W_\partial(U)$ for a connected target with $\overline U\cap\partial M\ne\varnothing$. The <Ref to="free-boundary-min-max:def-relative-sweepout">relative width $W_\partial(U)$</Ref> counts the area of sweepout slices only inside $U$. On the common class of smooth domains,
 
 $$
 W_\partial(U)\le W(U)\le W_\partial(U)+\Per(U).
 $$
 
-For the first inequality, each path from $\varnothing$ to $U$ is an ordinary sweepout in the earlier sense, whose width is bounded below by $W_\partial(U)$. For the second, intersect a nested sweepout in general position with $U$. Its moving face costs at most the relative height of that sweepout, and its fixed face costs at most $\Per(U)$. The clipped path has the exact endpoints $\varnothing$ and $U$, with continuity given by the general-position condition. Taking infima gives the stated bound. Thus the earlier width hypothesis implies <Ref to="eq-main-hypothesis">(1.1)</Ref>, and the new area bound is at least as strong.
+For the first inequality, each path from $\varnothing$ to $U$ is an <a href={paperHref('free-boundary-min-max', 'preliminaries', 'def-sweepout')}>ordinary sweepout in the earlier sense</a>, whose width is bounded below by $W_\partial(U)$. For the second, intersect a nested sweepout in general position with $U$. Its moving face costs at most the relative height of that sweepout, and its fixed face costs at most $\Per(U)$. The clipped path has the exact endpoints $\varnothing$ and $U$, with continuity given by the general-position condition. Taking infima gives the stated bound. Thus the earlier width hypothesis implies <Ref to="eq-main-hypothesis">(1.1)</Ref>, and the new area bound is at least as strong.
 
 ## Proof outline
 
@@ -53,26 +55,4 @@ with $\kappa_q$ depending only on $C$, $g$ and $q>0$. The corresponding path to 
 If all slices of perimeter at least $L$ carried very little area near $\overline C$, the part of a good path that fills most of $C$ would lie strictly below $L$. The endpoint construction and the cap estimates would turn that part into a good path of height below $L$. This proves non-escape at level $L$ (<Ref to="thm-non-escape">Theorem 4.13</Ref>). In the subsequent pull-tight, an augmented state $(V,a)$ records both the local varifold limit $V$ and the limiting total perimeter $a$. The almost-minimizing selection uses deformations supported either away from $\overline C$ or inside $N_r(C)$, so that non-escape can be reapplied to the deformed path (<Ref to="prop-selection">Proposition 5.6</Ref>).
 
 <strong>Regularity and the limit.</strong>
-The one-parameter deformation in <a href="#/s/index/ch-index">Section 6</a> gives the index bound. <a href="#/s/appendix-norm-bridge/app-norm-bridge">Appendix B</a> passes from almost-minimizing paths of sets to relative cycles, and <a href="#/s/regularity/ch-regularity">Section 7</a> describes the use of free boundary replacement theory in local charts. For each $r>0$ this gives a regular hypersurface meeting $\overline{N_r(C)}$. A local compactness argument as $r\downarrow0$ produces the component meeting $\overline U$ (<a href="#/s/proof-of-main-theorem/ch-proof">Section 8</a>). All these min-max steps use the original metric $g$.
-
-## Contents
-
-<a href="#/s/introduction">1. Introduction</a>
-
-<a href="#/s/preliminaries">2. Preliminaries</a>
-
-<a href="#/s/interpolation">3. Interpolation and monotonization</a>
-
-<a href="#/s/sharp-non-escape">4. Sharp non-escape</a>
-
-<a href="#/s/min-max">5. Min-max in the good class</a>
-
-<a href="#/s/index">6. The index bound</a>
-
-<a href="#/s/regularity">7. Regularity</a>
-
-<a href="#/s/proof-of-main-theorem">8. Proof of the main theorem</a>
-
-<a href="#/s/appendix-mass-continuous">A. Mass-continuous paths</a>
-
-<a href="#/s/appendix-norm-bridge">B. From almost minimizing sets to almost minimizing cycles</a>
+The one-parameter deformation in <a href="#/s/index/ch-index">Section 6</a> gives the index bound. <a href="#/s/appendix-norm-bridge/app-norm-bridge">Appendix B</a> passes from almost-minimizing paths of sets to relative cycles, and <a href="#/s/regularity/ch-regularity">Section 7</a> describes the use of free boundary replacement theory in local charts. For each $r>0$ this gives a regular hypersurface meeting $\overline{N_r(C)}$. A local compactness argument as $r\downarrow0$ produces the component meeting $\overline U$ (see the <Ref to="thm-main#proof">proof of Theorem 1.1</Ref>). All these min-max steps use the original metric $g$.
