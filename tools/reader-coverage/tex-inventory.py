@@ -2,17 +2,18 @@
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
+from coverage_paths import PAPER, REPORTS
 import json
 import re
 
-base = Path('reader-coverage')
+base = REPORTS
 ledger = list(map(json.loads,(base/'coverage.jsonl').read_text().splitlines()))
 by_file = defaultdict(list)
 for row in ledger:
     if row['kind'] in ('inline','display'):
         by_file[row['file']].append(row)
-src = Path('mdx/src')
-main = Path('main.tex').read_text()
+src = (PAPER/'mdx/src')
+main = (PAPER/'main.tex').read_text()
 sections = re.findall(r'"id": "([^"]+)"',(src/'notes/index.js').read_text())
 inputs = ['main.tex']+[name+'.tex' for name in re.findall(r'\\input\{(tex/[^}]+)\}',main) if not name.endswith('/macros')]
 assert len(inputs)==len(sections)-1
@@ -76,7 +77,7 @@ def assign(row, targets, reason):
         known.setdefault(r['key'],[]).append(row['key'])
 
 for section,file in zip(sections,inputs):
-    source = re.sub(r'(?<!\\)%[^\n]*',mask,Path(file).read_text())
+    source = re.sub(r'(?<!\\)%[^\n]*',mask,(PAPER/file).read_text())
     if file=='main.tex':
         start=source.index(r'\begin{abstract}')
         source=re.sub(r'[^\n]',' ',source[:start])+source[start:source.index(r'\end{abstract}')]
@@ -108,7 +109,7 @@ for section,file in zip(sections,inputs):
     for match in re.finditer(r'\\input\{(tex/figures/[^}]+\.tikz)\}',source):
         import xml.etree.ElementTree as ET
         fig=next(f for a,b,f in figures if a<=match.start()<b)
-        drawing=Path(match[1]).read_text()
+        drawing=(PAPER/match[1]).read_text()
         figure_mdx=(src/'objects'/(fig+'.mdx')).read_text()
         exports=re.findall(r"from ['\"]\.\./figures/([^'\"]+\.svg)\?paper-diagram['\"]",figure_mdx)
         groups=defaultdict(list)

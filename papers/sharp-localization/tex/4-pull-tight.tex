@@ -1,100 +1,150 @@
 \section{Pull-tight}\label{ch:min-max}
 
-Start with the good minimizing sequence from Corollary~\ref{cor:good-width}. Its endpoint perimeters lie a fixed distance below $\Word(C)$, so we can deform near-width slices while fixing both endpoints. First we obtain stationarity of every critical limit. We then exclude stationary states with two independent negative directions.
+Start with the minimizing sequence of sweepouts from Corollary~\ref{cor:good-width}. Their endpoint perimeters lie a fixed distance below $W(C)$, so we can deform near-width slices while fixing both endpoints. First we obtain stationarity of every critical limit. We then exclude stationary states with two independent negative directions.
 
 \subsection{Augmented states and stationarity}
 
-Fix $\Lambda=\Word(C)+2$. An \emph{augmented state} is a pair $(V,a)$ of a nonnegative $n$-varifold $V$ on $M$ and a number $a\ge\|V\|(M)$. The number $a$ records the total perimeter, including the part lost at infinity. Let
+\phantomsection\label{def:augmented-state}An augmented state is a pair $(V,a)$ with $V$ a nonnegative $n$-varifold and $\|V\|(M)\le a<\infty$. For a convergent sequence of slice pairs, $V$ is the local weak limit of the boundary varifolds and $a$ is the limit of their total perimeters. Mass may escape to infinity, so $\|V\|(M)$ can be strictly smaller than $a$. We work on
 \[
-\aug=\{(V,a):\|V\|(M)\le a\le\Lambda\},
+\mathcal K=\{(V,a):\|V\|(M)\le a\le W(C)+2\},
 \]
-with the local weak topology on $V$ and the usual topology on $a$. Choose compactly supported Lipschitz tests $\{\varphi_i\}_{i\ge1}$ dense in the supremum-norm unit ball of $C_0(\mathrm{Gr}_n(M))$. The pair distance is
+with local weak varifold convergence in the first coordinate and real convergence in the second.
+Choose compactly supported Lipschitz tests $\{\varphi_i\}_{i\ge1}$ dense in the supremum-norm unit ball of $C_0(\mathrm{Gr}_n(M))$. \phantomsection\label{def:state-distance}The pair distance is
 \[
 \mathfrak d\bigl((V,a),(V',a')\bigr)=|a-a'|+\sum_{i=1}^\infty 2^{-i}\min\{1,|(V-V')(\varphi_i)|\}.
 \]
-A Caccioppoli set $E$ defines the state $s(E)=(V_E,\Per(E))$. We call $E(V,a)=a$ the \emph{energy}.
+A Caccioppoli set $\Omega$ determines the pair $(V_\Omega,\Per(\Omega))$.
 
 \begin{lemma}\label{lem:augmented}
-The space $\aug$ with the metric $\mathfrak d$ is compact. For a compactly supported diffeomorphism $F$ of $M$ preserving $\partial M$, the action
+The \hyperref[def:augmented-state]{space of augmented states} $\mathcal K$ with the metric $\mathfrak d$ is compact. For a compactly supported diffeomorphism $F$ of $M$ preserving $\partial M$, the action
 \[
 F\cdot(V,a)=\Bigl(F_\#V,\ a+\int\bigl(J_SF(x)-1\bigr)\,dV(x,S)\Bigr)
 \]
-is continuous, preserves the defect $a-\|V\|(M)$, and satisfies $F\cdot s(E)=s(F(E))$. For $X_1,\dots,X_k\in\Xtan$ let $F_v$ be the time-one flow of $\sum_iv_iX_i$. Then $v\mapsto E(F_v\cdot(V,a))$ is smooth, its derivatives of order at most two depend continuously on $(V,a)$, and its Hessian at $v=0$ is $Q_V(\sum_iv_iX_i)$.
+is continuous in the pair topology and preserves $a-\|V\|(M)$. For a filling $\Omega$ the image pair is $(V_{F(\Omega)},\Per(F(\Omega)))$.
+
+For $X_1,\dots,X_k\in\Xtan$, let $F_v$ be the time-one flow of $\sum_i v_iX_i$ and write $F_v\cdot(V,a)=((F_v)_\#V,a_v)$. The second coordinate $a_v$ is smooth in $v$. Its derivatives through order two depend continuously on $(V,a)$, and
+
+\[
+\left.D^2_v a_v\right|_{v=0}[w,w]=Q_V\!\left(\sum_i w_iX_i\right)\qquad(w\in\mathbb R^k).
+\]
+
 \end{lemma}
 
 \begin{proof}
-Bounded sets of nonnegative Radon measures on the locally compact, second countable space $\mathrm{Gr}_n(M)$ are sequentially compact for local weak convergence, and lower semicontinuity of mass on open sets gives $\|V\|(M)\le\liminf\|V_j\|(M)\le\lim a_j$. All integrands in the action and in its derivatives are continuous with compact support, which gives the continuity statements. The formula for $s(F(E))$ is the area formula, and no area on $\partial M$ appears because $F$ preserves $\partial M$.
+Bounded sets of nonnegative Radon measures on the locally compact, second countable space $\mathrm{Gr}_n(M)$ are sequentially compact for local weak convergence, and lower semicontinuity of mass on open sets gives $\|V\|(M)\le\liminf\|V_j\|(M)\le\lim a_j$. All integrands in the action and in its derivatives are continuous with compact support, which gives the continuity statements. The assertion for a filling follows from the area formula, and no area on $\partial M$ appears because $F$ preserves $\partial M$.
 \end{proof}
 
-For a sequence $\mathscr P=(S_j)_{j\ge1}$ of good paths $S_j=\{\Omega_t^j\}$ with $\mathcal H(S_j)\to \Word(C)$, its \emph{critical set} $\crit(\mathscr P)$ is the set of limits $(V,\Word(C))$ of states $s(\Omega^{j_k}_{t_k})$ with $j_k\to\infty$. It is a compact subset of $\aug$. Let
+\phantomsection\label{def:critical-states}Let $S_j=\{\Omega_t^j\}_{t\in[0,1]}$ be sweepouts of $C$ with heights tending to $W(C)$. Their critical set $\crit(\{S_j\})$ consists of the pairs $(V,W(C))$ for which there are $j_k\to\infty$ and $t_k\in[0,1]$ such that
 \[
-\statL=\{(V,\Word(C))\in\aug: V\text{ is stationary}\},
+V_{\Omega^{j_k}_{t_k}}\rightharpoonup V\ \text{ locally},\qquad \Per(\Omega^{j_k}_{t_k})\longrightarrow W(C).
 \]
-which is compact by continuity of first variations, and contains $(0,\Word(C))$.
+This set is compact in $\mathcal K$.
+
+\phantomsection\label{def:stationary-width-states}The stationary states at the ordinary width form the set
+\[
+\statL=\{(V,a)\in\mathcal K:a=W(C),\ V\text{ is stationary}\},
+\]
+which is compact by continuity of first variations. It contains $(0,W(C))$.
 
 \begin{proposition}[Pull-tight]\label{prop:pull-tight}
-Every sequence $\mathscr P=(S_j)_j$ in $\good$ with $\mathcal H(S_j)\to \Word(C)$ has a subsequence that can be deformed, with all endpoints fixed and without increasing any perimeter, into a sequence $\mathscr P'=(S'_j)_j$ in $\good$ with $\mathcal H(S'_j)\to \Word(C)$ and $\crit(\mathscr P')\subset\crit(\mathscr P)\cap\statL$.
+Let $(S_j)_j$ be a sequence of sweepouts of $C$ with a \hyperref[def:endpoint-gap]{uniform endpoint gap} of size $\delta>0$ below $W(C)$. Suppose $\mathcal H(S_j)\to W(C)$. A subsequence can be deformed with fixed endpoints and without increasing any perimeter. The resulting sweepouts $S'_j$ retain the same endpoint gap. Their heights and \hyperref[def:critical-states]{critical set} satisfy
+\[
+\mathcal H(S'_j)\longrightarrow W(C),\qquad \crit(\{S'_j\})\subset\crit(\{S_j\})\cap\hyperref[def:stationary-width-states]{\statL}.
+\]
 \end{proposition}
 
 \begin{proof}
-Let $K$ be a compact subset of $\{a=\Word(C)\}\setminus\statL$ and $d_*>0$. For each state in $K$ choose $X\in\Xtan$ with negative first variation. By compactness there are finitely many states $s_i\in K$, fields $X_i$, numbers $c_i>0$ and radii $r_i<\frac{\Win(C)-\Per(C)}{32}$ such that the balls $B_{r_i}(s_i)$ cover $K$ and $\delta V(X_i)\le-c_i$ for $(V,a)\in B_{4r_i}(s_i)$. With cutoffs $\beta_i$ equal to one on $B_{2r_i}(s_i)$ and supported in $B_{3r_i}(s_i)$, put
+Let $K$ be a compact subset of $\{a=W(C)\}\setminus\statL$ and $d_*>0$. For each state in $K$ choose $X\in\Xtan$ with negative first variation. By compactness there are finitely many states $s_i\in K$, fields $X_i$, numbers $c_i>0$ and radii $r_i<\delta/16$ such that the balls $B_{r_i}(s_i)$ cover $K$ and $\delta V(X_i)\le-c_i$ for $(V,a)\in B_{4r_i}(s_i)$. With cutoffs $\beta_i$ equal to one on $B_{2r_i}(s_i)$ and supported in $B_{3r_i}(s_i)$, put
 \[
 \alpha_i=\frac{\beta_i}{\max\{1,\sum_j\beta_j\}},\qquad w=\sum_i\alpha_i,\qquad X_s=\sum_i\alpha_i(s)X_i .
 \]
-Then $\delta V(X_s)\le-cw(s)$ with $c=\min_ic_i$, $w=1$ on $N_{4r}(K)$ for $r=\frac14\min_ir_i$, and $X_s=0$ when $E(s)\le \Word(C)-\frac{\Win(C)-\Per(C)}{2}$, since every active ball lies above this endpoint bound. The energy $A_s(t)=E(\varphi^{X_s}_t\cdot s)$ satisfies $|A_s''|\le B_0w(s)^2$ for a constant $B_0$, because the fields range in a compact family. Choose $\tau\le\min\{1,c/(2B_0+2)\}$ so small that the flows up to time $\tau$ move every state by less than $\min\{r,d_*\}$. Then $A_s'\le-cw/2$ on $[0,\tau]$ and $A_s(\tau)\le E(s)-\gamma w(s)$ with $\gamma=c\tau/2$.
+For $s=(V,a)$ this gives $\delta V(X_s)\le-cw(s)$ with $c=\min_ic_i$, $w=1$ on $N_{4r}(K)$ for $r=\frac14\min_ir_i$, and $X_s=0$ when $a\le W(C)-\delta$, since every active ball lies above this endpoint bound. Write $(V_t,a_t)=\varphi_t^{X_s}\cdot(V,a)$. Then $a_0=a$, $a'_0=\delta V(X_s)$, and $|a''_t|\le B_0w(s)^2$ for a constant $B_0$, because the fields range in a compact family. Choose $\tau\le\min\{1,c/(2B_0+2)\}$ so small that the flows up to time $\tau$ move every state by less than $\min\{r,d_*\}$. Then $a'_t\le-cw(s)/2$ on $[0,\tau]$ and $a_\tau\le a-\gamma w(s)$ with $\gamma=c\tau/2$.
 
-Apply $t\mapsto\varphi^{X_{s(t)}}_{u\tau}(E_t)$, $u\in[0,1]$, to a good path of height at most $\Word(C)+\epsilon$ with $\epsilon<\gamma/2$. This is an admissible homotopy of good paths with fixed endpoints, and no perimeter increases. Slices within distance $2r$ of $K$ end with energy below $\Word(C)-\gamma/2$, and the other slices move by less than $r$; since $d\ge|a-c|$, the output stays at distance at least $\rho=\min\{r,\gamma/2\}$ from $K$.
+For a sweepout $S=\{\Omega_t\}$ of $C$ with endpoint gap $\delta$ and height at most $W(C)+\epsilon$ with $\epsilon<\gamma/2$, let $s(t)=(V_{\Omega_t},\Per(\Omega_t))$. At homotopy time $u\in[0,1]$ replace $\Omega_t$ by $\varphi^{X_{s(t)}}_{u\tau}(\Omega_t)$. This is an admissible homotopy of sweepouts with fixed endpoints, and no perimeter increases. Slices within distance $2r$ of $K$ end with perimeter below $W(C)-\gamma/2$, and the other slices move by less than $r$; since the pair distance bounds the difference of second coordinates, the output stays at distance at least $\rho=\min\{r,\gamma/2\}$ from $K$.
 
-Exhaust $\{a=\Word(C)\}\setminus\statL$ by the compact sets
+Exhaust $\{a=W(C)\}\setminus\statL$ by the compact sets
 \[
-K_k=\{E(s)=\Word(C),\ \mathfrak d(s,\statL)\ge1/k\} .
+K_k=\{(V,a)\in\mathcal K:a=W(C),\ \mathfrak d((V,a),\statL)\ge1/k\}.
 \]
-Fix the data of the $k$-th stage with displacement bound $d_k=2^{-k-4}\min\{1,\rho_1,\dots,\rho_{k-1}\}$. Choose $\epsilon_j\downarrow0$ with $\epsilon_j<\min_{k\le j}\gamma_k/4$, pass to a subsequence with $\mathcal H(S_j)\le \Word(C)+\epsilon_j$, and apply the first $j$ stages to $S_j$. Later stages move states by less than $\sum_{k>m}d_k<\rho_m/8$, so the $j$-th output avoids $K_m$ for $j\ge m$, and every critical state of $\mathscr P'$ is stationary. If output states at parameters $t_j$ have energies tending to $\Word(C)$, the input states at $t_j$ have energies tending to $\Word(C)$ as well, since no stage increases perimeter, and for each fixed $m$ the first $m$ stages move them by amounts tending to zero, because $w\to0$ when the energy drop tends to zero. With the summable tail this shows $\crit(\mathscr P')\subset\crit(\mathscr P)$. The outputs are good paths, so their heights are at least $\Word(C)$ by Corollary~\ref{cor:good-width}, and they tend to $\Word(C)$.
+Fix the data of the $k$-th stage with displacement bound $d_k=2^{-k-4}\min\{1,\rho_1,\dots,\rho_{k-1}\}$. Choose $\epsilon_j\downarrow0$ with $\epsilon_j<\min_{k\le j}\gamma_k/4$, pass to a subsequence with $\mathcal H(S_j)\le W(C)+\epsilon_j$, and apply the first $j$ stages to $S_j$. Later stages move states by less than $\sum_{k>m}d_k<\rho_m/8$, so the $j$-th output avoids $K_m$ for $j\ge m$, and every critical state of $(S'_j)_j$ is stationary. If $\Per(\widetilde\Omega^j_{t_j})\to W(C)$ in the deformed sweepouts, then $\Per(\widetilde\Omega^j_{t_j})\le\Per(\Omega^j_{t_j})\le\mathcal H(S_j)$ gives $\Per(\Omega^j_{t_j})\to W(C)$. Thus the perimeter loss tends to zero. At each fixed stage the loss is at least $\gamma w(s)$, so $w(s)\to0$. The fields $X_s$ then tend to zero in $C^1$ on their common compact support, and that stage moves the selected pairs by a distance tending to zero. With the summable tail this shows $\crit(\{S'_j\})\subset\crit(\{S_j\})$. The outputs sweep out $C$, so their heights are at least $\Word(C)=W(C)$ by Lemma~\ref{lem:width-comparison}, and they tend to $W(C)$.
 \end{proof}
 
 \subsection{Avoiding critical states of index at least two}\label{ch:index}
 
 We deform a minimizing sequence so that its critical set contains no stationary state of index at least two. The argument is the one-parameter case of the deformation of Marques--Neves~\cite{MN16}, carried out in the space of augmented states. One point requires care on a noncompact manifold. The set of stationary states of index at least two need not be closed: stationary boundaries of slabs translated to infinity in a warped product can have two negative directions and still converge locally to zero. It is, however, relatively open in $\statL$, and we exhaust it by compact sets at positive distance from its complement.
 
-For a state $s$ and $X_1,X_2\in\Xtan$ write $A_s(v)=E(F_v\cdot s)$, where $F_v$ is the time-one flow of $v_1X_1+v_2X_2$.
-
 \begin{lemma}\label{lem:negative-disk}
-Suppose that on an open set $\mathcal O$ of states $D^2_vA_s(v)\le-\kappa\,\mathrm{Id}$ for $|v|\le\tau$, with $\kappa,\tau>0$. For every continuous path $s:[0,1]\to\mathcal O$ and every $e>0$ there is a continuous $w:[0,1]\to S^1$ with
+Fix $X_1,X_2\in\Xtan$ and let $F_v$ be the time-one flow of $v_1X_1+v_2X_2$. Suppose there are $\kappa,\tau>0$ and an open set $\mathcal O$ of \hyperref[def:augmented-state]{augmented states} such that for every $(V,a)\in\mathcal O$ the second coordinate $a_v$ of $F_v\cdot(V,a)$ satisfies
 \[
-E\bigl(F_{u\tau w(t)}\cdot s(t)\bigr)\le E(s(t))+e\quad(u\in[0,1]),\qquad
-E\bigl(F_{\tau w(t)}\cdot s(t)\bigr)\le E(s(t))-\kappa\tau^2/4 .
+D^2_v a_v\le-\kappa\,\mathrm{Id}\qquad(|v|\le\tau).
+\]
+Let $s(t)=(V_t,a_t)$ be a continuous path in $\mathcal O$, $0\le t\le1$, and write $a_{t,v}$ for the second coordinate after applying $F_v$ to $s(t)$. For every $e>0$ there is a continuous $w:[0,1]\to S^1$ with
+\[
+\begin{aligned}
+a_{t,u\tau w(t)}&\le a_t+e &&(0\le t,u\le1),\\
+a_{t,\tau w(t)}&\le a_t-\kappa\tau^2/4 &&(0\le t\le1).
+\end{aligned}
 \]
 Every stationary state of index at least two has a neighbourhood $\mathcal O$ and fields $X_1,X_2$ with this property.
 \end{lemma}
 
 \begin{proof}
-Let $\beta(t)=D_vA_{s(t)}(0)\in\R^2$ and $0<\eta_0\le\min\{\kappa\tau/4,\sqrt{2\kappa e}\}$. A polygonal map uniformly $\eta_0$-close to $\beta$, with vertices perturbed so that no segment passes through the origin, gives a nowhere vanishing $\widetilde\beta$; put $w=-\widetilde\beta/|\widetilde\beta|$. Then $\beta\cdot w\le\eta_0$, and Taylor's formula gives, for $0\le q\le\tau$,
+Let $\beta(t)=\left.\nabla_v a_{t,v}\right|_{v=0}\in\R^2$ and $0<\eta_0\le\min\{\kappa\tau/4,\sqrt{2\kappa e}\}$. A polygonal map uniformly $\eta_0$-close to $\beta$, with vertices perturbed so that no segment passes through the origin, gives a nowhere vanishing $\widetilde\beta$; put $w=-\widetilde\beta/|\widetilde\beta|$. Then $\beta\cdot w\le\eta_0$, and Taylor's formula gives, for $0\le q\le\tau$,
 \[
-A_{s(t)}(qw)-A_{s(t)}(0)\le\eta_0q-\kappa q^2/2\le\eta_0^2/(2\kappa)\le e,
+a_{t,qw(t)}-a_t\le\eta_0q-\kappa q^2/2\le\eta_0^2/(2\kappa)\le e,
 \]
-with the value at most $-\kappa\tau^2/4$ at $q=\tau$. At a stationary state of index at least two, choose $X_1,X_2$ spanning a negative space. By Lemma~\ref{lem:augmented} the Hessian $D^2_vA_s(0)$ is the negative definite matrix of $Q_V$ on this space, and continuity of $D^2_vA_s(v)$ in $(s,v)$ gives $\mathcal O$, $\kappa$ and $\tau$. The defect $a-\|V\|(M)$ is constant along the action and does not enter.
+with the value at most $-\kappa\tau^2/4$ at $q=\tau$. At a stationary state of index at least two, choose $X_1,X_2$ spanning a negative space. By Lemma~\ref{lem:augmented} the Hessian $\left.D^2_v a_v\right|_{v=0}$ is the negative definite matrix of $Q_V$ on this space, and continuity of $D^2_va_v$ in $(V,a,v)$ gives $\mathcal O$, $\kappa$ and $\tau$. The defect $a-\|V\|(M)$ is constant along the action and does not enter.
 \end{proof}
 
-\begin{lemma}\label{lem:avoidance}
-Let $K\subset\aug$ be a compact set of stationary states of energy $\Word(C)$ and index at least two, and let $d_*>0$. There are $c,\rho>0$ such that, with $\theta=\min\{c/16,\frac{\Win(C)-\Per(C)}{32},1/16\}$, the following holds whenever $x\ge0$, $e>0$ and $x+2e<\theta$. Every good path of height at most $\Word(C)+x$ is homotopic, through good paths with the same endpoints and of height at most $\Word(C)+x+2e$, to a good path $s'$ with $\mathfrak d(s'([0,1]),K)\ge\rho$. Each state $s'(t)$ lies within $d_*$ of a state $s(\sigma)$ of the original path with $E(s(\sigma))\ge E(s'(t))-2e$. If $x_j,e_j\to0$ and $E(s'_j(t_j))\to \Word(C)$, the corresponding $\sigma_j$ satisfy $E(s_j(\sigma_j))\to \Word(C)$ and $\mathfrak d(s'_j(t_j),s_j(\sigma_j))\to0$.
+\begin{lemma}[Deformation away from $K$]\label{lem:avoidance}
+Fix $d_*>0$ and a compact set $K\subset\mathcal K$ of \hyperref[def:sharp-stationarity]{stationary} states at the ordinary width $\hyperref[def:widths]{W(C)}$, each of \hyperref[def:ambient-index]{ambient index} at least two. There exist $c,\rho>0$ with the following property. Set
+\[
+\theta=\min\left\{\frac{c}{16},\,\frac{\hyperref[def:inside-width]{\Win(C)}-\Per(C)}{32},\,\frac1{16}\right\}.
+\]
+Let $S=\{\Omega_t\}$ be a sweepout of $C$ satisfying the \hyperref[def:good-class]{endpoint bound of Definition~\ref*{def:good-class}}, with state path $s(t)=(V_{\Omega_t},\Per(\Omega_t))$. Assume
+\[
+x\ge0,\qquad e>0,\qquad x+2e<\theta,\qquad \mathcal H(S)\le W(C)+x.
+\]
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Avoidance.} There is a homotopy through sweepouts satisfying the same endpoint bound, with both endpoint fillings fixed and every height at most $W(C)+x+2e$. The final sweepout $S'=\{\widetilde\Omega_t\}$ has state path $s'$ with
+\[
+\hyperref[def:state-distance]{\mathfrak d}(s'([0,1]),K)\ge\rho.
+\]
+\item \textbf{Comparison with the original path.} For each $t\in[0,1]$ one can choose $\sigma\in[0,1]$ on the original sweepout so that
+\[
+\mathfrak d(s'(t),s(\sigma))<d_*,\qquad \Per(\Omega_\sigma)\ge \Per(\widetilde\Omega_t)-2e.
+\]
+\item \textbf{Near-width convergence.} Consider sequences of the original and deformed sweepouts, with fillings $\Omega^j_t,\widetilde\Omega^j_t$ and state paths $s_j,s'_j$. If $x_j,e_j\to0$, take any $t_j\in[0,1]$ such that $\Per(\widetilde\Omega^j_{t_j})\to W(C)$. The comparison parameters $\sigma_j$ chosen in (ii) by tracing the deformation satisfy
+\[
+\Per(\Omega^j_{\sigma_j})\to W(C),\qquad \mathfrak d(s'_j(t_j),s_j(\sigma_j))\to0.
+\]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Cover $K$ by finitely many balls $B_{r_i}(s_i)$, $s_i\in K$, $r_i<\frac{\Win(C)-\Per(C)}{32}$, such that Lemma~\ref{lem:negative-disk} applies on $B_{8r_i}(s_i)$ with constants $\kappa_i,\tau_i$. Put $r=\min_ir_i/20$, shrink the $\tau_i$ so that every disk moves every state of $\aug$ by less than $d_0=\min\{r/4,d_*/100\}$, and set $c=\min_i\kappa_i\tau_i^2/4$, $\rho=\min\{3r/4,c/2\}$. These constants are fixed before the path is chosen.
+If $K=\varnothing$, use the constant homotopy and $\sigma=t$, with distance to the empty set understood as $+\infty$. Otherwise, cover $K$ by finitely many balls $B_{r_i}(s_i)$, $s_i\in K$, $r_i<\frac{\Win(C)-\Per(C)}{32}$, such that Lemma~\ref{lem:negative-disk} applies on $B_{8r_i}(s_i)$ with constants $\kappa_i,\tau_i$. Put $r=\min_ir_i/20$, shrink the $\tau_i$ so that every disk moves every state of $\mathcal K$ by less than $d_0=\min\{r/4,d_*/100\}$, and set $c=\min_i\kappa_i\tau_i^2/4$, $\rho=\min\{3r/4,c/2\}$. These constants are fixed before the sweepout is chosen.
 
-Subdivide the parameter interval so that every edge has image of diameter less than $\min\{r,d_*/100\}$, and call an edge dangerous if its image meets $N_r(K)$; it then lies in one ball $B_{2r_i}(s_i)$. The endpoints of a good path have energy at most $\Word(C)-\frac{\Win(C)-\Per(C)}{2}$, so they lie on no dangerous edge. First move each vertex of a dangerous edge along the disk of Lemma~\ref{lem:negative-disk} assigned to one of its dangerous edges, with overshoot $e$; the vertex ends with energy at most $\Word(C)+x-c$. Using reparametrizations that pause at the ends of each edge, insert the vertex tracks at the ends of the edges; this is a homotopy of height at most $\Word(C)+x+e$ with fixed global endpoints. Each new dangerous edge, including its two vertex tracks, lies in the ball of its disk; push it along that disk by Lemma~\ref{lem:negative-disk} with overshoot $e$, keeping its ends fixed by the same pausing device. The homotopy has height at most $\Word(C)+x+2e$. At the end every dangerous edge has energy at most $\Word(C)+x+e-c<\Word(C)-15c/16$, hence distance at least $c/2$ from $K$, and every safe edge, originally at distance at least $r$, has moved by less than $r/4$. Every point has moved by at most $2d_0+\min\{r,d_*/100\}<d_*$ from an original point of its edge, and used at most two overshoots. If the final energies tend to $\Word(C)$, the points lie on safe edges and the disk parameters along vertex tracks tend to zero by the Taylor estimate, which gives the last assertion. The disks are compactly supported diffeomorphisms, so all paths remain good and admissible.
+Subdivide the parameter interval so that every edge has image of diameter less than $\min\{r,d_*/100\}$, and call an edge dangerous if its image meets $N_r(K)$; it then lies in one ball $B_{2r_i}(s_i)$. By the endpoint bound of Definition~\ref{def:good-class}, both endpoint perimeters are at most $W(C)-\frac{\Win(C)-\Per(C)}{2}$, so they lie on no dangerous edge. First move each vertex of a dangerous edge along the disk of Lemma~\ref{lem:negative-disk} assigned to one of its dangerous edges, with overshoot $e$; the deformed filling at the vertex has perimeter at most $W(C)+x-c$. Using reparametrizations that pause at the ends of each edge, insert the vertex tracks at the ends of the edges; this is a homotopy of height at most $W(C)+x+e$ with fixed global endpoints. Each new dangerous edge, including its two vertex tracks, lies in the ball of its disk; push it along that disk by Lemma~\ref{lem:negative-disk} with overshoot $e$, keeping its ends fixed by the same pausing device. The homotopy has height at most $W(C)+x+2e$. At the end each filling on a dangerous edge has perimeter at most $W(C)+x+e-c<W(C)-15c/16$, hence distance at least $c/2$ from $K$, and every safe edge, originally at distance at least $r$, has moved by less than $r/4$. Trace each final point to its original parameter $\sigma$: use the original point on a retained edge or the base vertex on an inserted vertex track. On a deformed edge follow its two deformation steps backwards. The displacement is less than $2d_0+\min\{r,d_*/100\}<d_*$ and the final filling has perimeter at most $\Per(\Omega_\sigma)+2e$. For a sequence as in (iii), dangerous edges finish below $W(C)-15c/16$, so eventually the selected points are on safe edges. Retained points there have zero displacement. On an inserted vertex track, let $q_j$ be the applied disk parameter length. The Taylor bound in Lemma~\ref{lem:negative-disk} gives
+\[
+\Per(\widetilde\Omega^j_{t_j})\le W(C)+x_j+\sqrt{2\kappa e_j}\,q_j-\kappa q_j^2/2 .
+\]
+There are only finitely many disks and their $\kappa$ are positive, so $q_j\to0$. Continuity of the disk actions on the compact state space gives the distance limit in (iii). The perimeter limit follows from (ii) and $\Per(\Omega^j_{\sigma_j})\le W(C)+x_j$. The disks are compactly supported diffeomorphisms, so the deformed families remain sweepouts with the same endpoint bound.
 \end{proof}
 
 \begin{proposition}\label{prop:index}
-Let $\mathscr P=(S_j)_j$ be a sequence in $\good$ with $\mathcal H(S_j)\to \Word(C)$ and $\crit(\mathscr P)\subset\statL$. There is a sequence $\widehat{\mathscr P}=(\widehat S_j)_j$ in $\good$ with $\mathcal H(\widehat S_j)\to \Word(C)$, with the endpoints of the paths retained, such that $\crit(\widehat{\mathscr P})\subset\crit(\mathscr P)$ and $\inda(V)\le1$ for every $(V,\Word(C))\in\crit(\widehat{\mathscr P})$.
+Let $(S_j)_j$ be a sequence of sweepouts of $C$ satisfying the endpoint bound of Definition~\ref{def:good-class} with $\mathcal H(S_j)\to W(C)$ and $\crit(\{S_j\})\subset\hyperref[def:stationary-width-states]{\statL}$. There are sweepouts $\widehat S_j$ with the same endpoints and
+\[
+\mathcal H(\widehat S_j)\longrightarrow W(C),\qquad \crit(\{\widehat S_j\})\subset\crit(\{S_j\}).
+\]
+Every pair $(V,W(C))$ in the resulting \hyperref[def:critical-states]{critical set} satisfies $\inda(V)\le1$.
 \end{proposition}
 
 \begin{proof}
-Let $\mathcal B$ be the set of states in $\statL$ of index at least two. By Lemma~\ref{lem:augmented}, a negative definite matrix of $Q_V$ on a fixed pair of fields stays negative definite nearby, so $\mathcal B$ is relatively open in $\statL$. Its complement contains $(0,\Word(C))$. The sets
+Let $\mathcal B$ be the set of states in $\statL$ of index at least two. By Lemma~\ref{lem:augmented}, a negative definite matrix of $Q_V$ on a fixed pair of fields stays negative definite nearby, so $\mathcal B$ is relatively open in $\statL$. Its complement contains $(0,W(C))$. The sets
 \[
 K_k=\{s\in\statL:\ \mathfrak d(s,\statL\setminus\mathcal B)\ge1/k\}
 \]
-are compact and exhaust $\mathcal B$. Apply Lemma~\ref{lem:avoidance} to $K_k$ with displacement $d_k=2^{-k-4}\min\{1,\rho_1,\dots,\rho_{k-1}\}$ and record $c_k,\rho_k,\theta_k$. Choose $\epsilon_j\downarrow0$ with $(2j+1)\epsilon_j<\min\{1/j,\theta_1,\dots,\theta_j\}$, pass to a subsequence with heights at most $\Word(C)+\epsilon_j$, and apply stages $1,\dots,j$ to the $j$-th path with $x=(2k-1)\epsilon_j$ and $e=\epsilon_j$ at stage $k$. Then the height after stage $k$ is at most $\Word(C)+(2k+1)\epsilon_j$, and since $\sum_{k>m}d_k<\rho_m/16$ the final path stays at distance at least $15\rho_m/16$ from $K_m$ for $j\ge m$. Hence no critical state lies in $\mathcal B$. To see $\crit(\widehat{\mathscr P})\subset\crit(\mathscr P)$, trace a near-critical final state back through the stages $j,\dots,m+1$: the energy drops by at most $2(j-m)\epsilon_j\to0$ and the distance by at most $\sum_{k>m}d_k$. The last assertion of Lemma~\ref{lem:avoidance} handles the first $m$ stages. Letting $m\to\infty$ and using that $\crit(\mathscr P)$ is closed gives the claim.
+are compact and exhaust $\mathcal B$. Apply Lemma~\ref{lem:avoidance} to $K_k$ with displacement $d_k=2^{-k-4}\min\{1,\rho_1,\dots,\rho_{k-1}\}$ and retain the resulting $\rho_k,\theta_k$. Choose $\epsilon_j\downarrow0$ with $(2j+1)\epsilon_j<\min\{1/j,\theta_1,\dots,\theta_j\}$, pass to a subsequence with heights at most $W(C)+\epsilon_j$, and apply stages $1,\dots,j$ to the $j$-th sweepout with $x=(2k-1)\epsilon_j$ and $e=\epsilon_j$ at stage $k$. Then the height after stage $k$ is at most $W(C)+(2k+1)\epsilon_j$, and since $\sum_{k>m}d_k<\rho_m/16$ the final sweepout stays at distance at least $15\rho_m/16$ from $K_m$ for $j\ge m$. Hence no critical state lies in $\mathcal B$. To see $\crit(\{\widehat S_j\})\subset\crit(\{S_j\})$, trace a near-critical final state back through the stages $j,\dots,m+1$: the earlier filling has perimeter at least the final perimeter minus $2(j-m)\epsilon_j$, and the two states are at distance at most $\sum_{k>m}d_k$. For fixed $m$ the perimeter error tends to zero. The last assertion of Lemma~\ref{lem:avoidance} handles the first $m$ stages. Letting $m\to\infty$ and using that $\crit(\{S_j\})$ is closed gives the claim.
 \end{proof}
 
 We henceforth take the minimizing sequence given by Proposition~\ref{prop:index}. Every critical state has stationary first coordinate and ambient index at most one. The zero varifold still satisfies both conditions.

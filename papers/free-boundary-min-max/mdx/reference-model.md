@@ -96,7 +96,7 @@ A term can supply its own definition card and inherit a type. In §7.2, `deformM
 
 ## Reading composite notation
 
-Use the [chapter annotation workflow and coverage checks](../../../reader-coverage/README.md#annotating-a-chapter) when applying these conventions across the manuscript.
+Use the [chapter annotation workflow and coverage checks](../../../tools/reader-coverage/README.md#annotating-a-chapter) when applying these conventions across the manuscript.
 
 Authors build a term from its declared components. Readers encounter those components in the reverse order.
 

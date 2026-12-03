@@ -44,21 +44,29 @@ Let $r=1/(4C_K+4)$ and $\epsilon_k=\delta r^k$. Start with a chain from Lemma~\r
 By~\eqref{eq:mass-controls-F} and Lemma~\ref{lem:anchored}, a $\dmass$-continuous path in $K$ is admissible.
 
 \begin{lemma}\label{lem:strict-bv}
-Let $\{E_t\}$ be an admissible path in $K$. For every $\xi>0$ there is $\delta>0$ such that if $H\subset K$, $|s-t|<\delta$, $\Vol(H\triangle E_s)<\delta$ and $\Per(H)\le\max\{\Per(E_s),\Per(E_t)\}+\delta$, then $\mathbf F_K(V_H,V_{E_s})<\xi$ and $|\Per(H)-\Per(E_s)|<\xi$.
+Fix an \hyperref[def:paths]{admissible path} $\{E_t\}$ in $K$. For every $\xi>0$ there exists $\delta>0$ such that whenever $H\subset K$ and
+\[
+|s-t|<\delta,\qquad \Vol(H\triangle E_s)<\delta,\qquad
+\Per(H)\le\max\{\Per(E_s),\Per(E_t)\}+\delta,
+\]
+one has
+\[
+\mathbf F_K(V_H,V_{E_s})<\xi,\qquad |\Per(H)-\Per(E_s)|<\xi.
+\]
 \end{lemma}
 
 \begin{proof}
-Otherwise there are violating $H_k$, $s_k,t_k\to s_*$ and $\delta_k\to0$. Then $H_k\to E:=E_{s_*}$ in $L^1$, and continuity of $\Per(E_t)$ with lower semicontinuity gives $\Per(H_k)\to\Per(E)$. A subsequential varifold limit $V$ satisfies $\|V\|\ge\|V_E\|$ on $\intM$ and has the same total mass, so $\|V\|=\|V_E\|$. Lift the interior perimeter measures to their outward unit normals and pass to a limit $\lambda$. Its base measure is $\|V_E\|$, and convergence of $-D\chi_{H_k}$ to $-D\chi_E$ against compactly supported fields in $\intM$ shows that the conditional measure $\lambda_x$ has barycenter $\nu_E(x)$ for $\|V_E\|$-a.e.\ $x$. A probability measure on the unit sphere with barycenter a unit vector is the Dirac mass at that vector, so $V=V_E$, a contradiction.
+Otherwise there are violating $H_k$, $s_k,t_k\to s_*$ and $\delta_k\to0$. Then $H_k\to E:=E_{s_*}$ in $L^1$, and continuity of $\Per(E_t)$ with lower semicontinuity gives $\Per(H_k)\to\Per(E)$. A subsequential varifold limit $V$ satisfies $\|V\|\ge\|V_E\|$ on $\intM$ and has the same total mass, so $\|V\|=\|V_E\|$. Lift the interior perimeter measures to their outward unit normals and pass to a limit $\mu$. Its base measure is $\|V_E\|$, and convergence of $-D\chi_{H_k}$ to $-D\chi_E$ against compactly supported fields in $\intM$ shows that the conditional measure $\mu_x$ has barycenter $\nu_E(x)$ for $\|V_E\|$-a.e.\ $x$. A probability measure on the unit sphere with barycenter a unit vector is the Dirac mass at that vector, so $V=V_E$, a contradiction.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:mass-preparation}]
-Let $D_K=C_K+1$ and let $\delta_*$ be given by Lemma~\ref{lem:strict-bv} for the error $\xi/8$. Choose
+Let $\delta_*$ be given by Lemma~\ref{lem:strict-bv} for the error $\xi/8$. Choose
 \[
-0<\nu<\min\Bigl\{\frac{\epsilon}{2(1+3D_K)},\ \frac{\delta_*}4,\ \frac{\xi}{48D_K},\ \frac{\xi}{48(1+a_K)D_K}\Bigr\}.
+0<\nu<\min\Bigl\{\frac{\epsilon}{2(3C_K+4)},\ \frac{\delta_*}4,\ \frac{\xi}{48(C_K+1)},\ \frac{\xi}{48(1+a_K)(C_K+1)}\Bigr\}.
 \]
 By Lemma~\ref{lem:nonconcentration} choose the boxes of Lemma~\ref{lem:cell-interpolation} so that every slice has perimeter at most $\nu$ in every box, and let $B$ be their face constant. Sample the path so finely that consecutive samples $E_s,E_t$ differ in volume by less than $\min\{\delta_*/4,\xi/8,\nu/(2B+2)\}$, that $|s-t|<\delta_*$, and that the oscillation of the path on each sample interval is less than $\xi/8$ in volume, perimeter and $\mathbf F_K$. Between $E_s$ and $E_t$ take only the completed-cell vertices $F_k$ of the construction in Lemma~\ref{lem:cell-interpolation}, ordered as there. They lie between $E_s\cap E_t$ and $E_s\cup E_t$, and
 \[
 \Per(F_k)\le H+\nu,\qquad \dmass(F_k,F_{k+1})<3\nu .
 \]
-Join consecutive vertices by Proposition~\ref{prop:mass-path}. Along these bridges the height is at most $H+(1+3D_K)\nu<H+\epsilon$, the $\dmass$-distance to the nearest vertex is at most $3D_K\nu$, and the volume distance is at most $3a_KD_K\nu$. Lemma~\ref{lem:strict-bv} applies to the vertices, and~\eqref{eq:mass-controls-F} transfers its conclusion to the bridges. Together with the oscillation bound this gives the estimate of Proposition~\ref{prop:mass-preparation}. The endpoints and the compact set $K$ are unchanged.
+Join consecutive vertices by Proposition~\ref{prop:mass-path}. Along these bridges the height is at most $H+(3C_K+4)\nu<H+\epsilon$, the $\dmass$-distance to the nearest vertex is at most $3(C_K+1)\nu$, and the volume distance is at most $3a_K(C_K+1)\nu$. Lemma~\ref{lem:strict-bv} applies to the vertices, and~\eqref{eq:mass-controls-F} transfers its conclusion to the bridges. Together with the oscillation bound this gives the estimate of Proposition~\ref{prop:mass-preparation}. The endpoints and the compact set $K$ are unchanged.
 \end{proof}

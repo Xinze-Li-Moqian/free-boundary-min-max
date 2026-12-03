@@ -10,12 +10,11 @@ const {projectIndexRevision}=require('./index-migration.cjs');
 const {projectRealizationClaims,checkClaimDisclosures}=require('./realization-claims.cjs');
 const {checkBoundaryBehavior}=require('./boundary-behavior.cjs');
 const {projectTighteningClaims,checkTighteningClaims}=require('./tightening-claims.cjs');
-const {projectFillingRevision} = require('./filling-revision.cjs');
 const baseline = process.argv.includes('--baseline');
 const cardsOnly = process.argv.includes('--cards');
 if (cardsOnly && baseline) throw new Error('Use --cards with the current reader.');
-const outputDir=path.resolve('reader-coverage/current');
-const url = pathToFileURL(path.resolve(baseline?'reader-coverage/baseline/index.html':'mdx/dist/index.html')).href;
+const {paperFile, baselineFile, reportsDir: outputDir} = require('./paths.cjs');
+const url = pathToFileURL(baseline ? baselineFile('index.html') : paperFile('mdx/dist/index.html')).href;
 async function chapter(page,id) {
   await page.evaluate(id=>{location.hash='/s/'+id},id);
   await page.waitForSelector('article[data-section="'+id+'"]');
@@ -54,7 +53,7 @@ async function snapshot(page) {
   });
 }
 async function projectNoEscapeNotation(page) {
-  const macros = require('../mdx/math-macros.json');
+  const macros = require('../../papers/free-boundary-min-max/mdx/math-macros.json');
   const katex = require('katex');
   const formulas = await page.$$eval('article .note-body .katex', nodes=>nodes.map(n=>({
     source:n.querySelector('annotation').textContent, display:!!n.closest('.katex-display'),
@@ -376,12 +375,13 @@ async function run() {
       assert.equal(await page.$$eval('article .katex-error,article a a',els=>els.length),0,section+' invalid math or nested anchors');
     }
     if (!baseline && !cardsOnly) {
-      const old=JSON.parse(fs.readFileSync('reader-coverage/baseline/chapters.json'));
+      const {projectFillingRevision} = require('./filling-revision.cjs');
+      const old=JSON.parse(fs.readFileSync(baselineFile('chapters.json')));
       // Reproject the visible labels of the frozen original, including links
       // containing KaTeX's separate assistive and visual representations.
       const originalPage=await browser.newPage();
       await originalPage.setOfflineMode(true);
-      await originalPage.goto(pathToFileURL(path.resolve('reader-coverage/baseline/index.html')).href);
+      await originalPage.goto(pathToFileURL(baselineFile('index.html')).href);
       await chapter(originalPage,'appendix');
       await projectNumbers(originalPage,'appendix');
       await chapter(page,'localization');
@@ -475,7 +475,7 @@ async function run() {
       console.log('All nine sections preserve text, TeX, numbers, links and anchors.');
     }
     if(!baseline) {
-      fs.writeFileSync('reader-coverage/browser-targets.json',JSON.stringify(chapters,(k,v)=>['math','numbers','text','proseLinks','operands'].includes(k)?undefined:v));
+      fs.writeFileSync(path.join(outputDir,'browser-targets.json'),JSON.stringify(chapters,(k,v)=>['math','numbers','text','proseLinks','operands'].includes(k)?undefined:v));
       await checkBoundaryBehavior(page,url);
       await checkClaimDisclosures(page,url);
       await checkTighteningClaims(page,url);
@@ -489,7 +489,7 @@ async function run() {
       assert.deepEqual(requests,[]);
     }
     if(baseline) {
-      fs.writeFileSync('reader-coverage/baseline/chapters.json',JSON.stringify(chapters));
+      fs.writeFileSync(baselineFile('chapters.json'),JSON.stringify(chapters));
       await chapter(page,'localization');
       for(const id of ['compact-background-model','deformed-metric-b-s','smooth-convergence-of-metrics']) {
         const selector='article a[data-object="'+id+'"]';

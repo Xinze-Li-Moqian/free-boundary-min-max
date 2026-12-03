@@ -1,19 +1,20 @@
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
+import paths from './paths.cjs';
 import { createHash } from 'node:crypto';
 import { createProcessor } from '@mdx-js/mdx';
 import remarkMath from 'remark-math';
 import remarkGfm from 'remark-gfm';
 import katex from 'katex';
-import macros from '../mdx/math-macros.json' with {type:'json'};
-import { termCards } from '../mdx/build/term-cards.js';
+import macros from '../../papers/free-boundary-min-max/mdx/math-macros.json' with {type:'json'};
+import { termCards } from '../../papers/free-boundary-min-max/mdx/build/term-cards.js';
 
-import { typedMath } from '../mdx/build/typed-math.js';
-import { formulaReadings, readingComponents } from '../mdx/build/formula-readings.js';
+import { typedMath } from '../../papers/free-boundary-min-max/mdx/build/typed-math.js';
+import { formulaReadings, readingComponents } from '../../papers/free-boundary-min-max/mdx/build/formula-readings.js';
 
 const mathMacros = {...macros, '\\objref':'\\href{paper-object:#1}{#2}'};
 const read = path => readFileSync(path, 'utf8');
-const root = 'mdx/src/';
+const root = paths.paperFile('mdx/src') + '/';
 const hash = s => createHash('sha256').update(s).digest('hex').slice(0,16);
 const processor = createProcessor({remarkPlugins:[remarkMath, remarkGfm]});
 const sections = [...read(root+'notes/index.js').matchAll(/"id": "([^"]+)"/g)].map(m=>m[1]);
@@ -23,15 +24,16 @@ const entries = [];
 const generated = termCards();
 const virtualIds = [...generated.load('\0virtual:paper-term-cards').matchAll(/"virtual:paper-term\/([^"]+)"/g)].map(m=>m[1]);
 const dirs = ['notes','statements','proofs','equations','contexts','parts','summaries','objects'];
-const store = 'reader-coverage/coverage.jsonl';
+mkdirSync(paths.reportsDir, {recursive: true});
+const store = resolve(paths.reportsDir, 'coverage.jsonl');
 const previous = existsSync(store) ? new Map(read(store).trim().split('\n').filter(Boolean).map(line=>{const x=JSON.parse(line); return [x.key,x]})) : new Map();
 for(const dir of dirs) for(const name of readdirSync(root+dir,{recursive:true}).filter(p=>p.endsWith('.mdx'))) sources.set(dir+'/'+name,read(root+dir+'/'+name));
 for(const id of virtualIds) sources.set('term-cards/'+id,generated.load('virtual:paper-term/'+id));
 const readings = formulaReadings();
 const virtualOrigins = new Map();
 const handbook = new Map();
-for (const name of readdirSync('mdx/readings').filter(n=>n.endsWith('.json'))) {
-  for (const [file, bindings] of Object.entries(JSON.parse(read('mdx/readings/'+name)))) {
+for (const name of readdirSync(paths.paperFile('mdx/readings')).filter(n=>n.endsWith('.json'))) {
+  for (const [file, bindings] of Object.entries(JSON.parse(read(paths.paperFile('mdx/readings',name))))) {
     handbook.set(file, bindings);
     for (const value of Object.values(bindings)) {
       if (typeof value==='string') continue;

@@ -1,7 +1,8 @@
+const {paperFile} = require('./paths.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const katex = require('katex');
-const labels = require('../mdx/src/figures/localization-labels.json');
+const labels = require('../../papers/free-boundary-min-max/mdx/src/figures/localization-labels.json');
 const figure = 'fig-localization-after-pull-tight';
 const escape = 'fig-localization-escape', outcome = 'fig-localization-outcome';
 const slices = 'localization-escaping-slices', surface = 'localization-limit-surface';
@@ -9,7 +10,7 @@ const slices = 'localization-escaping-slices', surface = 'localization-limit-sur
 // Add the new passage to the historical comparison using its print source.
 // SVG letters are paths; the visible text of the panels is their sublabel.
 async function projectLocalizationFigure(page) {
-  const tex = fs.readFileSync('tex/6-tightening-process.tex', 'utf8');
+  const tex = fs.readFileSync(paperFile('tex/6-tightening-process.tex'), 'utf8');
   function html(text) {
     return text.replace(/\\protect\\subref\{([^}]+)\}/g, (_,id)=>labels['sub@'+id])
       .replace(/~\\ref\{([^}]+)\}/g, (_,id)=>' '+labels[id])

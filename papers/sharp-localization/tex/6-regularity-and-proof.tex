@@ -6,24 +6,33 @@ At each fixed radius the selected fillings retain area near $\overline C$. To ob
 
 The mod $2$ free boundary regularity theorem of Guang--Li--Wang--Zhou~\cite[Theorem~4.6]{GLWZ20} is stated on a compact ambient manifold. We use its replacement argument in local charts, following Li--Zhou~\cite{LZ17}. The point to check is that local varifold convergence suffices for the replacements, even when the masses of the approximating cycles need not converge to the total mass of their limit.
 
-For an open set $B$, a relative cycle $\tau\in\fcy_n(M,\partial M;\Z_2)$ is \emph{$(\epsilon,\delta)$-almost minimizing in $B$ with respect to the flat norm} if there is no finite sequence $\tau=\tau_0,\tau_1,\dots,\tau_m$ with all $\tau_i-\tau$ supported in a compact subset of $B$,
+\phantomsection\label{def:flat-almost-minimization}For an open set $B$, a relative cycle $\tau\in\fcy_n(M,\partial M;\Z_2)$ is \emph{$(\epsilon,\delta)$-almost minimizing in $B$ with respect to the flat norm} if there is no finite sequence $\tau=\tau_0,\tau_1,\dots,\tau_m$ with all $\tau_i-\tau$ supported in a compact subset of $B$,
 \[
 \mathcal F(\tau_i-\tau_{i-1})\le\delta,\qquad \mathbf M(\tau_i)\le\mathbf M(\tau)+\delta,\qquad \mathbf M(\tau_m)<\mathbf M(\tau)-\epsilon ,
 \]
-where $\mathcal F$ is the relative flat norm~\cite[\S4]{LZ17}\cite[\S4]{GLWZ20}. We write $\tau\in\mathscr A_n(B;\epsilon,\delta;\mathcal F)$. The notion of Definition~\ref{def:am} implies this one on slightly smaller annuli (Proposition~\ref{prop:norm-bridge}).
+where $\mathcal F$ is the relative flat norm~\cite[\S4]{LZ17}\cite[\S4]{GLWZ20}. The notion of Definition~\ref{def:am} implies this one on slightly smaller annuli (Proposition~\ref{prop:norm-bridge}).
 
 \subsection{Local regularity}
 
 \begin{proposition}[Local regularity in the free boundary setting]\label{prop:regularity}
-Let $E_j$ be Caccioppoli sets with $\Per(E_j)\le\Lambda$ and $\epsilon_j\to0$, such that $V_{E_j}$ converges locally to a stationary varifold $V$. Assume that every $p\in M$ has $r_{\mathrm{am}}(p)>0$ such that for every annulus $A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$, $E_j$ is $\epsilon_j$-almost minimizing in $A$ for $j\ge J(A)$. Then
+Let $E_j$ be Caccioppoli sets and suppose
 \[
-V=\sum_\alpha m_\alpha|\Sigma_\alpha|,\qquad m_\alpha\in\N ,
+\Per(E_j)\le\Lambda,\qquad \epsilon_j\to0,\qquad V_{E_j}\rightharpoonup V\ \text{locally},
 \]
-where the support $\Sigma=\bigcup_\alpha\Sigma_\alpha$ is empty or a free boundary minimal hypersurface in the sense of Definition~\ref{def:fbmh} with connected components $\Sigma_\alpha$. The decomposition is locally finite.
+where $V$ is \hyperref[def:sharp-stationarity]{stationary}. For every $p\in M$, assume there is $r_{\mathrm{am}}(p)>0$ such that each annulus $A$ centered at $p$ of outer radius less than $r_{\mathrm{am}}(p)$ satisfies the condition of Definition~\ref{def:am}:
+\[
+E_j\ \text{is }\epsilon_j\text{-almost minimizing in }A
+\qquad(j\ge J(A)).
+\]
+Then $V$ has a locally finite decomposition
+\[
+V=\sum_\alpha m_\alpha|\Sigma_\alpha|,\qquad m_\alpha\in\N.
+\]
+Its support is empty or a \hyperref[def:fbmh]{free boundary minimal hypersurface}, with connected components $\Sigma_\alpha$.
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: the input of the regularity theory.} Fix $p$ and annuli $A_0\Subset A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$. By Proposition~\ref{prop:norm-bridge} there are $\delta_j\to0$ such that $\partial_I E_j\in\mathscr A_n(A_0;\epsilon_j,\delta_j;\mathcal F)$ for large $j$. The currents $\partial_I E_j$ are the same for all annuli, have mass $\Per(E_j)\le\Lambda$, and their varifolds converge to $V$ on every compact subset of $M$. Thus, near every point, $V$ satisfies the hypotheses of~\cite[Theorem~4.6]{GLWZ20}: it is stationary with free boundary and $\Z_2$-almost minimizing in small annuli, with approximating cycles that converge only locally.
+\emph{Step 1: the input of the regularity theory.} Fix $p$ and annuli $A_0\Subset A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$. By Proposition~\ref{prop:norm-bridge} there are $\delta_j\to0$ such that the relative cycles $\partial_I E_j$ are \hyperref[def:flat-almost-minimization]{$(\epsilon_j,\delta_j)$-almost minimizing} in $A_0$ with respect to the flat norm for large $j$. The currents $\partial_I E_j$ are the same for all annuli, have mass $\Per(E_j)\le\Lambda$, and their varifolds converge to $V$ on every compact subset of $M$. Thus, near every point, $V$ satisfies the hypotheses of~\cite[Theorem~4.6]{GLWZ20}: it is stationary with free boundary and $\Z_2$-almost minimizing in small annuli, with approximating cycles that converge only locally.
 
 \emph{Step 2: localization of the proof.} The proof of~\cite[Theorem~4.6]{GLWZ20} follows~\cite[\S5]{LZ17}: replacements are constructed in compact annular regions~\cite[Proposition~5.3]{LZ17}, they are regular~\cite[Lemma~5.5]{LZ17}, density bounds and tangent cones are analysed~\cite[Lemmas~5.6, 5.8 and Proposition~5.10]{LZ17}, and successive replacements are glued and the center is removed~\cite[\S5.3]{LZ17}. The mod $2$ coefficients enter only through the regularity of locally mass minimizing currents, which~\cite[Theorem~4.6]{GLWZ20} supplies. All these arguments take place in a fixed small chart around $p$, with three exceptions, which we handle as follows.
 \begin{enumerate}[label=(\alph*)]
@@ -68,12 +77,12 @@ Multiplication by $f$ is injective, so negative spaces of $|\Sigma|$ give negati
 \begin{proposition}[Localization at fixed radius]\label{prop:fixed-r}
 For every $r>0$ there is a free boundary minimal hypersurface $\Sigma_r$ with
 \[
-\mathcal H^n(\Sigma_r)\le \Word(C),\qquad \inda(\Sigma_r)\le1,\qquad \Sigma_r\cap\overline{N_r(C)}\ne\varnothing .
+\mathcal H^n(\Sigma_r)\le W(C),\qquad \inda(\Sigma_r)\le1,\qquad \Sigma_r\cap\overline{N_r(C)}\ne\varnothing .
 \]
 \end{proposition}
 
 \begin{proof}
-The selection in Section~\ref{sec:localized-selection} gives slices almost minimizing in small annuli. Their local limit $V$ is stationary with ambient index at most one, mass at most $\Word(C)$, and positive mass on $\overline{N_r(C)}$. By Proposition~\ref{prop:regularity}, $V=\sum_\alpha m_\alpha|\Sigma_\alpha|$ with $\Sigma_r=\operatorname{spt}V$ nonempty, and $\Sigma_r$ meets $\overline{N_r(C)}$. Lemma~\ref{lem:multiplicity} gives $\inda(\Sigma_r)=\inda(V)\le1$, and $\mathcal H^n(\Sigma_r)\le\|V\|(M)\le \Word(C)$.
+The selection in Section~\ref{sec:localized-selection} gives slices almost minimizing in small annuli. Their local limit $V$ is stationary with ambient index at most one, mass at most $W(C)$, and positive mass on $\overline{N_r(C)}$. By Proposition~\ref{prop:regularity}, $V=\sum_\alpha m_\alpha|\Sigma_\alpha|$ with $\Sigma_r=\operatorname{spt}V$ nonempty, and $\Sigma_r$ meets $\overline{N_r(C)}$. Lemma~\ref{lem:multiplicity} gives $\inda(\Sigma_r)=\inda(V)\le1$, and $\mathcal H^n(\Sigma_r)\le\|V\|(M)\le W(C)$.
 \end{proof}
 
 \subsection{Passing to the target closure}
@@ -102,7 +111,7 @@ On such neighbourhoods the curvature estimate~\cite[Theorem~1.4]{GWZ21} and grap
 \subsection{Proof of the main theorem}\label{ch:proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-By Remark~\ref{rmk:cracks} we may assume that $U$ is a smooth domain. The proof of Proposition~\ref{prop:target}, applied under~\eqref{eq:main-hypothesis}, gives a connected component $C$ with $\Win(C)>\Per(C)$. Every exact-endpoint path for the smooth target $U$ is a sweepout of $U$, so $\Word(C)\le W(U)\le \Wex(U)$. For $j\in\N$ let $\Sigma_j$ be given by Proposition~\ref{prop:fixed-r} with $r=1/j$, and choose $p_j\in\Sigma_j\cap\overline{N_{1/j}(C)}$. These points lie in the compact set $\overline{N_1(C)}$, so after passing to a subsequence $p_j\to p\in\overline C$, and by Proposition~\ref{prop:index-compactness} $|\Sigma_j|\to V$ locally.
+By Remark~\ref{rmk:cracks} we may assume that $U$ is a smooth domain. The proof of Proposition~\ref{prop:target}, applied under~\eqref{eq:main-hypothesis}, gives a connected component $C$ with $\Win(C)>\Per(C)$. Every exact-endpoint path for the smooth target $U$ is a sweepout of $U$, so $W(C)\le W(U)\le \Wex(U)$. For $j\in\N$ let $\Sigma_j$ be given by Proposition~\ref{prop:fixed-r} with $r=1/j$, and choose $p_j\in\Sigma_j\cap\overline{N_{1/j}(C)}$. These points lie in the compact set $\overline{N_1(C)}$, so after passing to a subsequence $p_j\to p\in\overline C$, and by Proposition~\ref{prop:index-compactness} $|\Sigma_j|\to V$ locally.
 
 Let $\rho>0$ be small. For large $j$, $B_{\rho/2}(p_j)\subset\overline B_\rho(p)$, and Lemma~\ref{lem:lower-density} with $K=\overline{N_1(C)}$ and upper semicontinuity of weak convergence on the compact set $\overline B_\rho(p)$ give
 \[
@@ -111,7 +120,7 @@ Let $\rho>0$ be small. For large $j$, $B_{\rho/2}(p_j)\subset\overline B_\rho(p)
 Hence $p\in\operatorname{spt}V$, so $\Sigma=\operatorname{spt}V$ is a free boundary minimal hypersurface with
 \[
 \begin{aligned}
-\mathcal H^n(\Sigma)&\le\|V\|(M)\le\Word(C),\\
+\mathcal H^n(\Sigma)&\le\|V\|(M)\le W(C),\\
 \inda(\Sigma)&\le 1,\\
 p&\in\Sigma\cap\overline C\subset\Sigma\cap\overline U .
 \end{aligned}

@@ -2,19 +2,20 @@
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
+from coverage_paths import PAPER, REPORTS
 import re
 
-root = Path('reader-coverage')
+root = REPORTS
 rows = list(map(json.loads, (root/'coverage.jsonl').read_text().splitlines()))
 by_file = defaultdict(list)
-objects = {p.stem for d in ('objects', 'equations', 'statements') for p in Path('mdx/src', d).glob('*.mdx')}
+objects = {p.stem for d in ('objects', 'equations', 'statements') for p in (PAPER/'mdx/src'/d).glob('*.mdx')}
 for r in rows:
     by_file[r['file']].append(r)
     if r['kind'] == 'card':
         objects.add(Path(r['file']).stem)
 by_page = json.loads((root/'browser-targets.json').read_text())
 anchors = {s: set(page['ids']) for s, page in by_page.items()}
-bib = set(re.findall(r'@\w+\{([^,]+),', Path('tex/refs.bib').read_text()))
+bib = set(re.findall(r'@\w+\{([^,]+),', (PAPER/'tex/refs.bib').read_text()))
 seen = set()
 
 
@@ -32,7 +33,7 @@ def verify_target(target):
     seen.add(target)
 
 
-for chapter in sorted(Path('mdx/readings').glob('*.json')):
+for chapter in sorted((PAPER/'mdx/readings').glob('*.json')):
     for file, bindings in json.loads(chapter.read_text()).items():
         originals = {r['original'] for r in by_file[file] if r['kind'] in ('inline', 'display')}
         assert set(bindings) <= originals, (file, set(bindings)-originals)

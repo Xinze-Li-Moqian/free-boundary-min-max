@@ -2,3 +2,5 @@ node_modules/
 /build/latex/
 
 /papers/*/build/latex/
+
+/assets/figure-drafts/local/

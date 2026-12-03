@@ -2056,11 +2056,11 @@
   },
   "parts/def-annular-almost-minimizing/small-annuli.mdx": {
     "X": "notes-appendix-compact-ambient-manifold",
-    "A_{s,t}(p)=\\{x\\in X:s<|x-p|<t\\}": "def-annular-almost-minimizing#statement.small-annuli",
+    "\\mathcal A(p;r,s)=\\{x\\in X:r<|x-p|<s\\}": "annulus",
     "p\\in X": "def-annular-almost-minimizing#statement.small-annuli",
     "r_p>0": "def-annular-almost-minimizing#statement.small-annuli",
-    "A_{s,t}(p)": "def-annular-almost-minimizing#statement.small-annuli",
-    "0<s<t\\le r_p": "def-annular-almost-minimizing#statement.small-annuli"
+    "\\mathcal A(p;r,s)": "annulus",
+    "0<r<s\\le r_p": "def-annular-almost-minimizing#statement.small-annuli"
   },
   "objects/generic-metrics.mdx": {
     "C^\\infty": "smooth-convergence-of-metrics"

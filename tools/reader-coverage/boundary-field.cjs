@@ -1,3 +1,4 @@
+const {paperFile} = require('./paths.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const katex = require('katex');
@@ -9,7 +10,7 @@ const figure = 'fig-boundary-tangent-fields';
 // Project just the new definition, caption and renumbered references onto the
 // historical HTML. The expected text and equation come from the print source.
 async function projectBoundaryFieldRevision(page, section) {
-  const tex = fs.readFileSync('tex/2-preliminaries.tex', 'utf8');
+  const tex = fs.readFileSync(paperFile('tex/2-preliminaries.tex'), 'utf8');
   const numbered = [...tex.matchAll(/\\begin\{equation\}\\label\{([^}]+)\}([\s\S]*?)\\end\{equation\}/g)];
   const numbers = Object.fromEntries(numbered.map(([_, label], i) => [label.replace(':','-'), '2.'+(i+1)]));
   await page.evaluate(numbers => {

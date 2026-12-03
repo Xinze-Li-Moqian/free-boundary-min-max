@@ -3,12 +3,12 @@
 import re
 import unicodedata
 from difflib import SequenceMatcher
-from pathlib import Path
+from coverage_paths import PAPER
 
-section = Path('tex/7-localization-and-no-escape.tex').read_text()
+section = (PAPER/'tex/7-localization-and-no-escape.tex').read_text()
 section = section.split(r'\label{thm:prescribed-realization}', 1)[1].split(r'\end{theorem}', 1)[1]
 section = section.split(r'We now apply this realization', 1)[0]
-src = Path('mdx/src')
+src = (PAPER/'mdx/src')
 main = 'thm-prescribed-realization'
 def slug(label):
     return label.replace(':', '-')

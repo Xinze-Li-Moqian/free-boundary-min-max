@@ -63,6 +63,7 @@ For a set $E$ of finite perimeter, take $D\chi_E$ in $M_{\mathrm{ext}}$ after ex
 \int_E\operatorname{div}Y\,d\operatorname{Vol}
 =-\int\langle Y,dD\chi_E\rangle .
 \]
+The perimeter measure of a finite-perimeter set $E$ is $|D\chi_E|$, the total variation of its distributional derivative. Its restriction to the interior is the mass measure $\|V_E\|$ of the interior boundary varifold (Definition~\ref{def:boundary-decomposition}). This varifold mass measure gives zero mass to the physical boundary.
 The wall term of $D\chi_E$ is $(\operatorname{Tr}\chi_E)\nu_{\partial M}\,\mathcal H^n\llcorner\partial M$, with $\nu_{\partial M}$ pointing into $M$. Restricting to $\operatorname{int}(M)$ removes this term.
 
 \begin{proposition}[Caccioppoli sets and mod~$2$ cycles]\label{prop:cacc-cycle}
@@ -185,8 +186,11 @@ Choose $\delta>0$ less than half the volume of every nonempty overlap and every 
 
 A varifold records area and unoriented tangent planes and has a weak topology suited to limits of sweepout slices. Section~\ref{sec:pull-tight} tightens minimizing sequences, and Section~\ref{sec:compact-detection} uses compact realizations to obtain a smooth hypersurface. We use the conventions of Pitts~\cite{Pit81}, Simon~\cite{Sim84}, Colding--De Lellis~\cite{CL03}, and De Lellis--Tasnady~\cite{DLT13}.
 
+\phantomsection\label{def:radon-measure}
+A Radon measure $\mu$ here is a nonnegative regular Borel measure, finite on compact sets. It is atomless if $\mu(\{x\})=0$ at each point $x$.
+
 \begin{definition}[Varifolds]\label{def:varifold}
-Let $\mathrm{Gr}_n(M)$ denote the Grassmannian bundle of (unoriented) $n$-planes over $M$. An \emph{$n$-varifold} on $M$ is a Radon measure on $\mathrm{Gr}_n(M)$. The space of all $n$-varifolds is denoted $\mathcal{V}_n(M)$, equipped with the weak-$*$ topology.
+Let $\mathrm{Gr}_n(M)$ denote the Grassmannian bundle of (unoriented) $n$-planes over $M$. An \emph{$n$-varifold} on $M$ is a \hyperref[def:radon-measure]{Radon measure} on $\mathrm{Gr}_n(M)$. The space of all $n$-varifolds is denoted $\mathcal{V}_n(M)$, equipped with the weak-$*$ topology.
 
 For $V \in \mathcal{V}_n(M)$, the \emph{mass measure} $\|V\|$ is the pushforward of $V$ under the projection $\mathrm{Gr}_n(M) \to M$. The \emph{total mass} is $\|V\|(M)$, and the \emph{support} is $\operatorname{spt}\|V\|$. For an open set $A \subset M$, the \emph{restriction} $V \llcorner A$ is the varifold defined by $V \llcorner A(E) := V(E \cap \mathrm{Gr}_n(A))$.
 \end{definition}
@@ -290,15 +294,16 @@ obeys $\mathbf M(S_q)\ge\mathbf M(T_i)-\epsilon_i$. We use \hyperref[def:canonic
 \end{enumerate}
 \end{definition}
 
-\subsection{Sweepouts, Width, and Good Sets}\label{sec:sweepouts}
+\subsection{Sweepouts and widths}\label{sec:sweepouts}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers--Liokumovich~\cite{CL20} and De Lellis--Tasnady~\cite{DLT13}. Their interior boundaries give relative cycles as in Proposition~\ref{prop:sweepout-cycle}. The same topology on fillings and their interior boundary varifolds is used in Theorem~\ref{thm:prescribed-realization}.
 
 \begin{definition}[Sweepout]\label{def:sweepout}
-Let $U \subset M$ be a bounded open set. A \emph{sweepout of $U$} (more precisely, of the pair $(U, \partial_F U)$) is a family $S=\{\Omega_t\}_{t \in [0,1]}$ of Caccioppoli sets, all contained in a fixed compact subset of $M$, satisfying:
+A sweepout of a target $U$ is a family $S=\{\Omega_t\}_{0\le t\le1}$ of Caccioppoli fillings with common compact support, satisfying the continuity condition below and the \hypertarget{sweepout-inclusion}{inclusions} $\Omega_0\cap U=\varnothing$, $U\subseteq\Omega_1$. Its slice at $t$ is $\Gamma_t=\partial^*\Omega_t\cap\operatorname{int}M$. For the bounded open targets in this paper (the pair $(U,\partial_F U)$), we use smooth endpoints as specified in (sw1) unless another endpoint class is stated.
+
 \begin{enumerate}[label=\textup{(sw\arabic*)}]
-    \item\label{sw:boundary} \textbf{Boundary condition}: $\Omega_0$ and $\Omega_1$ are open sets with smooth boundary (possibly empty), $\Omega_0 \cap U = \varnothing$ and $U \subset \Omega_1$;
+    \item\label{sw:boundary} \textbf{Boundary condition}: $\Omega_0$ and $\Omega_1$ are open sets with smooth boundary (possibly empty), $\Omega_0 \cap U = \varnothing$ and $U \subseteq \Omega_1$;
     \item\label{sw:continuity} \textbf{Continuity}: the map $t \mapsto \mathbf{1}_{\Omega_t}$ is continuous in $L^1(M)$, and the map $t\mapsto V_{\Omega_t}\in\mathcal{V}_n(M)$ is continuous with respect to the $\mathbf{F}$-metric.
 \end{enumerate}
 By Lemma~\ref{lem:sweepout-consequences} below, every sweepout also has the following two properties:
@@ -312,7 +317,22 @@ By Lemma~\ref{lem:sweepout-consequences} below, every sweepout also has the foll
 The \emph{height} of the sweepout is $\mathcal H(S) := \max_{t \in [0,1]} \Per(\Omega_t)$.
 \end{definition}
 
-A \hypertarget{filling-path}{\emph{filling path}} is a family $\Phi(t)=E_t$, $t\in[0,1]$, of Caccioppoli sets satisfying~\ref{sw:continuity}. Endpoint and support conditions are imposed separately. A sweepout additionally has common compact support and satisfies the endpoint condition~\ref{sw:boundary}.
+A \hypertarget{filling-path}{\emph{filling path}} is a family $\Phi(t)=E_t$, $t\in[0,1]$, of Caccioppoli sets satisfying~\ref{sw:continuity}. Endpoint and support conditions are imposed separately. The target inclusions and common compact support turn a filling path into a sweepout.
+
+\medskip
+\noindent\textbf{Notation for slices.}
+We denote by $\mathcal{S}(U)$ the collection of sweepouts of $U$ with smooth endpoints. For a sweepout $\{\Omega_t\}$, or more generally for any family of Caccioppoli sets, we write
+\[
+\Gamma_t := \partial^*\Omega_t \cap \operatorname{int}(M)
+\]
+for its \emph{slices}, so that $|\Gamma_t|=V_{\Omega_t}$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by Proposition~\ref{prop:cacc-cycle}; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $\mathcal H(\{\Gamma_t\}) := \mathcal H(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
+
+\phantomsection\label{def:endpoint-gap}
+A sweepout has an \emph{endpoint gap} of size $\delta>0$ below a reference width $w$ if
+\[
+\max\{\Per(\Omega_0),\Per(\Omega_1)\}\le w-\delta.
+\]
+For a sequence of sweepouts the gap is \emph{uniform} if the same $\delta$ works for every member.
 
 \begin{lemma}\label{lem:sweepout-consequences}
 Let $\{\Omega_t\}_{t\in[0,1]}$ be a family of Caccioppoli sets contained in a fixed compact set $K\subset M$ and satisfying~\ref{sw:continuity}. Then~\ref{sw:finite-mass} and~\ref{sw:no-concentration} hold.
@@ -321,21 +341,16 @@ Let $\{\Omega_t\}_{t\in[0,1]}$ be a family of Caccioppoli sets contained in a fi
 Write $V_t:=V_{\Omega_t}$, so that $\|V_t\|=\mathcal{H}^n\llcorner(\partial^*\Omega_t\cap\operatorname{int}(M))$ and $\|V_t\|(M)=\Per(\Omega_t)$. Testing~\ref{sw:continuity} against a Lipschitz function $f\in C_c(\mathrm{Gr}_n(M))$ with $0\leq f\leq1$ which equals $1$ over $K$ shows that $t\mapsto\|V_t\|(M)$ is continuous, which is~\ref{sw:finite-mass}. Suppose~\ref{sw:no-concentration} fails at some $x$: there are $\eta>0$, $r_j\to0$ and $t_j\in[0,1]$ with $\|V_{t_j}\|(B_{r_j}(x))\geq\eta$. Passing to a subsequence, $t_j\to t$. Since mass is upper semicontinuous on compact sets under varifold convergence, $\|V_t\|(\overline{B_r(x)})\geq\limsup_j\|V_{t_j}\|(\overline{B_r(x)})\geq\eta$ for every $r>0$, hence $\|V_t\|(\{x\})\geq\eta$. This is impossible, because $\mathcal{H}^n\llcorner\partial^*\Omega_t$ has no atoms.
 \end{proof}
 
+\subsubsection*{Widths}
 \begin{definition}[Width]\label{def:width}
-The \emph{width} of $U$ is
+The \emph{ordinary width} of $U$ is
 \[
-W(U) := \inf\bigl\{ \mathcal H(S) : S \text{ is a sweepout of } U \bigr\}.
+W(U) := \inf\bigl\{ \mathcal H(S) : S \text{ sweeps out } U \text{ with smooth endpoints} \bigr\}.
 \]
-For a smooth target, prescribing the empty initial filling and the target itself as the terminal filling restricts these competitors.
+Here $\mathcal H(S)=\max_t\Per(\Omega_t;M)$ counts the whole slice. Intermediate fillings may extend outside $U$.
 \end{definition}
 
-\medskip
-\noindent\textbf{Notation for slices.}
-We denote by $\mathcal{S}(U)$ the collection of all sweepouts of $U$. For a sweepout $\{\Omega_t\}$, or more generally for any family of Caccioppoli sets, we write
-\[
-\Gamma_t := \partial^*\Omega_t \cap \operatorname{int}(M)
-\]
-for its \emph{slices}, so that $|\Gamma_t|=V_{\Omega_t}$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by Proposition~\ref{prop:cacc-cycle}; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $\mathcal H(\{\Gamma_t\}) := \mathcal H(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
+For comparison, $W_{\mathrm{ex}}(D)$ takes the infimum of the same full height over sweepouts with $\Omega_0=\varnothing$ and $\Omega_1=D$ for a compactly supported Caccioppoli target $D$. For $W_{\mathrm{in}}(D)$ one further requires $\Omega_t\subseteq D$ for every $t$. The prescribed endpoints may have finite perimeter.
 
 The following proposition provides the bridge between the Caccioppoli sweepout framework and the mod-two cycle-valued maps of Guang--Li--Wang--Zhou~\cite[\S3.1]{GLWZ20}.
 
@@ -414,7 +429,7 @@ Finally, let $U$ be nonempty and connected. If $\{\Omega_t\}$ is any sweepout of
 \end{proof}
 
 \begin{definition}[Good set]\label{def:good-set}
-A bounded, connected, nonempty open set $U \subset M$ with smooth boundary is a \emph{good set} if
+A bounded, connected, nonempty open set $U \subset M$ with smooth boundary is a \emph{good set} if its \hyperref[def:relative-sweepout]{relative width} satisfies
 \[
 \mathbf{M}(\partial_I U) \leq \frac{1}{10}\, W_\partial(U).
 \]

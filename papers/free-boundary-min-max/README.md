@@ -2,7 +2,7 @@
 
 Xinze Li
 
-[Read the paper (PDF)](tex/main.pdf) · [LaTeX source](main.tex) · [Web reader source](mdx/src/notes)
+[Read the paper](https://lixinze.xyz/papers/free-boundary-min-max) · [Authoritative MDX chapters](mdx/src/notes)
 
 To open the web reader locally, run:
 
@@ -12,7 +12,7 @@ npm ci
 npm start
 ```
 
-The [reference sources](references/) used for the compact-realization audit are kept with this paper. The chapters, macros and bibliography are in [`tex/`](tex/). To compile the paper, run `latexmk -pdf main.tex`. The PDF is written to `tex/main.pdf`.
+The [reference sources](references/) used for the compact-realization audit are kept with this paper. The chapters, macros and bibliography are in [`tex/`](tex/). For the [PDF export](tex/main.pdf), run `latexmk -pdf main.tex` in this paper directory using the [typesetting entry point](main.tex).
 
 ## Editing the reader
 

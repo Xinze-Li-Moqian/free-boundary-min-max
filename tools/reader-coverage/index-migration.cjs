@@ -1,9 +1,10 @@
+const {paperFile} = require('./paths.cjs');
 // Project only the changed passages of the frozen edition, using the print source
 // for new mathematics. The entire old compact-realization proof is transplanted.
 const fs = require('node:fs');
 const katex = require('katex');
-const macros = require('../mdx/math-macros.json');
-const read = p => fs.readFileSync('tex/'+p+'.tex','utf8');
+const macros = require('../../papers/free-boundary-min-max/mdx/math-macros.json');
+const read = p => fs.readFileSync(paperFile('tex/'+p+'.tex'),'utf8');
 const excerpt = (s,start,end) => {
   const a=s.indexOf(start), b=s.indexOf(end,a+start.length);
   if(a<0||b<0) throw Error('Missing manuscript passage: '+start);
@@ -28,7 +29,7 @@ const supportStart='\\begin{definition}[Support index]\\label{support-index}\n';
 const definitionEnd='\\end{definition}';
 const beforeIndex=excerpt(pre,'Fix an ambient metric $g$',indexStart);
 const equationStart='\\begin{equation}\\label{morse-index-second-variation}';
-const number=JSON.parse(fs.readFileSync('mdx/src/equations/morse-index-second-variation.mdx','utf8')
+const number=JSON.parse(fs.readFileSync(paperFile('mdx/src/equations/morse-index-second-variation.mdx'),'utf8')
   .match(/number: ("[^"]+")/)[1]);
 const indexSetup=render(beforeIndex.replace(equationStart,'\\[')
   .replace(/\s*\\end\{equation\}/,'\\tag{'+number+'}\\]'));

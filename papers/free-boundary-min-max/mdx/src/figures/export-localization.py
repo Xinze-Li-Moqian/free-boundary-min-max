@@ -1,4 +1,4 @@
-"""Run from the repository root to refresh both SVGs and their LaTeX references."""
+"""Refresh both SVGs and their LaTeX references."""
 import json
 import re
 import subprocess

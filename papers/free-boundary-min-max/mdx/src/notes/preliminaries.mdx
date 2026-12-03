@@ -2,7 +2,7 @@ export const notation = "ambient";
 
 <span id="ch-preliminaries" />
 
-Let $(M^{n+1}, g)$ be a smooth, connected, complete Riemannian manifold with nonempty smooth boundary $\partial M$. We assume $2\le n\le6$ throughout. The main theorem concerns noncompact $M$. The sweepout arguments through Section <a href="#/s/localization/ch-no-escape-to-infinity">7.1</a> also apply on a compact ambient manifold for a nonempty proper smooth domain $U$. We fix once and for all a smooth $(n+1)$-dimensional Riemannian manifold $(M_{\mathrm{ext}},g_{\mathrm{ext}})$ without boundary which contains $M$ as a closed subset and satisfies $g_{\mathrm{ext}}|_M=g$ (for instance, $M$ with an open collar attached along $\partial M$). We write $\nu_{\partial M}$ for the inward unit normal to $\partial M$. For details on Fermi coordinates near $\partial M$, see [<Citation work="LZ17">LZ21</Citation>, Appendix A, Definition A.1 and Lemma A.2].
+Let $(M^{n+1}, g)$ be a smooth, connected, complete Riemannian manifold with nonempty smooth boundary $\partial M$. We assume $2\le n\le6$ throughout. The main theorem concerns noncompact $M$. The sweepout arguments through Section <a href="#/s/localization/ch-no-escape-to-infinity">7.1</a> also apply on a compact ambient manifold for a nonempty proper smooth domain $U$. We fix once and for all a smooth $(n+1)$-dimensional Riemannian manifold $(M_{\mathrm{ext}},g_{\mathrm{ext}})$ without boundary which contains $M$ as a closed subset and satisfies $g_{\mathrm{ext}}|_M=g$ (for instance, $M$ with an open collar attached along $\partial M$). We write $\nu_{\partial M}$ for the inward unit normal to $\partial M$. For details on <Ref to="fermi-half-ball">Fermi coordinates</Ref> near $\partial M$, see [<Citation work="LZ17">LZ21</Citation>, Appendix A, Definition A.1 and Lemma A.2].
 
 <PaperObject id="generic-metrics" />
 
@@ -15,6 +15,8 @@ We denote by $\mathcal{H}^k$ the $k$-dimensional Hausdorff measure and by $\math
 <Statement id="rem-isometric-embedding" />
 
 We use $A \Subset B$ to denote that $\overline{A}$ is compact and contained in $B$, and we write $N_\varepsilon(A) := \{x \in M : \dist(x, A) < \varepsilon\}$ for the open $\varepsilon$-neighborhood of a subset $A \subset M$; $B_r(x)\subset M$ denotes the open metric ball of $(M,g)$.
+
+<PaperObject id="fermi-half-ball" />
 
 <strong>Conventions on sets and boundaries.</strong>
 Subsets of $M$ are also regarded as subsets of $M_{\mathrm{ext}}$. A measurable set $\Omega\subset M$ of finite volume is a <Ref to="notes-preliminaries-caccioppoli-set"><em>Caccioppoli set</em></Ref> if it has finite perimeter in $M_{\mathrm{ext}}$, and $\partial^*\Omega$ denotes its reduced boundary in $M_{\mathrm{ext}}$. On $\partial M$, its reduced boundary agrees $\mathcal H^n$-almost everywhere with the set where $\mathbf1_\Omega$ has interior trace one. <Ref to="relatively-open-convention" place="relatively-open-convention">“Open”</Ref> always means relatively open in $M$. For an open set $\Omega\subset M$ we write
@@ -115,6 +117,8 @@ We use the <Ref to="morse-index-proper-subset">proper-subset convention</Ref> of
 <PaperObject id="nondegenerate-free-boundary-hypersurface" />
 
 <Statement id="support-index" />
+
+<PaperObject id="annulus" />
 
 <Statement id="def-annular-almost-minimizing" />
 

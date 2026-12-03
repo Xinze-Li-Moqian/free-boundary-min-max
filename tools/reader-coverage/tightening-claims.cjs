@@ -1,8 +1,9 @@
+const {paperFile} = require('./paths.cjs');
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const katex = require('katex');
-const macros = require('../mdx/math-macros.json');
+const macros = require('../../papers/free-boundary-min-max/mdx/math-macros.json');
 
 const proposition = 'prop-pt-minimizing';
 const claims = ['descending-fields','uniform-loss','deformed-sweepouts','stationary-limits'].map(s=>'claim-tightening-'+s);
@@ -10,7 +11,7 @@ const claims = ['descending-fields','uniform-loss','deformed-sweepouts','station
 // Project just the reorganized proof into the historical chapter. Derive all
 // prose, formulas, claim order and dependencies independently from print.
 async function projectTighteningClaims(frozen, currentIds) {
-  const tex = fs.readFileSync('tex/6-tightening-process.tex','utf8');
+  const tex = fs.readFileSync(paperFile('tex/6-tightening-process.tex'),'utf8');
   const start = tex.indexOf('\\begin{proof}');
   const section = tex.slice(start,tex.indexOf('\nTightening alone',start));
   const id = label=>label.replace(':','-');

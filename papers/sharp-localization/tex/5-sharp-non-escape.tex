@@ -1,15 +1,15 @@
 \section{Sharp non-escape}\label{ch:non-escape}
 
 \begin{theorem}[Sharp non-escape]\label{cor:closed-non-escape}
-For the component $C$ chosen in Proposition~\ref{prop:target}, there exists $\eta=\eta(C,g)>0$ such that every good path $S=\{\Omega_t\}_{t\in[0,1]}$ for $C$ has a parameter $t$ satisfying
+For the component $C$ chosen in Proposition~\ref{prop:target}, there exists $\eta=\eta(C,g)>0$ such that every sweepout $S=\{\Omega_t\}_{t\in[0,1]}$ of $C$ satisfying the endpoint bound of Definition~\ref{def:good-class} has a parameter $t$ satisfying
 \[
-\Per(\Omega_t)\ge\Word(C)
+\Per(\Omega_t)\ge W(C)
 \qquad\text{and}\qquad
 \|V_{\Omega_t}\|(\overline C)\ge\eta .
 \]
 \end{theorem}
 
-We first test the local area against a cutoff equal to one on $\overline C$. If each slice crossing the width has too little local area, a segment of the path that changes the phase in $C$ lies below the width. The caps below complete this segment to a competing path. Their cost must fit inside the saving $\Win(C)-\Per(C)$.
+We first test the local area against a cutoff equal to one on $\overline C$. If each slice crossing the width has too little local area, a segment of the sweepout that changes the phase in $C$ lies below the width. The caps below complete this segment to a competing sweepout. Their cost must fit inside the saving $\Win(C)-\Per(C)$.
 
 \subsection{Endpoint caps with volume control}
 
@@ -48,7 +48,7 @@ Similarly $(1-b)-|a-b|\le1-a$, and $1-a$ is the inner trace of $\chi_{C\setminus
 \[
 \Per(E\cup C)-\Per(E)\le D_e\Vol(C\setminus E)+e .
 \]
-For $F=E\setminus C$ or $F=E\cup C$, Lemma~\ref{lem:lattice} gives $\|V_F\|\le\|V_E\|+\mathcal H^n\llcorner\partial_I C$, and $E\triangle F\subset\overline C$. Lemma~\ref{lem:domination} with $K'=\overline C$, $\nu=\mathcal H^n\llcorner\partial_I C$ and error $e$ gives a monotone path of height at most
+For $F=E\setminus C$ or $F=E\cup C$, Lemma~\ref{lem:lattice} gives $\|V_F\|\le\|V_E\|+\mathcal H^n\llcorner\partial_I C$, and $E\triangle F\subset\overline C$. Lemma~\ref{lem:domination} with $K'=\overline C$, $\mu=\mathcal H^n\llcorner\partial_I C$ and error $e$ gives a monotone path of height at most
 \[
 \Per(E)+(D_e+B)\Vol(E\triangle F)+3e .
 \]
@@ -89,13 +89,13 @@ q_0+2\kappa_{q_0}v_0\le2q_0,\qquad
 \end{equation}
 
 \begin{lemma}[A subcritical transition interval]\label{lem:low-core}
-Let $\chi\in C_c(M;[0,1])$ with $\chi=1$ on $\overline C$, let $\{\Omega_t\}\in\good$, and put
+Let $\chi\in C_c(M;[0,1])$ equal one on $\overline C$, and let $\{\Omega_t\}$ be a sweepout of $C$ satisfying the endpoint bound of Definition~\ref{def:good-class}. Suppose no parameter $t$ satisfies both
 \[
-f(t)=\int\chi\,d\|V_{\Omega_t}\|,\qquad v(t)=\Vol(\Omega_t\cap C).
+\Per(\Omega_t)\ge W(C),\qquad \int\chi\,d\|V_{\Omega_t}\|\ge\eta.
 \]
-If no $t$ satisfies $\Per(\Omega_t)\ge \Word(C)$ and $f(t)\ge\eta$, then there are $0\le a<c\le1$ and $d>0$ such that
+Then there are $0\le a<c\le1$ and $d>0$ such that
 \[
-\max_{t\in[a,c]}\Per(\Omega_t)=\Word(C)-d,
+\max_{t\in[a,c]}\Per(\Omega_t)=W(C)-d,
 \]
 and the set $D=C\cap(\Omega_c\setminus\Omega_a)$ satisfies
 \begin{equation}\label{eq:low-core}
@@ -104,19 +104,19 @@ and the set $D=C\cap(\Omega_c\setminus\Omega_a)$ satisfies
 \end{lemma}
 
 \begin{proof}
-Both $f$ and $v$ are continuous. Since $\chi=1$ on $C$, $f(t)\ge\Per(\Omega_t;C)$. If $f(t)\le\eta<m(v_0)$, Lemma~\ref{lem:mixed-phase} gives $v(t)<v_0$ or $v(t)>\Vol(C)-v_0$. Consider the disjoint compact sets
+Along this sweepout the weighted slice area $f(t)=\int\chi\,d\|V_{\Omega_t}\|$ and the filled volume $v(t)=\Vol(\Omega_t\cap C)$ are continuous. Since $\chi=1$ on $C$, $f(t)\ge\Per(\Omega_t;C)$. If $f(t)\le\eta<m(v_0)$, Lemma~\ref{lem:mixed-phase} gives $v(t)<v_0$ or $v(t)>\Vol(C)-v_0$. Consider the disjoint compact sets
 \[
 Z_0=\{t:f(t)\le\eta,\ v(t)\le v_0\}\cup\{0\},\qquad Z_1=\{t:f(t)\le\eta,\ v(t)\ge\Vol(C)-v_0\}\cup\{1\};
 \]
-they are disjoint because $v(0)=0$ and $v(1)=\Vol(C)$. Let $c=\min Z_1$ and $a=\max(Z_0\cap[0,c])$, so that $a<c$ and $(a,c)$ meets neither set. Hence $f>\eta$ on $(a,c)$. If $a>0$, then $f(a)=\eta$: otherwise $f<\eta$ near $a$, so $v<v_0$ near $a$ by the dichotomy and continuity, and points slightly to the right of $a$ would lie in $Z_0$. Likewise $f(c)=\eta$ if $c<1$. By assumption, $\Per(\Omega_t)<\Word(C)$ for every $t\in[a,c]$ with $f(t)\ge\eta$, which covers $(a,c)$ and the endpoints $a>0$ and $c<1$; an endpoint equal to $0$ or $1$ has perimeter at most $\Word(C)-\frac{\Win(C)-\Per(C)}{2}<\Word(C)$. Continuity gives $d>0$.
+they are disjoint because $v(0)=0$ and $v(1)=\Vol(C)$. Let $c=\min Z_1$ and $a=\max(Z_0\cap[0,c])$, so that $a<c$ and $(a,c)$ meets neither set. Hence $f>\eta$ on $(a,c)$. If $a>0$, then $f(a)=\eta$: otherwise $f<\eta$ near $a$, so $v<v_0$ near $a$ by the dichotomy and continuity, and points slightly to the right of $a$ would lie in $Z_0$. Likewise $f(c)=\eta$ if $c<1$. By assumption, $\Per(\Omega_t)<W(C)$ for every $t\in[a,c]$ with $f(t)\ge\eta$, which covers $(a,c)$ and the endpoints $a>0$ and $c<1$; an endpoint equal to $0$ or $1$ has perimeter at most $W(C)-\frac{\Win(C)-\Per(C)}{2}<W(C)$. Continuity gives $d>0$.
 
 The set $C\setminus D$ is $(C\cap\Omega_a)\cup(C\setminus\Omega_c)$, of volume at most $v(a)+\Vol(C)-v(c)\le2v_0$. By Lemma~\ref{lem:lattice}, the perimeter measure of $D$ is bounded by $\|V_{\Omega_a}\|+\|V_{\Omega_c}\|$ in $C$ and by $\mathcal H^n\llcorner\partial_I C$ on $\partial_I C$, and vanishes outside $\overline C$. Thus $\Per(D)\le \Per(C)+\Per(\Omega_a;C)+\Per(\Omega_c;C)$. At an endpoint in $(0,1)$ the corresponding term is at most $f=\eta$; it vanishes at $a=0$ because $\Omega_0\cap C=\varnothing$, and at $c=1$ because $C\subset\Omega_1$.
 \end{proof}
 
 \begin{proposition}[Non-escape with a cutoff]\label{thm:non-escape}
-Let $\chi\in C_c(M;[0,1])$ with $\chi=1$ on $\overline C$. Every good path $\{\Omega_t\}$ has a parameter $t$ with
+Let $\chi\in C_c(M;[0,1])$ with $\chi=1$ on $\overline C$. Every sweepout $\{\Omega_t\}$ of $C$ satisfying the endpoint bound of Definition~\ref{def:good-class} has a parameter $t$ with
 \[
-\Per(\Omega_t)\ge \Word(C)\qquad\text{and}\qquad\int\chi\,d\|V_{\Omega_t}\|\ge\eta ,
+\Per(\Omega_t)\ge W(C)\qquad\text{and}\qquad\int\chi\,d\|V_{\Omega_t}\|\ge\eta ,
 \]
 where $\eta>0$ is the constant~\eqref{eq:constants}, which does not depend on $\chi$.
 \end{proposition}
@@ -127,10 +127,10 @@ where $\eta>0$ is the constant~\eqref{eq:constants}, which does not depend on $\
   \fill[fillC] (0.30,0) rectangle (0.66,1.25);
   \draw[->] (0,0) -- (1.05,0) node[right] {$t$};
   \draw[->] (0,0) -- (0,1.35) node[above] {$\Per(\Omega_t)$};
-  \draw[dashed] (0,1.0) -- (1.0,1.0) node[right] {$\Word(C)$};
+  \draw[dashed] (0,1.0) -- (1.0,1.0) node[right] {$W(C)$};
   \draw[dashed] (0,0.55) -- (1.0,0.55) node[right,font=\scriptsize] {endpoint bound};
   \draw[dotted] (0.30,0.86) -- (0.66,0.86);
-  \node[above,font=\scriptsize] at (0.48,0.86) {$\Word(C)-d$};
+  \node[above,font=\scriptsize] at (0.48,0.86) {$W(C)-d$};
   \draw[thick,bindA] plot[smooth] coordinates {(0,0.25) (0.08,0.7) (0.15,1.18) (0.22,0.95) (0.30,0.62) (0.38,0.80) (0.46,0.86) (0.55,0.74) (0.66,0.66) (0.74,1.12) (0.83,1.2) (0.92,0.8) (1.0,0.45)};
   \draw (0.30,0) -- (0.30,-0.04) node[below] {$a$};
   \draw (0.66,0) -- (0.66,-0.04) node[below] {$c$};
@@ -138,7 +138,7 @@ where $\eta>0$ is the constant~\eqref{eq:constants}, which does not depend on $\
   \node[font=\small,bindA] at (0.15,1.28) {far from $\overline C$};
   \node[font=\small,bindA] at (0.83,1.30) {far from $\overline C$};
 \end{tikzpicture}
-\caption{The subcritical interval $[a,c]$ in Lemma~\ref{lem:low-core}. If all slices of perimeter at least $\Word(C)$ carry little area near $\overline C$, the filling of $C$ from nearly empty to nearly full takes place below $\Word(C)$. The endpoint construction extends this interval to a good path of height below $\Word(C)$.}
+\caption{The subcritical interval $[a,c]$ in Lemma~\ref{lem:low-core}. If all slices of perimeter at least $W(C)$ carry little area near $\overline C$, the filling of $C$ from nearly empty to nearly full takes place below $W(C)$. The endpoint construction extends this interval to a sweepout of $C$ of height below $W(C)$.}
 \label{fig:low-core}
 \end{figure}
 
@@ -150,29 +150,29 @@ Suppose not, and let $a<c$, $d$ and $D$ be given by Lemma~\ref{lem:low-core} (Fi
 \Per(D)+\kappa_{q_0}\Vol(C\setminus D)+q_0
 \le \Per(C)+4q_0<\Win(C),
 \]
-by~\eqref{eq:low-core} and~\eqref{eq:constants-inequalities}. Concatenating inside paths of $D$ with this cap gives inside paths of $C$. Hence $\Win(C)\le\max\{\Win(D),\Per(C)+4q_0\}$, and therefore $\Win(D)\ge\Win(C)$.
+by~\eqref{eq:low-core} and~\eqref{eq:constants-inequalities}. Concatenating inside sweepouts of $D$ with this cap gives inside sweepouts of $C$. Hence $\Win(C)\le\max\{\Win(D),\Per(C)+4q_0\}$, and therefore $\Win(D)\ge\Win(C)$.
 
-\emph{Step 2: the core is ordinary for $D$.} Apply Proposition~\ref{prop:monotonization} to the restriction of the path to $[a,c]$ with error $d/8$. The resulting monotone path $\{\Xi_t\}$ has height at most $\Word(C)-7d/8$, and $\Xi_0\subset\Omega_a$, $\Omega_c\subset\Xi_1$. Since $D\cap\Omega_a=\varnothing$ and $D\subset\Omega_c$, it is ordinary for $D$.
+\emph{Step 2: the core is ordinary for $D$.} Apply Proposition~\ref{prop:monotonization} to the restriction of the path to $[a,c]$ with error $d/8$. The resulting monotone path $\{\Xi_t\}$ has height at most $W(C)-7d/8$, and $\Xi_0\subset\Omega_a$, $\Omega_c\subset\Xi_1$. Since $D\cap\Omega_a=\varnothing$ and $D\subset\Omega_c$, it is ordinary for $D$.
 
-\emph{Step 3: paired ends.} Lemma~\ref{lem:paired-ends} gives $E_-\subset E_+$, with $E_-\cap D=\varnothing$ and $D\subset E_+$, joined by a monotone path of height at most $\Word(C)-3d/4$, and by Step~1 and~\eqref{eq:low-core}
+\emph{Step 3: paired ends.} Lemma~\ref{lem:paired-ends} gives $E_-\subset E_+$, with $E_-\cap D=\varnothing$ and $D\subset E_+$, joined by a monotone path of height at most $W(C)-3d/4$, and by Step~1 and~\eqref{eq:low-core}
 \[
-\Per(E_\pm)\le \Word(C)-\frac{7d}8+\Per(D)-\Win(D)\le \Word(C)-\frac{7d}8-(\Win(C)-\Per(C))+2\eta .
+\Per(E_\pm)\le W(C)-\frac{7d}8+\Per(D)-\Win(D)\le W(C)-\frac{7d}8-(\Win(C)-\Per(C))+2\eta .
 \]
 
 \emph{Step 4: caps.} Since $E_-\cap C\subset C\setminus D$ and $C\setminus E_+\subset C\setminus D$, both volumes are at most $2v_0$. Proposition~\ref{prop:caps} with $q=q_0$ gives a decreasing path from $E_-$ to $E_-\setminus C$ and an increasing path from $E_+$ to $E_+\cup C$, both of height at most
 \[
 \begin{aligned}
 \max\{\text{cap heights}\}
-&\le \Word(C)-7d/8-(\Win(C)-\Per(C))+4q_0\\
-&< \Word(C)-\frac{\Win(C)-\Per(C)}2 .
+&\le W(C)-7d/8-(\Win(C)-\Per(C))+4q_0\\
+&< W(C)-\frac{\Win(C)-\Per(C)}2 .
 \end{aligned}
 \]
 
-\emph{Step 5: contradiction.} Traverse the first cap backwards, then the path from $E_-$ to $E_+$, then the second cap. The result starts at $E_-\setminus C$, which is disjoint from $C$, ends at $E_+\cup C$, which contains $C$, satisfies the good endpoint bound, and has height strictly below $\Word(C)$ since each of the three pieces does. It is a good path below $\Word(C)$, contradicting Corollary~\ref{cor:good-width}.
+\emph{Step 5: contradiction.} Traverse the first cap backwards, then the path from $E_-$ to $E_+$, then the second cap. The result starts at $E_-\setminus C$, which is disjoint from $C$, ends at $E_+\cup C$, which contains $C$, satisfies the endpoint bound of Definition~\ref{def:good-class}, and has height strictly below $W(C)$ since each of the three pieces does. It is a sweepout of $C$ below $W(C)$, contradicting Corollary~\ref{cor:good-width}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{cor:closed-non-escape}]
-Choose $\chi_j\in C_c(M;[0,1])$ equal to one on $\overline C$ and supported in $N_{1/j}(C)$, and let $t_j$ be given by Proposition~\ref{thm:non-escape}. Pass to $t_j\to t$. For fixed $r>0$ the set $K_r=\{x:d(x,\overline C)\le r\}$ is compact by Lemma~\ref{lem:hopf-rinow}, and eventually $\|V_{\Omega_{t_j}}\|(K_r)\ge\eta$. Upper semicontinuity of weak convergence on compact sets gives $\|V_{\Omega_t}\|(K_r)\ge\eta$, and letting $r\to0$ gives $\|V_{\Omega_t}\|(\overline C)\ge\eta$. Continuity of the perimeter gives $\Per(\Omega_t)\ge \Word(C)$.
+Choose $\chi_j\in C_c(M;[0,1])$ equal to one on $\overline C$ and supported in $N_{1/j}(C)$, and let $t_j$ be given by Proposition~\ref{thm:non-escape}. Pass to $t_j\to t$. For fixed $r>0$ the set $K_r=\{x:d(x,\overline C)\le r\}$ is compact by Lemma~\ref{lem:hopf-rinow}, and eventually $\|V_{\Omega_{t_j}}\|(K_r)\ge\eta$. Upper semicontinuity of weak convergence on compact sets gives $\|V_{\Omega_t}\|(K_r)\ge\eta$, and letting $r\to0$ gives $\|V_{\Omega_t}\|(\overline C)\ge\eta$. Continuity of the perimeter gives $\Per(\Omega_t)\ge W(C)$.
 \end{proof}
 
 \begin{remark}\label{remark:4-15}
@@ -197,10 +197,10 @@ Common pieces of $\partial^*E$ and $\partial^*F$ cancel, so
 \begin{equation}\label{eq:mass-controls-F}
 |\Per(E)-\Per(F)|\le\dmass(E,F),\qquad \bigl\|V_E-V_F\bigr\|_{\mathrm{TV}}\le\dmass(E,F).
 \end{equation}
-An admissible path is \emph{mass-continuous} if it is continuous for $\dmass$. Admissible paths need not be mass-continuous; the following preparation is proved in Appendix~\ref{app:mass}.
+\phantomsection\label{def:mass-continuity}An admissible path is \emph{mass-continuous} if it is continuous for $\dmass$. Admissible paths need not be mass-continuous; the following preparation is proved in Appendix~\ref{app:mass}.
 
 \begin{proposition}[Mass preparation]\label{prop:mass-preparation}
-Let $\{E_t\}$ be an admissible path of height $H$, contained in a compact set $K$. For all $\epsilon,\xi>0$ there is a mass-continuous admissible path $\{\widetilde E_t\}$ with the same endpoints, contained in $K$, of height at most $H+\epsilon$, such that for all $t$
+Let $\{E_t\}$ be an admissible path of height $H$, contained in a compact set $K$. For all $\epsilon,\xi>0$ there is a \hyperref[def:mass-continuity]{mass-continuous} admissible path $\{\widetilde E_t\}$ with the same endpoints, contained in $K$, of height at most $H+\epsilon$, such that for all $t$
 \[
 \Vol(\widetilde E_t\triangle E_t)+\bigl|\Per(\widetilde E_t)-\Per(E_t)\bigr|+\mathbf F_K\bigl(V_{\widetilde E_t},V_{E_t}\bigr)<\xi ,
 \]
@@ -210,17 +210,17 @@ where $\mathbf F_K$ is the varifold $\mathbf F$-metric on varifolds supported ov
 \paragraph{Selection in annuli.}
 
 \begin{definition}\label{def:am}
-Let $B\subset M$ be open and $\epsilon>0$. A Caccioppoli set $E$ is \emph{$\epsilon$-almost minimizing in $B$} if there is no mass-continuous admissible path $\{F_s\}_{s\in[0,1]}$ with $F_0=E$, with all $F_s\triangle E$ contained in one compact subset of $B$, and with
+Let $B\subset M$ be open and $\epsilon>0$. \hypertarget{am-in-region}{A Caccioppoli set} $E$ is \emph{$\epsilon$-almost minimizing in $B$} if there is no \hyperref[def:mass-continuity]{mass-continuous} admissible path $\{F_s\}_{s\in[0,1]}$ with $F_0=E$, with all $F_s\triangle E$ contained in one compact subset of $B$, and with
 \[
 \Per(F_s)\le\Per(E)+\epsilon/8\quad(s\in[0,1]),\qquad \Per(F_1)\le\Per(E)-\epsilon .
 \]
-For $r>0$ let $\pairs$ be the set of precompact open sets $B$ with $B\cap\overline C=\varnothing$ or $B\subset N_r(C)$. A pair $(B_1,B_2)\in\pairs\times\pairs$ is \emph{admissible} if $d(B_1,B_2)\ge4\min\{\diam B_1,\diam B_2\}$, and $E$ is $\epsilon$-almost minimizing in the pair if it is so in $B_1$ or in $B_2$.
+For $r>0$ let $\pairs$ be the set of precompact open sets $B$ with $B\cap\overline C=\varnothing$ or $B\subset N_r(C)$. \hypertarget{am-admissible-pair}{A pair} $(B_1,B_2)\in\pairs\times\pairs$ is \emph{admissible} if $d(B_1,B_2)\ge4\min\{\diam B_1,\diam B_2\}$, and $E$ is $\epsilon$-almost minimizing in the pair if it is so in $B_1$ or in $B_2$.
 \end{definition}
 
 The paths in Definition~\ref{def:am} may change the topology of $E$; this is more information than almost minimality with respect to isotopies.
 
 \begin{lemma}\label{lem:extension}
-Let $\{E_t\}$ be mass-continuous, and let $\{F_s\}$ violate Definition~\ref{def:am} for $E_{t_0}$ in $B$. Put $D_s=E_{t_0}\triangle F_s$ and $E_{t,s}=E_t\triangle D_s$. If $\dmass(E_t,E_{t_0})<\epsilon/32$, then $E_{t,s}\triangle E_t=D_s$ lies in a fixed compact subset of $B$,
+Let $\{E_t\}$ be \hyperref[def:mass-continuity]{mass-continuous}, and let $\{F_s\}$ violate Definition~\ref{def:am} for $E_{t_0}$ in $B$. Put $D_s=E_{t_0}\triangle F_s$ and $E_{t,s}=E_t\triangle D_s$. If $\dmass(E_t,E_{t_0})<\epsilon/32$, then $E_{t,s}\triangle E_t=D_s$ lies in a fixed compact subset of $B$,
 \[
 \Per(E_{t,s})\le\Per(E_t)+\frac{3\epsilon}{16},\qquad \Per(E_{t,1})\le\Per(E_t)-\frac{15\epsilon}{16},
 \]
@@ -232,24 +232,28 @@ By~\eqref{eq:relative-boundary}, $\partial_I E_{t,s}-\partial_I F_s=\partial_I E
 \end{proof}
 
 \begin{proposition}[Localized almost-minimizing selection]\label{prop:selection}
-Let $r>0$ and $0<\epsilon<\min\{\eta,\frac{\Win(C)-\Per(C)}{4}\}$. Let $S=\{\Omega_t\}\in\good$ be mass-continuous with $\mathcal H(S)\le \Word(C)+\epsilon/8$. Then some $t$ satisfies
+Use the non-escape constant $\eta$ from \eqref{eq:constants} in Theorem~\ref{cor:closed-non-escape}. Fix $r>0$ and $0<\epsilon<\min\{\eta,(\Win(C)-\Per(C))/4\}$. Let $S=\{\Omega_t\}$ be a \hyperref[def:mass-continuity]{mass-continuous} sweepout of $C$ with the endpoint gap from Corollary~\ref{cor:good-width}. Assume
+\[
+\mathcal H(S)\le W(C)+\epsilon/8.
+\]
+There is a parameter $t$ whose slice satisfies
 \begin{equation}\label{eq:selected-slice}
-\Per(\Omega_t)\ge \Word(C)-\epsilon,\qquad \|V_{\Omega_t}\|\bigl(\overline{N_r(C)}\bigr)\ge\eta/2,
+\Per(\Omega_t)\ge W(C)-\epsilon,\qquad \|V_{\Omega_t}\|\bigl(\overline{N_r(C)}\bigr)\ge\eta/2,
 \end{equation}
-and $\Omega_t$ is $\epsilon$-almost minimizing in every admissible pair.
+The same filling $\Omega_t$ is $\epsilon$-almost minimizing in every \hyperlink{am-admissible-pair}{admissible pair}.
 \end{proposition}
 
 \begin{proof}
-The set $K$ of parameters satisfying~\eqref{eq:selected-slice} is compact, by continuity of the perimeter and upper semicontinuity of mass on the compact set $\overline{N_r(C)}$. It is nonempty by Theorem~\ref{cor:closed-non-escape}, and it misses $0$ and $1$ because the endpoint perimeters are at most $\Word(C)-\frac{\Win(C)-\Per(C)}{2}<\Word(C)-\epsilon$. Suppose that every $\Omega_t$, $t\in K$, fails to be $\epsilon$-almost minimizing in some admissible pair $(B^t_1,B^t_2)$, with lowering paths in both members.
+The set $K$ of parameters satisfying~\eqref{eq:selected-slice} is compact, by continuity of the perimeter and upper semicontinuity of mass on the compact set $\overline{N_r(C)}$. It is nonempty by Theorem~\ref{cor:closed-non-escape}, and it misses $0$ and $1$ because the endpoint perimeters are at most $W(C)-\frac{\Win(C)-\Per(C)}{2}<W(C)-\epsilon$. Suppose that every $\Omega_t$, $t\in K$, fails to be $\epsilon$-almost minimizing in some admissible pair $(B^t_1,B^t_2)$, with lowering paths in both members.
 
 \emph{Disjoint choices.} For two pairs satisfying the separation condition with constant $2$, some member of the first pair has positive distance from some member of the second. Indeed, let $B$ have the smallest diameter among all four sets. If its distance from both members of the other pair were zero, the distance between those members would be at most $\diam B$, contradicting their separation. By Lemma~\ref{lem:extension}, the two lowering paths at $t$ extend to a common open interval around $t$. We can shrink each spatial region around the compact change set of its lowering path while retaining membership in $\pairs$ and separation.
 
 Choose a minimal finite subcover $I_1,\dots,I_m$ of $K$, ordered by left endpoints. Minimality excludes containment and therefore puts the right endpoints in the same order. If $I_i$ met $I_{i+2}$, their union would contain $I_{i+1}$, again contradicting minimality. Shrink the intervals slightly, preserving the cover of $K$, so that even the closures of non-adjacent intervals are disjoint. For each overlapping pair of adjacent intervals, choose two spatial regions at positive distance. If $I_i$ receives different choices from its two neighbors, split it into two overlapping intervals, placing their overlap between the two neighboring overlaps. The two regions on this new overlap belong to the same admissible pair and are separated. This gives a cover of $K$ in which at most two intervals meet at any parameter, and their assigned regions have positive distance. The construction is the one-parameter combinatorial argument of De~Lellis--Tasnady~\cite[Lemma~3.3 and Proposition~3.4]{DLT13}.
 
-\emph{The competitor.} Activate each lowering path on its interval by a continuous cutoff equal to one on a slightly smaller interval, the smaller intervals still covering $K$. At each parameter at most two modifications act, with change sets at positive distance, so their effects on the perimeter add. Each adds less than $\epsilon/4$, and at each $t\in K$ one of them is fully active and lowers the perimeter by more than $\epsilon/2$. The new path $\{E'_t\}$ is mass-continuous and good, with the same endpoints, and:
+\emph{The competitor.} Activate each lowering path on its interval by a continuous cutoff equal to one on a slightly smaller interval, the smaller intervals still covering $K$. At each parameter at most two modifications act, with change sets at positive distance, so their effects on the perimeter add. Each adds less than $\epsilon/4$, and at each $t\in K$ one of them is fully active and lowers the perimeter by more than $\epsilon/2$. The new sweepout $\{E'_t\}$ is mass-continuous and retains the endpoint bound, with the same endpoints, and:
 \begin{itemize}
-\item if $t\in K$, then $\Per(E'_t)\le\Per(\Omega_t)-\epsilon/4\le \Word(C)-\epsilon/8$;
-\item if $\Per(\Omega_t)<\Word(C)-\epsilon$, then $\Per(E'_t)<\Word(C)-\epsilon/2$;
+\item if $t\in K$, then $\Per(E'_t)\le\Per(\Omega_t)-\epsilon/4\le W(C)-\epsilon/8$;
+\item if $\Per(\Omega_t)<W(C)-\epsilon$, then $\Per(E'_t)<W(C)-\epsilon/2$;
 \item otherwise $\|V_{\Omega_t}\|(\overline{N_r(C)})<\eta/2$. Only modifications in regions of the second type, $O\subset N_r(C)$, can change the perimeter measure on $\overline C$. Each such modification increases the mass in $O$ by less than $\epsilon/4$, since its changes have compact support in $O$ and the perimeter outside $O$ is unchanged. Bound all of the new mass in these regions by their original mass plus the excess, and count the remaining mass on $\overline C$ unchanged. The regions are disjoint and there are at most two, so
 \[
 \|V_{E'_t}\|(\overline C)
@@ -263,13 +267,29 @@ Hence no slice of $\{E'_t\}$ satisfies the conclusion of Theorem~\ref{cor:closed
 At a point $p\in\intM$ we use metric annuli $A(p;s,t)=B_t(p)\setminus\overline{B_s(p)}$ with $t<d(p,\partial M)$, and at $p\in\partial M$ the relative annuli of Fermi coordinates~\cite[\S2]{LZ17}.
 
 \begin{corollary}\label{cor:am-annuli}
-Let $r>0$, and let $S_j=\{\Omega_t^j\}\in\good$ be mass-continuous paths with $\mathcal H(S_j)\le \Word(C)+\epsilon_j/8$ and $\epsilon_j\to0$. There are slices $E_j=\Omega^j_{t_j}$ with $\Per(E_j)\to \Word(C)$ and a subsequence such that $V_{E_j}\to V$ locally, $(V,\Word(C))\in\crit((S_j)_j)$, $\|V\|(\overline{N_r(C)})\ge\eta/2$, and the following holds. Every $p\in M$ has $r_{\mathrm{am}}(p)>0$ such that for every annulus $A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$ there is $J(A)$ with $E_j$ $\epsilon_j$-almost minimizing in $A$ for $j\ge J(A)$.
+Fix $r>0$. Let $S_j=\{\Omega_t^j\}$ be \hyperref[def:mass-continuity]{mass-continuous} sweepouts of $C$ with the uniform endpoint gap from Corollary~\ref{cor:good-width}. Suppose $\epsilon_j>0$, $\epsilon_j\to0$, and
+\[
+\mathcal H(S_j)\le W(C)+\epsilon_j/8.
+\]
+There are fillings $E_j=\Omega^j_{t_j}$ with $\Per(E_j)\to W(C)$. Along a subsequence, the following hold.
+\begin{enumerate}
+\item The slice varifolds $V_{E_j}$ converge locally to $V$, with
+\[
+(V,W(C))\in\crit(\{S_j\}),\qquad
+\|V\|(\overline{N_r(C)})\ge\eta/2.
+\]
+\item For each $p\in M$ there is $r_{\mathrm{am}}(p)>0$ such that for every annulus $A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$, the same $E_j$ are $\epsilon_j$-almost minimizing in $A$ for all $j\ge J(A)$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
 Proposition~\ref{prop:selection} gives the slices; the mass bound passes to the limit by upper semicontinuity on the compact set $\overline{N_r(C)}$. Choose a countable basis of precompact relative balls belonging to $\pairs$: near $\overline C$ balls in $N_r(C)$, away from $\overline C$ balls whose closures miss $\overline C$. By a diagonal argument, for each basis ball the slices are eventually almost minimizing in it or eventually not. Call $p$ bad if no basis ball around $p$ is eventually almost minimizing. Two bad points would have small separated basis neighbourhoods forming an admissible pair, contradicting Proposition~\ref{prop:selection}; so there is at most one bad point. At a good point every small annulus lies in an eventually almost minimizing ball. At the bad point $p$, fix a small annulus $A(p;s,t)$ inside an allowed ball, and a basis ball containing $p$ of diameter less than $s/10$ inside $B_{s/10}(p)$; the two form an admissible pair, and the ball is eventually not almost minimizing, so the annulus eventually is.
 \end{proof}
 
-Take the index-controlled sequence from Proposition~\ref{prop:index}. Its paths need not be mass-continuous. Apply Proposition~\ref{prop:mass-preparation} to the $j$-th path with $\epsilon<1/j$ and $\xi=\xi_j$. The functions $\varphi_i$ in the metric $\mathfrak d$ are Lipschitz, and then $|(V-W)(\varphi_i)|$ is bounded by a constant depending on $\varphi_i$ times the $\mathbf F$-distance of $V$ and $W$. Hence $\xi_j$ can be chosen so that the prepared slices satisfy $\mathfrak d(s(\widetilde\Omega^j_t),s(\Omega^j_t))<1/j$ for all $t$. The prepared paths are mass-continuous good paths with the same endpoints, their heights tend to $\Word(C)$, and their critical set is contained in the previous one. Its states are stationary with index at most one.
+Take the index-controlled sequence from Proposition~\ref{prop:index}. Its sweepouts need not be mass-continuous. Apply Proposition~\ref{prop:mass-preparation} to the $j$-th sweepout with $\epsilon<1/j$ and $\xi=\xi_j$. The functions $\varphi_i$ in the metric $\mathfrak d$ are Lipschitz, and then $|(V-W)(\varphi_i)|$ is bounded by a constant depending on $\varphi_i$ times the $\mathbf F$-distance of $V$ and $W$. Choose $\xi_j$ small enough that, for every $t\in[0,1]$,
+\[
+\mathfrak d\!\left((V_{\widetilde\Omega^j_t},\Per(\widetilde\Omega^j_t)),\,(V_{\Omega^j_t},\Per(\Omega^j_t))\right)<1/j.
+\]
+The prepared sweepouts are mass-continuous and retain the same endpoints and endpoint gap, their heights tend to $W(C)$, and their critical set is contained in the previous one. Its states are stationary with index at most one.
 
-Apply Corollary~\ref{cor:am-annuli} to the prepared sequence, discarding finitely many terms and choosing $\epsilon_j\to0$ satisfying $\mathcal H(\widetilde S_j)\le \Word(C)+\epsilon_j/8$ and $\epsilon_j<\min\{\eta,\frac{\Win(C)-\Per(C)}{4}\}$. It gives a critical state $(V,\Word(C))$, so $V$ is stationary with $\inda(V)\le1$ and $\|V\|(M)\le \Word(C)$, together with $\|V\|(\overline{N_r(C)})\ge\eta/2$ and the almost minimizing property in small annuli.
+Apply Corollary~\ref{cor:am-annuli} to the prepared sequence, discarding finitely many terms and choosing $\epsilon_j\to0$ satisfying $\mathcal H(\widetilde S_j)\le W(C)+\epsilon_j/8$ and $\epsilon_j<\min\{\eta,\frac{\Win(C)-\Per(C)}{4}\}$. It gives a critical state $(V,W(C))$, so $V$ is stationary with $\inda(V)\le1$ and $\|V\|(M)\le W(C)$, together with $\|V\|(\overline{N_r(C)})\ge\eta/2$ and the almost minimizing property in small annuli.

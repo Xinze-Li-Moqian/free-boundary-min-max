@@ -1,10 +1,11 @@
+const {paperFile} = require('./paths.cjs');
 // Project the revised filling conventions onto the frozen edition in memory.
 // New definitions and estimates are rendered independently from the printed paper.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const katex = require('katex');
-const macros = require('../mdx/math-macros.json');
-const read = name => fs.readFileSync('tex/'+name+'.tex','utf8');
+const macros = require('../../papers/free-boundary-min-max/mdx/math-macros.json');
+const read = name => fs.readFileSync(paperFile('tex/'+name+'.tex'),'utf8');
 const pre = read('2-preliminaries');
 const compact = read('7-localization-and-no-escape');
 const R = String.raw;

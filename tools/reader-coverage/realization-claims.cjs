@@ -24,7 +24,7 @@ function expand(s) {
     .replace(/^(\\Per_k\(E\)|\\mathbfL\(\\Pi;k\))=\1$/,'$1');
 }
 async function projectRealizationClaims(frozen,current) {
-  execFileSync('python3',['reader-coverage/realization-claims.py'],{stdio:'inherit'});
+  execFileSync('python3',[require.resolve('./realization-claims.py')],{stdio:'inherit'});
   const selector=theorem+' > details > .proof-body';
   const old=await frozen.$eval(selector,proofSnapshot);
   const now=await current.$eval(selector,proofSnapshot);

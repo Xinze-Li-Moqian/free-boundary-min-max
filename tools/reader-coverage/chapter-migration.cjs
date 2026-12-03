@@ -1,15 +1,16 @@
+const {paperFile} = require('./paths.cjs');
 const fs = require('node:fs');
 const katex = require('katex');
-const labels = require('../mdx/src/figures/localization-labels.json');
-const macros = require('../mdx/math-macros.json');
+const labels = require('../../papers/free-boundary-min-max/mdx/src/figures/localization-labels.json');
+const macros = require('../../papers/free-boundary-min-max/mdx/math-macros.json');
 
-const tightening = fs.readFileSync('tex/6-tightening-process.tex','utf8');
-const localization = fs.readFileSync('tex/7-localization-and-no-escape.tex','utf8');
-const intro = fs.readFileSync('tex/1-introduction.tex','utf8');
+const tightening = fs.readFileSync(paperFile('tex/6-tightening-process.tex'),'utf8');
+const localization = fs.readFileSync(paperFile('tex/7-localization-and-no-escape.tex'),'utf8');
+const intro = fs.readFileSync(paperFile('tex/1-introduction.tex'),'utf8');
 const number = {};
 for (const dir of ['statements','equations']) {
-  for (const filename of fs.readdirSync('mdx/src/'+dir)) {
-    const match=fs.readFileSync('mdx/src/'+dir+'/'+filename,'utf8').match(/"?number"?:\s*"([^"]+)"/);
+  for (const filename of fs.readdirSync(paperFile('mdx/src/'+dir))) {
+    const match=fs.readFileSync(paperFile('mdx/src/'+dir+'/'+filename),'utf8').match(/"?number"?:\s*"([^"]+)"/);
     if(match) number[filename.slice(0,-4)]=match[1];
   }
 }

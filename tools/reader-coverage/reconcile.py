@@ -1,11 +1,12 @@
 """Independent source scan. Compare delimiter positions, theorem inclusions and card inputs with the AST ledger."""
 from collections import Counter, defaultdict
 from pathlib import Path
+from coverage_paths import PAPER, REPORTS
 import json
 import re
 
-root = Path('mdx/src')
-ledger = list(map(json.loads, Path('reader-coverage/coverage.jsonl').read_text().splitlines()))
+root = (PAPER/'mdx/src')
+ledger = list(map(json.loads, (REPORTS/'coverage.jsonl').read_text().splitlines()))
 by_file = defaultdict(list)
 for row in ledger:
     by_file[row['file']].append(row)
@@ -24,7 +25,7 @@ for path in root.rglob('*.mdx'):
         assert n==sum(r['kind']=='reference' and r['original']==target for r in by_file[file]), (file,target)
     count+=len(found)
 registry = {}
-for p in Path('mdx/readings').glob('*.json'):
+for p in (PAPER/'mdx/readings').glob('*.json'):
     for file,bound in json.loads(p.read_text()).items():
         for tex,value in bound.items():
             if isinstance(value,list):
@@ -44,8 +45,8 @@ assert len(registry)==sum(r['kind']=='card' and r['file'].startswith('reading-ca
 assert all(r['status']=='verified' for r in ledger)
 print(count,'independently scanned MDX formulas;',len(registry),'generated readings reconciled')
 
-main = Path('main.tex').read_text()
-active = [Path(name+'.tex') for name in re.findall(r'\\input\{(tex/[^}]+)\}',main)]
+main = (PAPER/'main.tex').read_text()
+active = [PAPER/(name+'.tex') for name in re.findall(r'\\input\{(tex/[^}]+)\}',main)]
 manuscript = '\n'.join(p.read_text() for p in active)
 definitions = {m[1].replace(':','-') for m in re.finditer(r'\\begin\{definition\}[^\n]*?\\label\{([^}]+)\}',manuscript)}
 assert definitions == {Path(r['file']).stem for r in ledger if r['kind']=='definition'}
@@ -53,7 +54,7 @@ citations = {k.strip() for m in re.finditer(r'\\cite(?:\[[^\]]*\])*\{([^}]+)\}',
 assert citations == {r['original'] for r in ledger if r['kind']=='bibliography'}
 print(len(definitions),'numbered definitions and',len(citations),'cited works match the manuscript')
 
-reached = set(json.loads(Path('reader-coverage/current/reached.json').read_text()))
+reached = set(json.loads((REPORTS/'reached.json').read_text()))
 objects = {t for r in ledger for t in r['targets'] if not t.startswith('bib-')}
 conditional = objects-reached
 # The pre-existing metric template also supports t as a deformation parameter.

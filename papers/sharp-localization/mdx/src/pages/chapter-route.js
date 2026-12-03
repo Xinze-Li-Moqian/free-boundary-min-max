@@ -17,6 +17,7 @@ const oldChapters = {
 };
 
 const movedPlaces = {
+  'part-def-paths-admissible-path': ['preliminaries', 'def-paths'],
   'ch-interpolation': ['sweepout-constructions', 'ch-interpolation'],
   'ch-min-max': ['pull-tight', 'ch-min-max'],
   'ch-index': ['pull-tight', 'ch-index'],

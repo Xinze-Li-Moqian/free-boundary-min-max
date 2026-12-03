@@ -55,7 +55,7 @@ A \emph{Caccioppoli set} in this paper is a measurable set $E\subset M$ with com
 
 The interior boundary $\partial_I E$ is the mod-two boundary current restricted to $\intM$. Its associated varifold $V_E:=|\partial_I E|$ has multiplicity one on $\partial^*E\cap\intM$ and records its approximate tangent planes in $\mathrm{Gr}_n(M)$.
 
-Its mass measure gives the relative perimeter on every Borel set $B\subset M$:
+\phantomsection\label{def:sharp-perimeter}Its mass measure gives the relative perimeter on every Borel set $B\subset M$:
 \[
 \begin{aligned}
 \|V_E\| &= \mathcal H^n\llcorner(\partial^*E\cap\intM),\\
@@ -64,15 +64,17 @@ Its mass measure gives the relative perimeter on every Borel set $B\subset M$:
 \end{aligned}
 \]
 
+\phantomsection\label{def:sharp-radon}We write $\mu$ for a Radon measure, a nonnegative regular Borel measure finite on compact sets. In the perimeter estimates, $|D\chi_E|$ is restricted to $\intM$: on a Borel set $B\subset M$ its contribution is $|D\chi_E|(B\cap\intM)=\|V_E\|(B)$.
+
 By De Giorgi's theorem~\cite[Theorem~3.59]{AFP00}, the first identity uses the reduced boundary of $E$. For the zero extension, the outward Gauss--Green measure is $-D\chi_E$, and its wall part is the interior trace times the outward wall normal and $\mathcal H^n\llcorner\partial M$. The restriction to $\intM$ discards this wall contribution.
 
 \begin{lemma}\label{lem:lattice}
 For Caccioppoli sets $E,F$,
 \begin{align}
 \Per(E\cap F)+\Per(E\cup F)&\le\Per(E)+\Per(F),\label{eq:submodular}\\
-\Per(E\setminus F)+\Per(F\setminus E)&\le\Per(E)+\Per(F),\label{eq:submodular-diff}
+\Per(E\setminus F)+\Per(F\setminus E)&\le\Per(E)+\Per(F).\label{eq:submodular-diff}
 \end{align}
-and $\|V_{E\cap F}\|$, $\|V_{E\cup F}\|$, $\|V_{E\setminus F}\|$ are each bounded by $\|V_E\|+\|V_F\|$. If $C$ is a smooth domain and $a,b\in[0,1]$ are the traces of $\chi_E$ on $\partial_I C$ from inside and outside $C$, then
+On $\intM$, each of $|D\chi_{E\cap F}|$, $|D\chi_{E\cup F}|$ and $|D\chi_{E\setminus F}|$ is bounded by $|D\chi_E|+|D\chi_F|$. If $C$ is a smooth domain and $a,b\in[0,1]$ are the traces of $\chi_E$ on $\partial_I C$ from inside and outside $C$, then
 \begin{equation}\label{eq:trace-formula}
 \begin{aligned}
 \Per(E)&=\Per(E;C)+\Per(E;M\setminus\overline C)+\int_{\partial_I C}|a-b|\,d\mathcal H^n,\\
@@ -94,14 +96,18 @@ Let $B\subset A$ be Caccioppoli sets. The infimum of $\Per(E)$ over Caccioppoli 
 The admissible sets lie in the compact set $\overline A$ and a minimizing sequence has bounded perimeter. After extension by zero across $\partial M$ the total variation increases by at most the area of a fixed compact piece of $\partial M$. $BV$ compactness gives an $L^1$-limit, which lies between $B$ and $A$, and lower semicontinuity of $\Per$ shows that it is a minimizer.
 \end{proof}
 
-\subsection{Paths and widths}
+\subsection{Sweepouts and widths}
 
 \begin{definition}\label{def:paths}
-An admissible path is a filling path with common compact support. Write $S=\{\Omega_t\}_{t\in[0,1]}$ and $\Gamma_t=\partial^*\Omega_t\cap\intM$. One compact set contains all fillings, $t\mapsto\chi_{\Omega_t}$ is continuous in $L^1(M)$, and $t\mapsto V_{\Omega_t}=|\Gamma_t|$ is weakly continuous. On the common support this is precisely the $\mathbf F$-continuity of (sw2) in~\cite[Definition~2.20]{Li-I}. Its height is
+A sweepout of $D$ is a filling path $S=\{\Omega_t\}_{0\le t\le1}$ with common compact support and \hypertarget{sharp-inclusion}{inclusion endpoints}
+\[
+\Omega_0\cap D=\varnothing,\qquad D\subseteq\Omega_1.
+\]
+The fillings are continuous in $L^1(M)$ and the slice varifolds $V_{\Omega_t}=|\Gamma_t|$, with $\Gamma_t=\partial^*\Omega_t\cap\intM$, are $\mathbf F$-continuous. On a common compact support this is weak varifold continuity. The height is
 \[
 \mathcal H(S)=\max_{t\in[0,1]}\Per(\Omega_t).
 \]
-An ordinary sweepout of $U$ also satisfies (sw1): its endpoints are smooth relatively open sets with $\Omega_0\cap U=\varnothing$ and $U\subseteq\Omega_1$. We allow finite-perimeter endpoints only where explicitly specified.
+A filling path with common compact support is called admissible even when used only to connect two fillings. Smooth endpoints are an additional restriction on a width competitor.
 
 A path is \emph{monotone} if $\Omega_s\subset \Omega_t$ whenever $s\le t$.
 
@@ -112,19 +118,25 @@ A path \emph{changes only in} $K'$ if $\Omega_t\triangle \Omega_0\subset K'$ for
 Admissible homotopies satisfy the same support and continuity conditions on the parameter square $[0,1]^2$. Reversing a path replaces $E_t$ by $E_{1-t}$. To concatenate $E$ and $F$ with $E_1=F_0$, use $E_{2t}$ for $0\le t\le 1/2$ and $F_{2t-1}$ for $1/2\le t\le1$. The two pieces agree at $t=1/2$, so the concatenation is admissible and the height is $\max\{\mathcal H(E),\mathcal H(F)\}$.
 \end{definition}
 
-\begin{definition}[Widths]\label{def:widths}
-Let $D$ be a compactly supported Caccioppoli set. In each class of admissible paths, take the infimum of the height
+\phantomsection\label{def:endpoint-gap}
+A sweepout has an \emph{endpoint gap} of size $\delta>0$ below a reference width $w$ if
 \[
-\mathcal H(S)=\max_{t\in[0,1]}\Per(\Omega_t;M).
+\max\{\Per(\Omega_0),\Per(\Omega_1)\}\le w-\delta.
 \]
+For a sequence of sweepouts the gap is \emph{uniform} if the same $\delta$ works for every member.
+
+\begin{definition}[Widths]\label{def:widths}
+In each row take the infimum of the full height $\mathcal H(S)$ over sweepouts of $D$. The ordinary width is defined for bounded open targets. The other rows allow compactly supported Caccioppoli targets.
 \begin{center}
-\begin{tabular}{@{}l@{\qquad}l@{}}
-\emph{Width} & \emph{Endpoints} \\[2pt]
-$\hyperref[def:exact-endpoint-width]{\Wex(D)}$ & $\Omega_0=\varnothing$, $\Omega_1=D$ \\
-$\Word(D)$ & $\Omega_0\cap D=\varnothing$, $D\subseteq\Omega_1$
+\begin{tabular}{@{}lll@{}}
+Width & Endpoints & Intermediate fillings\\[2pt]
+$W(D)$ & \hyperlink{sharp-inclusion}{Inclusion}, smooth & Anywhere in $M$\\
+$\Word(D)$ & \hyperlink{sharp-inclusion}{Inclusion}, finite perimeter & Anywhere in $M$\\
+$\Wex(D)$ & $\varnothing$ to $D$ & Anywhere in $M$\\
+\phantomsection\label{def:inside-width}$\Win(D)$ & $\varnothing$ to $D$ & Inside $D$
 \end{tabular}
 \end{center}
-Both classes allow finite-perimeter endpoints and intermediate fillings anywhere in $M$. For bounded relatively open $D$, the ordinary width $W(D)$ is the last infimum restricted to smooth endpoints, as in (sw1).
+The relative width $W_\partial(D)$ for a smooth domain uses nested Morse sweepouts in general position with respect to $\partial D$ and counts only $\max_t\Per(\Omega_t;D)$. For $W_{\mathrm{nest}}(D)$ and $W_{\mathrm{good}}(D)$ one instead takes the full height over Morse sublevel sweepouts or over smooth-endpoint sweepouts satisfying $\Per(\Omega_t)\le5\mathbf M(\partial_I D)$ on intervals near both endpoints, respectively. See \cite[Definitions~2.24--2.26]{Li-I}.
 \end{definition}
 
 Lemma~\ref{lem:width-comparison} gives finiteness of these infima and $W(D)=\Word(D)$ for smooth domains $D$.
@@ -140,13 +152,13 @@ Q_V(X)&=\int\left.\frac{d^2}{ds^2}\right|_{s=0}J_S\varphi_s^X(x)\,dV(x,S),
 \end{aligned}
 \]
 
-where $J_S$ is the Jacobian along the plane $S$. We call $V$ stationary if
+where $J_S$ is the Jacobian along the plane $S$. \phantomsection\label{def:sharp-stationarity}We call $V$ stationary if
 
 \[
 \delta V(X)=0\qquad\text{for every }X\in\Xtan.
 \]
 
-For a stationary varifold $V$, $Q_V$ is the second variation along the flow of $X$. The ambient Morse index $\inda(V)$ is the supremum of the dimensions of linear subspaces of $\Xtan$ on which $Q_V$ is negative definite. The tests are smooth compactly supported ambient fields tangent to the wall. Their support may meet interior touching points. The proper-subset index of~\cite[Definition~2.17]{Li-I} instead tests normal sections supported away from the interior touching set. All integrands have compact support, so $V$ may have infinite total mass.
+For a stationary varifold $V$, $Q_V$ is the second variation along the flow of $X$. \phantomsection\label{def:ambient-index}The ambient Morse index $\inda(V)$ is the supremum of the dimensions of linear subspaces of $\Xtan$ on which $Q_V$ is negative definite. The tests are smooth compactly supported ambient fields tangent to the wall. Their support may meet interior touching points. The proper-subset index of~\cite[Definition~2.17]{Li-I} instead tests normal sections supported away from the interior touching set. All integrands have compact support, so $V$ may have infinite total mass.
 
 \begin{definition}\label{def:fbmh}
 Let $\Sigma\subset M$ be a nonempty smooth embedded hypersurface. It is \emph{free boundary minimal} if
