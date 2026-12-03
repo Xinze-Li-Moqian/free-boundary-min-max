@@ -177,12 +177,12 @@
     ]
   },
   "proofs/lem-extension.mdx": {
-    "\\mathcal H^n(\\Gamma\\cap\\{f_j\\le t\\})\n\\leq \\mathcal H^n(\\{f_j=t\\}\\setminus\\Omega)+\\eps/3 .": [
+    "\\mathcal H^n(\\Gamma\\cap\\{f_j\\le t\\})\n\\leq \\mathcal H^n(\\{f_j=t\\}\\setminus D)+\\eps/3 .": [
       "proofs-lem-extension-terminal-obstacle-comparison",
       "Terminal obstacle comparison",
       "For the upper perturbation, the obstacle face below or at the level costs at most the level area outside the obstacle plus one third of the error. This is uniform on the working band for sufficiently large indices."
     ],
-    "\\mathcal H^n(\\Gamma\\cap\\{f_j\\ge t\\})\n\\leq \\mathcal H^n(\\{f_j=t\\}\\cap\\Omega)+\\eps/3 .": [
+    "\\mathcal H^n(\\Gamma\\cap\\{f_j\\ge t\\})\n\\leq \\mathcal H^n(\\{f_j=t\\}\\cap D)+\\eps/3 .": [
       "proofs-lem-extension-initial-obstacle-comparison",
       "Initial obstacle comparison",
       "For the lower perturbation, the obstacle face at or above the level costs at most the level area inside the obstacle plus one third of the error. This controls the initial-end extension."
@@ -280,12 +280,12 @@
       "In the proof of Lemma 4.1",
       "Working band for the uniform perimeter estimate in part I."
     ],
-    "\\Omega\\cup E_t^j": [
+    "D\\cup E_t^j": [
       "proofs-lem-extension-adjoin-the-perturbed-sublevel-to-the-obstacle",
       "In the proof of Lemma 4.1",
       "Adjoin the perturbed sublevel to the obstacle in the terminal comparison."
     ],
-    "\\Per(\\Omega)-\\eps/3": [
+    "\\Per(D)-\\eps/3": [
       "proofs-lem-extension-lower-bound-for-the-perimeter-of-that",
       "In the proof of Lemma 4.1",
       "Lower bound for the perimeter of that union, uniform in time for large indices."
@@ -306,14 +306,14 @@
       "Outer sublevel controlling all upper obstacles in part I."
     ],
     "\\Omega_1": "statements-lem-extension-the-old-terminal-filling-retained-exactly-in",
-    "\\Omega": "statements-lem-extension-prescribed-obstacle",
+    "D": "statements-lem-extension-prescribed-obstacle",
     "n": [
       "proofs-lem-extension-dimension-in-which-overlaps-of-the-two",
       "In the proof of Lemma 4.1",
       "Dimension in which overlaps of the two transverse faces are null."
     ],
     "\\Gamma": "statements-lem-extension-the-smooth-relative-boundary-of-the-prescribed",
-    "\\overline\\Omega": [
+    "\\overline D": [
       "proofs-lem-extension-compact-closure-of-the-prescribed-terminal-obstacle",
       "In the proof of Lemma 4.1",
       "Compact closure of the prescribed terminal obstacle."
@@ -364,7 +364,7 @@
       "In the proof of Lemma 4.1",
       "A large regular level above the obstacle and the original final filling."
     ],
-    "\\overline\\Omega\\cup\\overline{\\Omega_1}\\subset\\{f_j<c\\}": [
+    "\\overline D\\cup\\overline{\\Omega_1}\\subset\\{f_j<c\\}": [
       "proofs-lem-extension-both-closed-sets-lie-inside-the-chosen",
       "In the proof of Lemma 4.1",
       "Both closed sets lie inside the chosen high strict sublevel of the perturbation."
@@ -374,7 +374,7 @@
       "In the proof of Lemma 4.1",
       "Negate the perturbed height to apply the terminal-face construction in reverse."
     ],
-    "\\{f_j\\le c\\}\\setminus\\Omega": [
+    "\\{f_j\\le c\\}\\setminus D": [
       "proofs-lem-extension-compact-region-outside-the-obstacle-on-which",
       "In the proof of Lemma 4.1",
       "Compact region outside the obstacle on which the reversed construction is performed."
@@ -399,7 +399,7 @@
       "In the proof of Lemma 4.1",
       "Parameter band used to compare the intersections in part II."
     ],
-    "\\Omega\\cap E_t^j": [
+    "D\\cap E_t^j": [
       "proofs-lem-extension-intersect-the-obstacle-with-the-perturbed-sublevel",
       "In the proof of Lemma 4.1",
       "Intersect the obstacle with the perturbed sublevel in the initial comparison."
@@ -420,7 +420,7 @@
       "A slightly enlarged interval above the old final time from which to choose a final regular value."
     ],
     "A+\\eps": "statements-lem-extension-the-extended-family-has-height-at-most",
-    "\\overline\\Omega\\subset\\Omega_1": "statements-lem-extension-if-the-closure-of-the-prescribed-domain",
+    "\\overline D\\subset\\Omega_1": "statements-lem-extension-if-the-closure-of-the-prescribed-domain",
     "\\{f=1\\}": [
       "proofs-lem-extension-the-old-final-level-near-which-the",
       "In the proof of Lemma 4.1",
@@ -443,7 +443,7 @@
     ]
   },
   "notes/splitting-and-extension.mdx": {
-    "\\Omega": [
+    "D": [
       "notes-splitting-and-extension-the-smooth-obstacle-is-intersected-with-fillings",
       "Notation in this chapter",
       "The smooth obstacle is intersected with fillings in part I and adjoined in part II of the [extension lemma](@lem-extension)."
@@ -465,7 +465,7 @@
       "Original height",
       "The maximum relative perimeter of the original nested family."
     ],
-    "\\Omega": [
+    "D": [
       "statements-lem-extension-prescribed-obstacle",
       "Prescribed obstacle",
       "A bounded open smooth domain that becomes the terminal filling in part I or the initial filling in part II."
@@ -475,17 +475,17 @@
       "Notation in Lemma 4.1",
       "The smooth relative boundary of the [prescribed obstacle](@statements-lem-extension-prescribed-obstacle)."
     ],
-    "\\Omega\\subset\\Omega_1": [
+    "D\\subset\\Omega_1": [
       "statements-lem-extension-for-the-terminal-extension-the-obstacle-lies",
       "Notation in Lemma 4.1",
       "For the terminal extension the obstacle lies inside the old terminal filling."
     ],
-    "\\Per(\\Omega)\\leq \\Per(G)+\\eps/4": [
+    "\\Per(D)\\leq \\Per(G)+\\eps/4": [
       "statements-lem-extension-every-admissible-competitor-between-the-specified-obstacles",
       "Notation in Lemma 4.1",
       "Every admissible competitor between the specified obstacles has perimeter at least the obstacle perimeter minus one quarter of the tolerance."
     ],
-    "\\Omega\\subset G\\subset\\Omega_1": [
+    "D\\subset G\\subset\\Omega_1": [
       "statements-lem-extension-the-competitors-for-part-i-contain-the",
       "Notation in Lemma 4.1",
       "The competitors for part I contain the prescribed domain and lie in the old final filling, up to null sets."
@@ -505,12 +505,12 @@
       "Notation in Lemma 4.1",
       "Upper bound on the initial perimeter after the terminal extension."
     ],
-    "\\Omega_0\\subset\\Omega": [
+    "\\Omega_0\\subset D": [
       "statements-lem-extension-for-the-initial-extension-the-old-initial",
       "Notation in Lemma 4.1",
       "For the initial extension the old initial filling lies inside the prescribed obstacle."
     ],
-    "\\Omega_0\\subset G\\subset\\Omega": [
+    "\\Omega_0\\subset G\\subset D": [
       "statements-lem-extension-competitors-for-part-ii-contain-the-old",
       "Notation in Lemma 4.1",
       "Competitors for part II contain the old initial filling and lie inside the prescribed domain, up to null sets."
@@ -520,7 +520,7 @@
       "Notation in Lemma 4.1",
       "The old terminal filling, retained exactly in the stated compact-containment case."
     ],
-    "\\overline\\Omega\\subset\\Omega_1": [
+    "\\overline D\\subset\\Omega_1": [
       "statements-lem-extension-if-the-closure-of-the-prescribed-domain",
       "Notation in Lemma 4.1",
       "If the closure of the prescribed domain lies in the old terminal filling, part II can keep that terminal filling unchanged."

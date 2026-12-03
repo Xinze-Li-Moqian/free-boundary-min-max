@@ -204,12 +204,12 @@
       "Notation in this chapter",
       "Multiplicative allowance on the projection Jacobian outside the edge strip."
     ],
-    "\\Sigma=\\partial\\Omega": [
+    "\\Sigma=\\partial D": [
       "notes-morse-foliations-when-the-base-is-the-relative-boundary",
       "Notation in this chapter",
       "When the base is the relative boundary of a smooth domain the sign of the collar coordinate is chosen inward."
     ],
-    "\\Omega": [
+    "D": [
       "notes-morse-foliations-the-bounded-smooth-open-domain-determining-the",
       "Notation in this chapter",
       "The bounded smooth open domain determining the inward side of its boundary collar."
@@ -290,7 +290,7 @@
       "In the proof of Lemma 3.2",
       "The open metric neighborhood of the terminal face in which all changes are confined."
     ],
-    "\\partial\\Omega": "notes-preliminaries-boundary-relative-to-the-manifold",
+    "\\partial D": "notes-preliminaries-boundary-relative-to-the-manifold",
     "|f(\\Psi(y,s))-f(y)|<\\theta": [
       "proofs-lem-morse-foliation-1-moving-along-a-fiber-changes-the-original",
       "In the proof of Lemma 3.2",
@@ -610,7 +610,7 @@
       "Notation in Definition 3.1",
       "The restriction to the physical wall must be Morse on that stratum."
     ],
-    "\\overline\\Omega": [
+    "\\overline D": [
       "statements-def-boundary-transverse-on-a-closed-relative-domain-the-ambient",
       "Notation in Definition 3.1",
       "On a closed relative domain the ambient and physical-stratum conditions refer to a neighborhood of the domain."
@@ -632,12 +632,12 @@
     ]
   },
   "statements/lem-morse-foliation-1.mdx": {
-    "N=\\overline{\\Omega}": [
+    "N=\\overline{D}": [
       "statements-lem-morse-foliation-1-compact-domain",
       "Compact domain",
       "Take the closure of the bounded smooth open domain on which the levels will be modified."
     ],
-    "\\Omega \\subset M": [
+    "D \\subset M": [
       "statements-lem-morse-foliation-1-the-bounded-smooth-open-domain-underlying-the",
       "Notation in Lemma 3.2",
       "The bounded smooth open domain underlying the compact domain."
@@ -647,7 +647,7 @@
       "Terminal face",
       "The prescribed union of connected components of the relative boundary which will become the final regular level."
     ],
-    "\\partial\\Omega": "notes-preliminaries-boundary-relative-to-the-manifold",
+    "\\partial D": "notes-preliminaries-boundary-relative-to-the-manifold",
     "f\\colon N \\to [a, b)": [
       "statements-lem-morse-foliation-1-original-morse-function",
       "Original Morse function",

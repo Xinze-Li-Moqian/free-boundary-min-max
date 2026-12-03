@@ -1,22 +1,22 @@
-In an oriented coordinate chart the multiplicity-one top-dimensional mod $2$ chain of $\Omega$ is represented by its characteristic function. On overlaps a change of orientation has no effect modulo $2$. The finite-perimeter characterization of top-dimensional sets identifies finite boundary mass with bounded variation of this function. For example, in a Euclidean chart the converse follows by slicing in each coordinate direction: the number of jumps of the one-dimensional characteristic functions is bounded in integral by the mass of the corresponding slices of the boundary chain. The BV slicing characterization then gives locally finite perimeter. The forward implication and the mass identity follow from the structure theorem below, which gives multiplicity one almost everywhere and hence the same mass after reduction modulo $2$. These local identities give the assertion globally by exhaustion.
+In an oriented coordinate chart the multiplicity-one top-dimensional mod $2$ chain of $E$ is represented by its characteristic function. On overlaps a change of orientation has no effect modulo $2$. The finite-perimeter characterization of top-dimensional sets identifies finite boundary mass with bounded variation of this function. For example, in a Euclidean chart the converse follows by slicing in each coordinate direction: the number of jumps of the one-dimensional characteristic functions is bounded in integral by the mass of the corresponding slices of the boundary chain. The BV slicing characterization then gives locally finite perimeter. The forward implication and the mass identity follow from the structure theorem below, which gives multiplicity one almost everywhere and hence the same mass after reduction modulo $2$. These local identities give the assertion globally by exhaustion.
 
-The chain complex axiom gives $\partial(\partial\llrr{\Omega}) = \partial^2\llrr{\Omega} = 0$, so $\operatorname{spt}(\partial(\partial\llrr{\Omega})) = \varnothing \subset \partial M$ and $\partial\llrr{\Omega} \in \mathcal{Z}_n(M, \partial M; \Z_2)$.
+The chain complex axiom gives $\partial(\partial\llrr{E}) = \partial^2\llrr{E} = 0$, so $\operatorname{spt}(\partial(\partial\llrr{E})) = \varnothing \subset \partial M$ and $\partial\llrr{E} \in \mathcal{Z}_n(M, \partial M; \Z_2)$.
 
-By De Giorgi’s structure theorem (Maggi [<Citation work="Mag12">Mag12</Citation>, Theorem 15.9], applied in coordinate charts of $M_{\mathrm{ext}}$), the total variation satisfies $\abs{D\chi_\Omega} = \mathcal{H}^n \llcorner \partial^*\Omega$, and the density $\Theta^n(\partial^*\Omega, x) = 1$ for every $x \in \partial^*\Omega$ (Maggi [<Citation work="Mag12">Mag12</Citation>, Corollary 15.8]). Therefore
-
-$$
-\mass{(\partial\llrr{\Omega})} = \abs{D\chi_\Omega}(M_{\mathrm{ext}}) = \mathcal{H}^n(\partial^*\Omega),
-$$
-
-and $\partial^*\Omega \subset \operatorname{spt}(\partial\llrr{\Omega}) \subset \overline{\partial^*\Omega}$. Note that the current $\partial\llrr{\Omega}$ is defined by first forming the integration current and then applying $\partial$, requiring no a priori knowledge of the reduced boundary. One could alternatively define an $n$-current $\llrr{\partial^*\Omega}$ by integrating directly over $\partial^*\Omega$; De Giorgi’s structure theorem identifies the two: $\partial\llrr{\Omega} = \llrr{\partial^*\Omega}$. Throughout this paper we write $\llbracket\partial\Omega\rrbracket := \partial\llrr{\Omega}$, with the understanding that $\partial\Omega$ refers to the reduced boundary $\partial^*\Omega$ in the context of currents.
-
-Since $\partial\llrr{\Omega}$ is carried by $\partial^*\Omega$ with multiplicity one, the associated varifold $\abs{\partial\llrr{\Omega}}$ acts on $f \in C_c(\mathrm{Gr}_n(M))$ by
+By De Giorgi’s structure theorem (Maggi [<Citation work="Mag12">Mag12</Citation>, Theorem 15.9], applied in coordinate charts of $M_{\mathrm{ext}}$), the total variation satisfies $\abs{D\chi_E} = \mathcal{H}^n \llcorner \partial^*E$, and the density $\Theta^n(\partial^*E, x) = 1$ for every $x \in \partial^*E$ (Maggi [<Citation work="Mag12">Mag12</Citation>, Corollary 15.8]). Therefore
 
 $$
-\abs{\partial\llrr{\Omega}}(f) = \int_{\partial^*\Omega} f(x, T_x(\partial^*\Omega)) \, d\mathcal{H}^n(x) = \abs{\partial^*\Omega}(f),
+\mass{(\partial\llrr{E})} = \abs{D\chi_E}(M_{\mathrm{ext}}) = \mathcal{H}^n(\partial^*E),
 $$
 
-where $\mathrm{Gr}_n(M)$ is the Grassmannian bundle of (unoriented) $n$-planes over $M$ and $T_x(\partial^*\Omega)$ is the approximate tangent plane, which exists $\mathcal{H}^n$-a.e. by rectifiability.
+and $\partial^*E \subset \operatorname{spt}(\partial\llrr{E}) \subset \overline{\partial^*E}$. Note that the current $\partial\llrr{E}$ is defined by first forming the integration current and then applying $\partial$, requiring no a priori knowledge of the reduced boundary. One could alternatively define an $n$-current $\llrr{\partial^*E}$ by integrating directly over $\partial^*E$; De Giorgi’s structure theorem identifies the two: $\partial\llrr{E} = \llrr{\partial^*E}$. Throughout this paper we write $\llbracket\partial E\rrbracket := \partial\llrr{E}$, with the understanding that $\partial E$ refers to the reduced boundary $\partial^*E$ in the context of currents.
 
-Finally, $\mathbf{1}_{M\setminus\Omega}=1-\mathbf{1}_\Omega$ on $\operatorname{int}(M)$, so the distributional derivatives of the two indicator functions agree up to sign there, and the two sets have the same reduced boundary in $\operatorname{int}(M)$.
+Since $\partial\llrr{E}$ is carried by $\partial^*E$ with multiplicity one, the associated varifold $\abs{\partial\llrr{E}}$ acts on $f \in C_c(\mathrm{Gr}_n(M))$ by
+
+$$
+\abs{\partial\llrr{E}}(f) = \int_{\partial^*E} f(x, T_x(\partial^*E)) \, d\mathcal{H}^n(x) = \abs{\partial^*E}(f),
+$$
+
+where $\mathrm{Gr}_n(M)$ is the Grassmannian bundle of (unoriented) $n$-planes over $M$ and $T_x(\partial^*E)$ is the approximate tangent plane, which exists $\mathcal{H}^n$-a.e. by rectifiability.
+
+Finally, $\mathbf{1}_{M\setminus E}=1-\mathbf{1}_E$ on $\operatorname{int}(M)$, so the distributional derivatives of the two indicator functions agree up to sign there, and the two sets have the same reduced boundary in $\operatorname{int}(M)$.
 <span className="qed">□</span>

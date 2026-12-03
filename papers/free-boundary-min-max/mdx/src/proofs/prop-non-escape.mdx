@@ -32,7 +32,7 @@ $$
 S := \bigl\{t\in[0,1] : a_U(t) < \tfrac32\eps\bigr\}\ni 0,1 .
 $$
 
-By the contrapositive of <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(2)</Ref>, applied to $\Omega'=\Omega_t$, for $t\in S$ the volume $v_U(t)$ does not lie in $[\eps_0,\mathcal{H}^{n+1}(U)-\eps_0]$. Hence $S=S_-\sqcup S_+$, where
+By the contrapositive of <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(2)</Ref>, applied to $E=\Omega_t$, for $t\in S$ the volume $v_U(t)$ does not lie in $[\eps_0,\mathcal{H}^{n+1}(U)-\eps_0]$. Hence $S=S_-\sqcup S_+$, where
 
 $$
 S_- := \br{t\in S : v_U(t)<\eps_0}\ni 0,
@@ -115,15 +115,15 @@ Let $t_*$ be as in <Ref to="lem-barU-slice-outside" />, and consider the two cla
 <div className="math-conditions">
 
 $$
-\mathcal{O}_0:=\bigl\{\Omega': \allowbreak\widehat{\Omega}_0\subset \Omega'\subset \widehat{\Omega}_{t_*}\setminus \overline{\widehat{U}}\bigr\},
+\mathcal{O}_0:=\bigl\{E: \allowbreak\widehat{\Omega}_0\subset E\subset \widehat{\Omega}_{t_*}\setminus \overline{\widehat{U}}\bigr\},
 $$
 
 $$
-\mathcal{O}_1:=\bigl\{\Omega': \allowbreak\widehat{\Omega}_{t_*}\cup \widehat{U}\subset \Omega'\subset \widehat{\Omega}_1\bigr\},
+\mathcal{O}_1:=\bigl\{E: \allowbreak\widehat{\Omega}_{t_*}\cup \widehat{U}\subset E\subset \widehat{\Omega}_1\bigr\},
 $$
 
 $$
-A_i:=\inf\bigl\{\mathbf{M}(\partial_I\Omega') : \allowbreak\Omega'\in\mathcal{O}_i\bigr\},\quad i=0,1.
+A_i:=\inf\bigl\{\mathbf{M}(\partial_I E) : \allowbreak E\in\mathcal{O}_i\bigr\},\quad i=0,1.
 $$
 
 </div>
@@ -143,13 +143,13 @@ Note that $\Xi_0\subset\Xi_1$, that $\Xi_0\cap\overline{\widehat U}=\varnothing$
 <strong>Step 6: a good sweepout of small height.</strong>
 We apply the extension lemma (<Ref to="lem-extension" />) twice, with $\eps=\delta$.
 
-First, part II applies to the nested family $\{\widehat\Omega_t\}$ and $\Omega=\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $\Omega'$ with $\widehat\Omega_0\subset\Omega'\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I\Omega')+\delta/4$ by <EquationRef id="eq-caps" />. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\widetilde\Omega_t\}_{t\in[0,1]}$ with
+First, part II applies to the nested family $\{\widehat\Omega_t\}$ and $D=\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $E$ with $\widehat\Omega_0\subset E\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I E)+\delta/4$ by <EquationRef id="eq-caps" />. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\widetilde\Omega_t\}_{t\in[0,1]}$ with
 
 $$
 \widetilde\Omega_0=\Xi_0,\qquad\widetilde\Omega_1=\widehat\Omega_1,\qquad\max_t\mathcal{H}^n(\widetilde\Gamma_t)\leq W_{\mathrm{good}}(U)-2\delta .
 $$
 
-Second, part I applies to $\{\widetilde\Omega_t\}$ and $\Omega=\Xi_1$: indeed $\Xi_1\subset\widehat\Omega_1=\widetilde\Omega_1$, and every $\Omega'$ with $\Xi_1\subset\Omega'\subset\widehat\Omega_1$ belongs to $\mathcal{O}_1$. Since moreover $\widetilde\Omega_0=\Xi_0\subset\Xi_1$, we obtain a nested family $\{\check\Omega_t\}_{t\in[0,1]}$ with
+Second, part I applies to $\{\widetilde\Omega_t\}$ and $D=\Xi_1$: indeed $\Xi_1\subset\widehat\Omega_1=\widetilde\Omega_1$, and every $E$ with $\Xi_1\subset E\subset\widehat\Omega_1$ belongs to $\mathcal{O}_1$. Since moreover $\widetilde\Omega_0=\Xi_0\subset\Xi_1$, we obtain a nested family $\{\check\Omega_t\}_{t\in[0,1]}$ with
 
 $$
 \check\Omega_0\subset\Xi_0,\qquad\check\Omega_1=\Xi_1,\qquad\max_t\mathcal{H}^n(\check\Gamma_t)\leq W_{\mathrm{good}}(U)-\delta,\qquad\mathcal{H}^n(\check\Gamma_0)\leq\mathcal{H}^n(\Sigma_0)+\delta .
@@ -157,7 +157,7 @@ $$
 
 In particular $\check\Omega_0\cap\widehat U=\varnothing$ and $\widehat U\subset\check\Omega_1$, and by <EquationRef id="eq-caps" /> both $\mathcal{H}^n(\check\Gamma_0)$ and $\mathcal{H}^n(\check\Gamma_1)$ are at most $\frac72\,\Per(U)+2\delta$.
 
-It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(3)(A)</Ref>, applied to $\Omega'=\check\Omega_0$, gives a continuous family from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(3)(B)</Ref>, applied to $\Omega'=\check\Omega_1$, gives a continuous family from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(1)</Ref> and <EquationRef id="eq-choice-of-delta" />, all the sets in these two families have relative perimeter less than
+It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(3)(A)</Ref>, applied to $E=\check\Omega_0$, gives a continuous family from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(3)(B)</Ref>, applied to $E=\check\Omega_1$, gives a continuous family from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(1)</Ref> and <EquationRef id="eq-choice-of-delta" />, all the sets in these two families have relative perimeter less than
 
 $$
 \tfrac72\,\Per(U)+2\delta+\Per(U)+\eps_1<5\,\Per(U).

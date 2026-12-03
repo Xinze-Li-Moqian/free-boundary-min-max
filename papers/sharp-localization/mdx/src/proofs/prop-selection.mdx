@@ -4,17 +4,17 @@ The set $K$ of parameters satisfying <Ref to="eq-selected-slice" equation /> is
 
 Choose a minimal finite subcover $I_1,\dots,I_m$ of $K$, ordered by left endpoints. Minimality excludes containment and therefore puts the right endpoints in the same order. If $I_i$ met $I_{i+2}$, their union would contain $I_{i+1}$, again contradicting minimality. Shrink the intervals slightly, preserving the cover of $K$, so that even the closures of non-adjacent intervals are disjoint. For each overlapping pair of adjacent intervals, choose two spatial regions at positive distance. If $I_i$ receives different choices from its two neighbors, split it into two overlapping intervals, placing their overlap between the two neighboring overlaps. The two regions on this new overlap belong to the same admissible pair and are separated. This gives a cover of $K$ in which at most two intervals meet at any parameter, and their assigned regions have positive distance. The construction is the one-parameter combinatorial argument of De Lellis–Tasnady <span>[<a href="https://doi.org/10.4310/jdg/1381931732">DLT13</a>, Lemma 3.3 and Proposition 3.4]</span>.
 
-<em>The competitor.</em> Activate each lowering path on its interval by a continuous cutoff equal to one on a slightly smaller interval, the smaller intervals still covering $K$. At each parameter at most two modifications act, with change sets at positive distance, so their effects on the perimeter add. Each adds less than $\epsilon/4$, and at each $t\in K$ one of them is fully active and lowers the perimeter by more than $\epsilon/2$. The new sweepout $\{E'_t\}$ is mass-continuous and retains the endpoint bound, with the same endpoints, and:
+<em>The competitor.</em> Activate each lowering path on its interval by a continuous cutoff equal to one on a slightly smaller interval, the smaller intervals still covering $K$. At each parameter at most two modifications act, with change sets at positive distance, so their effects on the perimeter add. Each adds less than $\epsilon/4$, and at each $t\in K$ one of them is fully active and lowers the perimeter by more than $\epsilon/2$. The new sweepout $\{\widetilde\Omega_t\}$ is mass-continuous and retains the endpoint bound, with the same endpoints, and:
 
 <ul>
 <li>
 
-if $t\in K$, then $\Per(E'_t)\le\Per(\Omega_t)-\epsilon/4\le W(U)-\epsilon/8$;
+if $t\in K$, then $\Per(\widetilde\Omega_t)\le\Per(\Omega_t)-\epsilon/4\le W(U)-\epsilon/8$;
 
 </li>
 <li>
 
-if $\Per(\Omega_t)<W(U)-\epsilon$, then $\Per(E'_t)<W(U)-\epsilon/2$;
+if $\Per(\Omega_t)<W(U)-\epsilon$, then $\Per(\widetilde\Omega_t)<W(U)-\epsilon/2$;
 
 </li>
 <li>
@@ -22,11 +22,11 @@ if $\Per(\Omega_t)<W(U)-\epsilon$, then $\Per(E'_t)<W(U)-\epsilon/2$;
 otherwise $\|V_{\Omega_t}\|(\overline{N_r(U)})<\eta/2$. Only modifications in regions of the second type, $O\subset N_r(U)$, can change the perimeter measure on $\overline U$. Each such modification increases the mass in $O$ by less than $\epsilon/4$, since its changes have compact support in $O$ and the perimeter outside $O$ is unchanged. Bound all of the new mass in these regions by their original mass plus the excess, and count the remaining mass on $\overline U$ unchanged. The regions are disjoint and there are at most two, so
 
 $$
-\|V_{E'_t}\|(\overline U)
+\|V_{\widetilde\Omega_t}\|(\overline U)
 \le\|V_{\Omega_t}\|(\overline{N_r(U)})+\epsilon/2<\eta.
 $$
 
 </li>
 </ul>
 
-Hence no slice of $\{E'_t\}$ satisfies the conclusion of <Ref to="cor-closed-non-escape" />, a contradiction.
+Hence no slice of $\{\widetilde\Omega_t\}$ satisfies the conclusion of <Ref to="cor-closed-non-escape" />, a contradiction.

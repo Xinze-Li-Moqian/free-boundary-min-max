@@ -19,13 +19,13 @@ We use $A \Subset B$ to denote that $\overline{A}$ is compact and contained in $
 <PaperObject id="fermi-half-ball" />
 
 <strong>Conventions on sets and boundaries.</strong>
-Subsets of $M$ are also regarded as subsets of $M_{\mathrm{ext}}$. A measurable set $\Omega\subset M$ of finite volume is a <Ref to="notes-preliminaries-caccioppoli-set"><em>Caccioppoli set</em></Ref> if it has finite perimeter in $M_{\mathrm{ext}}$, and $\partial^*\Omega$ denotes its reduced boundary in $M_{\mathrm{ext}}$. On $\partial M$, its reduced boundary agrees $\mathcal H^n$-almost everywhere with the set where $\mathbf1_\Omega$ has <Ref to="bv-trace">interior trace</Ref> one. <Ref to="relatively-open-convention" place="relatively-open-convention">“Open”</Ref> always means relatively open in $M$. For an open set $\Omega\subset M$ we write
+Subsets of $M$ are also regarded as subsets of $M_{\mathrm{ext}}$. A measurable set $E\subset M$ of finite volume is a <Ref to="notes-preliminaries-caccioppoli-set"><em>Caccioppoli set</em></Ref> if it has finite perimeter in $M_{\mathrm{ext}}$, and $\partial^*E$ denotes its reduced boundary in $M_{\mathrm{ext}}$. On $\partial M$, its reduced boundary agrees $\mathcal H^n$-almost everywhere with the set where $\mathbf1_E$ has <Ref to="bv-trace">interior trace</Ref> one. <Ref to="relatively-open-convention" place="relatively-open-convention">“Open”</Ref> always means relatively open in $M$. For an open set $D\subset M$ we write
 
 $$
-\partial\Omega:=\overline\Omega\setminus\Omega
+\partial D:=\overline D\setminus D
 $$
 
-for its topological boundary relative to $M$; in particular $\Omega\cap\partial M$ is <em>not</em> part of $\partial\Omega$. A bounded open set $\Omega$ has <Ref to="smooth-relative-domain" place="smooth-relative-domain"><em>smooth boundary</em></Ref> if $\partial\Omega$ is a smooth, compact, embedded hypersurface with boundary $\partial(\partial\Omega)=\partial\Omega\cap\partial M$ which meets $\partial M$ transversally, with $\Omega$ locally on one side of its relative boundary (the empty set and sets with $\partial\Omega\cap\partial M=\varnothing$ are allowed). It has <Ref to="piecewise-smooth-relative-boundary" place="piecewise-smooth-relative-boundary"><em>piecewise smooth boundary</em></Ref> if $\partial\Omega$ is a finite union of compact smooth hypersurfaces with boundary, meeting each other and $\partial M$ transversally along their boundaries (corners), with $\Omega$ occupying exactly one local side of each open face.
+for its topological boundary relative to $M$; in particular $D\cap\partial M$ is <em>not</em> part of $\partial D$. A bounded open set $D$ has <Ref to="smooth-relative-domain" place="smooth-relative-domain"><em>smooth boundary</em></Ref> if $\partial D$ is a smooth, compact, embedded hypersurface with boundary $\partial(\partial D)=\partial D\cap\partial M$ which meets $\partial M$ transversally, with $D$ locally on one side of its relative boundary (the empty set and sets with $\partial D\cap\partial M=\varnothing$ are allowed). It has <Ref to="piecewise-smooth-relative-boundary" place="piecewise-smooth-relative-boundary"><em>piecewise smooth boundary</em></Ref> if $\partial D$ is a finite union of compact smooth hypersurfaces with boundary, meeting each other and $\partial M$ transversally along their boundaries (corners), with $D$ occupying exactly one local side of each open face.
 
 <PaperObject id="bv-trace" />
 
@@ -54,19 +54,19 @@ We use <Ref to="def-mass-equivalence-class">the mass of a relative class</Ref> w
 
 <Statement id="def-mass-equivalence-class" />
 
-Given a Caccioppoli set $\Omega$, we refer to the $(n{+}1)$-current $\llrr{\Omega}$ as the <Ref to="notes-preliminaries-filling-current"><em>filling</em></Ref> of the relative cycle $\partial\llrr{\Omega}$. We identify Caccioppoli sets by $E\sim F\ \Longleftrightarrow\ \operatorname{Vol}(E\triangle F)=0$ and also write $E$ for its filling current $\llrr{E}$.
+Given a Caccioppoli set $E$, we refer to the $(n{+}1)$-current $\llrr{E}$ as the <Ref to="notes-preliminaries-filling-current"><em>filling</em></Ref> of the relative cycle $\partial\llrr{E}$. We identify Caccioppoli sets by $E\sim F\ \Longleftrightarrow\ \operatorname{Vol}(E\triangle F)=0$ and also write $E$ for its filling current $\llrr{E}$.
 
 For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$ with canonical representative <Ref symbol to="def-canonical-rep">$T$</Ref>, the mass restricted to an open set $A$ is $\|\tau\|(A) := \mathbf{M}(T \llcorner A)$.
 
 <Statement id="def-boundary-decomposition" />
 
-By a slight abuse of notation, when $\Omega$ is an open set with piecewise smooth boundary we use the same symbols for the underlying sets: $\partial_I \Omega=\partial\Omega\cap\operatorname{int}(M)$ also denotes the part of the boundary of $\Omega$ lying in $\operatorname{int}(M)$, and $\partial_F \Omega = \overline{\Omega} \cap \partial M$ the part lying on $\partial M$, as in the Introduction. With this convention
+By a slight abuse of notation, when $D$ is an open set with piecewise smooth boundary we use the same symbols for the underlying sets: $\partial_I D=\partial D\cap\operatorname{int}(M)$ also denotes the part of the boundary of $D$ lying in $\operatorname{int}(M)$, and $\partial_F D = \overline{D} \cap \partial M$ the part lying on $\partial M$, as in the Introduction. With this convention
 
 $$
-\mathcal{H}^n(\partial\Omega)=\mathcal{H}^n(\partial_I \Omega) = \mathbf{M}(\partial_I \Omega),
+\mathcal{H}^n(\partial D)=\mathcal{H}^n(\partial_I D) = \mathbf{M}(\partial_I D),
 $$
 
-because $\partial\Omega\cap\partial M$ is $\mathcal{H}^n$-null.
+because $\partial D\cap\partial M$ is $\mathcal{H}^n$-null.
 
 <Statement id="def-relative-perimeter" />
 
@@ -135,13 +135,13 @@ We describe the cut-and-paste operations by families of Caccioppoli sets, follow
 <Statement id="def-sweepout" />
 
 <strong>Notation for slices.</strong>
-We denote by $\mathcal S(U)$ the collection of sweepouts of $U$ with smooth endpoints. For a sweepout $\{\Omega_t\}$, or more generally for any family of Caccioppoli sets, we write
+We denote by $\mathcal S(U)$ the collection of sweepouts of $U$ with smooth endpoints. For any family of Caccioppoli sets $\{\Omega_t\}$, we write
 
 $$
 \Gamma_t := \partial^*\Omega_t \cap \operatorname{int}(M)
 $$
 
-for its <Ref to="notes-preliminaries-sweepout-slice"><em>slices</em></Ref>, so that $|\Gamma_t|=V_{\Omega_t}$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by <Ref to="prop-cacc-cycle" />; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. The fillings $\{\Omega_t\}$ form the sweepout. The height of the filling path $\Omega$ can be read from its slices $\{\Gamma_t\}$: $\mathcal H(\Omega)=\max_t\mathcal H^n(\Gamma_t)$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
+for its <Ref to="notes-preliminaries-sweepout-slice"><em>slices</em></Ref>, so that $|\Gamma_t|=V_{\Omega_t}$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by <Ref to="prop-cacc-cycle" />; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. For a <Ref to="def-sweepout">sweepout</Ref> $\Omega=\{\Omega_t\}$, its height can be read from its slices $\{\Gamma_t\}$: $\mathcal H(\Omega)=\max_t\mathcal H^n(\Gamma_t)$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
 
 <PaperObject id="path-interval" />
 

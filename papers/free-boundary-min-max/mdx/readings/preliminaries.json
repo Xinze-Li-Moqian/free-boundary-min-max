@@ -1,7 +1,6 @@
 {
   "objects/filling-path.mdx": {
-    "\\Phi(t)=E_t": "filling-path",
-    "t\\in[0,1]": "contexts-metric-deformation-the-time-in-the-unit-parameter-interval"
+    "\\Omega=\\{\\Omega_t\\}_{t\\in I}": "filling-path"
   },
   "notes/preliminaries.mdx": {
     "E\\sim F\\ \\Longleftrightarrow\\ \\operatorname{Vol}(E\\triangle F)=0": [
@@ -10,13 +9,17 @@
       "The symmetric difference consists of the points in exactly one of the two sets. Its volume vanishes precisely when the sets give the same [filling current](@notes-preliminaries-filling-current)."
     ],
     "E": "notes-preliminaries-caccioppoli-set",
-    "\\llrr{E}": "notes-preliminaries-filling-current",
-    "\\partial\\Omega:=\\overline\\Omega\\setminus\\Omega": [
+    "\\llrr{E}": [
+      "notes-preliminaries-filling-current",
+      "Filling current",
+      "The set represents its multiplicity-one, top-dimensional mod-two current. Its [equivalence class](@fillings-modulo-null-sets) determines this current."
+    ],
+    "\\partial D:=\\overline D\\setminus D": [
       "notes-preliminaries-boundary-relative-to-the-manifold",
       "Boundary relative to the manifold",
       "For this open filling take its closure in the manifold and remove the filling itself. The boundary in this convention excludes the open trace on the physical wall."
     ],
-    "\\mathcal{H}^n(\\partial\\Omega)=\\mathcal{H}^n(\\partial_I \\Omega) = \\mathbf{M}(\\partial_I \\Omega),": [
+    "\\mathcal{H}^n(\\partial D)=\\mathcal{H}^n(\\partial_I D) = \\mathbf{M}(\\partial_I D),": [
       "notes-preliminaries-area-of-a-smooth-relative-boundary",
       "Area of a smooth relative boundary",
       "For the smooth domain in this paragraph its edge has zero hypersurface area. The area of its relative topological boundary therefore equals both the area and the mass of its [interior face](@good-set-interior-face)."
@@ -36,7 +39,7 @@
     "\\mathcal H^n": "notes-introduction-hausdorff-area",
     "\\mathbb Z_2": "rmk-Z2",
     "\\mathcal{H}^n": "notes-introduction-hausdorff-area",
-    "\\{\\Omega_t\\}": "def-sweepout",
+    "\\Omega=\\{\\Omega_t\\}": "def-sweepout",
     "\\Gamma_t": "notes-preliminaries-sweepout-slice",
     "W_\\partial(U)": "def-relative-sweepout",
     "\\Per(\\Omega_t;U)": "def-relative-perimeter",
@@ -160,38 +163,38 @@
       "Open metric ball",
       "The points of the manifold at distance strictly less than the radius from the center, measured with its given metric."
     ],
-    "\\Omega\\subset M": [
+    "E\\subset M": [
       "notes-preliminaries-caccioppoli-set",
       "Caccioppoli set",
       "A measurable finite-volume subset whose extension by zero has finite perimeter in the [boundaryless extension](@notes-preliminaries-boundaryless-extension). As a filling it is identified by the [volume-zero convention](@fillings-modulo-null-sets)."
     ],
-    "\\partial^*\\Omega": [
+    "\\partial^*E": [
       "notes-preliminaries-reduced-boundary",
       "Reduced boundary",
       "The measure-theoretic boundary with a well-defined measure-theoretic unit normal in the extension. Its interior portion carries the [relative perimeter](@def-relative-perimeter)."
     ],
-    "\\mathbf1_\\Omega": [
+    "\\mathbf1_E": [
       "notes-preliminaries-indicator-function",
       "Indicator function",
       "The indicator equals one on the filling and zero off it. Its class in the integral norm depends only on the [filling](@fillings-modulo-null-sets)."
     ],
-    "\\Omega\\cap\\partial M": [
+    "D\\cap\\partial M": [
       "notes-preliminaries-open-trace-on-the-wall",
       "Open trace on the wall",
       "For a relatively open domain these wall points belong to the domain itself. The relative topological boundary lies outside the domain."
     ],
-    "\\partial\\Omega": "notes-preliminaries-boundary-relative-to-the-manifold",
-    "\\Omega": [
+    "\\partial D": "notes-preliminaries-boundary-relative-to-the-manifold",
+    "D": [
       "notes-preliminaries-filling-domain",
       "Filling domain",
       "The subset under discussion, with its stated regularity. For an open domain its boundary uses the [relative topology](@notes-preliminaries-boundary-relative-to-the-manifold)."
     ],
-    "\\partial(\\partial\\Omega)=\\partial\\Omega\\cap\\partial M": [
+    "\\partial(\\partial D)=\\partial D\\cap\\partial M": [
       "notes-preliminaries-edge-of-a-smooth-relative-domain",
       "Edge of a smooth relative domain",
       "The boundary of its boundary hypersurface consists exactly of its intersection with the physical wall."
     ],
-    "\\partial\\Omega\\cap\\partial M=\\varnothing": [
+    "\\partial D\\cap\\partial M=\\varnothing": [
       "notes-preliminaries-empty-edge",
       "Empty edge",
       "The relative boundary is allowed to miss the physical wall entirely."
@@ -203,12 +206,7 @@
     ],
     "2": "rmk-Z2",
     "\\mathbf{M}": "notes-preliminaries-current-mass",
-    "\\llrr{\\Omega}": [
-      "notes-preliminaries-filling-current",
-      "Filling current",
-      "The set represents its multiplicity-one, top-dimensional mod-two current. Its [equivalence class](@fillings-modulo-null-sets) determines this current."
-    ],
-    "\\partial\\llrr{\\Omega}": [
+    "\\partial\\llrr{E}": [
       "notes-preliminaries-full-boundary-current",
       "Full boundary current",
       "Apply the current boundary operator to the [filling current](@notes-preliminaries-filling-current). Its interior and wall parts are distinguished in [the boundary decomposition](@def-boundary-decomposition)."
@@ -224,14 +222,14 @@
       "Restricted class mass",
       "The mass measure of a relative class on an open set is the mass of its [canonical representative](@def-canonical-rep) restricted to that set."
     ],
-    "\\partial_I \\Omega=\\partial\\Omega\\cap\\operatorname{int}(M)": "good-set-interior-face",
+    "\\partial_I D=\\partial D\\cap\\operatorname{int}(M)": "good-set-interior-face",
     "\\operatorname{int}(M)": [
       "notes-preliminaries-ambient-interior",
       "Ambient interior",
       "Remove the physical boundary from the manifold."
     ],
-    "\\partial_F \\Omega = \\overline{\\Omega} \\cap \\partial M": "good-set-wall-face",
-    "\\partial\\Omega\\cap\\partial M": [
+    "\\partial_F D = \\overline{D} \\cap \\partial M": "good-set-wall-face",
+    "\\partial D\\cap\\partial M": [
       "notes-preliminaries-edge-of-the-relative-face",
       "Edge of the relative face",
       "The intersection of the relative boundary with the physical wall. For these transverse piecewise smooth faces its hypersurface area is zero."
@@ -389,37 +387,36 @@
     ]
   },
   "statements/def-boundary-decomposition.mdx": {
-    "\\partial \\llrr{\\Omega} = \\partial_I \\Omega + \\partial_F \\Omega,": [
+    "\\partial \\llrr{E} = \\partial_I E + \\partial_F E,": [
       "statements-def-boundary-decomposition-splitting-the-boundary-current",
       "Splitting the boundary current",
       "Restrict the full mod-two boundary current to the ambient interior and to the physical wall. Adding these two restrictions recovers the full current. Only the interior term enters the [relative perimeter](@def-relative-perimeter)."
     ],
-    "\\Omega \\subset M": "notes-preliminaries-caccioppoli-set",
-    "\\mass{(\\partial\\llrr{\\Omega})} < \\infty": "statements-prop-cacc-cycle-the-full-boundary-current-of-the-filling",
-    "\\partial_I \\Omega := \\partial \\llrr{\\Omega} \\llcorner \\operatorname{int}(M)": [
+    "E \\subset M": "notes-preliminaries-caccioppoli-set",
+    "\\mass{(\\partial\\llrr{E})} < \\infty": "statements-prop-cacc-cycle-the-full-boundary-current-of-the-filling",
+    "\\partial_I E := \\partial \\llrr{E} \\llcorner \\operatorname{int}(M)": [
       "statements-def-boundary-decomposition-interior-boundary-current",
       "Interior boundary current",
       "Restrict the [full current boundary](@prop-cacc-cycle) of the filling to the interior of the ambient manifold."
     ],
-    "\\partial^*\\Omega\\cap\\operatorname{int}(M)": [
+    "\\partial^*E\\cap\\operatorname{int}(M)": [
       "statements-def-boundary-decomposition-this-rectifiable-set-carries-the-interior-boundary",
       "Notation in Definition 2.7",
       "This rectifiable set carries the [interior boundary current](@statements-def-boundary-decomposition-interior-boundary-current) with multiplicity one."
     ],
     "\\partial M": "notes-introduction-physical-boundary",
-    "\\partial_F \\Omega := \\partial \\llrr{\\Omega} \\llcorner \\partial M": [
+    "\\partial_F E := \\partial \\llrr{E} \\llcorner \\partial M": [
       "statements-def-boundary-decomposition-wall-boundary-current",
       "Wall boundary current",
       "Restrict the full boundary of the zero-extended filling to the physical wall."
     ],
-    "\\overline{\\partial^*\\Omega} \\cap \\partial M": [
+    "\\overline{\\partial^*E} \\cap \\partial M": [
       "statements-def-boundary-decomposition-this-intersection-contains-the-support-of-the",
       "Notation in Definition 2.7",
       "This intersection contains the support of the wall part. It may include edge points of zero hypersurface area."
     ],
     "E": "notes-preliminaries-caccioppoli-set",
     "\\partial_I E": "statements-def-boundary-decomposition-interior-boundary-current",
-    "\\partial^*E\\cap\\operatorname{int}(M)": "statements-def-boundary-decomposition-this-rectifiable-set-carries-the-interior-boundary",
     "V_E:=|\\partial_I E|.": [
       "filling-boundary-varifold",
       "Interior boundary varifold of a filling",
@@ -637,23 +634,23 @@
     ]
   },
   "statements/def-relative-perimeter.mdx": {
-    "\\Omega \\subset M": "notes-preliminaries-caccioppoli-set",
-    "\\mass{(\\partial\\llrr{\\Omega})} < \\infty": "statements-prop-cacc-cycle-the-full-boundary-current-of-the-filling",
-    "\\Per(\\Omega)": "statements-def-relative-perimeter-relative-perimeter-and-restriction",
-    "\\partial\\llrr{\\Omega}": "notes-preliminaries-full-boundary-current",
+    "E \\subset M": "notes-preliminaries-caccioppoli-set",
+    "\\mass{(\\partial\\llrr{E})} < \\infty": "statements-prop-cacc-cycle-the-full-boundary-current-of-the-filling",
+    "\\Per(E)": "statements-def-relative-perimeter-relative-perimeter-and-restriction",
+    "\\partial\\llrr{E}": "notes-preliminaries-full-boundary-current",
     "\\mathbf{Z}_n(M, \\partial M; \\Z_2)": "def-relative-cycle",
-    "\\partial_I \\Omega": "statements-def-boundary-decomposition-interior-boundary-current",
-    "\\partial_I \\Omega \\llcorner \\partial M = 0": [
+    "\\partial_I E": "statements-def-boundary-decomposition-interior-boundary-current",
+    "\\partial_I E \\llcorner \\partial M = 0": [
       "statements-def-relative-perimeter-the-interior-boundary-current-has-zero-restriction",
       "Notation in Definition 2.8",
       "The interior boundary current has zero restriction to the physical wall, as required of the canonical representative."
     ],
-    "\\partial_F \\Omega \\in \\mathcal{Z}_n(\\partial M, \\partial M; \\Z_2)": [
+    "\\partial_F E \\in \\mathcal{Z}_n(\\partial M, \\partial M; \\Z_2)": [
       "statements-def-relative-perimeter-the-wall-part-is-a-relative-cycle",
       "Notation in Definition 2.8",
       "The wall part is a relative cycle carried by the wall and disappears in the relative quotient."
     ],
-    "\\begin{aligned}\n\\Per(\\Omega)&:=\\mathbf M(\\partial_I\\Omega)=\\|V_\\Omega\\|(M),\\\\\n\\Per(\\Omega;B)&:=\\|V_\\Omega\\|(B)=|D\\chi_\\Omega|(B\\cap\\operatorname{int}(M)).\n\\end{aligned}": [
+    "\\begin{aligned}\n\\Per(E)&:=\\mathbf M(\\partial_I E)=\\|V_E\\|(M),\\\\\n\\Per(E;B)&:=\\|V_E\\|(B)=|D\\chi_E|(B\\cap\\operatorname{int}(M)).\n\\end{aligned}": [
       "statements-def-relative-perimeter-relative-perimeter-and-restriction",
       "Relative perimeter and restriction",
       "Evaluate the [mass measure](@def-varifold) of the interior boundary varifold on any Borel set. On open sets this agrees with the mass of the restricted interior current. The [wall part](@def-boundary-decomposition) contributes zero."
@@ -664,7 +661,7 @@
       "A Borel subset of the ambient manifold on which the [weight](@def-varifold) of the interior boundary is measured."
     ],
     "A": "perimeter-borel-set",
-    "\\Per(\\Omega;A)=\\mathbf M(\\partial_I\\Omega\\llcorner A)": "statements-def-relative-perimeter-relative-perimeter-and-restriction"
+    "\\Per(E;A)=\\mathbf M(\\partial_I E\\llcorner A)": "statements-def-relative-perimeter-relative-perimeter-and-restriction"
   },
   "statements/def-relative-sweepout.mdx": {
     "W_\\partial(U) := \\inf\\Bigl\\{\\max_{t\\in I}\\Per(\\Omega_t;U) : \\Omega\\in\\mathcal S_I^{\\mathrm{nest}}(U) \\text{ in general position}\\Bigr\\}.": [
@@ -673,7 +670,7 @@
       "For each nested sweepout in general position maximize the slice area measured inside the open domain over time. Take the infimum of those maxima over all such [nested sweepouts](@def-nested-sweepout)."
     ],
     "U\\subset M": "notes-preliminaries-sweepout-domain",
-    "\\{\\Omega_t\\}=\\{f<t\\}": "statements-def-nested-sweepout-strict-morse-sublevels",
+    "\\Omega_t=\\{f<t\\}": "statements-def-nested-sweepout-strict-morse-sublevels",
     "U": "notes-preliminaries-sweepout-domain",
     "\\partial U": "notes-introduction-relative-topological-boundary",
     "f|_{\\partial U}": [
@@ -711,13 +708,13 @@
     "U": "notes-preliminaries-sweepout-domain"
   },
   "statements/lem-coarea.mdx": {
-    "\\int_{\\mathbb{R}} \\mathcal{H}^n(f^{-1}(t) \\cap \\Omega)\\, dt \\leq \\int_\\Omega |\\nabla f|\\, d\\mathcal{H}^{n+1}.": [
+    "\\int_{\\mathbb{R}} \\mathcal{H}^n(f^{-1}(t) \\cap E)\\, dt \\leq \\int_E |\\nabla f|\\, d\\mathcal{H}^{n+1}.": [
       "statements-lem-coarea-coarea-bound",
       "Coarea bound",
       "Integrate the hypersurface area of the portions of the levels in the filling over the real level parameter. The result is at most the integral over the filling of the length of the gradient of the Lipschitz function."
     ],
     "\\mathcal{H}^n": "notes-introduction-hausdorff-area",
-    "\\Omega \\subset M": [
+    "E \\subset M": [
       "statements-lem-coarea-a-bounded-measurable-region-on-which-the",
       "Notation in Lemma 2.10",
       "A bounded measurable region on which the gradient is integrated."
@@ -732,7 +729,7 @@
       "Notation in Lemma 2.10",
       "The real level parameter. Finiteness of the section area holds for almost every such value."
     ],
-    "f^{-1}(t) \\cap \\Omega": [
+    "f^{-1}(t) \\cap E": [
       "statements-lem-coarea-the-part-of-the-chosen-level-lying",
       "Notation in Lemma 2.10",
       "The part of the chosen level lying in the measurable region."
@@ -750,42 +747,42 @@
     "\\overline U\\cap\\partial M\\neq\\varnothing": "notes-abstract-wall-contact"
   },
   "statements/prop-cacc-cycle.mdx": {
-    "\\partial\\llrr{\\Omega} \\in \\mathcal{Z}_n(M, \\partial M;\\Z_2)": [
+    "\\partial\\llrr{E} \\in \\mathcal{Z}_n(M, \\partial M;\\Z_2)": [
       "statements-prop-cacc-cycle-cycle-of-a-filling",
       "Cycle of a filling",
       "The boundary of the mod-two current carried by a finite-perimeter filling is a [relative cycle representative](@def-relative-cycle) in the manifold with its physical wall."
     ],
-    "\\abs{D\\chi_\\Omega}(M_{\\mathrm{ext}}) = \\mass{(\\partial\\llrr{\\Omega})}.": [
+    "\\abs{D\\chi_E}(M_{\\mathrm{ext}}) = \\mass{(\\partial\\llrr{E})}.": [
       "statements-prop-cacc-cycle-variation-equals-boundary-mass",
       "Variation equals boundary mass",
       "The total variation of the indicator extended by zero to the ambient extension equals the mass of the entire boundary current, including any contribution on the wall."
     ],
     "2": "rmk-Z2",
-    "\\Omega \\subset M": "notes-preliminaries-caccioppoli-set",
-    "\\Omega": "notes-preliminaries-caccioppoli-set",
-    "\\abs{D\\chi_\\Omega}(M_{\\mathrm{ext}})": "statements-prop-cacc-cycle-variation-equals-boundary-mass",
-    "\\mathbf{1}_\\Omega": "notes-preliminaries-indicator-function",
+    "E \\subset M": "notes-preliminaries-caccioppoli-set",
+    "E": "notes-preliminaries-caccioppoli-set",
+    "\\abs{D\\chi_E}(M_{\\mathrm{ext}})": "statements-prop-cacc-cycle-variation-equals-boundary-mass",
+    "\\mathbf{1}_E": "notes-preliminaries-indicator-function",
     "M_{\\mathrm{ext}}": "notes-preliminaries-boundaryless-extension",
-    "\\llrr{\\Omega} \\in \\mathcal{R}_{n + 1}(M; \\Z_2)": "notes-preliminaries-filling-current",
-    "\\mass{(\\partial\\llrr{\\Omega})} < \\infty": [
+    "\\llrr{E} \\in \\mathcal{R}_{n + 1}(M; \\Z_2)": "notes-preliminaries-filling-current",
+    "\\mass{(\\partial\\llrr{E})} < \\infty": [
       "statements-prop-cacc-cycle-the-full-boundary-current-of-the-filling",
       "Notation in Proposition 2.4",
       "The full boundary current of the filling has finite mass in the extension."
     ],
-    "\\partial\\llrr{\\Omega}": "notes-preliminaries-full-boundary-current",
-    "\\partial^*\\Omega \\subset \\operatorname{spt}(\\partial\\llrr{\\Omega})\\subset\\overline{\\partial^*\\Omega}": [
+    "\\partial\\llrr{E}": "notes-preliminaries-full-boundary-current",
+    "\\partial^*E \\subset \\operatorname{spt}(\\partial\\llrr{E})\\subset\\overline{\\partial^*E}": [
       "statements-prop-cacc-cycle-the-support-of-the-boundary-current-contains",
       "Notation in Proposition 2.4",
       "The support of the boundary current contains the reduced boundary and lies in its closure."
     ],
-    "\\abs{\\partial^*\\Omega}": [
+    "\\abs{\\partial^*E}": [
       "statements-prop-cacc-cycle-unit-density-varifold-of-the-reduced-boundary",
       "Unit-density varifold of the reduced boundary",
       "Give the approximate tangent plane at almost every reduced-boundary point weight one."
     ],
-    "\\abs{\\partial\\llrr{\\Omega}}": "proofs-prop-cacc-cycle-varifold-of-the-reduced-boundary",
+    "\\abs{\\partial\\llrr{E}}": "proofs-prop-cacc-cycle-varifold-of-the-reduced-boundary",
     "M": "notes-preliminaries-ambient-space",
-    "\\partial^*\\Omega\\cap\\operatorname{int}(M)=\\partial^*(M\\setminus\\Omega)\\cap\\operatorname{int}(M)": [
+    "\\partial^*E\\cap\\operatorname{int}(M)=\\partial^*(M\\setminus E)\\cap\\operatorname{int}(M)": [
       "statements-prop-cacc-cycle-taking-the-complement-preserves-the-reduced-boundary",
       "Notation in Proposition 2.4",
       "Taking the complement preserves the reduced boundary in the ambient interior."
@@ -836,8 +833,8 @@
       "In the same open set, the sum of the [relative perimeters](@def-relative-perimeter) of the intersection and the union is at most the sum of the two original relative perimeters."
     ],
     "\\partial M": "notes-introduction-physical-boundary",
-    "\\Omega": "notes-preliminaries-filling-domain",
-    "\\mathcal H^n(\\partial M\\cap\\overline\\Omega)<\\infty": [
+    "E": "notes-preliminaries-filling-domain",
+    "\\mathcal H^n(\\partial M\\cap\\overline E)<\\infty": [
       "statements-rem-free-boundary-cost-the-part-of-the-wall-in-the",
       "Notation in Remark 2.9",
       "The part of the wall in the closure of this bounded filling has finite hypersurface area."
@@ -1025,7 +1022,7 @@
     "\\mathbf{M}(\\partial_I U) \\leq \\frac{1}{10} W_\\partial(U)": "def-good-set"
   },
   "proofs/lem-relative-isoperimetric.mdx": {
-    "\\min\\{|U_i\\cap\\Omega|,|U_i\\setminus\\Omega|\\}^{n/(n+1)}\n\\le C_i\\,\\Per(\\Omega;U_i).": [
+    "\\min\\{|U_i\\cap E|,|U_i\\setminus E|\\}^{n/(n+1)}\n\\le C_i\\,\\Per(E;U_i).": [
       "proofs-lem-relative-isoperimetric-isoperimetry-in-one-patch",
       "Isoperimetry in one patch",
       "On each patch raise the smaller of the two phase volumes to the exponent n divided by n plus one. The result is bounded by the patch constant times the perimeter in that patch."
@@ -1056,7 +1053,7 @@
       "Choose a positive minority-volume threshold below half the volume of every patch and every nonempty overlap."
     ],
     "\\delta": "proofs-lem-relative-isoperimetric-choose-a-positive-minority-volume-threshold-below-half",
-    "\\Per(\\Omega;U)": "def-relative-perimeter",
+    "\\Per(E;U)": "def-relative-perimeter",
     "(\\sum_i v_i)^{n/(n+1)}\\le\\sum_i v_i^{n/(n+1)}": [
       "proofs-lem-relative-isoperimetric-the-exponent-lies-between-zero-and-one",
       "In the proof of Lemma 2.11",
@@ -1070,12 +1067,12 @@
     ]
   },
   "proofs/prop-cacc-cycle.mdx": {
-    "\\mass{(\\partial\\llrr{\\Omega})} = \\abs{D\\chi_\\Omega}(M_{\\mathrm{ext}}) = \\mathcal{H}^n(\\partial^*\\Omega),": [
+    "\\mass{(\\partial\\llrr{E})} = \\abs{D\\chi_E}(M_{\\mathrm{ext}}) = \\mathcal{H}^n(\\partial^*E),": [
       "proofs-prop-cacc-cycle-mass-of-the-full-boundary",
       "Mass of the full boundary",
       "The full boundary mass equals the total variation on the extension and the area of the reduced boundary of the zero-extended filling."
     ],
-    "\\abs{\\partial\\llrr{\\Omega}}(f) = \\int_{\\partial^*\\Omega} f(x, T_x(\\partial^*\\Omega)) \\, d\\mathcal{H}^n(x) = \\abs{\\partial^*\\Omega}(f),": [
+    "\\abs{\\partial\\llrr{E}}(f) = \\int_{\\partial^*E} f(x, T_x(\\partial^*E)) \\, d\\mathcal{H}^n(x) = \\abs{\\partial^*E}(f),": [
       "proofs-prop-cacc-cycle-varifold-of-the-reduced-boundary",
       "Varifold of the reduced boundary",
       "For each continuous compactly supported test on the plane bundle, integrate its value on the approximate tangent planes over the reduced boundary. This gives the same integral as the varifold associated with the boundary current."
@@ -1083,36 +1080,36 @@
     "\\mathrm{Gr}_n(M)": "def-varifold",
     "\\mathcal{H}^n": "notes-introduction-hausdorff-area",
     "2": "rmk-Z2",
-    "\\Omega": "notes-preliminaries-caccioppoli-set",
-    "\\partial(\\partial\\llrr{\\Omega}) = \\partial^2\\llrr{\\Omega} = 0": [
+    "E": "notes-preliminaries-caccioppoli-set",
+    "\\partial(\\partial\\llrr{E}) = \\partial^2\\llrr{E} = 0": [
       "proofs-prop-cacc-cycle-the-boundary-of-a-boundary-current-vanishes",
       "In the proof of Proposition 2.4",
       "The boundary of a boundary current vanishes."
     ],
-    "\\operatorname{spt}(\\partial(\\partial\\llrr{\\Omega})) = \\varnothing \\subset \\partial M": [
+    "\\operatorname{spt}(\\partial(\\partial\\llrr{E})) = \\varnothing \\subset \\partial M": [
       "proofs-prop-cacc-cycle-the-zero-current-has-empty-support-so",
       "In the proof of Proposition 2.4",
       "The zero current has empty support, so its support lies on the wall as required."
     ],
-    "\\partial\\llrr{\\Omega} \\in \\mathcal{Z}_n(M, \\partial M; \\Z_2)": "statements-prop-cacc-cycle-cycle-of-a-filling",
+    "\\partial\\llrr{E} \\in \\mathcal{Z}_n(M, \\partial M; \\Z_2)": "statements-prop-cacc-cycle-cycle-of-a-filling",
     "M_{\\mathrm{ext}}": "notes-preliminaries-boundaryless-extension",
-    "\\abs{D\\chi_\\Omega} = \\mathcal{H}^n \\llcorner \\partial^*\\Omega": [
+    "\\abs{D\\chi_E} = \\mathcal{H}^n \\llcorner \\partial^*E": [
       "proofs-prop-cacc-cycle-the-total-variation-measure-of-the-indicator",
       "In the proof of Proposition 2.4",
       "The total variation measure of the indicator is hypersurface area restricted to the reduced boundary."
     ],
-    "\\Theta^n(\\partial^*\\Omega, x) = 1": [
+    "\\Theta^n(\\partial^*E, x) = 1": [
       "proofs-prop-cacc-cycle-the-reduced-boundary-has-density-one-at",
       "In the proof of Proposition 2.4",
       "The reduced boundary has density one at its reduced-boundary points."
     ],
-    "x \\in \\partial^*\\Omega": [
+    "x \\in \\partial^*E": [
       "proofs-prop-cacc-cycle-a-point-of-the-reduced-boundary-used",
       "In the proof of Proposition 2.4",
       "A point of the reduced boundary used in the density argument."
     ],
-    "\\partial^*\\Omega \\subset \\operatorname{spt}(\\partial\\llrr{\\Omega}) \\subset \\overline{\\partial^*\\Omega}": "statements-prop-cacc-cycle-the-support-of-the-boundary-current-contains",
-    "\\partial\\llrr{\\Omega}": "notes-preliminaries-full-boundary-current",
+    "\\partial^*E \\subset \\operatorname{spt}(\\partial\\llrr{E}) \\subset \\overline{\\partial^*E}": "statements-prop-cacc-cycle-the-support-of-the-boundary-current-contains",
+    "\\partial\\llrr{E}": "notes-preliminaries-full-boundary-current",
     "\\partial": [
       "proofs-prop-cacc-cycle-the-current-boundary-operator-used-on-the",
       "In the proof of Proposition 2.4",
@@ -1123,36 +1120,36 @@
       "In the proof of Proposition 2.4",
       "Dimension of the rectifiable boundary current."
     ],
-    "\\llrr{\\partial^*\\Omega}": [
+    "\\llrr{\\partial^*E}": [
       "proofs-prop-cacc-cycle-mod-two-current-carried-with-multiplicity-one-by",
       "In the proof of Proposition 2.4",
       "Mod-two current carried with multiplicity one by the reduced boundary."
     ],
-    "\\partial^*\\Omega": "notes-preliminaries-reduced-boundary",
-    "\\partial\\llrr{\\Omega} = \\llrr{\\partial^*\\Omega}": [
+    "\\partial^*E": "notes-preliminaries-reduced-boundary",
+    "\\partial\\llrr{E} = \\llrr{\\partial^*E}": [
       "proofs-prop-cacc-cycle-the-full-boundary-current-is-the-mod-two",
       "In the proof of Proposition 2.4",
       "The full boundary current is the mod-two multiplicity-one current of the reduced boundary."
     ],
-    "\\llbracket\\partial\\Omega\\rrbracket := \\partial\\llrr{\\Omega}": [
+    "\\llbracket\\partial E\\rrbracket := \\partial\\llrr{E}": [
       "proofs-prop-cacc-cycle-this-bracket-notation-denotes-the-boundary-of",
       "In the proof of Proposition 2.4",
       "This bracket notation denotes the boundary of the filling current, even for a nonsmooth filling."
     ],
-    "\\partial\\Omega": [
+    "\\partial E": [
       "proofs-prop-cacc-cycle-the-boundary-symbol-in-the-current-convention",
       "In the proof of Proposition 2.4",
       "The boundary symbol in the current convention is interpreted through the filling current."
     ],
-    "\\abs{\\partial\\llrr{\\Omega}}": "proofs-prop-cacc-cycle-varifold-of-the-reduced-boundary",
+    "\\abs{\\partial\\llrr{E}}": "proofs-prop-cacc-cycle-varifold-of-the-reduced-boundary",
     "f \\in C_c(\\mathrm{Gr}_n(M))": "proofs-lem-sweepout-consequences-a-continuous-compactly-supported-test-function-on",
     "M": "notes-preliminaries-ambient-space",
-    "T_x(\\partial^*\\Omega)": [
+    "T_x(\\partial^*E)": [
       "proofs-prop-cacc-cycle-the-approximate-tangent-plane-to-the-reduced",
       "In the proof of Proposition 2.4",
       "The approximate tangent plane to the reduced boundary at this point."
     ],
-    "\\mathbf{1}_{M\\setminus\\Omega}=1-\\mathbf{1}_\\Omega": [
+    "\\mathbf{1}_{M\\setminus E}=1-\\mathbf{1}_E": [
       "proofs-prop-cacc-cycle-the-indicator-of-the-complement-equals-one",
       "In the proof of Proposition 2.4",
       "The indicator of the complement equals one minus the [original indicator](@notes-preliminaries-indicator-function) in the manifold."
@@ -1412,7 +1409,7 @@
     ]
   },
   "equations/eq-rel-isoperimetric.mdx": {
-    "\\min\\bigl\\{\\mathcal{H}^{n+1}(\\Omega \\cap U),\\ \\mathcal{H}^{n+1}(U \\setminus \\Omega)\\bigr\\}^{\\frac{n}{n+1}}\n\\;\\leq\\; c(U)\\, \\mass{\\bigl(\\partial_I \\Omega \\llcorner U\\bigr)}.\\tag{2.2}": [
+    "\\min\\bigl\\{\\mathcal{H}^{n+1}(E \\cap U),\\ \\mathcal{H}^{n+1}(U \\setminus E)\\bigr\\}^{\\frac{n}{n+1}}\n\\;\\leq\\; c(U)\\, \\mass{\\bigl(\\partial_I E \\llcorner U\\bigr)}.\\tag{2.2}": [
       "eq-rel-isoperimetric",
       "Relative isoperimetric inequality",
       "Take the smaller of the occupied and unoccupied volumes in the connected domain, then raise it to the displayed exponent. It is at most the domain-dependent constant times the [relative perimeter](@def-relative-perimeter) inside that domain."
@@ -1643,7 +1640,7 @@
       "Isoperimetric constant",
       "This positive constant depends on the domain and works for every finite-perimeter competitor."
     ],
-    "\\Omega \\subset M": "notes-preliminaries-caccioppoli-set"
+    "E \\subset M": "notes-preliminaries-caccioppoli-set"
   },
   "statements/lem-sweepout-consequences.mdx": {
     "\\{\\Omega_t\\}_{t\\in[0,1]}": "def-sweepout",

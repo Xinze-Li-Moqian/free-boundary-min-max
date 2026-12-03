@@ -826,7 +826,7 @@
     ]
   },
   "statements/lem-nested-sweepout-small-intersection.mdx": {
-    "\\Xi_t\\,\\triangle\\,\\Omega' \\subset N_{\\eps_1}(U),\n\\qquad\n\\mathbf{M}(\\partial_I\\Xi_t) < \\mathbf{M}(\\partial_I\\Omega') + \\Per(U) + \\eps_1.": [
+    "\\Xi_t\\,\\triangle\\,E \\subset N_{\\eps_1}(U),\n\\qquad\n\\mathbf{M}(\\partial_I\\Xi_t) < \\mathbf{M}(\\partial_I E) + \\Per(U) + \\eps_1.": [
       "statements-lem-nested-sweepout-small-intersection-cost-and-support-of-a-local-change",
       "Cost and support of a local change",
       "In either volume case the fillings change only within the indicated neighborhood of the domain. Throughout the path each perimeter stays strictly below the initial perimeter plus the interior face mass and the specified error."
@@ -848,27 +848,27 @@
       "Notation in Lemma 7.2",
       "Both the area threshold and cutting allowance are strictly below one tenth of the interior face mass."
     ],
-    "\\Omega' \\subset M": [
+    "E \\subset M": [
       "statements-lem-nested-sweepout-small-intersection-a-finite-perimeter-competitor-for-the-intermediate-volume-lower",
       "Notation in Lemma 7.2",
       "A finite-perimeter competitor for the intermediate-volume lower bound."
     ],
-    "\\eps_0 \\leq \\mathcal{H}^{n+1}(\\Omega'\\cap U) \\leq \\mathcal{H}^{n+1}(U) - \\eps_0": [
+    "\\eps_0 \\leq \\mathcal{H}^{n+1}(E\\cap U) \\leq \\mathcal{H}^{n+1}(U) - \\eps_0": [
       "statements-lem-nested-sweepout-small-intersection-both-the-occupied-and-unoccupied-phases-have",
       "Notation in Lemma 7.2",
       "Both the occupied and unoccupied phases have volume at least the chosen threshold in the domain."
     ],
-    "\\mathbf{M}(\\partial_I\\Omega'\\llcorner U) > 2\\eps": [
+    "\\mathbf{M}(\\partial_I E\\llcorner U) > 2\\eps": [
       "statements-lem-nested-sweepout-small-intersection-the-interior-perimeter-inside-the-domain-is",
       "Notation in Lemma 7.2",
       "The interior perimeter inside the domain is strictly greater than twice the area threshold."
     ],
-    "\\Omega'": [
+    "E": [
       "statements-lem-nested-sweepout-small-intersection-the-initial-filling-for-the-cut-or",
       "Notation in Lemma 7.2",
       "The initial filling for the cut or enlargement. Part three assumes it is bounded open with smooth boundary."
     ],
-    "\\mathcal{H}^{n+1}(\\Omega'\\cap U) < 2\\eps_0": [
+    "\\mathcal{H}^{n+1}(E\\cap U) < 2\\eps_0": [
       "statements-lem-nested-sweepout-small-intersection-if-its-occupied-volume-is-strictly-below",
       "Notation in Lemma 7.2",
       "If its occupied volume is strictly below twice the threshold, it can be pushed off the domain."
@@ -878,7 +878,7 @@
       "Continuous path of modified fillings",
       "This path obeys [sweepout continuity](@def-sweepout#statement.continuity) and the local support and total perimeter bounds."
     ],
-    "\\Xi_0 = \\Omega'": [
+    "\\Xi_0 = E": [
       "statements-lem-nested-sweepout-small-intersection-the-path-starts-at-the-originally-prescribed",
       "Notation in Lemma 7.2",
       "The path starts at the originally prescribed filling."
@@ -898,7 +898,7 @@
       "Notation in Lemma 7.2",
       "The support and perimeter estimates hold at every time in the closed unit interval."
     ],
-    "\\mathcal{H}^{n+1}(\\Omega'\\cap U) > \\mathcal{H}^{n+1}(U) - 2\\eps_0": [
+    "\\mathcal{H}^{n+1}(E\\cap U) > \\mathcal{H}^{n+1}(U) - 2\\eps_0": [
       "statements-lem-nested-sweepout-small-intersection-if-the-unoccupied-volume-is-strictly-below",
       "Notation in Lemma 7.2",
       "If the unoccupied volume is strictly below twice the threshold, the filling can be expanded over the domain."
@@ -1003,7 +1003,7 @@
       "Localization area threshold",
       "Choose the smaller of one quarter of the [isoperimetric](@eq-rel-isoperimetric) lower bound at the chosen volume threshold and one twentieth of the interior face mass."
     ],
-    "\\mathbf{M}(\\partial_I\\Omega'\\llcorner U) \\;\\geq\\; c(U)^{-1} \\eps_0^{\\frac{n}{n+1}} \\;\\geq\\; 4\\eps \\;>\\; 2\\eps,": [
+    "\\mathbf{M}(\\partial_I E\\llcorner U) \\;\\geq\\; c(U)^{-1} \\eps_0^{\\frac{n}{n+1}} \\;\\geq\\; 4\\eps \\;>\\; 2\\eps,": [
       "proofs-lem-nested-sweepout-small-intersection-two-substantial-phases",
       "Two substantial phases",
       "When both phases occupy at least the threshold volume inside the domain, [relative isoperimetry](@eq-rel-isoperimetric) bounds the interior perimeter below by at least four times the chosen area threshold, hence strictly more than twice that threshold."
@@ -1048,8 +1048,8 @@
       "In the proof of Lemma 7.2",
       "The finite number of coordinate balls."
     ],
-    "\\eps_0 \\leq \\mathcal{H}^{n+1}(\\Omega'\\cap U) \\leq \\mathcal{H}^{n+1}(U) - \\eps_0": "statements-lem-nested-sweepout-small-intersection-both-the-occupied-and-unoccupied-phases-have",
-    "\\min\\bigl\\{\\mathcal{H}^{n+1}(\\Omega'\\cap U),\\ \\mathcal{H}^{n+1}(U\\setminus\\Omega')\\bigr\\} \\geq \\eps_0": "statements-lem-nested-sweepout-small-intersection-both-the-occupied-and-unoccupied-phases-have",
+    "\\eps_0 \\leq \\mathcal{H}^{n+1}(E\\cap U) \\leq \\mathcal{H}^{n+1}(U) - \\eps_0": "statements-lem-nested-sweepout-small-intersection-both-the-occupied-and-unoccupied-phases-have",
+    "\\min\\bigl\\{\\mathcal{H}^{n+1}(E\\cap U),\\ \\mathcal{H}^{n+1}(U\\setminus E)\\bigr\\} \\geq \\eps_0": "statements-lem-nested-sweepout-small-intersection-both-the-occupied-and-unoccupied-phases-have",
     "U^+": [
       "proofs-lem-nested-sweepout-small-intersection-outer-parallel-domain",
       "Outer parallel domain",
@@ -1060,7 +1060,7 @@
       "In the proof of Lemma 7.2",
       "The enlargement lies within the open neighborhood of radius half the cutting allowance."
     ],
-    "\\partial\\Omega'": [
+    "\\partial E": [
       "proofs-lem-nested-sweepout-small-intersection-the-initial-filling-s-relative-boundary-chosen-transverse",
       "In the proof of Lemma 7.2",
       "The initial filling's relative boundary, chosen transverse to the enlarged face on both strata."
@@ -1070,12 +1070,12 @@
       "In the proof of Lemma 7.2",
       "The enlarged relative perimeter exceeds the original by less than one tenth of the cutting allowance at most."
     ],
-    "D=\\Omega'\\cap U^+": [
+    "D=E\\cap U^+": [
       "proofs-lem-nested-sweepout-small-intersection-in-the-removal-case-the-small-difference",
       "In the proof of Lemma 7.2",
       "In the removal case the small difference region is the occupied part of the enlargement."
     ],
-    "D=U^+\\setminus\\overline{\\Omega'}": [
+    "D=U^+\\setminus\\overline{E}": [
       "proofs-lem-nested-sweepout-small-intersection-in-the-expansion-case-the-small-difference",
       "In the proof of Lemma 7.2",
       "In the expansion case the small difference region is the enlargement outside the closed initial filling."
@@ -1120,12 +1120,12 @@
       "In the proof of Lemma 7.2",
       "The moving plane is a level of the coordinate height in the active ball."
     ],
-    "\\Omega'\\setminus Q_{i,t}": [
+    "E\\setminus Q_{i,t}": [
       "proofs-lem-nested-sweepout-small-intersection-in-the-small-occupied-case-remove-the",
       "In the proof of Lemma 7.2",
       "In the small occupied case remove the currently swept region from the initial filling."
     ],
-    "\\Omega'\\cup Q_{i,t}": [
+    "E\\cup Q_{i,t}": [
       "proofs-lem-nested-sweepout-small-intersection-in-the-small-unoccupied-case-adjoin-the",
       "In the proof of Lemma 7.2",
       "In the small unoccupied case adjoin the currently swept region to the initial filling."
@@ -1140,7 +1140,7 @@
       "In the proof of Lemma 7.2",
       "The small-volume region is the occupied part of the enlargement in case A and the unoccupied part in case B."
     ],
-    "\\Per(\\Omega')+\\Per(U)+3\\eps_1/10": [
+    "\\Per(E)+\\Per(U)+3\\eps_1/10": [
       "proofs-lem-nested-sweepout-small-intersection-upper-bound-on-intermediate-area-after-adding",
       "In the proof of Lemma 7.2",
       "Upper bound on intermediate area after adding the costs of the enlarged face, the cutting spheres and the moving plane."
@@ -1151,17 +1151,17 @@
       "In the proof of Lemma 7.2",
       "The first ball with radius chosen by coarea."
     ],
-    "\\Omega'\\cap B_1'\\cap U^+": [
+    "E\\cap B_1'\\cap U^+": [
       "proofs-lem-nested-sweepout-small-intersection-the-first-sweep-removes-the-portion-of",
       "In the proof of Lemma 7.2",
       "The first sweep removes the portion of the original filling inside both the first ball and the enlargement."
     ],
-    "\\Omega'\\setminus\\overline{U^+}": [
+    "E\\setminus\\overline{U^+}": [
       "proofs-lem-nested-sweepout-small-intersection-the-terminal-removal-agrees-up-to-zero",
       "In the proof of Lemma 7.2",
       "The terminal removal agrees up to zero volume with the initial filling outside the closed enlargement."
     ],
-    "\\Omega'\\cup U^+": [
+    "E\\cup U^+": [
       "proofs-lem-nested-sweepout-small-intersection-the-terminal-expansion-is-the-union-of",
       "In the proof of Lemma 7.2",
       "The terminal expansion is the union of the original filling and the enlargement."
@@ -1215,7 +1215,7 @@
       "In the proof of Lemma 7.4",
       "The clipped heights are bounded by the interior supremum plus the rounded perimeter, itself at most three halves of the original face mass."
     ],
-    "\\Omega'=\\widehat U": [
+    "E=\\widehat U": [
       "proofs-lem-barU-slice-outside-use-the-rounded-domain-as-the-initial",
       "In the proof of Lemma 7.4",
       "Use the rounded domain as the initial filling in the expansion part of [Lemma 7.2](@lem-nested-sweepout-small-intersection)."
@@ -1281,17 +1281,17 @@
       "Transition interval",
       "First take the infimum of the large-volume times. Then take the supremum of the small-volume times up to that first value. The resulting ordered endpoints bound the interval used for replacement."
     ],
-    "\\mathcal{O}_0:=\\bigl\\{\\Omega': \\allowbreak\\widehat{\\Omega}_0\\subset \\Omega'\\subset \\widehat{\\Omega}_{t_*}\\setminus \\overline{\\widehat{U}}\\bigr\\},": [
+    "\\mathcal{O}_0:=\\bigl\\{E: \\allowbreak\\widehat{\\Omega}_0\\subset E\\subset \\widehat{\\Omega}_{t_*}\\setminus \\overline{\\widehat{U}}\\bigr\\},": [
       "proofs-prop-non-escape-initial-obstacle-class",
       "Initial obstacle class",
       "Allow intermediate fillings containing the initial nested filling and contained in the selected slice filling with the closed rounded domain removed."
     ],
-    "\\mathcal{O}_1:=\\bigl\\{\\Omega': \\allowbreak\\widehat{\\Omega}_{t_*}\\cup \\widehat{U}\\subset \\Omega'\\subset \\widehat{\\Omega}_1\\bigr\\},": [
+    "\\mathcal{O}_1:=\\bigl\\{E: \\allowbreak\\widehat{\\Omega}_{t_*}\\cup \\widehat{U}\\subset E\\subset \\widehat{\\Omega}_1\\bigr\\},": [
       "proofs-prop-non-escape-final-obstacle-class",
       "Final obstacle class",
       "Allow intermediate fillings containing the union of the selected filling with the rounded domain and contained in the final nested filling."
     ],
-    "A_i:=\\inf\\bigl\\{\\mathbf{M}(\\partial_I\\Omega') : \\allowbreak\\Omega'\\in\\mathcal{O}_i\\bigr\\},\\quad i=0,1.": [
+    "A_i:=\\inf\\bigl\\{\\mathbf{M}(\\partial_I E) : \\allowbreak E\\in\\mathcal{O}_i\\bigr\\},\\quad i=0,1.": [
       "proofs-prop-non-escape-infimum-between-obstacles",
       "Infimum between obstacles",
       "For each of the two [obstacle classes](@proofs-prop-non-escape-initial-obstacle-class) take the infimum of interior boundary masses of its competitors. The [final class](@proofs-prop-non-escape-final-obstacle-class) uses the opposite side of the cut."
@@ -1430,7 +1430,7 @@
     ],
     "[t_0,t_1]": "proofs-prop-non-escape-transition-interval",
     "I=[t_0,t_1]": "proofs-prop-non-escape-transition-interval",
-    "\\Omega'=\\Omega_t": [
+    "E=\\Omega_t": [
       "proofs-prop-non-escape-apply-the-intermediate-volume-estimate-to-the-filling",
       "In the proof of Proposition 7.1",
       "Apply the intermediate-volume estimate to the filling at this time."
@@ -1746,7 +1746,7 @@
       "In the proof of Proposition 7.1",
       "Use the replacement tolerance for the error in each endpoint extension."
     ],
-    "\\Omega=\\Xi_0": [
+    "D=\\Xi_0": [
       "proofs-prop-non-escape-use-the-initial-cap-filling-as-the",
       "In the proof of Proposition 7.1",
       "Use the initial cap filling as the prescribed obstacle in part II of the [extension lemma](@lem-extension)."
@@ -1756,17 +1756,17 @@
       "In the proof of Proposition 7.1",
       "The original nested initial filling lies inside the initial cap filling."
     ],
-    "\\Omega'": [
+    "E": [
       "proofs-prop-non-escape-a-finite-perimeter-competitor-subject-to-the-active",
       "In the proof of Proposition 7.1",
       "A finite-perimeter competitor subject to the active pair of obstacles."
     ],
-    "\\widehat\\Omega_0\\subset\\Omega'\\subset\\Xi_0": [
+    "\\widehat\\Omega_0\\subset E\\subset\\Xi_0": [
       "proofs-prop-non-escape-every-competitor-for-the-first-extension-contains",
       "In the proof of Proposition 7.1",
       "Every competitor for the first extension contains the initial nested filling and lies inside the initial cap filling."
     ],
-    "\\mathcal{H}^n(\\Sigma_0)<\\mathbf{M}(\\partial_I\\Omega')+\\delta/4": [
+    "\\mathcal{H}^n(\\Sigma_0)<\\mathbf{M}(\\partial_I E)+\\delta/4": [
       "proofs-prop-non-escape-the-chosen-initial-cap-area-is-strictly",
       "In the proof of Proposition 7.1",
       "The chosen initial cap area is strictly below every such competitor perimeter plus a quarter tolerance."
@@ -1778,7 +1778,7 @@
     ],
     "\\{\\widetilde\\Omega_t\\}_{t\\in[0,1]}": "proofs-prop-non-escape-first-extended-family",
     "\\{\\widetilde\\Omega_t\\}": "proofs-prop-non-escape-first-extended-family",
-    "\\Omega=\\Xi_1": [
+    "D=\\Xi_1": [
       "proofs-prop-non-escape-use-the-final-cap-filling-as-the",
       "In the proof of Proposition 7.1",
       "Use the final cap filling as the terminal obstacle in part I of the [extension lemma](@lem-extension)."
@@ -1788,7 +1788,7 @@
       "In the proof of Proposition 7.1",
       "This [cap filling](@proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the) lies inside the common terminal filling before the second extension."
     ],
-    "\\Xi_1\\subset\\Omega'\\subset\\widehat\\Omega_1": [
+    "\\Xi_1\\subset E\\subset\\widehat\\Omega_1": [
       "proofs-prop-non-escape-every-competitor-between-the-final-cap-filling",
       "In the proof of Proposition 7.1",
       "Every competitor between the final cap filling and the nested final filling belongs to the final obstacle class."
@@ -1835,7 +1835,7 @@
       "In the proof of Proposition 7.1",
       "The final filling leaves strictly less than twice the threshold volume of the original domain unoccupied."
     ],
-    "\\Omega'=\\check\\Omega_0": [
+    "E=\\check\\Omega_0": [
       "proofs-prop-non-escape-use-the-twice-extended-initial-filling-as-input",
       "In the proof of Proposition 7.1",
       "Use the twice-extended initial filling as input to the small-volume removal."
@@ -1851,7 +1851,7 @@
       "In the proof of Proposition 7.1",
       "This endpoint is disjoint from the original good set."
     ],
-    "\\Omega'=\\check\\Omega_1": [
+    "E=\\check\\Omega_1": [
       "proofs-prop-non-escape-use-the-twice-extended-final-filling-as-input",
       "In the proof of Proposition 7.1",
       "Use the twice-extended final filling as input to the small-volume enlargement."
@@ -1976,17 +1976,17 @@
       "In the proof of Lemma 7.3",
       "Take the relative boundary as the fixed hypersurface for transversality."
     ],
-    "\\br{\\Omega_t''}_{t\\in[0,1]}": [
+    "\\br{\\Omega''_t}_{t\\in[0,1]}": [
       "proofs-lem-regularized-sweepout-the-preliminary-piecewise-nested-replacement-before-inserting",
       "In the proof of Lemma 7.3",
       "The preliminary piecewise nested replacement before inserting constant endpoint intervals."
     ],
-    "\\Omega_0''=\\Omega_0": [
+    "\\Omega''_0=\\Omega_0": [
       "proofs-lem-regularized-sweepout-the-preliminary-replacement-retains-the-original-initial",
       "In the proof of Lemma 7.3",
       "The preliminary replacement retains the original initial filling."
     ],
-    "\\Omega_1''=\\Omega_1": [
+    "\\Omega''_1=\\Omega_1": [
       "proofs-lem-regularized-sweepout-the-preliminary-replacement-retains-the-original-terminal",
       "In the proof of Lemma 7.3",
       "The preliminary replacement retains the original terminal filling."
@@ -2002,13 +2002,13 @@
       "This zero-area property is imposed at all strictly interior times."
     ],
     "\\theta\\in(0,\\frac12)": "statements-lem-regularized-sweepout-endpoint-collar-length",
-    "\\Omega_t':=\\Omega_0": [
+    "\\Omega'_t:=\\Omega_0": [
       "proofs-lem-regularized-sweepout-freeze-the-original-initial-filling-throughout-the",
       "In the proof of Lemma 7.3",
       "Freeze the original initial filling throughout the closed initial parameter collar."
     ],
     "[0,\\theta]": "proofs-lem-regularized-sweepout-freeze-the-original-initial-filling-throughout-the",
-    "\\Omega_t':=\\Omega_1": [
+    "\\Omega'_t:=\\Omega_1": [
       "proofs-lem-regularized-sweepout-freeze-the-original-terminal-filling-throughout-the",
       "In the proof of Lemma 7.3",
       "Freeze the original terminal filling throughout the closed terminal parameter collar."
@@ -2056,27 +2056,27 @@
     "\\{\\widetilde\\Omega_t^j\\}_t": "tightening-deformed-sweepout",
     "j": "proofs-prop-pt-minimizing-index-of-the-chosen-good-sweepout-and",
     "t_j": "selected-sweepout-times",
-    "\\Omega_j=\\widetilde\\Omega^j_{t_j}": [
+    "E_j=\\widetilde\\Omega^j_{t_j}": [
       "localized-selected-filling",
       "The selected filling",
       "Take the filling at the time supplied by [slice non-escape](@prop-non-escape) in this tightened sweepout."
     ],
-    "\\Gamma_j=\\partial_I\\Omega_j": [
+    "\\Gamma_j=\\partial_I E_j": [
       "localized-selected-slice",
       "The selected slice",
       "The reduced interior boundary of this [filling](@localized-selected-filling) satisfies both estimates at the same time."
     ],
-    "\\Per(\\Omega_j)\\ge W_{\\mathrm{good}}(U),\\qquad\n\\mathcal H^n(\\Gamma_j\\cap\\overline U)\\ge\\eps(U)>0.": [
+    "\\Per(E_j)\\ge W_{\\mathrm{good}}(U),\\qquad\n\\mathcal H^n(\\Gamma_j\\cap\\overline U)\\ge\\eps(U)>0.": [
       "localized-slice-estimates",
       "Width and local mass on one slice",
       "[Slice non-escape](@prop-non-escape) gives these simultaneous bounds with the same positive constant for every sweepout."
     ],
-    "\\Per(\\Omega_j)\\le \\max_t\\Per(\\widetilde\\Omega_t^j)\\to W_{\\mathrm{good}}(U)": [
+    "\\Per(E_j)\\le \\max_t\\Per(\\widetilde\\Omega_t^j)\\to W_{\\mathrm{good}}(U)": [
       "localized-slice-height-squeeze",
       "Area of the selected slices",
       "The good width bounds the area from below and the [tightened sweepout heights](@tightening-deformed-heights) bound it from above."
     ],
-    "V_j=|\\Gamma_j|": [
+    "V_j=V_{E_j}=|\\Gamma_j|": [
       "localized-slice-varifold",
       "Varifold of the localized slice",
       "This multiplicity-one varifold records the area and tangent planes of the [selected slice](@localized-selected-slice)."

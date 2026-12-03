@@ -410,7 +410,7 @@
     ]
   },
   "statements/prop-gluing-two-nested.mdx": {
-    "a,b": [
+    "\\Omega^a,\\Omega^b": [
       "statements-prop-gluing-two-nested-the-first-and-second-increasing-families-to",
       "Notation in Proposition 5.4",
       "The first and second increasing families to be joined."
@@ -481,12 +481,12 @@
       "In the proof of Proposition 5.4",
       "The initial obstacle of the second family."
     ],
-    "a": [
+    "\\Omega^a": [
       "proofs-prop-gluing-two-nested-the-first-nested-family-undergoes-the-terminal",
       "In the proof of Proposition 5.4",
       "The first nested family undergoes the terminal extension."
     ],
-    "b": [
+    "\\Omega^b": [
       "proofs-prop-gluing-two-nested-the-second-nested-family-undergoes-the-initial",
       "In the proof of Proposition 5.4",
       "The second nested family undergoes the initial extension."
@@ -518,7 +518,7 @@
       "In the proof of Proposition 5.1",
       "The collar height is at most the terminal perimeter plus an arbitrarily small error."
     ],
-    "a,b": [
+    "\\Omega^a,\\Omega^b": [
       "proofs-prop-nested-sweepout-successive-increasing-pieces-after-replacing-all-decreasing",
       "In the proof of Proposition 5.1",
       "Successive increasing pieces after replacing all decreasing pieces."
