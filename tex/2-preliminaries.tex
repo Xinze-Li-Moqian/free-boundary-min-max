@@ -2,6 +2,8 @@
 
 Let $(M^{n+1}, g)$ be a smooth, connected, complete Riemannian manifold with nonempty smooth boundary $\partial M$. We assume $2\le n\le6$ throughout. The main theorem concerns noncompact $M$. The sweepout arguments through Section~\ref{ch:no-escape-to-infinity} also apply on a compact ambient manifold for a nonempty proper smooth domain $U$. We fix once and for all a smooth $(n+1)$-dimensional Riemannian manifold $(M_{\mathrm{ext}},g_{\mathrm{ext}})$ without boundary which contains $M$ as a closed subset and satisfies $g_{\mathrm{ext}}|_M=g$ (for instance, $M$ with an open collar attached along $\partial M$). We write $\nu_{\partial M}$ for the inward unit normal to $\partial M$. For details on Fermi coordinates near $\partial M$, see \cite[Appendix~A, Definition~A.1 and Lemma~A.2]{LZ17}.
 
+\hypertarget{generic-metrics}{}Throughout, ``generic'' for Riemannian metrics means Baire generic in the $C^\infty$ topology. A property holds for generic metrics if the set of metrics with that property contains a countable intersection of open dense subsets of the space of smooth metrics. Such a set is called \emph{residual}. By the Baire category theorem, the intersection is dense.
+
 We denote by $\mathcal{H}^k$ the $k$-dimensional Hausdorff measure and by $\mathbf{M}(T)$ the mass of a current $T$. We assume that $M_{\mathrm{ext}}$, and hence $M$, is isometrically embedded in some $\mathbb{R}^L$. For first variations, $\mathfrak X_c(M)$ denotes smooth sections of $TM$ with compact support in $M$. They admit smooth extensions to an ambient neighborhood on which the tangential divergence may equivalently be computed.
 
 The smooth, compactly supported vector fields on $M$ tangent to the physical boundary form the space
@@ -97,7 +99,9 @@ For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$, there exists a unique r
 For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$, the \emph{mass} of $\tau$ is defined as $\mathbf{M}(\tau) := \mathbf{M}(T)$, where $T$ is the canonical representative of $\tau$. Every $S\in\tau$ is the sum of $T$ and its wall restriction, whose mass measures are mutually singular. Thus $\mathbf M(\tau)=\inf_{S\in\tau}\mathbf M(S)$, as in Li--Zhou~\cite[Lemma~3.3]{LZ17} and Guang--Li--Wang--Zhou~\cite[\S3.1]{GLWZ20}.
 \end{definition}
 
-Given a Caccioppoli set $\Omega$, we refer to the $(n{+}1)$-current $\llrr{\Omega}$ as the \emph{filling} of the relative cycle $\partial\llrr{\Omega}$. For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$ with canonical representative $T$, the mass restricted to an open set $A$ is $\|\tau\|(A) := \mathbf{M}(T \llcorner A)$.
+Given a Caccioppoli set $\Omega$, we refer to the $(n{+}1)$-current $\llrr{\Omega}$ as the \emph{filling} of the relative cycle $\partial\llrr{\Omega}$. We identify Caccioppoli sets by $E\sim F\ \Longleftrightarrow\ \operatorname{Vol}(E\triangle F)=0$ and also write $E$ for its filling current $\llrr{E}$.
+
+For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$ with canonical representative $T$, the mass restricted to an open set $A$ is $\|\tau\|(A) := \mathbf{M}(T \llcorner A)$.
 
 \begin{definition}[Interior boundary and free boundary part]\label{def:boundary-decomposition}
 For a measurable set $\Omega \subset M$ with $\mass{(\partial\llrr{\Omega})} < \infty$, the boundary current decomposes as
@@ -199,6 +203,12 @@ For $V,V'\in\mathcal V_n(M)$ set
 This quantity can be infinite on $\mathcal V_n(M)$. On sets of varifolds of uniformly bounded mass supported in a fixed compact set, $\mathbf{F}$ metrizes the weak-$*$ topology \cite[2.1(19)]{Pit81}. For an open set $A \subset M$, the \emph{localized quantity} $\mathbf{F}_A(V, V')$ is defined by the same formula, with the supremum restricted to functions $f\in C_c(\mathrm{Gr}_n(A))$; it depends only on $V\llcorner A$ and $V'\llcorner A$, and $\mathbf{F}_A\leq\mathbf{F}$. For a set $\mathcal{K}\subset\mathcal{V}_n(M)$ we write $\mathbf{F}_A(V,\mathcal{K}):=\inf_{V'\in\mathcal{K}}\mathbf{F}_A(V,V')$. See \cite[Section~2]{LZ17}.
 \end{definition}
 
+\hypertarget{filling-distance}{}For fillings $E,F$ in the background metric, set
+\[
+\mathbf F(E,F):=\operatorname{Vol}(E\triangle F)+\mathbf F\bigl(|\partial_I E|,|\partial_I F|\bigr).
+\]
+The first term measures the symmetric difference in volume. The second compares the interior boundary varifolds. On finite-volume fillings of finite perimeter, convergence in this distance is precisely the convergence in~\ref{sw:continuity}. Zhou~\cite[\S1, Notations]{Zho20} uses the flat norm of the difference of the top-dimensional filling currents and the varifold distance of their boundaries on a closed manifold. Here the boundary varifolds are relative to the physical wall. A filling and its complement have the same mod-two relative boundary, so the flat distance $\mathcal F$ between the boundary cycles alone cannot distinguish them.
+
 Finally, we recall the class of hypersurfaces produced by the min-max theorem, introduced by Li--Zhou~\cite{LZ17}.
 
 \begin{definition}[Almost properly embedded hypersurface {\cite{LZ17}}]\label{def:almost-proper}
@@ -210,7 +220,7 @@ Let $(\Sigma, \partial\Sigma)$ be a smooth hypersurface embedded in $M$ with $\p
 \end{definition}
 
 For compact $\Sigma$ the inclusion is automatically proper. Almost properness imposes no angle condition along the true boundary.
-A smooth almost properly embedded hypersurface is \emph{free boundary minimal} if and only if its mean curvature vanishes and it meets $\partial M$ orthogonally along its true boundary $\partial\Sigma$, which may be empty.
+\hypertarget{free-boundary-minimal-hypersurface}{}A smooth almost properly embedded hypersurface is \emph{free boundary minimal} if and only if its mean curvature vanishes and it meets $\partial M$ orthogonally along its true boundary $\partial\Sigma$, which may be empty.
 \begin{figure}[H]
 \centering
 \captionsetup[subfloat]{labelfont=normalfont}
@@ -239,11 +249,33 @@ Test sections may meet the true boundary, where variations slide the boundary al
 
 We use the proper-subset convention of Guang--Wang--Zhou~\cite[\S2.1]{GWZ21}. Allowing variations at interior touching points gives a larger test space in general. The two conventions agree for proper hypersurfaces.
 
+\hypertarget{free-boundary-jacobi-field}{}A free boundary Jacobi field is a smooth section of the normal bundle that solves the linearized minimal hypersurface equation at fixed ambient metric and, along the true boundary, the linearized orthogonality condition (the Robin boundary condition). See \cite[Definition~2.4]{GWZ21} for the two-sided scalar equation.
+
+\hypertarget{nondegenerate-free-boundary-hypersurface}{}A free boundary minimal hypersurface is nondegenerate if its only \hyperlink{free-boundary-jacobi-field}{free boundary Jacobi field} is the zero section.
+
 \begin{definition}[Support index]\label{support-index}
 The \emph{support index} of a disjoint collection of free boundary minimal hypersurfaces is the sum of the Morse indices of its distinct connected components. Each component contributes once, regardless of its varifold multiplicity.
 \end{definition}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}[Almost minimization with free boundary]\label{def:annular-almost-minimizing}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item\label{am:open-set} Let $O$ be relatively open in a compact Riemannian manifold $X^{n+1}$ with boundary. An $n$-varifold $V$ is $\mathbb Z_2$-almost minimizing in $O$ with free boundary if and only if there are positive $\epsilon_i,\delta_i\to0$ and relative mod-two $n$-cycles $T_i$ with $\mathbf F(|T_i|,V)\le\epsilon_i$ such that, for each $i$, every finite chain $T_i=S_0,\ldots,S_q$ of relative mod-two cycles satisfying
+
+\[
+\begin{gathered}
+\operatorname{spt}(S_a-T_i)\subset O,\qquad
+\mathcal F(S_a-S_{a-1})\le\delta_i,\\
+\mathbf M(S_a)\le\mathbf M(T_i)+\delta_i
+\qquad(1\le a\le q)
+\end{gathered}
+\]
+
+obeys $\mathbf M(S_q)\ge\mathbf M(T_i)-\epsilon_i$. We use \hyperref[def:canonical-rep]{canonical representatives} for supports and associated varifolds, and the relative flat norm $\mathcal F$ for the step size. See \cite[Definitions~3.11--3.12]{WangEquiv} with the trivial group.
+\item\label{am:small-annuli} Fix an isometric embedding of the compact Riemannian manifold $X$ with boundary. Write $A_{s,t}(p)=\{x\in X:s<|x-p|<t\}$ for the relatively open extrinsic annulus. Almost minimization in small annuli with free boundary means that for each $p\in X$ there is $r_p>0$ such that \hyperref[am:open-set]{condition (i)} holds in $A_{s,t}(p)$ whenever $0<s<t\le r_p$. This includes centers on the physical boundary. See \cite[Definition~4.17 and Remark~4.18]{WangEquiv}.
+\end{enumerate}
+\end{definition}
+
 \subsection{Sweepouts, Width, and Good Sets}\label{sec:sweepouts}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -265,6 +297,8 @@ By Lemma~\ref{lem:sweepout-consequences} below, every sweepout also has the foll
 \end{enumerate}
 The \emph{height} of the sweepout is $F(\{\Omega_t\}) := \max_{t \in [0,1]} \Per(\Omega_t)$.
 \end{definition}
+
+A \hypertarget{filling-path}{\emph{filling path}} is a family $\Phi(t)=E_t$, $t\in[0,1]$, of Caccioppoli sets satisfying~\ref{sw:continuity}. Endpoint and support conditions are imposed separately. A sweepout additionally has common compact support and satisfies the endpoint condition~\ref{sw:boundary}.
 
 \begin{lemma}\label{lem:sweepout-consequences}
 Let $\{\Omega_t\}_{t\in[0,1]}$ be a family of Caccioppoli sets contained in a fixed compact set $K\subset M$ and satisfying~\ref{sw:continuity}. Then~\ref{sw:finite-mass} and~\ref{sw:no-concentration} hold.

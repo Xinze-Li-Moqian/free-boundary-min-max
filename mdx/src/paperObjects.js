@@ -1,3 +1,4 @@
+import { canonicalObjectId } from './pages/chapter-route.js';
 import readings from 'virtual:formula-readings';
 import termDefinitions from 'virtual:paper-term-cards';
 
@@ -29,7 +30,7 @@ for (const [id, entry] of Object.entries(readings)) {
 }
 
 export function objectSection(id) {
-  return objects.get(id)?.entry.meta.section;
+  return objects.get(canonicalObjectId(id))?.entry.meta.section;
 }
 
 export function getSetup(id) {
@@ -45,7 +46,8 @@ export function getStatementPart(id, name) {
 }
 
 export function getObject(to) {
-  const [id, requested, extra] = to.split('#');
+  const [key, requested, extra] = to.split('#');
+  const id = canonicalObjectId(key);
   const object = objects.get(id);
   if (!object || extra !== undefined) throw Error('Unknown reference: ' + to);
   const { directory, entry } = object;

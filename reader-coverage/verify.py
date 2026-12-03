@@ -80,9 +80,15 @@ for file, material in by_file.items():
             ids = [Path(file).stem]
             assert ids[0] in anchors[row['section']]
             reason = 'Claim heading at its canonical statement anchor'
-        elif file == 'statements/def-good-set.mdx':
-            ids = ['def-good-set']
-            reason = 'Title of the good-set definition'
+        elif file.startswith('statements/') and any(
+            r['kind'] == 'definition' and re.fullmatch(
+                r'<b className="note-def-title">' + re.escape(r['original']) + r' [(][^<>]+[)]\.</b>',
+                row['original'],
+            ) for r in material
+        ):
+            ids = [Path(file).stem]
+            assert ids[0] in anchors[row['section']]
+            reason = 'Numbered definition heading at its canonical statement anchor'
         elif file == 'proofs/prop-non-escape.mdx' and row['original'].strip() == 'Let':
             ids = next(r['targets'] for r in material if r['kind']=='display' and r['offset']>row['offset'])
             reason = 'Lead-in to the displayed definitions of the two transition times'

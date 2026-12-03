@@ -430,12 +430,70 @@ Let $(X,h)$ be a smooth compact connected manifold with boundary and let $U\subs
 
 Fix a smooth function $0\leq\psi\leq1$ equal to one on $\overline U$, and fix $0<a<1/4$. For any metric $b$ on $X$ set $b_s=(1+s\psi)^{2/n}b$ for $0\leq s\leq a$. This change of metric multiplies every $n$-dimensional area element by $1+s\psi$.
 
-Choose $0<\eta<a\eps(U)/4$ and a good sweepout $\Phi_0$ of $U$ of $h$-height at most $W_{\mathrm{good}}(U;h)+\eta$. Here $\Phi_0(t)$ denotes the filling at time $t$. Use the following relative class $\Pi$ of $\Phi_0$ for the parameter pair $([0,1],\{0,1\})$. An element of $\Pi$ is a sequence of paths $\{\Phi_i\}$ of finite-perimeter sets. Each path is continuous in the topology of \ref{sw:continuity}, namely $L^1$ convergence of the fillings and varifold convergence of their interior boundaries. The homotopies through fillings to $\Phi_0$ are continuous in $L^1$, and, at each endpoint, the entire homotopy track converges uniformly in this stronger topology to the prescribed filling as $i\to\infty$. On compact $X$ this topology is independent of the smooth metric. The width of this fixed class for the metric $b$ is
+Choose $0<\eta<a\eps(U)/4$ and a good sweepout $\Phi_0$ of $U$ of $h$-height at most $W_{\mathrm{good}}(U;h)+\eta$. Here $\Phi_0(t)$ denotes the filling at time $t$.
+
+\begin{definition}[Relative class of filling paths]\label{def:filling-path-class}
+An element of $\Pi$ is a sequence $\{\Phi_i\}$ of filling paths on a compact Riemannian manifold $X$ with boundary. Fix a reference filling path $\Phi_0$ and write $E_0=\Phi_0(0)$ and $E_1=\Phi_0(1)$. For the parameter pair $([0,1],\{0,1\})$, the sequence belongs to $\Pi$ precisely when the following conditions hold.
+\begin{enumerate}[label=(\roman*)]
+\item Each $\Phi_i$ satisfies~\ref{sw:continuity}, equivalently
+\[
+\lim_{u\to t}\mathbf F\bigl(\Phi_i(u),\Phi_i(t)\bigr)=0 \qquad(t\in[0,1]).
+\]
+\item For each $i$ there is a homotopy of fillings $H_i(s,t)$, continuous in $L^1(X)$ on the whole square, with
+\[
+(s,t)\in[0,1]^2,\qquad H_i(0,t)=\Phi_0(t),\quad H_i(1,t)=\Phi_i(t).
+\]
+\item These homotopies can be chosen so that each endpoint track converges uniformly in the filling distance:
+\[
+\lim_{i\to\infty}\sup_{s\in[0,1]}\mathbf F\bigl(H_i(s,e),E_e\bigr)=0 \qquad(e=0,1).
+\]
+\end{enumerate}
+\end{definition}
+
+On compact $X$ the topology of~\ref{sw:continuity} is independent of the smooth background metric. The width of this class in the metric $b$ is
 \begin{equation}\label{eq:fixed-class-width}
  \mathbf L(\Pi;b)=
  \inf_{\{\Phi_i\}\in\Pi}\ \limsup_{i\to\infty}\ \max_{t\in[0,1]}\Per_b(\Phi_i(t)).
 \end{equation}
 In \eqref{eq:fixed-class-width} the competitors stay fixed as $b$ varies. The competitors for $W_{\mathrm{good}}(U;h)$ range over all good sweepouts of $U$ in the background metric $h$.
+
+\begin{definition}[Critical set of a minimizing sequence]\label{critical-set-of-paths}
+Fix a smooth metric $k$ on the compact model $X$. For a minimizing sequence of filling paths $\{\Phi_i\}\in\Pi$, define its critical set by
+\[
+\mathcal C(\{\Phi_i\})=
+\left\{V:\begin{gathered}
+\text{there exist }i_j\uparrow\infty,\ t_j\in[0,1]\text{ such that}\\
+|\partial_I\Phi_{i_j}(t_j)|\rightharpoonup V,\\
+\Per_k(\Phi_{i_j}(t_j))\longrightarrow\mathbf L(\Pi;k)
+\end{gathered}\right\}.
+\]
+The arrow denotes weak varifold convergence. For discrete cycle paths $\varphi_i$, use vertices $a_j$ in place of $t_j$, $|\varphi_{i_j}(a_j)|$ in place of $|\partial_I\Phi_{i_j}(t_j)|$, and $\mathbf M_k(\varphi_{i_j}(a_j))$ for the mass.
+\end{definition}
+
+\begin{lemma}[Mass of critical varifolds]\label{lem:critical-varifold-mass}
+Let $X$ be compact and let $\{\Phi_i\}\in\Pi$ be a minimizing sequence for the metric $k$. Every member $V\in\mathcal C(\{\Phi_i\})$ of its \hyperref[critical-set-of-paths]{critical set} satisfies
+
+\[
+\|V\|(X)=\mathbf L(\Pi;k).
+\]
+\end{lemma}
+\begin{proof}
+By Definition~\ref{critical-set-of-paths}, there are $i_j\to\infty$ and $t_j\in[0,1]$ such that
+
+\[
+|\partial_I\Phi_{i_j}(t_j)|\rightharpoonup V,\qquad
+\Per_k(\Phi_{i_j}(t_j))\longrightarrow\mathbf L(\Pi;k).
+\]
+
+Compactness of $X$ makes the constant function $1$ a compactly supported continuous test on $\mathrm{Gr}_n(X)$. Testing the varifold convergence against it gives
+
+\[
+\|V\|(X)=\lim_{j\to\infty}\Per_k(\Phi_{i_j}(t_j))
+=\mathbf L(\Pi;k).
+\]
+\end{proof}
+
+For local varifold convergence on a noncompact manifold, mass can escape along an end, as in Figure~\ref{fig:localization-after-pull-tight}\protect\subref{panel:localization-escape}.
 
 \begin{lemma}\label{lem:metric-width-gap}
 For $0\leq s\leq a$,
@@ -452,10 +510,10 @@ Proposition~\ref{prop:non-escape} gives a slice of this path of $h$-area at leas
 
 \subsubsection{Compact realization for prescribed endpoint fillings}\label{app:realization}
 
-Here $X^{n+1}$ is compact, connected and smooth with nonempty smooth boundary, $2\le n\le6$. Relative cycles have coefficients in $\mathbb Z_2$. Strong continuity of fillings means~\ref{sw:continuity}. We use the support index of Definition~\ref{support-index}.
+Here $X^{n+1}$ is compact, connected and smooth with nonempty smooth boundary, $2\le n\le6$. Relative cycles have coefficients in $\mathbb Z_2$ and are identified with their canonical representatives $\partial_I E$ when they arise from fillings. We use the support index of Definition~\ref{support-index}.
 
-\begin{theorem}\label{thm:prescribed-realization}
-There is a residual set of smooth metrics on $X$ for which all compact embedded free boundary minimal hypersurfaces are proper and nondegenerate. Let $k$ belong to this set and let $\Pi$ be the class of a strongly continuous path with prescribed endpoint fillings $E_0,E_1$, as in~\eqref{eq:fixed-class-width}. If
+\begin{theorem}[Min-max realization with prescribed endpoint fillings]\label{thm:prescribed-realization}
+There exists a \hyperlink{generic-metrics}{$C^\infty$-generic} set of smooth Riemannian metrics on $X$ for which all compact embedded free boundary minimal hypersurfaces are \hyperref[def:almost-proper]{proper} and \hyperlink{nondegenerate-free-boundary-hypersurface}{nondegenerate}. Let $k$ belong to this set and let $\Pi$ be the class of a reference \hyperlink{filling-path}{filling path} with prescribed endpoint fillings $E_0,E_1$, as in Definition~\ref{def:filling-path-class}. If
 \[
  \mathbf L(\Pi;k)>\max\{\Per_k(E_0),\Per_k(E_1)\},
 \]
@@ -468,55 +526,156 @@ For every $H>0$, the set $S_H$ of all sums of this form at $k$ that are at most 
 \end{theorem}
 
 \begin{proof}
-The critical set of a minimizing sequence consists of the varifold limits of slices whose masses tend to the width. We first show that each such set contains a regular realization using relative cycles. We then vary the choice of sequence at a generic metric to control the support index. A separate compactness argument treats the bounded area spectrum.
+We first select a regular member of the critical set of any given minimizing sequence using relative cycles. We then vary the choice of sequence at a \hyperlink{generic-metrics}{$C^\infty$-generic} metric to control the support index. A separate compactness argument treats the bounded area spectrum.
 
 The deformation tools act on relative cycles. A cycle does not distinguish a filling from its complement, so we first identify which cycle competitors preserve the two given fillings.
 
 \begin{realizationclaim}[Exact endpoint fillings]\label{claim:realization-exact-fillings}
-The width $\mathbf L(\Pi;k)$ equals the infimum of the heights of strong paths from $E_0$ to $E_1$. Under the strict endpoint gap, every minimizing sequence in $\Pi$ can be made exact at both ends without changing its critical set.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item The width of the class can be computed using filling paths with exact endpoints:
+\[
+\mathbf L(\Pi;k)=
+\inf_{\substack{\Phi\ \text{a filling path}\\
+\Phi(0)=E_0,\ \Phi(1)=E_1}}
+\ \max_{t\in[0,1]}\Per_k(\Phi(t)).
+\]
+\item If
+\[
+\mathbf L(\Pi;k)>\max\{\Per_k(E_0),\Per_k(E_1)\},
+\]
+then every minimizing sequence $\{\Phi_i\}\in\Pi$ admits a minimizing sequence $\{\widehat\Phi_i\}\in\Pi$ such that, for every $i$,
+\[
+\begin{gathered}
+\widehat\Phi_i(0)=E_0,\qquad \widehat\Phi_i(1)=E_1,\\
+\max_{t\in[0,1]}\Per_k(\widehat\Phi_i(t))\longrightarrow\mathbf L(\Pi;k),\\
+\mathcal C(\{\widehat\Phi_i\})=\mathcal C(\{\Phi_i\}).
+\end{gathered}
+\]
+\end{enumerate}
 \end{realizationclaim}
 
-With the endpoints fixed, the next task is to replace each strong path by small mass steps. Height control alone would allow new critical limits. We also need to locate the vertex limits among those of the original sequence.
+With the endpoints fixed, the next task is to replace each filling path by small mass steps. Height control alone would allow new critical limits. We also need to locate the vertex limits among those of the original sequence.
 
 \begin{realizationclaim}[Discretization with fixed fillings]\label{claim:realization-discretization}
-For every minimizing sequence $\{\Phi_i\}\in\Pi$ of strong paths with the exact endpoint fillings, there are discrete paths of relative cycles with mass fineness $f_i\to0$ and maximum vertex masses $H_i\to\mathbf L(\Pi;k)$. Each admits a mass-continuous edge interpolation lifting to the prescribed fillings, with mass diameter at most $C_0 f_i$ on each edge for a constant depending only on the compact metric. Every vertex varifold limit at the width belongs to the critical set of the given sequence.
+Let $\{\Phi_i\}\in\Pi$ be a minimizing sequence of filling paths with $\Phi_i(0)=E_0$ and $\Phi_i(1)=E_1$. There exist integers $N_i\ge1$ and discrete paths of relative cycle classes
+\[
+\varphi_i:\{0,\ldots,N_i\}\longrightarrow\mathbf Z_n(X,\partial X;\mathbb Z_2)
+\]
+with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Exact boundary cycles:}
+\[
+\varphi_i(0)=\partial_I E_0,\qquad
+\varphi_i(N_i)=\partial_I E_1.
+\]
+\item \emph{Small mass steps and convergence of heights:}
+\[
+\begin{aligned}
+f_i&:=\max_{0\le a<N_i}\mathbf M_k\bigl(\varphi_i(a+1)-\varphi_i(a)\bigr)\longrightarrow0,\\
+H_i&:=\max_{0\le a\le N_i}\mathbf M_k(\varphi_i(a))\longrightarrow\mathbf L(\Pi;k).
+\end{aligned}
+\]
+\item \emph{Interpolation preserving the fillings:} there is a mass-norm continuous cycle path $\widetilde\varphi_i:[0,1]\to\mathbf Z_n(X,\partial X;\mathbb Z_2)$ and a filling path $\Psi_i$ lifting it, with
+\[
+\begin{gathered}
+\widetilde\varphi_i(a/N_i)=\varphi_i(a)\quad(0\le a\le N_i),\\
+\partial_I\Psi_i(t)=\widetilde\varphi_i(t),\qquad
+\Psi_i(0)=E_0,\quad\Psi_i(1)=E_1.
+\end{gathered}
+\]
+For every $0\le a<N_i$,
+\[
+\sup_{s,t\in[a/N_i,(a+1)/N_i]}
+\mathbf M_k\bigl(\widetilde\varphi_i(s)-\widetilde\varphi_i(t)\bigr)
+\le C_0 f_i,
+\]
+where $C_0$ depends only on $(X,k)$.
+\item \emph{No new critical limits:}
+\[
+\mathcal C(\{\varphi_i\})\subset\mathcal C(\{\Phi_i\}).
+\]
+On the left the critical set is taken over the discrete vertices; on the right it is taken over the slices of the original filling paths.
+\end{enumerate}
 \end{realizationclaim}
 
-We can now tighten a sequence and discretize it without losing track of its critical set. Stationarity alone gives no regularity. Almost minimization supplies the additional hypothesis for boundary regularity.
+The mass of every member of the critical set is given by Lemma~\ref{lem:critical-varifold-mass}. To obtain regularity we must find one member that is both stationary and almost minimizing.
 
 \begin{realizationclaim}[A regular member of each critical set]\label{claim:realization-regular-critical-limit}
-For every minimizing sequence in $\Pi$, its critical set contains a varifold of mass $\mathbf L(\Pi;k)$ that is stationary with free boundary and mod-two almost minimizing in small annuli with free boundary. It is a finite positive-integer weighted union of disjoint smooth, compact, connected, almost properly embedded free boundary minimal hypersurfaces.
+Fix a smooth metric $k$ on the compact model $X^{n+1}$, $2\le n\le6$, with $\mathbf L(\Pi;k)>\max\{\Per_k(E_0),\Per_k(E_1)\}$. For every minimizing sequence $\{\Phi_i\}\in\Pi$, there exists a varifold $V\in\mathcal C(\{\Phi_i\})$ satisfying both conditions below.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item\label{claim-c:stationarity} $V$ is \hyperref[def:stationary]{stationary with free boundary}.
+\item\label{claim-c:almost-minimization} $V$ is \hyperref[am:open-set]{$\mathbb Z_2$-almost minimizing} in \hyperref[am:small-annuli]{small annuli} with free boundary.
+\end{enumerate}
+This varifold has the decomposition
+
+\[
+V=\sum_{j=1}^{\ell}m_j|\Sigma_j|,\qquad
+\ell\ge1,\quad m_j\in\mathbb Z_{\ge1}.
+\]
+
+The $\Sigma_j$ are pairwise disjoint, smooth, compact, connected, \hyperref[def:almost-proper]{almost properly embedded} \hyperlink{free-boundary-minimal-hypersurface}{free boundary minimal hypersurfaces}.
 \end{realizationclaim}
 
-The preceding construction works for any fixed smooth metric satisfying the width gap. To select a realization of low index, we first need to enumerate the possible regular supports at a single metric.
+Claim~\ref{claim:realization-regular-critical-limit} gives a regular critical member for every minimizing sequence at a fixed metric satisfying the width gap. We now choose metrics for which the components are \hyperref[def:almost-proper]{proper} and \hyperlink{nondegenerate-free-boundary-hypersurface}{nondegenerate} and the connected candidates can be enumerated.
 
 \begin{realizationclaim}[Generic metrics and countability]\label{claim:realization-generic-candidates}
-There is a residual set $\mathcal R$ of smooth metrics on $X$ at each of which every compact embedded free boundary minimal hypersurface is proper and has trivial Jacobi kernel on its normal bundle. At each such metric the connected compact embedded solutions, up to reparametrization, form a countable set.
+There exists a \hyperlink{generic-metrics}{$C^\infty$-generic} set $\mathcal R$ of smooth Riemannian metrics on $X$ such that the following hold for every $k\in\mathcal R$. The hypersurfaces may have empty boundary.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item\label{claim-d:properness} Properness. Every compact embedded free boundary minimal hypersurface is \hyperref[def:almost-proper]{proper}.
+\item\label{claim-d:nondegeneracy} \hyperlink{nondegenerate-free-boundary-hypersurface}{Nondegeneracy}. No compact embedded free boundary minimal hypersurface admits a nonzero \hyperlink{free-boundary-jacobi-field}{free boundary Jacobi field} on its normal bundle.
+\item\label{claim-d:countability} Countability. Up to reparametrization, there are at most countably many connected compact embedded free boundary minimal hypersurfaces for this metric.
+\end{enumerate}
 \end{realizationclaim}
 
-Fix a metric from Claim~\ref{claim:realization-generic-candidates}. Its countability conclusion lets us exclude the high-index candidates successively. The exclusion must hold for one minimizing sequence while keeping both endpoint fillings fixed.
+\hypertarget{weighted-minimal-union}{}A \emph{weighted union} in $(X,k)$ is a finite varifold sum $V=\sum_\alpha m_\alpha|S_\alpha|$. The weights $m_\alpha$ are positive integers, and the components $S_\alpha$ are pairwise disjoint, compact, connected, \hyperref[def:almost-proper]{properly embedded} \hyperlink{free-boundary-minimal-hypersurface}{free boundary minimal hypersurfaces}.
+
+At any metric from Claim~\ref{claim:realization-generic-candidates}, there are at most countably many such unions. We can therefore exclude the high-index candidates one at a time.
 
 \begin{realizationclaim}[Avoiding support index at least two]\label{claim:realization-index-avoidance}
-If $k\in\mathcal R$, there exists a minimizing sequence of strong paths from $E_0$ to $E_1$ whose critical set contains no finite positive-integer weighted union of disjoint compact, connected, properly embedded free boundary minimal hypersurfaces of total support index at least two.
+Fix $k\in\mathcal R$. There exists a minimizing sequence $\{\Phi_i\}\in\Pi$ of \hyperlink{filling-path}{filling paths} with both properties below.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item\label{claim-e:exact-endpoints} Exact endpoints. Every path has the prescribed endpoint fillings
+
+\[
+\Phi_i(0)=E_0,\qquad \Phi_i(1)=E_1.
+\]
+\item\label{claim-e:index-avoidance} Index avoidance. For every \hyperlink{weighted-minimal-union}{weighted union} $V$ with components $S_\alpha$,
+
+\[
+\sum_\alpha\operatorname{index}_k(S_\alpha)\ge2
+\quad\Longrightarrow\quad V\notin\mathcal C(\{\Phi_i\}).
+\]
+\end{enumerate}
 \end{realizationclaim}
 
-Applying Claim~\ref{claim:realization-regular-critical-limit} to the sequence from Claim~\ref{claim:realization-index-avoidance} gives a regular realization at the width. Its components are proper by Claim~\ref{claim:realization-generic-candidates}, and Claim~\ref{claim:realization-index-avoidance} bounds their total support index by one. For localization we also need limits of bounded weighted areas to remain in the same spectrum.
+Apply Claim~\ref{claim:realization-regular-critical-limit} to the sequence from Claim~\ref{claim:realization-index-avoidance}. The resulting critical member has mass equal to the width by Lemma~\ref{lem:critical-varifold-mass}. Its components are proper by Claim~\ref{claim:realization-generic-candidates}, so the exclusion in Claim~\ref{claim:realization-index-avoidance} gives \hyperref[support-index]{total support index} at most one. For localization we also need closedness of the bounded area spectrum.
 
 \begin{realizationclaim}[Closure of the bounded spectrum]\label{claim:realization-bounded-spectrum}
-For each $k\in\mathcal R$ and $H>0$, the masses at most $H$ of finite positive-integer weighted unions of disjoint compact, connected, properly embedded free boundary minimal hypersurfaces with total support index at most one form a closed set $S_H$, with the empty union included.
+Fix $k\in\mathcal R$ and an area bound $H>0$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item\label{claim-f:bounded-spectrum} Bounded spectrum. The set $S_H$ consists of zero (the mass of the empty union) and all numbers $A$ for which some nonempty \hyperlink{weighted-minimal-union}{weighted union} satisfies
+
+\[
+\begin{gathered}
+A=\sum_\alpha m_\alpha\mathcal H^n_k(S_\alpha)\le H,\\
+\sum_\alpha\operatorname{index}_k(S_\alpha)\le1.
+\end{gathered}
+\]
+\item\label{claim-f:closedness} Closedness. If $A_j\in S_H$ and $A_j\to A$ in $\mathbb R$, then $A\in S_H$.
+\end{enumerate}
 \end{realizationclaim}
 
-The realization above gives the asserted width and index bound. By Claim~\ref{claim:realization-generic-candidates} there are only countably many finite choices of components and integer weights, so the bounded spectrum is countable. Together with Claim~\ref{claim:realization-bounded-spectrum} this proves the theorem.
+Claim~\ref{claim:realization-generic-candidates} gives at most countably many finite choices of components and positive integer weights. Thus $S_H$ is countable, and Claim~\ref{claim:realization-bounded-spectrum} gives closedness. This completes the proof.
 \end{proof}
 
 \begin{proof}[Proof of Claim~\ref{claim:realization-exact-fillings}]
 \subclaimsof{claim:realization-exact-fillings}
-For a finite-perimeter filling $E$ modulo volume zero, the relative boundary map is $E\mapsto[\partial\llrr{E}]$. We identify its value with its canonical representative $\partial_I E$ of zero mass on $\partial X$. All cycle operations, distances and masses below are relative to the wall, with mod-two coefficients. Here $\Per_k(E)$ is the relative perimeter. Write $|D|=\operatorname{Vol}_k(D)$ for the volume of a region and, for a relative cycle $T$, write $|T|$ for the varifold of its canonical representative. Thus $\mathbf M(\partial_I E)=\Per_k(E)$.
+For a filling $E$, the relative boundary map is $E\mapsto[\partial\llrr{E}]$. We identify its value with its canonical representative $\partial_I E$ of zero mass on $\partial X$. All cycle operations, distances and masses below are relative to the wall, with mod-two coefficients. Here $\Per_k(E)$ is the relative perimeter. Write $|D|=\operatorname{Vol}_k(D)$ for the volume of a region and, for a relative cycle $T$, write $|T|$ for the varifold of its canonical representative. Thus $\mathbf M(\partial_I E)=\Per_k(E)$.
 
 The following lifting statement distinguishes selecting an initial sheet from preserving a terminal one.
 
 \begin{realizationsubclaim}[Lifting relative boundaries]\label{claim:realization-boundary-cover}
-The relative boundary map from finite-perimeter fillings with the $L^1$ topology is a two-sheeted covering of the flat component of zero. A mass-continuous cycle path lifts to a strong filling path once its initial filling is chosen. A flat homotopy relative to the two endpoints preserves both endpoint fillings of any prescribed lift of its initial path.
+The relative boundary map from finite-perimeter fillings with the $L^1$ topology is a two-sheeted covering of the flat component of zero. A mass-continuous cycle path lifts to a filling path once its initial filling is chosen. A flat homotopy relative to the two endpoints preserves both endpoint fillings of any prescribed lift of its initial path.
 \end{realizationsubclaim}
 
 \begin{proof}[Proof of Claim~\ref{claim:realization-boundary-cover}]
@@ -577,9 +736,7 @@ The path $s\mapsto E\cap D_s$ is $L^1$-continuous and has finite-perimeter
 values by the perimeter inequality for intersections. Its projection
 joins zero to $\partial_I E$. This proves the covering assertion.
 
-Here \emph{strong} convergence means $L^1$ convergence of
-the fillings and varifold convergence of their relative boundaries.
-Mass-continuous paths of cycles lift to strong paths of fillings:
+Mass-continuous paths of cycles lift to filling paths:
 the covering gives $L^1$ continuity, and convergence in relative mass
 implies relative flat convergence and convergence of numerical masses.
 These last two convergences imply convergence of the canonical
@@ -588,8 +745,7 @@ varifolds by \cite[Lemma~3.8]{WangEquiv}.
 The covering has the homotopy lifting property. Lift the full parameter rectangle from the specified lift on its initial edge. At each endpoint the lifted track is continuous in a discrete two-point fiber and starts at the prescribed filling. It is therefore constant, even if the two endpoint cycles coincide. A cycle path without such a relative homotopy need not end on the prescribed sheet.
 \end{proof}
 
-Any strong exact-endpoint path $E(t)$ is flat homotopic to any other $F(t)$ with
-these ends using the Morse sublevels from the proof of Claim~\ref{claim:realization-boundary-cover}. The homotopy consists of the fillings
+Any two filling paths $E(t)$ and $F(t)$ with the same exact endpoint fillings, are flat homotopic using the Morse sublevels from the proof of Claim~\ref{claim:realization-boundary-cover}. The homotopy consists of the fillings
 \[
        (E(t)\setminus D_s)\cup(F(t)\cap D_s).
 \]
@@ -599,8 +755,7 @@ three symmetric-difference volumes for $E$, $F$ and $D$. At $t=0,1$
 the filling is independent of $s$. Only volume continuity is needed for this relative homotopy. Conversely, append the connectors
 of Lemma~\ref{lem:endpoint-connector} to each path in a sequence in
 $\Pi$. At end $j=0,1$ their heights are at most $\Per_k(E_j)+o(1)$.
-The limsup of the original heights is at least $\max_j \Per_k(E_j)$ by strong
-endpoint convergence. Appending preserves this limsup. Put
+The limsup of the original heights is at least $\max_j \Per_k(E_j)$ by endpoint convergence in the topology of~\ref{sw:continuity}. Appending preserves this limsup. Put
 $\gamma=\mathbf L(\Pi;k)-\max_j\Per_k(E_j)>0$. For a minimizing sequence, the added pieces
 have heights bounded away from $\mathbf L(\Pi;k)$. Hence the limits of varifolds of
 slices of mass tending to $\mathbf L(\Pi;k)$ come from the original paths, and those paths are retained in the concatenation.
@@ -608,23 +763,20 @@ slices of mass tending to $\mathbf L(\Pi;k)$ come from the original paths, and t
 
 \begin{proof}[Proof of Claim~\ref{claim:realization-discretization}]
 \subclaimsof{claim:realization-discretization}
-Write $d_{\mathrm s}(E,F)$
-for $|E\triangle F|+\mathbf F(|\partial_I E|,|\partial_I F|)$, using the varifold
-distance on the compact Grassmann bundle of $X$. We first control one edge and the sheet on which it lifts.
+We use the \hyperlink{filling-distance}{filling distance} $\mathbf F$ introduced in the preliminaries. We first control one edge and the sheet on which it lifts.
 
 \begin{realizationsubclaim}[Local interpolation on one sheet]\label{claim:realization-local-interpolation}
 For every filling $E$
-and $\eta>0$, two fillings sufficiently close to $E$ in the strong distance
+and $\eta>0$, two fillings sufficiently close to $E$ in the distance $\mathbf F$
 can be joined by a finite chain of relative cycles, starting and ending
 at their projected cycles, of mass fineness less than $\eta$. The chain
 has a mass-continuous interpolation whose lift joins the given fillings
-and stays in the strong $\eta$-ball about $E$. Its height is at most
+and stays in the $\mathbf F$-ball of radius $\eta$ about $E$. Its height is at most
 $\Per_k(E)+\eta$.
 \end{realizationsubclaim}
 
 \begin{proof}[Proof of Claim~\ref{claim:realization-local-interpolation}]
-Suppose pairs $F_j,G_j\to E$ strongly violate the
-assertion. Fix $\delta>0$ smaller than the interpolation threshold below.
+Suppose pairs $F_j,G_j\to E$ in the topology of~\ref{sw:continuity} violate the assertion. Fix $\delta>0$ smaller than the interpolation threshold below.
 The boundary measures of both samples converge weakly to
 $\|\partial_I E\|$, which has no atoms since it is $n$-rectifiable and $n\ge2$.
 For some $r_\delta>0$, all balls of radius $r_\delta$ have measure at
@@ -659,12 +811,12 @@ $\limsup\mathbf M(S_j)\le\mathbf M(T)$. Lower semicontinuity and
 $\mathbf F(|S_j|,|T|)\to0$. The paths are eventually in one covering
 ball about $T$ and the two samples lie on its section through $E$, by
 $L^1$ convergence. The interpolations lift there, end at the specified
-fillings and converge uniformly in $d_{\mathrm s}$ to $E$. Their heights
+fillings and converge uniformly in $\mathbf F$ to $E$. Their heights
 are at most $\Per_k(E)+o(1)$. This contradicts the choice of pairs and proves
 the local construction.
 \end{proof}
 
-Apply Claim~\ref{claim:realization-local-interpolation} along each path. For a fixed strong path cover its image by these input neighborhoods
+Apply Claim~\ref{claim:realization-local-interpolation} along each path. For a fixed filling path, cover its image by these input neighborhoods
 centered at slices of the path. Their inverse images cover the interval.
 A finite subdivision puts each subinterval in one of them. Join its
 two endpoint samples by the construction at the corresponding slice.
@@ -699,7 +851,7 @@ set $K$ of vertex limits of mass $\mathbf L(\Pi;k)$ is nonempty and compact: it 
 intersection of the closed tail limit set of all vertex varifolds with
 the level of mass $\mathbf L(\Pi;k)$, and $H_i\to \mathbf L(\Pi;k)$. Each of its elements is stationary.
 
-The missing regularity hypothesis is supplied by the next claim.
+The next claim supplies \hyperref[def:annular-almost-minimizing]{almost minimization with free boundary}, the second hypothesis of the regularity theorem.
 
 \begin{realizationsubclaim}[Annular almost minimization]\label{claim:realization-annular-deformation}
 For the discrete paths of Claim~\ref{claim:realization-discretization} obtained from a tightened minimizing sequence, let $K$ be the set of vertex varifold limits of mass $\mathbf L(\Pi;k)$. At least one member of $K$ is mod-two almost minimizing in small annuli with free boundary.
@@ -798,22 +950,21 @@ is a mass-continuous homotopy from the old edge with pauses to its
 replacement. Its two vertex tracks are $T+a(s)$ and $U+b(s)$, so
 the homotopies agree at shared vertices. Both endpoint tracks of the
 whole interval are constant. Use Claim~\ref{claim:realization-boundary-cover} to lift this rectangle through the relative boundary map, starting
-with the lift of the old path. The last path lifts to a strong path
+with the lift of the old path. The last path lifts to a filling path
 with the prescribed fillings $E_0,E_1$, contradicting the definition of $\mathbf L(\Pi;k)$.
 \end{proof}
 
-By Claim~\ref{claim:realization-annular-deformation}, the original critical set contains a stationary almost minimizing varifold at the width. In $2\le n\le6$,
+Choose $V\in K$ from Claim~\ref{claim:realization-annular-deformation}. This member is almost minimizing in small annuli. Every member of $K$ is stationary with free boundary and belongs to the original critical set. By Lemma~\ref{lem:critical-varifold-mass} and the strict endpoint gap, $\|V\|(X)=\mathbf L(\Pi;k)>0$. In $2\le n\le6$,
 the regularity theorem \cite[Theorem~4.6]{GLWZ20} gives a finite sum
 of smooth compact connected almost properly embedded free boundary
-minimal components with positive integer multiplicities. These are components of a single locally embedded support: the interior and boundary regularity in the proof of that theorem gives one embedded germ at each support point, including the wall (Li--Zhou~\cite[Theorem~5.2, Step~4]{LZ17}). Distinct components are consequently disjoint.
+minimal components with positive integer multiplicities. These are components of a single locally embedded support: the interior and boundary regularity in the proof of that theorem gives one embedded germ at each support point, including the wall (Li--Zhou~\cite[Theorem~5.2, Step~4]{LZ17}). Distinct components are consequently disjoint, and positive mass guarantees at least one component.
 \end{proof}
 
 \begin{proof}[Proof of Claim~\ref{claim:realization-generic-candidates}]
 Write \(N=\partial X\) and let \(Y\) be the smooth closed double of \(X\).
 Use arbitrary smooth metrics on \(Y\). Consider compact connected minimal
 embeddings in \(Y\) whose source boundary lies on \(N\) and meets \(N\)
-orthogonally. Their interiors may cross \(N\). For a residual set of
-metrics on \(Y\) every such embedding with nonempty boundary has trivial
+orthogonally. Their interiors may cross \(N\). For \hyperlink{generic-metrics}{$C^\infty$-generic} metrics on \(Y\) every such embedding with nonempty boundary has trivial
 Jacobi kernel, by Guang--Wang--Zhou, \emph{Compactness and generic finiteness for free boundary minimal hypersurfaces, I},
 \cite[Theorem~2.8 and Remark~2.9]{GWZ21}. For closed embeddings use
 White, \emph{On the bumpy metrics theorem for minimal submanifolds}, \cite[Theorem~2.1]{White17}, with the trivial group. The Jacobi equation
@@ -821,10 +972,10 @@ is on sections of the normal line bundle, with the free boundary Robin
 condition when the source has boundary.
 
 We also require that any such embedding contained in \(X\) meet \(N\)
-only along its source boundary. At a nondegenerate embedding the structure
+only along its source boundary. At a \hyperlink{nondegenerate-free-boundary-hypersurface}{nondegenerate} embedding the structure
 theorem gives a unique local branch over an open metric neighborhood.
 Indeed the metric projection is Fredholm of index zero with kernel the
-Jacobi fields, by the structure theorem of Ambrozio--Carlotto--Sharp~\cite[Theorem~35]{ACS18} for proper embeddings. Its normal-graph charts at the true edge and the Robin linearization also apply when the interior crosses the constraint, as explained in \cite[Remark~2.9]{GWZ21}. For closed embeddings use
+\hyperlink{free-boundary-jacobi-field}{Jacobi fields}, by the structure theorem of Ambrozio--Carlotto--Sharp~\cite[Theorem~35]{ACS18} for proper embeddings. Its normal-graph charts at the true edge and the Robin linearization also apply when the interior crosses the constraint, as explained in \cite[Remark~2.9]{GWZ21}. For closed embeddings use
 \cite[Theorem~2.3]{White17}. The branch condition that the image either
 has a point outside \(X\) or is properly embedded in \(X\) is open.
 For the latter assertion, orthogonality gives uniform transversality on
@@ -851,11 +1002,11 @@ and restrict their metric domains to smooth metrics. Elliptic regularity
 makes each solution there smooth. In each domain the exceptional set is
 relatively closed nowhere dense, hence nowhere dense in the full metric
 space. Intersecting these requirements with the preceding nondegeneracy
-conditions gives a residual set containing a dense \(G_\delta\)
+conditions gives a \hyperlink{generic-metrics}{residual set} containing a dense \(G_\delta\)
 \(\bigcap_j G_j\) in the smooth metrics on \(Y\), where each \(G_j\)
 is open dense.
 
-The conclusion holds on a residual set \(\mathcal R\) of smooth metrics
+The conclusion holds on a \hyperlink{generic-metrics}{residual set} \(\mathcal R\) of smooth metrics
 on \(X\) itself. Indeed, metric restriction \(r\) is an open
 surjection. Restriction of smooth symmetric tensors is a continuous
 linear surjection of Fr\'echet spaces by extension in collars and a
@@ -870,15 +1021,15 @@ open dense sets
        \ \cup\ r(O\cap G_j).
 \]
 For each metric in the resulting \(\mathcal R\), every \(G_j\) is dense
-on its fiber, so there is an extension in \(\bigcap_jG_j\). Every
+on its fiber, so there is an extension in \(\bigcap_jG_j\). Every compact
 almost properly embedded free boundary minimal hypersurface in \(X\)
 is a constrained solution for this extension. It is therefore proper and
 has trivial Jacobi kernel on its own normal bundle.
 
 Take any metric \(k\) in \(\mathcal R\). There are at most
-countably many connected embedded solutions for \(k\): each is isolated
+countably many connected compact embedded solutions for \(k\): each is isolated
 modulo reparametrization in the fixed-metric fiber of the preceding
-second-countable charts. Thus there are countably many finite
+second-countable charts. A compact hypersurface has finitely many connected components. Properness and absence of Jacobi fields hold componentwise. Thus there are at most countably many finite
 positive-integer weighted unions of them of mass \(\mathbf L(\Pi;k)\), with no bound on
 index needed for this count. This supplies directly the countability
 used in \cite[Proposition~5.3]{GLWZ20}, which is stated for bumpy metrics.
@@ -898,7 +1049,7 @@ positive weights and remains negative definite. Their flows give
 two-instability in the sense of \cite[Definition~5.5 and Remark~5.6]{GLWZ20}.
 
 Enumerate the weighted candidates with mass \(\mathbf L(\Pi;k)\) and support index at least
-two. Start with an exact-endpoint minimizing sequence from Claim~\ref{claim:realization-exact-fillings}. Strong continuity gives relative flat continuity and varifold continuity of its projection, as required for the deformation theorem. Apply
+two. Start with an exact-endpoint minimizing sequence from Claim~\ref{claim:realization-exact-fillings}. Condition~\ref{sw:continuity} gives relative flat continuity and varifold continuity of its projection, as required for the deformation theorem. Apply
 \cite[Theorem~5.8]{GLWZ20} successively with one interval parameter.
 This theorem deforms a sequence away from a fixed ball about a
 stationary two-unstable varifold of its limiting height, without
@@ -919,21 +1070,13 @@ from the next center. The preceding deformation leaves every sufficiently
 late path at positive distance from this union, as required for the
 next application. Choose a diagonal sequence with heights \(\le \mathbf L(\Pi;k)+1/j\)
 and with its \(j\)-th path avoiding the balls covering the first \(j\)
-centers, retaining the original endpoint convergence. Every center lies
+centers, with both prescribed endpoint fillings fixed. Every center lies
 in the interior of one retained ball and is therefore absent from the
 diagonal critical set.
 \end{proof}
 
 \begin{proof}[Proof of Claim~\ref{claim:realization-bounded-spectrum}]
-For \(H>0\) let \(S_H\) consist of zero (the empty sum) and all numbers
-\[
-  \sum_{\alpha=1}^q m_\alpha\mathcal H^n_k(S_\alpha)\le H,\qquad
-  m_\alpha\in\mathbb N,\qquad
-  \sum_{\alpha=1}^q\operatorname{index}_k(S_\alpha)\le1,
-\]
-where \(S_\alpha\) are pairwise disjoint connected compact properly
-embedded free boundary minimal hypersurfaces. Countability follows from
-Claim~\ref{claim:realization-generic-candidates}. There is a common lower area bound
+There is a common lower area bound
 \(c_k>0\) for each nonempty sheet. If it has true boundary, use free
 boundary monotonicity \cite[Theorem~2.3]{LZ17} at a boundary point at
 a fixed small radius and the density \(1/2\) there. A closed sheet is stationary in the fixed
@@ -984,7 +1127,7 @@ Arbitrarily close to $h$ there are smooth metrics $b$ such that, for some $s\in[
 \begin{proof}
 We vary the metric locally, as in Wang~\cite[Theorem~1.2]{WangFB22}. Uniform comparison of the area elements of two metrics gives the same multiplicative comparison of the widths of $\Pi$, by taking first the supremum on a path and then the defining infimum. Consequently $\mathbf L(\Pi;b_s)$ is continuous in $s$ and converges uniformly to $\mathbf L(\Pi;h_s)$ as $b\to h$. The strict endpoint gap and the strict inequality $\mathbf L(\Pi;b_a)>\mathbf L(\Pi;b)$ therefore persist for sufficiently close $b$.
 
-Let $D\subset[0,a]$ be countable and dense and contain $0,a$. For each $s\in D$ the operation $b\mapsto b_s$ is a homeomorphism of the space of smooth metrics on $X$. Intersect the inverse images of the residual set in Theorem~\ref{thm:prescribed-realization} over $s\in D$. This intersection is dense, so we can take $b$ in it as close to $h$ as needed for both strict gaps. For each $s\in D$ the theorem gives a realization of $\mathbf L(\Pi;b_s)$ by a finite sum of component areas with positive integer multiplicities and total support index at most one.
+Let $D\subset[0,a]$ be countable and dense and contain $0,a$. For each $s\in D$ the operation $b\mapsto b_s$ is a homeomorphism of the space of smooth metrics on $X$. Intersect the inverse images of the \hyperlink{generic-metrics}{residual set} in Theorem~\ref{thm:prescribed-realization} over $s\in D$. This intersection is dense, so we can take $b$ in it as close to $h$ as needed for both strict gaps. For each $s\in D$ the theorem gives a realization of $\mathbf L(\Pi;b_s)$ by a finite sum of component areas with positive integer multiplicities and total support index at most one.
 
 Suppose each chosen collection misses $\operatorname{spt}\psi$. Then $b_s=b$ near every component of that collection, preserving its area, minimality, boundary condition and index. Choose $H$ larger than the uniform upper bound on $\mathbf L(\Pi;b_s)$. All the widths for $s\in D$ belong to the closed countable set $S_H$ for $b$ in Theorem~\ref{thm:prescribed-realization}. By continuity the whole image of $[0,a]$ lies in $S_H$. A connected countable subset of $\mathbb R$ is a singleton, contradicting $\mathbf L(\Pi;b_a)>\mathbf L(\Pi;b)$. An intersecting component therefore exists. Its area is at most $\mathbf L(\Pi;b_s)\le (1+a)\bigl(W_{\mathrm{good}}(U;h)+\eta\bigr)+o(1)$ and its index is at most one.
 \end{proof}

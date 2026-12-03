@@ -1,0 +1,23 @@
+export const meta = {"kind": "Definition", "number": "7.5", "section": "localization"};
+
+<b className="note-def-title">Definition 7.5 (Relative class of filling paths).</b>
+
+An element of $\Pi$ is a sequence $\{\Phi_i\}$ of <Ref to="filling-path">filling paths</Ref> on a compact Riemannian manifold $X$ with boundary. Fix a reference <Ref to="filling-path">filling path</Ref> $\Phi_0$ and write $E_0=\Phi_0(0)$ and $E_1=\Phi_0(1)$. For the parameter pair $([0,1],\{0,1\})$, the sequence belongs to $\Pi$ precisely when the following conditions hold.
+
+<span className="item-label">(i)</span> Each $\Phi_i$ satisfies <Ref to="def-sweepout#statement.continuity">(sw2)</Ref>, equivalently
+
+$$
+\lim_{u\to t}\mathbf F\bigl(\Phi_i(u),\Phi_i(t)\bigr)=0 \qquad(t\in[0,1]).
+$$
+
+<span className="item-label">(ii)</span> For each $i$ there is a homotopy of fillings $H_i(s,t)$, continuous in $L^1(X)$ on the whole square, with
+
+$$
+(s,t)\in[0,1]^2,\qquad H_i(0,t)=\Phi_0(t),\quad H_i(1,t)=\Phi_i(t).
+$$
+
+<span className="item-label">(iii)</span> These homotopies can be chosen so that each endpoint track converges uniformly in the <Ref to="filling-distance">filling distance</Ref>:
+
+$$
+\lim_{i\to\infty}\sup_{s\in[0,1]}\mathbf F\bigl(H_i(s,e),E_e\bigr)=0 \qquad(e=0,1).
+$$

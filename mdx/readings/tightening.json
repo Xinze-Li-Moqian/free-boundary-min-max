@@ -139,7 +139,7 @@
       "A member is a continuous real-valued function $u$ on $\\mathrm{Gr}_n(M)$ that vanishes at infinity. This means that for every $\\varepsilon>0$, the set where $|u|\\ge\\varepsilon$ is compact. The norm is $\\|u\\|_\\infty=\\sup_{(x,S)\\in\\mathrm{Gr}_n(M)}|u(x,S)|$."
     ],
     "\\mathcal K": "proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss",
-    "d\\bigl((V,m),(V',m')\\bigr)\n=\n|m-m'|\n+\n\\sum_{i=1}^{\\infty}2^{-i}\n\\min\\bigl\\{1,\\lvert(V-V')(\\varphi_i)\\rvert\\bigr\\}.": [
+    "\\mathfrak d\\bigl((V,m),(V',m')\\bigr)\n=\n|m-m'|\n+\n\\sum_{i=1}^{\\infty}2^{-i}\n\\min\\bigl\\{1,\\lvert(V-V')(\\varphi_i)\\rvert\\bigr\\}.": [
       "proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs",
       "Why use this distance?",
       {
@@ -151,7 +151,7 @@
       "In the proof of Proposition 6.1",
       "The fixed mass ceiling in the compact space of pairs."
     ],
-    "d": "proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs",
+    "\\mathfrak d": "proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs",
     "(V,\\|V\\|(M))": [
       "proofs-prop-pt-minimizing-embed-a-slice-varifold-as-the-pair",
       "In the proof of Proposition 6.1",
@@ -173,7 +173,9 @@
     "F(S_j)<C,\\qquad F(S_j)\\longrightarrow W_{\\mathrm{good}}(U).": [
       "tightening-original-heights",
       "Minimizing sequence of good sweepouts",
-      { "template": "tightening-minimizing-sequence.mdx" }
+      {
+        "template": "tightening-minimizing-sequence.mdx"
+      }
     ],
     "V_t^j:=|\\partial_I\\Omega_t^j|,\\qquad m_t^j:=\\Per(\\Omega_t^j).": [
       "tightening-original-slice-pair",
@@ -210,14 +212,14 @@
       "For sweepout $j$, the input is a nonnegative distance and the output is a fraction between zero and one. The middle rule starts at zero at the inner threshold and reaches one at the outer threshold. Halfway between them it gives half the available time. The [cutoff for a slice](@proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the) uses its distance to the fixed set as the input."
     ],
     "\\chi_j": "proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the",
-    "d((V,m),\\mathcal S)": [
+    "\\mathfrak d((V,m),\\mathcal S)": [
       "proofs-prop-pt-minimizing-distance-to-the-inactive-set",
       "Distance to the inactive set",
       {
         "template": "tightening-distance-to-set.mdx"
       }
     ],
-    "\\chi_j(V,m)=\\eta_j\\!\\left(d((V,m),\\mathcal S)\\right).": [
+    "\\chi_j(V,m)=\\eta_j\\!\\left(\\mathfrak d((V,m),\\mathcal S)\\right).": [
       "proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the",
       "Fraction of flow time for a slice",
       {
@@ -246,7 +248,7 @@
     "\\widetilde\\Omega_t^j=\\Omega_t^j": "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
     "T": "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
     "\\mathcal K\\setminus\\mathcal S": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
-    "d((V,m),\\mathcal S)\\geq1/(2j)": [
+    "\\mathfrak d((V,m),\\mathcal S)\\geq1/(2j)": [
       "proofs-prop-pt-minimizing-this-compact-region-away-from-the-inactive",
       "Common compact support for one sweepout",
       "These pairs form a closed subset of the compact [parameter space](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss) because distance to the [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) is continuous. Their positive distance keeps them in its complement. There each pair has a neighborhood whose [fields](@proofs-prop-pt-minimizing-tightening-field) share a compact support in the manifold. Take a finite subcover of the parameter set. The union of the corresponding spatial supports is compact and contains the support of every field actually used. Adjoining it to the [original support of the fillings](@statements-lem-sweepout-consequences-common-compact-support) gives a common compact support for the deformed sweepout. This compact set may depend on $j$."
@@ -317,11 +319,11 @@
       "Continuity with the field fixed",
       "The [first variation](@def-first-variation) evaluates the varifold on the [same continuous, compactly supported test](@tangential-divergence-test-for-a-fixed-field) at every pair. By [local weak convergence](@local-varifold-convergence), its values converge whenever the varifolds do. The recorded mass does not enter this evaluation."
     ],
-    "d": "proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs",
+    "\\mathfrak d": "proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs",
     "(V,m)": "proofs-prop-pt-minimizing-the-pair-determining-the-choice-of-tightening",
     "r>0": "negative-first-variation-on-a-pair-neighborhood",
     "(V',m')\\in\\mathcal K": "proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss",
-    "d((V',m'),(V,m))<r\n\\quad\\Longrightarrow\\quad\n\\delta V'(X)<0.": [
+    "\\mathfrak d((V',m'),(V,m))<r\n\\quad\\Longrightarrow\\quad\n\\delta V'(X)<0.": [
       "negative-first-variation-on-a-pair-neighborhood",
       "One decreasing field on a whole neighborhood",
       "Choose the field at the center and keep it fixed. By [continuity of its first variation](@first-variation-continuity-for-a-fixed-field), the pairs where that variation is strictly negative form an open set for the [pair distance](@proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs). A sufficiently small ball about the center lies in this set."
@@ -333,7 +335,7 @@
       "First choose one [field that decreases area throughout each neighborhood](@negative-first-variation-on-a-pair-neighborhood). At each pair the partition of unity averages the fields using nonnegative weights that sum to one. Every field with positive weight has negative [first variation](@def-first-variation) there, so the average does too. Rescaling by a positive factor preserves its sign."
     ],
     "C^1": "proofs-prop-pt-minimizing-continuity-of-diffeomorphisms-and-their-first-derivatives",
-    "d((V,m),\\mathcal S)": "proofs-prop-pt-minimizing-distance-to-the-inactive-set"
+    "\\mathfrak d((V,m),\\mathcal S)": "proofs-prop-pt-minimizing-distance-to-the-inactive-set"
   },
   "proofs/claim-tightening-stationary-limits.mdx": {
     "\\widetilde S_{j_k}": "subsequence-of-tightened-sweepouts",
@@ -355,7 +357,7 @@
       "Area lost at the selected slice",
       "Subtract the deformed area from the original area at the same indices. The difference is nonnegative and tends to zero by the [two mass bounds](@tightening-selected-mass-bounds). On a moving slice it equals the negative of the [mass change](@proofs-prop-pt-minimizing-mass-change-under-tightening) at the actual time."
     ],
-    "d((V_{t_k}^{j_k},m_{t_k}^{j_k}),\\mathcal S)\\to0": [
+    "\\mathfrak d((V_{t_k}^{j_k},m_{t_k}^{j_k}),\\mathcal S)\\to0": [
       "tightening-selected-pairs-approach",
       "Why near-width slices approach the fixed set",
       "If these distances failed to tend to zero, a single positive distance would bound them below on a subsequence. Those pairs eventually receive the [full flow time](@proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed). The [positive minimum of the full-time loss](@proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair) on that compact region contradicts the [vanishing loss of the selected slices](@tightening-selected-mass-loss)."
@@ -367,7 +369,7 @@
     ],
     "1/j_k\\leq a": "proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed",
     "\\chi_{j_k}=1": "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
-    "d((V,m),\\mathcal S)\\geq a": [
+    "\\mathfrak d((V,m),\\mathcal S)\\geq a": [
       "proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed",
       "Full time away from the fixed set",
       "For any fixed $a>0$, every index with $1/j\\leq a$ gives cutoff one on this entire set. If the set is nonempty, the [full-time mass loss](@proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair) is continuous and positive there and has a positive minimum by compactness. Thus the lower bound applies uniformly to these pairs for all sufficiently large indices."
@@ -450,7 +452,7 @@
     "\\delta V(X(V,m))<0": "proofs-prop-pt-minimizing-the-mass-derivative-at-time-zero-is",
     "M": "proofs-prop-pt-minimizing-the-complete-ambient-manifold-on-which-the",
     "C^1": "proofs-prop-pt-minimizing-continuity-of-diffeomorphisms-and-their-first-derivatives",
-    "\\sup_M\\bigl(|X(V,m)|+|\\nabla X(V,m)|\\bigr)\\leq\\min\\{1,d((V,m),\\mathcal S)\\}.": [
+    "\\sup_M\\bigl(|X(V,m)|+|\\nabla X(V,m)|\\bigr)\\leq\\min\\{1,\\mathfrak d((V,m),\\mathcal S)\\}.": [
       "proofs-prop-pt-minimizing-the-uniform-sizes-of-the-field-and",
       "Why the push fades near the fixed set",
       "The closer $(V,m)$ is to [the pairs the flow leaves fixed](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs), the smaller the push allowed anywhere on $M$. The bound on the gradient also limits how much the velocity can change from point to point. As the distance tends to zero, [the flow](@proofs-prop-pt-minimizing-flow-for-the-chosen-pair) approaches the identity in $C^1$ on compact sets."

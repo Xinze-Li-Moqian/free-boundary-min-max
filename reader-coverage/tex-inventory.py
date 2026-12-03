@@ -21,7 +21,8 @@ tex_rows = []
 
 def normalize(tex):
     tex = re.sub(r'\\(?:label|tag)\{[^}]+\}|\\(?:allowbreak|quad|qquad|left|right|[bB]ig[glrm]*)(?![A-Za-z])|\\[,!;: ]','',tex)
-    tex = re.sub(r'\\objref\{[^}]+\}\{([^{}]+)\}',r'\1',tex)
+    # Remove only link metadata. Retaining the argument group also handles nested TeX.
+    tex = re.sub(r'\\objref\{[\w.#-]+\}(?=\{)', '', tex)
     return re.sub(r'[\s{}.,;]+','',tex).replace(r'\leq',r'\le').replace(r'\geq',r'\ge').replace(r'\neq',r'\ne')
 
 def display_content(tex):

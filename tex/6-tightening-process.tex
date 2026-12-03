@@ -30,14 +30,14 @@ Here $V$ is a varifold and $m$ is a real number recording mass. We write $(V_k,m
 
 Choose a countable family $\{\varphi_i\}_{i\ge1}$ dense in the unit ball of $C_0(\mathrm{Gr}_n(M))$ in the supremum norm. On $\mathcal K$ define
 \[
-d\bigl((V,m),(V',m')\bigr)
+\mathfrak d\bigl((V,m),(V',m')\bigr)
 =
 |m-m'|
 +
 \sum_{i=1}^{\infty}2^{-i}
 \min\bigl\{1,\lvert(V-V')(\varphi_i)\rvert\bigr\}.
 \]
-Under the mass bound $C$, density of the tests makes $d$ metrize local weak convergence of varifolds and ordinary real convergence of recorded masses. Both coordinates admit a common convergent subsequence by bounded-mass weak compactness and boundedness of the recorded masses. Lower semicontinuity of total mass keeps the limit in $\mathcal K$, so this space is compact. A slice gives $(V,\|V\|(M))$, but mass can drop in the first coordinate at the limit. The set
+Under the mass bound $C$, density of the tests makes $\mathfrak d$ metrize local weak convergence of varifolds and ordinary real convergence of recorded masses. Both coordinates admit a common convergent subsequence by bounded-mass weak compactness and boundedness of the recorded masses. Lower semicontinuity of total mass keeps the limit in $\mathcal K$, so this space is compact. A slice gives $(V,\|V\|(M))$, but mass can drop in the first coordinate at the limit. The set
 \[
  \mathcal{S}=\{(V,m)\in\mathcal{K}:m\leq 5\Per(U)\text{ or }V\text{ is stationary with free boundary}\}
 \]
@@ -49,7 +49,7 @@ We choose descending fields that tend to zero at the fixed set.
 On $\mathcal K\setminus\mathcal S$ there is a choice of smooth, compactly supported vector fields $X(V,m)$ tangent to the physical boundary, such that $\delta V(X(V,m))<0$. In a parameter neighborhood of each pair these fields have a common compact support in $M$ and vary continuously in $C^1$. They satisfy
 
 \[
-\sup_M\bigl(|X(V,m)|+|\nabla X(V,m)|\bigr)\leq\min\{1,d((V,m),\mathcal S)\}.
+\sup_M\bigl(|X(V,m)|+|\nabla X(V,m)|\bigr)\leq\min\{1,\mathfrak d((V,m),\mathcal S)\}.
 \]
 \end{tighteningclaim}
 
@@ -81,13 +81,13 @@ Take the deformed sweepouts of Claim~\ref{claim:tightening-deformed-sweepouts} a
 \begin{proof}[Proof of Claim~\ref{claim:tightening-descending-fields}]
 For each $(V,m)\in\mathcal K\setminus\mathcal S$, we have $m>5\Per(U)$ and $V$ fails \hyperref[def:stationary]{free boundary stationarity}, by the definition of $\mathcal S$. Thus some \hyperref[eq:boundary-tangent-fields]{smooth, compactly supported vector field} $X$ tangent to $\partial M$ satisfies $\delta V(X)\ne 0$. By \hyperref[def:first-variation]{linearity of the first variation}, replacing $X$ by $-X$ if necessary gives $\delta V(X)<0$.
 
-Fix this $X$. The function $(x,L)\mapsto\operatorname{div}_L X(x)$ is continuous and compactly supported on $\mathrm{Gr}_n(M)$. Evaluating $V'$ on this test gives $\delta V'(X)$, so $V'\mapsto\delta V'(X)$ is continuous for local weak varifold convergence. Since convergence in $d$ means local weak convergence of varifolds and ordinary convergence of recorded masses, there is a ball about $(V,m)$ of radius $r>0$ such that every $(V',m')\in\mathcal K$ satisfies
+Fix this $X$. The function $(x,L)\mapsto\operatorname{div}_L X(x)$ is continuous and compactly supported on $\mathrm{Gr}_n(M)$. Evaluating $V'$ on this test gives $\delta V'(X)$, so $V'\mapsto\delta V'(X)$ is continuous for local weak varifold convergence. Since convergence in $\mathfrak d$ means local weak convergence of varifolds and ordinary convergence of recorded masses, there is a ball about $(V,m)$ of radius $r>0$ such that every $(V',m')\in\mathcal K$ satisfies
 \[
-d((V',m'),(V,m))<r
+\mathfrak d((V',m'),(V,m))<r
 \quad\Longrightarrow\quad
 \delta V'(X)<0.
 \]
-Thus the same field decreases area to first order throughout this neighborhood. A locally finite partition of unity on $\mathcal K\setminus\mathcal S$ subordinate to these neighborhoods gives a continuously varying convex combination $X(V,m)$ of the local fields. Near each pair the fields in this sum have common compact support. Only finitely many smooth fields enter on each such neighborhood, so the combination is continuous in the uniform $C^1$ norm there. Divide the combination by one plus its uniform $C^1$ norm, using the sum of the pointwise norms in the claim. Then multiply by the smaller of one and $d((V,m),\mathcal S)$. This factor is positive on the active set. The field bound follows, and linearity preserves strict negativity because every field with positive weight decreases the first variation of the same varifold.
+Thus the same field decreases area to first order throughout this neighborhood. A locally finite partition of unity on $\mathcal K\setminus\mathcal S$ subordinate to these neighborhoods gives a continuously varying convex combination $X(V,m)$ of the local fields. Near each pair the fields in this sum have common compact support. Only finitely many smooth fields enter on each such neighborhood, so the combination is continuous in the uniform $C^1$ norm there. Divide the combination by one plus its uniform $C^1$ norm, using the sum of the pointwise norms in the claim. Then multiply by the smaller of one and $\mathfrak d((V,m),\mathcal S)$. This factor is positive on the active set. The field bound follows, and linearity preserves strict negativity because every field with positive weight decreases the first variation of the same varifold.
 \end{proof}
 
 \begin{proof}[Proof of Claim~\ref{claim:tightening-uniform-loss}]
@@ -124,9 +124,9 @@ For sweepout $j$, stop the flow within distance $1/(2j)$ of $\mathcal S$ and res
 1, & r\geq\tfrac{1}{j}.
 \end{cases}
 \]
-The cutoff $\chi_j$ is obtained by evaluating this function at the distance $d((V,m),\mathcal S)$, giving
+The cutoff $\chi_j$ is obtained by evaluating this function at the distance $\mathfrak d((V,m),\mathcal S)$, giving
 \[
-\chi_j(V,m)=\eta_j\!\left(d((V,m),\mathcal S)\right).
+\chi_j(V,m)=\eta_j\!\left(\mathfrak d((V,m),\mathcal S)\right).
 \]
 For a pair $(V,m)$ where $\chi_j>0$, use its flow for time $\chi_j(V,m)T(V,m)$. At the slice pair this gives the deformed filling
 \[
@@ -135,7 +135,7 @@ For a pair $(V,m)$ where $\chi_j>0$, use its flow for time $\chi_j(V,m)T(V,m)$. 
 \]
 Where $\chi_j=0$ use the identity and set $\widetilde\Omega_t^j=\Omega_t^j$. This includes $\mathcal S$, where $T$ is undefined.
 
-\emph{Sweepout conditions.} Fix $j$. All moving pairs lie in the compact subset of $\mathcal K\setminus\mathcal S$ given by $d((V,m),\mathcal S)\geq1/(2j)$. Choose a finite cover by neighborhoods of locally common support. The union of the corresponding supports is compact in $M$ and supports every field used for this sweepout. The maps fix its complement, so adjoining it to the original common support gives a compact set containing every deformed filling.
+\emph{Sweepout conditions.} Fix $j$. All moving pairs lie in the compact subset of $\mathcal K\setminus\mathcal S$ given by $\mathfrak d((V,m),\mathcal S)\geq1/(2j)$. Choose a finite cover by neighborhoods of locally common support. The union of the corresponding supports is compact in $M$ and supports every field used for this sweepout. The maps fix its complement, so adjoining it to the original common support gives a compact set containing every deformed filling.
 
 The slice pair varies continuously with $t$. Off $\mathcal S$ the field and the chosen time vary continuously, and on a neighborhood of $\mathcal S$ the map is the identity. At the cutoff threshold outside the fixed set, the duration tends to zero from the moving side. Thus the diffeomorphisms vary continuously in $C^1$ with $t$. They preserve the physical boundary. Pushing forward the fillings and their interior boundary varifolds on the common compact support preserves both required continuities, in $L^1$ for the fillings and weakly as varifolds for the slices.
 
@@ -151,7 +151,7 @@ Take any subsequence $\widetilde S_{j_k}$ and times $t_k\in[0,1]$ for which the 
 \]
 the original masses also tend to $W_{\mathrm{good}}(U)$, and the loss $m_{t_k}^{j_k}-\|\widetilde V_k\|(M)$ tends to zero.
 
-We claim that $d((V_{t_k}^{j_k},m_{t_k}^{j_k}),\mathcal S)\to0$. Otherwise, on a further subsequence these distances are at least some $a>0$. Once $1/j_k\leq a$, every such pair has $\chi_{j_k}=1$. The pairs satisfying $d((V,m),\mathcal S)\geq a$ form a nonempty compact subset of $\mathcal K\setminus\mathcal S$. By Claim~\ref{claim:tightening-uniform-loss}, on this set the full-time loss $-D(V,m,T(V,m))$ has a strictly positive minimum. Each selected slice on this subsequence loses at least that much area, contradicting the vanishing loss.
+We claim that $\mathfrak d((V_{t_k}^{j_k},m_{t_k}^{j_k}),\mathcal S)\to0$. Otherwise, on a further subsequence these distances are at least some $a>0$. Once $1/j_k\leq a$, every such pair has $\chi_{j_k}=1$. The pairs satisfying $\mathfrak d((V,m),\mathcal S)\geq a$ form a nonempty compact subset of $\mathcal K\setminus\mathcal S$. By Claim~\ref{claim:tightening-uniform-loss}, on this set the full-time loss $-D(V,m,T(V,m))$ has a strictly positive minimum. Each selected slice on this subsequence loses at least that much area, contradicting the vanishing loss.
 
 By compactness of $\mathcal K$, pass to a further subsequence on which the original pairs converge to $(V_*,W_{\mathrm{good}}(U))$. This pair lies in the closed set $\mathcal S$. Since $W_{\mathrm{good}}(U)>5\Per(U)$, its first coordinate $V_*$ is stationary with free boundary.
 

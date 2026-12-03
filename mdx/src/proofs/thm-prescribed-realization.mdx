@@ -1,31 +1,33 @@
 export const notation = "realization";
 
-The <Ref to="critical-set-of-paths" place="critical-set-of-paths">critical set</Ref> of a minimizing sequence consists of the varifold limits of slices whose masses tend to the width. We first show that each such set contains a regular realization using relative cycles. We then vary the choice of sequence at a generic metric to control the support index. A separate compactness argument treats the bounded area spectrum.
+We first select a regular member of the <Ref to="critical-set-of-paths">critical set</Ref> of any given minimizing sequence using relative cycles. We then vary the choice of sequence at a <Ref to="generic-metrics">$C^\infty$-generic</Ref> metric to control the support index. A separate compactness argument treats the bounded area spectrum.
 
 The deformation tools act on relative cycles. A cycle does not distinguish a filling from its complement, so we first identify which cycle competitors preserve the two given fillings.
 
 <Statement id="claim-realization-exact-fillings" />
 
-With the endpoints fixed, the next task is to replace each strong path by small mass steps. Height control alone would allow new critical limits. We also need to locate the vertex limits among those of the original sequence.
+With the endpoints fixed, the next task is to replace each <Ref to="filling-path">filling path</Ref> by small mass steps. Height control alone would allow new critical limits. We also need to locate the vertex limits among those of the original sequence.
 
 <Statement id="claim-realization-discretization" />
 
-We can now tighten a sequence and discretize it without losing track of its <Ref to="critical-set-of-paths">critical set</Ref>. Stationarity alone gives no regularity. Almost minimization supplies the additional hypothesis for boundary regularity.
+The mass of every member of the critical set is given by <Ref to="lem-critical-varifold-mass" />. To obtain regularity we must find one member that is both stationary and almost minimizing.
 
 <Statement id="claim-realization-regular-critical-limit" />
 
-The preceding construction works for any fixed smooth metric satisfying the width gap. To select a realization of low index, we first need to enumerate the possible regular supports at a single metric.
+<Ref to="claim-realization-regular-critical-limit" /> gives a regular critical member for every minimizing sequence at a fixed metric satisfying the width gap. We now choose metrics for which the components are <Ref to="statements-def-almost-proper-for-a-proper-embedding-the-wall-contact">proper</Ref> and <Ref to="nondegenerate-free-boundary-hypersurface">nondegenerate</Ref> and the connected candidates can be enumerated.
 
 <Statement id="claim-realization-generic-candidates" />
 
-Fix a metric from <Ref to="claim-realization-generic-candidates" />. Its countability conclusion lets us exclude the high-index candidates successively. The exclusion must hold for one minimizing sequence while keeping both endpoint fillings fixed.
+<PaperObject id="proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by" />
+
+At any metric from <Ref to="claim-realization-generic-candidates" />, there are at most countably many such unions. We can therefore exclude the high-index candidates one at a time.
 
 <Statement id="claim-realization-index-avoidance" />
 
-Applying <Ref to="claim-realization-regular-critical-limit" /> to the sequence from <Ref to="claim-realization-index-avoidance" /> gives a regular realization at the width. Its components are proper by <Ref to="claim-realization-generic-candidates" />, and <Ref to="claim-realization-index-avoidance" /> bounds their total support index by one. For localization we also need limits of bounded weighted areas to remain in the same spectrum.
+Apply <Ref to="claim-realization-regular-critical-limit" /> to the sequence from <Ref to="claim-realization-index-avoidance" />. The resulting critical member has mass equal to the width by <Ref to="lem-critical-varifold-mass" />. Its components are proper by <Ref to="claim-realization-generic-candidates" />, so the exclusion in <Ref to="claim-realization-index-avoidance" /> gives <Ref to="support-index">total support index</Ref> at most one. For localization we also need closedness of the bounded area spectrum.
 
 <Statement id="claim-realization-bounded-spectrum" />
 
-The realization above gives the asserted width and index bound. By <Ref to="claim-realization-generic-candidates" /> there are only countably many finite choices of components and integer weights, so the bounded spectrum is countable. Together with <Ref to="claim-realization-bounded-spectrum" /> this proves the theorem.
+<Ref to="claim-realization-generic-candidates" /> gives at most countably many finite choices of components and positive integer weights. Thus $S_H$ is countable, and <Ref to="claim-realization-bounded-spectrum" /> gives closedness. This completes the proof.
 
 <span className="qed">□</span>

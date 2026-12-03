@@ -1,13 +1,12 @@
 export const notation = "realization";
 
-For a finite-perimeter filling $E$ modulo volume zero, the relative boundary map is $E\mapsto[\partial\llrr{E}]$. We identify its value with its canonical representative $\partial_I E$ of zero mass on $\partial X$. All cycle operations, distances and masses below are relative to the wall, with mod-two coefficients. Here $\Per_k(E)$ is the relative perimeter. Write $|D|=\operatorname{Vol}_k(D)$ for the volume of a region and, for a relative cycle $T$, write $|T|$ for the varifold of its canonical representative. Thus $\mathbf M(\partial_I E)=\Per_k(E)$.
+For a <Ref to="notes-preliminaries-filling-current">filling</Ref> $E$, the relative boundary map is $E\mapsto[\partial\llrr{E}]$. We identify its value with its canonical representative $\partial_I E$ of zero mass on $\partial X$. All cycle operations, distances and masses below are relative to the wall, with mod-two coefficients. Here $\Per_k(E)$ is the relative perimeter. Write $|D|=\operatorname{Vol}_k(D)$ for the volume of a region and, for a relative cycle $T$, write $|T|$ for the varifold of its canonical representative. Thus $\mathbf M(\partial_I E)=\Per_k(E)$.
 
 The following lifting statement distinguishes selecting an initial sheet from preserving a terminal one.
 
 <Statement id="claim-realization-boundary-cover" />
 
-Any strong exact-endpoint path $E(t)$ is flat homotopic to any other $F(t)$ with
-these ends using the Morse sublevels from the proof of <Ref to="claim-realization-boundary-cover" />. The homotopy consists of the fillings
+Any two <Ref to="filling-path">filling paths</Ref> $E(t)$ and $F(t)$ with the same exact endpoint fillings, are flat homotopic using the Morse sublevels from the proof of <Ref to="claim-realization-boundary-cover" />. The homotopy consists of the fillings
 
 $$
 (E(t)\setminus D_s)\cup(F(t)\cap D_s).
@@ -19,8 +18,7 @@ three symmetric-difference volumes for $E$, $F$ and $D$. At $t=0,1$
 the filling is independent of $s$. Only volume continuity is needed for this relative homotopy. Conversely, append the connectors
 of <Ref to="lem-endpoint-connector" /> to each path in a sequence in
 $\Pi$. At end $j=0,1$ their heights are at most $\Per_k(E_j)+o(1)$.
-The limsup of the original heights is at least $\max_j \Per_k(E_j)$ by strong
-endpoint convergence. Appending preserves this limsup. Put
+The limsup of the original heights is at least $\max_j \Per_k(E_j)$ by endpoint convergence in the topology of <Ref to="def-sweepout#statement.continuity">(sw2)</Ref>. Appending preserves this limsup. Put
 $\gamma=\mathbf L(\Pi;k)-\max_j\Per_k(E_j)>0$. For a minimizing sequence, the added pieces
 have heights bounded away from $\mathbf L(\Pi;k)$. Hence the limits of varifolds of
 slices of mass tending to $\mathbf L(\Pi;k)$ come from the original paths, and those paths are retained in the concatenation.

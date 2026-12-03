@@ -5,6 +5,7 @@ import 'katex/dist/katex.min.css';
 import './site/base.css';
 import './site/site.css';
 import './site/notes.css';
+import { revealPlace } from './pages/places.js';
 import { canonicalChapter } from './pages/chapter-route.js';
 import { objectSection } from './paperObjects.js';
 import { Docs } from './pages/Docs.jsx';
@@ -27,7 +28,11 @@ function App() {
     const onHash = () => {
       const route = segments();
       const canonical = '#/' + route.filter(Boolean).join('/');
-      if (route[0] === 's' && canonical !== window.location.hash) window.history.replaceState(null, '', canonical);
+      if (route[0] === 's' && canonical !== window.location.hash) {
+        window.history.replaceState(null, '', canonical);
+        // A legacy link can resolve to the current chapter and place after the reader has scrolled away.
+        if (route[2]) revealPlace(route[2]);
+      }
       setRoute(route);
     };
     onHash();

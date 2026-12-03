@@ -23,8 +23,10 @@ export const paperTerms = [
   [String.raw`\Per(\Omega_t)`, 'notes-preliminaries-slice-area-and-perimeter'],
 ];
 
+const fillingPathClass = [String.raw`\Pi`, 'def-filling-path-class'];
+
 export const fixedClassTerms = [
-  [String.raw`\Pi`, 'contexts-metric-deformation-fixed-class-of-filling-paths'],
+  fillingPathClass,
   [String.raw`\Phi_i(t)`, 'competing-path-filling'],
   [String.raw`\Phi_i`, 'proofs-lem-metric-width-gap-a-particular-path-in-the-competing-sequence'],
 ];
@@ -42,7 +44,7 @@ const boundaryFieldTerms = [
 ];
 
 export const sectionTerms = {
-  'localization': [[String.raw`\Per(U)`, 'notes-no-escape-to-infinity-interior-face-mass', { exactSource: true }]],
+  'localization': [fillingPathClass, [String.raw`\Per(U)`, 'notes-no-escape-to-infinity-interior-face-mass', { exactSource: true }]],
 };
 
 const indexDomainTerms = [
@@ -56,7 +58,7 @@ const tighteningTerms = [
   ['V', 'proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first'],
   ['m', 'recorded-mass'],
   ['C', 'proofs-prop-pt-minimizing-the-fixed-mass-ceiling-in-the-compact'],
-  ['d', 'proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs'],
+  [String.raw`\mathfrak d`, 'proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs'],
   [String.raw`\mathcal K`, 'proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss'],
   ['X(V,m)', 'proofs-prop-pt-minimizing-tightening-field'],
   ['T(V,m)', 'proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at'],
@@ -80,7 +82,7 @@ const tighteningTerms = [
   ['\\chi_j(V,m)', 'proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the'],
   ['F_s^{V,m}', 'proofs-prop-pt-minimizing-flow-for-the-chosen-pair'],
   ['dV', 'def-varifold'],
-  [String.raw`d((V,m),\mathcal S)`, 'proofs-prop-pt-minimizing-distance-to-the-inactive-set'],
+  [String.raw`\mathfrak d((V,m),\mathcal S)`, 'proofs-prop-pt-minimizing-distance-to-the-inactive-set'],
   [String.raw`(V,m)`, 'proofs-prop-pt-minimizing-the-pair-determining-the-choice-of-tightening'],
   [String.raw`\mathcal S`, 'proofs-prop-pt-minimizing-inactive-or-stationary-pairs'],
   [String.raw`\text{ is stationary }\allowbreak\text{with free boundary}`, 'def-stationary#statement.free-boundary'],
@@ -96,6 +98,9 @@ const tighteningTerms = [
 ];
 
 export const scopedTerms = {
+  'statements/def-filling-path-class.mdx': [
+    [String.raw`\mathbf F`, 'filling-distance'],
+  ],
   'statements/def-morse-index.mdx': indexDomainTerms,
   'objects/morse-index-touching-set.mdx': indexDomainTerms,
   'equations/morse-index-second-variation.mdx': [
@@ -154,6 +159,8 @@ export const readingWords = {
   'relative flat distance':'proofs-thm-prescribed-realization-relative-flat-distance',
   'relative cycle':'def-relative-cycle',
   'relative cycles':'def-relative-cycle',
+  'filling path':'filling-path',
+  'filling paths':'filling-path',
   'finite-perimeter filling':'notes-preliminaries-caccioppoli-set',
   'finite-perimeter set':'notes-preliminaries-caccioppoli-set',
   'compact containment':'notes-preliminaries-compact-containment',
@@ -165,7 +172,7 @@ export const readingWords = {
   'interior stationarity':'def-stationary#statement.interior',
   'transverse Morse function':'def-boundary-transverse',
   'coarea':'lem-coarea',
-  'strong distance':'proofs-thm-prescribed-realization-strong-distance',
+  'distance for (sw2)':'filling-distance',
   'critical set':'critical-set-of-paths',
   'support index':'support-index',
   'Morse index':'free-boundary-morse-index',

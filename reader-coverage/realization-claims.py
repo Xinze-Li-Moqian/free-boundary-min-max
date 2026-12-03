@@ -14,10 +14,23 @@ def slug(label):
     return label.replace(':', '-')
 
 def compare(file, tex, mdx):
+    # Preserve each item's ordinal when comparing the print list to its reader labels.
+    def numbered_list(match):
+        items = re.split(r'\\item\b', match[1])
+        ordinals = ('i', 'ii', 'iii', 'iv')
+        assert not items[0].strip() and 1 <= len(items)-1 <= len(ordinals)
+        return ' '.join(f"({label}) {item}" for label, item in zip(ordinals, items[1:]))
+    mdx = re.sub(r'<PaperObject id="([^"]+)"\s*/>', lambda m: source('objects',m[1]), mdx)
+    tex = re.sub(r'\\hypertarget\{[\w-]+\}\{\}', '', tex)
+    mdx = re.sub(r'<Part of="([^"]+)" name="([^"]+)"\s*/>', lambda m: source('parts/'+m[1],m[2]), mdx)
+    tex = re.sub(r'\\hyperref\[[^\]]+\](?=\{)|\\label\{[^}]+\}', '', tex)
+    tex = re.sub(r'\\hyperlink\{[\w-]+\}\{([^{}]+)\}', r'\1', tex)
+    tex = re.sub(r'\\begin\{enumerate\}\[label=\(\\roman\*\),leftmargin=\*\]([\s\S]*?)\\end\{enumerate\}', numbered_list, tex)
     tex = re.sub(r'\\subclaimsof\{[^}]+\}', '', tex)
     tex = re.sub(r'\\cite(?:\[([^\]]*)\])?\{([^}]+)\}', lambda m: m[2]+' '+(m[1] or ''), tex)
     tex = re.sub(r'(?:Claim|Lemma|Theorem|Proposition|Definition)?[~ ]*\\(?:eq)?ref\{([^}]+)\}', lambda m: ' '+slug(m[1])+' ', tex)
     tex = re.sub(r'\\(?:emph|textit)\{([^{}]*)\}',r'\1',tex).replace(r"\'e","é").replace(r'\S','§')
+    mdx = mdx.replace('<Ref to="def-sweepout#statement.continuity">(sw2)</Ref>', ' sw-continuity ')
     mdx = re.sub(r'^export const .*$|<b className="note-def-title">[^\n]+|<span className="qed">□</span>', '', mdx, flags=re.M)
     mdx = re.sub(r'<Citation work="([^"]+)">[^<]+</Citation>',r' \1 ',mdx)
     mdx = re.sub(r'<Ref to="([^"]+)"\s*/>',r' \1 ',mdx)

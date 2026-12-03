@@ -238,7 +238,7 @@ async function interactions(page,browser,sections) {
   await page.waitForSelector('.reading-card[data-kind="Equation"]');
   await page.screenshot({path:path.join(outputDir,'width-card.png')});
   const panel='.reading-card[data-depth="0"]';
-  for(const id of ['contexts-metric-deformation-fixed-class-of-filling-paths','competing-path-filling','def-relative-perimeter']) {
+  for(const id of ['def-filling-path-class','competing-path-filling','def-relative-perimeter']) {
     const child=await page.$(panel+' a[data-object="'+id+'"]'); assert.ok(child,id);
     await child.focus(); await page.keyboard.press('Enter');
     await page.waitForSelector('.reading-card[data-depth="1"]');

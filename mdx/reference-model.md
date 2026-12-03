@@ -4,7 +4,7 @@
 
 A result has one stable identity and one authoritative statement for each manuscript revision. Theorem, lemma, proposition and corollary are editorial roles of a result. Its proof can live in another chapter, contain another result, or be supplied by a cited source. Definitions, equations, figures and external works can also be targets without acquiring a proof field.
 
-An address consists of a document key, an object label and an optional named part. For example, the address `free-boundary-min-max:lem-metric-width-gap#statement.width-bounds` identifies the two-sided estimate in Lemma 7.5. The document key can be omitted inside this paper. A part name is chosen for its mathematical meaning. Section numbers, display numbers, chapter paths and DOM IDs are generated or resolved separately. Published labels and old chapter URLs should continue to resolve after a move or renumbering.
+An address consists of a document key, an object label and an optional named part. For example, the address `free-boundary-min-max:lem-metric-width-gap#statement.width-bounds` identifies the two-sided estimate in Lemma 7.8. The document key can be omitted inside this paper. A part name is chosen for its mathematical meaning. Section numbers, display numbers, chapter paths and DOM IDs are generated or resolved separately. Published labels and old chapter URLs should continue to resolve after a move or renumbering.
 
 A part belongs to one object. A numbered equation that already has its own identity, such as `eq-fixed-class-width`, can be referenced directly by several results. Reusing it reads the same source. A preview embedded in a second place gets its own instance-specific accessibility IDs and links back to the canonical occurrence.
 
@@ -49,7 +49,7 @@ Rendering a reference does not recursively expand the references it contains. A 
 
 ## Worked example from this chapter
 
-Lemma 7.5 is a useful first implementation case because its statement relies on notation introduced just before it. The width estimate is the first separately addressable part of a statement in this reader.
+Lemma 7.8 is a useful first implementation case because its statement relies on notation introduced just before it. The width estimate is the first separately addressable part of a statement in this reader.
 
 | Target | Material to display |
 | --- | --- |
@@ -72,7 +72,7 @@ In particular, the summary makes no assertion of strict increase between every p
 
 The canonical occurrence owns the DOM anchors. A reading card renders the same source without those anchors. A reference inside a card can open a child card on hover or activation. Each parent stays mounted with its disclosures and scroll position intact. Back or Escape dismisses the current layer. On a narrow screen the top card occupies the reading surface. A reference back to an ancestor reuses that card on activation.
 
-The current manuscript provides concrete regression cases. Theorem 1.1 has its proof reached from §7.3. Lemma 7.4 occurs inside the proof of Proposition 7.1. Lemma 7.5 and Proposition 7.7 share chapter-level hypotheses. These cases exercise three different relationships: canonical location, containment and mathematical context.
+The current manuscript provides concrete regression cases. Theorem 1.1 has its proof reached from §7.3. Lemma 7.4 occurs inside the proof of Proposition 7.1. Lemma 7.8 and Proposition 7.10 share chapter-level hypotheses. These cases exercise three different relationships: canonical location, containment and mathematical context.
 
 ## Concept cards
 

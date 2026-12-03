@@ -15,7 +15,7 @@ test('the membership, path and time evaluation in the fixed class retain their o
   const value = bindComponents(tex`\Phi_i(t)\in\Pi`, index, options, 'membership', 'membership');
   assert.match(value, /objref\{competing-path-filling\}/);
   assert.match(value, /mathrel\{\\objref\{membership\}\{\\in\}/);
-  assert.match(value, /objref\{contexts-metric-deformation-fixed-class-of-filling-paths\}/);
+  assert.match(value, /objref\{def-filling-path-class\}/);
 });
 
 test('accented variables and pre-existing operand links keep their bindings', () => {
@@ -45,7 +45,7 @@ test('a scalar limit opens its own reading and a preview never relinks its own r
 test('the numbered width reading links the competing objects in quantifier order', () => {
   const prose=formulaReadings().load('virtual:formula-reading/eq-fixed-class-width.mdx');
   assert.match(prose,/maximum[\s\S]*relative perimeter[\s\S]*limit superior[\s\S]*infimum/);
-  for(const id of ['contexts-metric-deformation-fixed-class-of-filling-paths','competing-path-filling','def-relative-perimeter'])
+  for(const id of ['def-filling-path-class','competing-path-filling','def-relative-perimeter'])
     assert.ok(prose.includes('to="'+id+'"'));
 });
 

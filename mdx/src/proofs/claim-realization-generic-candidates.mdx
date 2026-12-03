@@ -3,8 +3,7 @@ export const notation = "realization";
 Write $N=\partial X$ and let $Y$ be the smooth closed double of $X$.
 Use arbitrary smooth metrics on $Y$. Consider compact connected minimal
 embeddings in $Y$ whose source boundary lies on $N$ and meets $N$
-orthogonally. Their interiors may cross $N$. For a residual set of
-metrics on $Y$ every such embedding with nonempty boundary has trivial
+orthogonally. Their interiors may cross $N$. For <Ref to="generic-metrics">$C^\infty$-generic</Ref> metrics on $Y$ every such embedding with nonempty boundary has trivial
 Jacobi kernel, by Guang–Wang–Zhou, <em>Compactness and generic finiteness for free boundary minimal hypersurfaces, I</em>,
 [<Citation work="GWZ21">GWZ21</Citation>, Theorem 2.8 and Remark 2.9]. For closed embeddings use
 White, <em>On the bumpy metrics theorem for minimal submanifolds</em>, [<Citation work="White17">Whi17</Citation>, Theorem 2.1], with the trivial group. The Jacobi equation
@@ -12,10 +11,10 @@ is on sections of the normal line bundle, with the free boundary Robin
 condition when the source has boundary.
 
 We also require that any such embedding contained in $X$ meet $N$
-only along its source boundary. At a nondegenerate embedding the structure
+only along its source boundary. At a <Ref to="nondegenerate-free-boundary-hypersurface">nondegenerate</Ref> embedding the structure
 theorem gives a unique local branch over an open metric neighborhood.
 Indeed the metric projection is Fredholm of index zero with kernel the
-Jacobi fields, by the structure theorem of Ambrozio–Carlotto–Sharp [<Citation work="ACS18">ACS18</Citation>, Theorem 35] for proper embeddings. Its normal-graph charts at the true edge and the Robin linearization also apply when the interior crosses the constraint, as explained in [<Citation work="GWZ21">GWZ21</Citation>, Remark 2.9]. For closed embeddings use
+<Ref to="free-boundary-jacobi-field">Jacobi fields</Ref>, by the structure theorem of Ambrozio–Carlotto–Sharp [<Citation work="ACS18">ACS18</Citation>, Theorem 35] for proper embeddings. Its normal-graph charts at the true edge and the Robin linearization also apply when the interior crosses the constraint, as explained in [<Citation work="GWZ21">GWZ21</Citation>, Remark 2.9]. For closed embeddings use
 [<Citation work="White17">Whi17</Citation>, Theorem 2.3]. The branch condition that the image either
 has a point outside $X$ or is properly embedded in $X$ is open.
 For the latter assertion, orthogonality gives uniform transversality on
@@ -42,11 +41,11 @@ and restrict their metric domains to smooth metrics. Elliptic regularity
 makes each solution there smooth. In each domain the exceptional set is
 relatively closed nowhere dense, hence nowhere dense in the full metric
 space. Intersecting these requirements with the preceding nondegeneracy
-conditions gives a residual set containing a dense $G_\delta$
+conditions gives a <Ref to="generic-metrics">residual set</Ref> containing a dense $G_\delta$
 $\bigcap_j G_j$ in the smooth metrics on $Y$, where each $G_j$
 is open dense.
 
-The conclusion holds on a residual set $\mathcal R$ of smooth metrics
+The conclusion holds on a <Ref to="generic-metrics">residual set</Ref> $\mathcal R$ of smooth metrics
 on $X$ itself. Indeed, metric restriction <Ref symbol to="metric-restriction-map" place="metric-restriction-map">$r$</Ref> is an open
 surjection. Restriction of smooth symmetric tensors is a continuous
 linear surjection of Fréchet spaces by extension in collars and a
@@ -63,15 +62,15 @@ $$
 $$
 
 For each metric in the resulting $\mathcal R$, every $G_j$ is dense
-on its fiber, so there is an extension in $\bigcap_jG_j$. Every
+on its fiber, so there is an extension in $\bigcap_jG_j$. Every compact
 almost properly embedded free boundary minimal hypersurface in $X$
 is a constrained solution for this extension. It is therefore proper and
 has trivial Jacobi kernel on its own normal bundle.
 
 Take any metric $k$ in $\mathcal R$. There are at most
-countably many connected embedded solutions for $k$: each is isolated
+countably many connected compact embedded solutions for $k$: each is isolated
 modulo reparametrization in the fixed-metric fiber of the preceding
-second-countable charts. Thus there are countably many finite
+second-countable charts. A compact hypersurface has finitely many connected components. Properness and absence of Jacobi fields hold componentwise. Thus there are at most countably many finite
 positive-integer weighted unions of them of mass $\mathbf L(\Pi;k)$, with no bound on
 index needed for this count. This supplies directly the countability
 used in [<Citation work="GLWZ20">GLWZ21</Citation>, Proposition 5.3], which is stated for bumpy metrics.

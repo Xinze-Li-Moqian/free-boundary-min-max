@@ -1,7 +1,31 @@
 export const notation = "realization";
 
-export const meta = {"kind": "Claim", "number": "7.6.A", "section": "localization", "setup": "prescribed-claim-context"};
+export const meta = {"kind": "Claim", "number": "7.9.A", "section": "localization", "setup": "prescribed-claim-context"};
 
-<b className="note-def-title">Claim 7.6.A (Exact endpoint fillings).</b>
+<b className="note-def-title">Claim 7.9.A (Exact endpoint fillings).</b>
 
-The width $\mathbf L(\Pi;k)$ equals the infimum of the heights of strong paths from $E_0$ to $E_1$. Under the strict endpoint gap, every minimizing sequence in $\Pi$ can be made exact at both ends without changing its critical set.
+<span className="item-label">(i)</span> The width of <Ref to="def-filling-path-class">the class</Ref> can be computed using <Ref to="filling-path">filling paths</Ref> with exact endpoints:
+
+$$
+\mathbf L(\Pi;k)=
+\inf_{\substack{\Phi\ \text{a filling path}\\
+\Phi(0)=E_0,\ \Phi(1)=E_1}}
+\ \max_{t\in[0,1]}\Per_k(\Phi(t)).
+$$
+
+<span className="item-label">(ii)</span> If
+
+$$
+\mathbf L(\Pi;k)>\max\{\Per_k(E_0),\Per_k(E_1)\},
+$$
+
+then every minimizing sequence $\{\Phi_i\}\in\Pi$ admits a minimizing sequence $\{\widehat\Phi_i\}\in\Pi$ such that, for every $i$,
+
+$$
+\begin{gathered}
+\widehat\Phi_i(0)=E_0,\qquad \widehat\Phi_i(1)=E_1,\\
+\max_{t\in[0,1]}\Per_k(\widehat\Phi_i(t))\longrightarrow\mathbf L(\Pi;k),\\
+\objref{critical-set-of-paths}{\mathcal C(\{\widehat\Phi_i\})}
+=\objref{critical-set-of-paths}{\mathcal C(\{\Phi_i\})}.
+\end{gathered}
+$$

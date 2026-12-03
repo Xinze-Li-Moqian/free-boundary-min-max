@@ -6,7 +6,25 @@ const previousHeadings = {
   '6-3-proof-of-proposition-6-1': 'proof-prop-non-escape',
 };
 
+const previousDefinitions = {
+  'proofs-thm-prescribed-realization-residual-set-of-metrics-on-the-original': 'generic-metrics',
+  'free-boundary-jacobi-field': 'free-boundary-jacobi-field',
+  'nondegenerate-free-boundary-hypersurface': 'nondegenerate-free-boundary-hypersurface',
+  'contexts-metric-deformation-fixed-class-of-filling-paths': 'def-filling-path-class',
+  'statements-thm-prescribed-realization-prescribed-filling-class': 'def-filling-path-class',
+  'proofs-thm-prescribed-realization-strong-distance': 'filling-distance',
+  'proofs-thm-prescribed-realization-add-symmetric-difference-volume-of-the-fillings-to': 'filling-distance',
+};
+
+export function canonicalObjectId(id) {
+  return Object.hasOwn(previousDefinitions, id) ? previousDefinitions[id] : id;
+}
+
 export function canonicalChapter(section, place, objectSection) {
+  if (section === 'localization' || section === 'appendix') {
+    const target = previousDefinitions[place];
+    if (Object.hasOwn(previousDefinitions, place)) return [objectSection(target), target];
+  }
   if (section === 'appendix') {
     const id = place ?? 'app-realization';
     return [objectSection(id.replace(/^proof-/, '')) ?? 'localization', id];
