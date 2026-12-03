@@ -1,0 +1,9 @@
+Let $C_1,\dots,C_N$ be the components of $U$. By <Ref to="lem-width-comparison">Lemmas 4.1</Ref> and <Ref to="lem-components">4.2</Ref>,
+
+$$
+\Win(U)\ge W(U)>\mathcal H^n(\partial_IU)\ge\Per(U)=\sum_i\Per(C_i),
+$$
+
+and $\Win(C_i)\ge\Per(C_i)$. Suppose $\Win(C_i)=\Per(C_i)$ for all $i$. For $q>0$ choose inside paths $\{E^i_t\}$ of $C_i$ of height at most $\Per(C_i)+q$, and run them one after another, keeping the components already swept: on the $i$-th piece use $\bigcup_{j<i}C_j\cup E^i_t$. The closures are disjoint, so the varifolds of these sets are the sums of the varifolds of the pieces, and the concatenation is an inside path of $U$ of height at most $\sum_i\Per(C_i)+q$. Letting $q\to0$ contradicts the display. Hence some component $C$ satisfies $\Win(C)>\Per(C)$.
+
+A path from $\varnothing$ to $U$ starts disjoint from $C$ and ends containing $C$, so $\Word(C)\le W(U)$. Inside paths of $C$ are ordinary, so $\Word(C)\le\Win(C)$. Finally $\Delta\le L$ is the last inequality of <Ref to="lem-width-comparison">Lemma 4.1</Ref>.

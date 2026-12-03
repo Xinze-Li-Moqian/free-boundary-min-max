@@ -1,0 +1,21 @@
+{
+  "\\Vol": "\\mathrm{Vol}",
+  "\\R": "\\mathbb{R}",
+  "\\Z": "\\mathbb{Z}",
+  "\\N": "\\mathbb{N}",
+  "\\diam": "\\operatorname{\\textbf{diam}}",
+  "\\llrr": "\\llbracket #1 \\rrbracket",
+  "\\fcy": "\\mathcal{Z}",
+  "\\Per": "\\operatorname{Per}",
+  "\\Win": "W_{\\mathrm{in}}",
+  "\\Word": "W_{\\mathrm{ord}}",
+  "\\Xtan": "\\mathfrak X_{\\mathrm{tan}}(M)",
+  "\\dmass": "d_{\\mathbf M}",
+  "\\good": "\\mathscr G",
+  "\\pairs": "\\mathscr A_r",
+  "\\aug": "\\mathcal K_\\Lambda",
+  "\\crit": "\\mathcal C",
+  "\\statL": "\\mathcal S_L",
+  "\\inda": "\\operatorname{ind}",
+  "\\intM": "\\operatorname{int}M"
+}

@@ -1,0 +1,101 @@
+\section{Preliminaries}\label{ch:preliminaries}
+
+Throughout the paper $(M^{n+1},g)$ is a connected, complete, noncompact Riemannian manifold with smooth nonempty boundary $\partial M$, and $2\le n\le6$. We write $\intM=M\setminus\partial M$. Open sets, closures and topological boundaries are taken relative to $M$. Distances are measured in the intrinsic length metric $d$ of $(M,g)$, and for $D\subset M$ and $r>0$ we put
+\[
+N_r(D)=\{x\in M:d(x,\overline D)<r\}.
+\]
+
+\subsection{The ambient manifold and smooth domains}
+
+\begin{lemma}\label{lem:hopf-rinow}
+Every closed bounded subset of $M$ is compact.
+\end{lemma}
+
+\begin{proof}
+With its length metric, $M$ is a complete and locally compact length space. The Hopf--Rinow--Cohn-Vossen theorem~\cite[\S2.5.3]{BBI01} shows that its closed balls are compact.
+\end{proof}
+
+In particular $\overline{N_r(D)}$ is compact for every bounded $D$ and every $r>0$. No bound on the geometry of $M$ outside such sets is used.
+
+\begin{definition}\label{def:smooth-domain}
+A \emph{smooth domain} is a bounded open set $D\subset M$ whose topological boundary $\partial D$ is a compact smooth embedded hypersurface of $M$ with manifold boundary $\partial D\cap\partial M$, meeting $\partial M$ transversally, such that near each point of $\partial D$ the set $D$ lies on exactly one side of $\partial D$. Its \emph{interior face} is $\partial_ID=\partial D\cap\intM$.
+\end{definition}
+
+\begin{remark}\label{rmk:cracks}
+If $U$ is a bounded open set whose boundary is a compact smooth hypersurface transverse to $\partial M$, but $U$ may lie on both sides of some components of $\partial U$, then $\widehat U=\operatorname{int}_M\overline U$ is a smooth domain. It differs from $U$ by a null set, has the same closure, and satisfies $\partial_I\widehat U\subset\partial_IU$. The widths below depend only on the measure class of the target. Hence Theorem~\ref{thm:main} for $\widehat U$ implies Theorem~\ref{thm:main} for $U$, and we assume from now on that $U$ is a smooth domain.
+\end{remark}
+
+\subsection{Caccioppoli sets and relative perimeter}
+
+A \emph{Caccioppoli set} is a measurable set $E\subset M$ of compact closure, considered up to null sets, whose indicator has bounded variation in $\intM$. For a Borel set $B\subset M$ we write
+\[
+\Per(E;B)=|D\chi_E|(B\cap\intM),\qquad \Per(E)=\Per(E;M),\qquad \mu_E=|D\chi_E|\llcorner\intM ,
+\]
+where $D\chi_E$ is the distributional derivative in $\intM$. By De Giorgi's theorem, $\mu_E=\mathcal H^n\llcorner(\partial^*E\cap\intM)$, where $\partial^*E$ is the reduced boundary~\cite[Theorem~3.59]{AFP00}. We denote by $|\partial_IE|$ the unoriented multiplicity-one varifold on the Grassmann bundle $G_n(M)$ associated with $\partial^*E\cap\intM$; its weight is $\mu_E$. The part of $\partial^*E$ on $\partial M$ is never counted. Since $E$ has compact closure, its extension by zero across $\partial M$ in a smooth local extension of $M$ also has finite perimeter.
+
+\begin{lemma}\label{lem:lattice}
+For Caccioppoli sets $E,F$,
+\begin{align}
+\Per(E\cap F)+\Per(E\cup F)&\le\Per(E)+\Per(F),\label{eq:submodular}\\
+\Per(E\setminus F)+\Per(F\setminus E)&\le\Per(E)+\Per(F),\label{eq:submodular-diff}
+\end{align}
+and $\mu_{E\cap F}$, $\mu_{E\cup F}$, $\mu_{E\setminus F}$ are each bounded by $\mu_E+\mu_F$. If $C$ is a smooth domain, $S=\partial_IC$, and $a,b\in[0,1]$ are the traces of $\chi_E$ on $S$ from inside and outside $C$, then
+\begin{equation}\label{eq:trace-formula}
+\begin{aligned}
+\Per(E)&=\Per(E;C)+\Per(E;M\setminus\overline C)+\int_S|a-b|\,d\mathcal H^n,\\
+\Per(E\setminus C)&=\Per(E;M\setminus\overline C)+\int_Sb\,d\mathcal H^n,\\
+\Per(E\cup C)&=\Per(E;M\setminus\overline C)+\int_S(1-b)\,d\mathcal H^n.
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In a chart approximate $\chi_E,\chi_F$ by smooth $u,v$ with values in $[0,1]$, strictly in $BV$. The identities $\nabla(uv)=v\nabla u+u\nabla v$ and $\nabla(u+v-uv)=(1-v)\nabla u+(1-u)\nabla v$ bound $|\nabla(uv)|+|\nabla(u+v-uv)|$ by $|\nabla u|+|\nabla v|$. Lower semicontinuity of total variation, tested with nonnegative weights and summed over a partition of unity, gives~\eqref{eq:submodular} and the measure bounds. Applying them to $E$ and the complement of $F$, which has the same perimeter measure in $\intM$, gives~\eqref{eq:submodular-diff}. Formula~\eqref{eq:trace-formula} is the gluing formula for traces of $BV$ functions across the Lipschitz hypersurface $S$~\cite[Theorem~3.87 and Corollary~3.89]{AFP00}: away from $S$ the derivatives are unchanged, while the jump across $S$ has size $|a-b|$, $b$ or $1-b$. The edge $\partial S\subset\partial M$ is $\mathcal H^n$-null and the face on $\partial M$ is not counted.
+\end{proof}
+
+\begin{lemma}\label{lem:order-interval}
+Let $B\subset A$ be Caccioppoli sets. The infimum of $\Per(E)$ over Caccioppoli sets $E$ with $B\subset E\subset A$ is attained.
+\end{lemma}
+
+\begin{proof}
+The admissible sets lie in the compact set $\overline A$ and a minimizing sequence has bounded perimeter. After extension by zero across $\partial M$ the total variation increases by at most the area of a fixed compact piece of $\partial M$. $BV$ compactness gives an $L^1$-limit, which lies between $B$ and $A$, and lower semicontinuity of $\Per$ shows that it is a minimizer.
+\end{proof}
+
+\subsection{Paths and widths}
+
+\begin{definition}\label{def:paths}
+An \emph{admissible path} is a map $t\mapsto E_t$, $t\in[0,1]$, into Caccioppoli sets such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item all $E_t$ lie in one compact set $K$;
+\item $t\mapsto E_t$ is continuous in $L^1(M)$;
+\item $t\mapsto|\partial_IE_t|$ is continuous for the weak topology of Radon measures on $G_n(M)$.
+\end{enumerate}
+Since all varifolds in (c) are supported over $K$, testing with a function equal to one near $K$ shows that $t\mapsto\Per(E_t)$ is continuous, and (c) is continuity in the $\mathbf F$-metric on varifolds over a fixed compact set. The \emph{height} of the path is $\mathcal H(E)=\max_t\Per(E_t)$. The path is \emph{nested} if $E_s\subset E_t$ for $s\le t$. A \emph{raw path} satisfies (a) and (b) and has $\sup_t\Per(E_t)<\infty$. A path \emph{changes only in} $K'$ if every $E_t\triangle E_0$ lies in $K'$. Admissible homotopies are defined in the same way, with the parameter in $[0,1]^2$. Concatenation and reversal of admissible paths with matching endpoints are admissible, and the height of a concatenation is the maximum of the heights.
+\end{definition}
+
+\begin{definition}\label{def:widths}
+Let $D$ be a Caccioppoli set. We define
+\begin{align*}
+W(D)&=\inf\{\mathcal H(E):\ E_0=\varnothing,\ E_1=D\},\\
+\Win(D)&=\inf\{\mathcal H(E):\ E_0=\varnothing,\ E_1=D,\ E_t\subset D\text{ for all }t\},\\
+\Word(D)&=\inf\{\mathcal H(E):\ E_0\cap D=\varnothing,\ D\subset E_1\},
+\end{align*}
+the infima being taken over admissible paths. Paths in the last class are called \emph{ordinary} for $D$.
+\end{definition}
+
+The width in Theorem~\ref{thm:main} is $W(U)$. All three widths are finite by Lemma~\ref{lem:width-comparison} below.
+
+\subsection{Variations, free boundary minimal hypersurfaces and index}
+
+Let $\Xtan$ denote the space of smooth compactly supported vector fields on $M$ that are tangent to $\partial M$ along $\partial M$, and let $\varphi^X_s$ be the flow of $X\in\Xtan$. For an $n$-varifold $V$ on $M$ of locally finite mass and $X\in\Xtan$ we write
+\[
+\delta V(X)=\int\operatorname{div}_SX\,dV(x,S),\qquad
+Q_V(X)=\int\frac{d^2}{ds^2}\Big|_{s=0}J_S\varphi^X_s(x)\,dV(x,S),
+\]
+where $J_S$ is the Jacobian along the plane $S$. We call $V$ \emph{stationary} if $\delta V(X)=0$ for all $X\in\Xtan$. For stationary $V$, $Q_V$ is a quadratic form on $\Xtan$, and the \emph{index} $\inda(V)$ is the supremum of the dimensions of linear subspaces of $\Xtan$ on which $Q_V$ is negative definite. All integrands have compact support, so these quantities are defined without any assumption on the total mass of $V$.
+
+\begin{definition}\label{def:fbmh}
+A \emph{free boundary minimal hypersurface} is a nonempty smooth embedded hypersurface $\Sigma\subset M$, closed as a subset of $M$, with possibly empty manifold boundary $\partial\Sigma\subset\partial M$, such that $\Sigma$ has zero mean curvature at every point and meets $\partial M$ orthogonally along $\partial\Sigma$. It is \emph{almost properly embedded}: points of $\Sigma\setminus\partial\Sigma$ may lie on $\partial M$, where $\Sigma$ touches $\partial M$ from inside $M$. Its index is $\inda(\Sigma)=\inda(|\Sigma|)$.
+\end{definition}
+
+A closed embedded hypersurface of the complete manifold $M$ is complete in the induced metric. The varifold $|\Sigma|$ is stationary. If $\Sigma'$ is a connected component of $\Sigma$, then $\mathcal H^n(\Sigma')\le\mathcal H^n(\Sigma)$ and $\inda(\Sigma')\le\inda(\Sigma)$: other components stay at positive distance from each compact piece of $\Sigma'$, so a field on which $Q_{|\Sigma'|}$ is negative can be cut off near the other components without changing $Q$. Thus it suffices to prove Theorem~\ref{thm:main} for a possibly disconnected $\Sigma$, and then to take a component that meets $\overline U$.

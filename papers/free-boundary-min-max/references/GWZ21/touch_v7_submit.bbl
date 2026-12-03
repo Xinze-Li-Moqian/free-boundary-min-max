@@ -1,0 +1,274 @@
+\begin{thebibliography}{GLWZ19}
+
+\bibitem[ACS16]{ACS16}
+Lucas Ambrozio, Alessandro Carlotto, and Ben Sharp.
+\newblock Compactness of the space of minimal hypersurfaces with bounded volume
+  and {$p$}-th {J}acobi eigenvalue.
+\newblock {\em J. Geom. Anal.}, 26(4):2591--2601, 2016.
+
+\bibitem[ACS18]{ACS17}
+Lucas Ambrozio, Alessandro Carlotto, and Ben Sharp.
+\newblock Compactness analysis for free boundary minimal hypersurfaces.
+\newblock {\em Calc. Var. Partial Differential Equations}, 57(1):57:22, 2018.
+
+\bibitem[All72]{Al}
+W.K Allard.
+\newblock On the first variation of a varifold.
+\newblock {\em Ann. of Math. (2)}, 95:417--491, 1972.
+
+\bibitem[Alm62]{Alm62}
+Frederick~Justin Almgren, Jr.
+\newblock The homotopy groups of the integral cycle groups.
+\newblock {\em Topology}, 1:257--299, 1962.
+
+\bibitem[Alm65]{Alm65}
+Frederick~Justin Almgren, Jr.
+\newblock The theory of varifolds.
+\newblock {\em Mimeographed notes, Princeton}, 1965.
+
+\bibitem[And85]{An85}
+Michael~T. Anderson.
+\newblock Curvature estimates for minimal surfaces in {$3$}-manifolds.
+\newblock {\em Ann. Sci. \'Ecole Norm. Sup. (4)}, 18(1):89--105, 1985.
+
+\bibitem[Car17]{Carlotto15}
+Alessandro Carlotto.
+\newblock Generic finiteness of minimal surfaces with bounded {M}orse index.
+\newblock {\em Ann. Sc. Norm. Super. Pisa Cl. Sci. (5)}, 17(3):1153--1171,
+  2017.
+
+\bibitem[CKM17]{Chodosh-Ketover-Maximo15}
+Otis Chodosh, Daniel Ketover, and Davi Maximo.
+\newblock Minimal hypersurfaces with bounded index.
+\newblock {\em Invent. Math.}, 209(3):617--664, 2017.
+
+\bibitem[CM00]{CM25}
+T.H. Colding and W.P. Minicozz{i~II}.
+\newblock Embedded minimal surfaces without area bounds in 3-manifolds.
+\newblock In {\em Geometry and topology: {A}arhus (1998)}, volume 258 of {\em
+  Contemp. Math.}, pages 107--120. Amer. Math. Soc., Providence, RI, 2000.
+
+\bibitem[CM04a]{CM10}
+T.H. Colding and W.P. Minicozz{i~II}.
+\newblock The space of embedded minimal surfaces of fixed genus in a
+  3-manifold. {I}. {E}stimates off the axis for disks.
+\newblock {\em Ann. of Math. (2)}, 160(1):27--68, 2004.
+
+\bibitem[CM04b]{CM11}
+T.H. Colding and W.P. Minicozz{i~II}.
+\newblock The space of embedded minimal surfaces of fixed genus in a
+  3-manifold. {II}. {M}ulti-valued graphs in disks.
+\newblock {\em Ann. of Math. (2)}, 160(1):69--92, 2004.
+
+\bibitem[CM04c]{CM12}
+T.H. Colding and W.P. Minicozz{i~II}.
+\newblock The space of embedded minimal surfaces of fixed genus in a
+  3-manifold. {III}. {P}lanar domains.
+\newblock {\em Ann. of Math. (2)}, 160(2):523--572, 2004.
+
+\bibitem[CM04d]{CM13}
+T.H. Colding and W.P. Minicozz{i~II}.
+\newblock The space of embedded minimal surfaces of fixed genus in a
+  3-manifold. {IV}. {L}ocally simply connected.
+\newblock {\em Ann. of Math. (2)}, 160(2):573--615, 2004.
+
+\bibitem[CM11]{CM4}
+T.H. Colding and W.P. Minicozz{i~II}.
+\newblock {\em A course in minimal surfaces}, volume 121 of {\em Graduate
+  Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2011.
+
+\bibitem[CM15]{CM14}
+T.H. Colding and W.P. Minicozz{i~II}.
+\newblock The space of embedded minimal surfaces of fixed genus in a 3-manifold
+  {V}; fixed genus.
+\newblock {\em Ann. of Math. (2)}, 181(1):1--153, 2015.
+
+\bibitem[Cou40]{Cou40}
+Richard Courant.
+\newblock The existence of minimal surfaces of given topological structure
+  under prescribed boundary conditions.
+\newblock {\em Acta Math.}, 72:51--98, 1940.
+
+\bibitem[CS85]{CS85}
+H.~I. Choi and R.~Schoen.
+\newblock The space of minimal embeddings of a surface into a three-dimensional
+  manifold of positive {R}icci curvature.
+\newblock {\em Invent. Math.}, 81(3):387--394, 1985.
+
+\bibitem[DLR18]{DeRa16}
+Camillo De~Lellis and Jusuf Ramic.
+\newblock Min-max theory for minimal hypersurfaces with boundary.
+\newblock {\em Ann. Inst. Fourier (Grenoble)}, 68(5):1909--1986, 2018.
+
+\bibitem[FL14]{FrLi}
+Ailana Fraser and Martin Man-chun Li.
+\newblock Compactness of the space of embedded minimal surfaces with free
+  boundary in three-manifolds with nonnegative {R}icci curvature and convex
+  boundary.
+\newblock {\em J. Differential Geom.}, 96(2):183--200, 2014.
+
+\bibitem[FPZ17]{FPZ17}
+Abigail Folha, Frank Pacard, and Tatiana Zolotareva.
+\newblock Free boundary minimal surfaces in the unit 3-ball.
+\newblock {\em Manuscripta Math.}, 154(3-4):359--409, 2017.
+
+\bibitem[Fra00]{Fra00}
+Ailana~M. Fraser.
+\newblock On the free boundary variational problem for minimal disks.
+\newblock {\em Comm. Pure Appl. Math.}, 53(8):931--971, 2000.
+
+\bibitem[FS11]{FrSc1}
+Ailana Fraser and Richard Schoen.
+\newblock The first {S}teklov eigenvalue, conformal geometry, and minimal
+  surfaces.
+\newblock {\em Adv. Math.}, 226(5):4011--4030, 2011.
+
+\bibitem[FS13]{FrSc2}
+Ailana Fraser and Richard Schoen.
+\newblock Minimal surfaces and eigenvalue problems.
+\newblock In {\em Geometric analysis, mathematical relativity, and nonlinear
+  partial differential equations}, volume 599 of {\em Contemp. Math.}, pages
+  105--121. Amer. Math. Soc., Providence, RI, 2013.
+
+\bibitem[GJ86]{GJ86}
+M.~Gr\"uter and J.~Jost.
+\newblock On embedded minimal disks in convex bodies.
+\newblock {\em Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire}, 3(5):345--390,
+  1986.
+
+\bibitem[GLWZ19]{GWZ18}
+Qiang Guang, Martin Li, Zhichao Wang, and Xin Zhou.
+\newblock Morse index bound for free boundary min-max minimal hypersurfaces and
+  applications.
+\newblock {\em in preparation}, 2019.
+
+\bibitem[GLZ16]{GLZ16}
+Qiang Guang, Martin Li, and Xin Zhou.
+\newblock Curvature estimates for stable free boundary minimal hypersurfaces.
+\newblock {\em J. Reine Angew. Math., to appear, arXiv:1611.02605}, 2016.
+
+\bibitem[HN79]{HN79}
+S.~Hildebrandt and J.~C.~C. Nitsche.
+\newblock Minimal surfaces with free boundaries.
+\newblock {\em Acta Math.}, 143(3-4):251--272, 1979.
+
+\bibitem[Jos86]{Jost86}
+J\"urgen Jost.
+\newblock Existence results for embedded minimal surfaces of controlled
+  topological type. {II}.
+\newblock {\em Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4)}, 13(3):401--426, 1986.
+
+\bibitem[Ket16]{Ket16b}
+Daniel Ketover.
+\newblock Free boundary minimal surfaces of unbounded genus.
+\newblock {\em arXiv:1612.08691}, 2016.
+
+\bibitem[KL17]{KL17}
+Nicolaos Kapouleas and Martin Li.
+\newblock Free boundary minimal surfaces in the unit three-ball via
+  desingularization of the critical catenoid and the equatorial disk.
+\newblock {\em arXiv:1709.08556}, 2017.
+
+\bibitem[KW17]{KW17}
+Nicolaos Kapouleas and David Wiygul.
+\newblock Free-boundary minimal surfaces with connected boundary in the $3
+  $-ball by tripling the equatorial disc.
+\newblock {\em arXiv:1711.00818}, 2017.
+
+\bibitem[Lew51]{Le51}
+Hans Lewy.
+\newblock On mimimal surfaces with partially free boundary.
+\newblock {\em Comm. Pure Appl. Math.}, 4:1--13, 1951.
+
+\bibitem[Li15]{Li15}
+Martin Man-chun Li.
+\newblock A general existence theorem for embedded minimal surfaces with free
+  boundary.
+\newblock {\em Comm. Pure Appl. Math.}, 68(2):286--331, 2015.
+
+\bibitem[LZ16a]{LiZh16}
+Haozhao Li and Xin Zhou.
+\newblock Existence of minimal surfaces of arbitrarily large {M}orse index.
+\newblock {\em Calc. Var. Partial Differential Equations}, 55(3):Paper No. 64,
+  12, 2016.
+
+\bibitem[LZ16b]{LZ16}
+Martin Li and Xin Zhou.
+\newblock Min-max theory for free boundary minimal hypersurfaces {I}-regularity
+  theory.
+\newblock {\em J. Differential Geom., to appear, arXiv:1611.02612}, 2016.
+
+\bibitem[MNS17]{MNS17}
+Davi Maximo, Ivaldo Nunes, and Graham Smith.
+\newblock Free boundary minimal annuli in convex three-manifolds.
+\newblock {\em J. Differential Geom.}, 106(1):139--186, 2017.
+
+\bibitem[MY82]{MY82b}
+William~W. Meek{s~III} and Shing~Tung Yau.
+\newblock The existence of embedded minimal surfaces and the problem of
+  uniqueness.
+\newblock {\em Math. Z.}, 179(2):151--168, 1982.
+
+\bibitem[Sha17]{Sharp17}
+Ben Sharp.
+\newblock Compactness of minimal hypersurfaces with bounded index.
+\newblock {\em J. Differential Geom.}, 106(2):317--339, 2017.
+
+\bibitem[Sim68]{Sim}
+James Simons.
+\newblock Minimal varieties in riemannian manifolds.
+\newblock {\em Ann. of Math. (2)}, 88:62--105, 1968.
+
+\bibitem[Sim87]{Sim87}
+Leon Simon.
+\newblock A strict maximum principle for area minimizing hypersurfaces.
+\newblock {\em J. Differential Geom.}, 26(2):327--335, 1987.
+
+\bibitem[SS81]{SS81}
+R.~Schoen and L.~Simon.
+\newblock Regularity of stable minimal hypersurfaces.
+\newblock {\em Comm. Pure Appl. Math.}, 34(6):741--797, 1981.
+
+\bibitem[SSY75]{SSY75}
+R.~Schoen, L.~Simon, and S.~T. Yau.
+\newblock Curvature estimates for minimal hypersurfaces.
+\newblock {\em Acta Math.}, 134(3-4):275--288, 1975.
+
+\bibitem[Str84]{Str84}
+Michael Struwe.
+\newblock On a free boundary problem for minimal surfaces.
+\newblock {\em Invent. Math.}, 75(3):547--560, 1984.
+
+\bibitem[Whi87]{Wh87}
+Brian White.
+\newblock Curvature estimates and compactness theorems in {$3$}-manifolds for
+  surfaces that are stationary for parametric elliptic functionals.
+\newblock {\em Invent. Math.}, 88(2):243--256, 1987.
+
+\bibitem[Whi91]{Whi91}
+Brian White.
+\newblock The space of minimal submanifolds for varying {R}iemannian metrics.
+\newblock {\em Indiana Univ. Math. J.}, 40(1):161--200, 1991.
+
+\bibitem[Whi17]{Whi15}
+Brian White.
+\newblock On the bumpy metrics theorem for minimal submanifolds.
+\newblock {\em Amer. J. Math.}, 139(4):1149--1155, 2017.
+
+\bibitem[Ye91]{Ye91}
+Rugang Ye.
+\newblock On the existence of area-minimizing surfaces with free boundary.
+\newblock {\em Math. Z.}, 206(3):321--331, 1991.
+
+\bibitem[Zho17]{Zhou17}
+Xin Zhou.
+\newblock Min-max hypersurface in manifold of positive {R}icci curvature.
+\newblock {\em J. Differential Geom.}, 105(2):291--343, 2017.
+
+\bibitem[ZZ17]{Zhou-Zhu17}
+Xin Zhou and Jonathan~J. Zhu.
+\newblock Min-max theory for constant mean curvature hypersurfaces.
+\newblock {\em Invent. Math., to appear, arXiv:1707.08012}, 2017.
+
+\end{thebibliography}

@@ -1,0 +1,25 @@
+export const meta = {"kind": "Definition", "number": "2.6", "section": "preliminaries"};
+
+<b className="note-def-title">Definition 2.6.</b>
+
+An <em>admissible path</em> is a map $t\mapsto E_t$, $t\in[0,1]$, into Caccioppoli sets such that
+
+<ol type="a">
+<li>
+
+all $E_t$ lie in one compact set $K$;
+
+</li>
+<li>
+
+$t\mapsto E_t$ is continuous in $L^1(M)$;
+
+</li>
+<li>
+
+$t\mapsto|\partial_IE_t|$ is continuous for the weak topology of Radon measures on $G_n(M)$.
+
+</li>
+</ol>
+
+Since all varifolds in (c) are supported over $K$, testing with a function equal to one near $K$ shows that $t\mapsto\Per(E_t)$ is continuous, and (c) is continuity in the $\mathbf F$-metric on varifolds over a fixed compact set. The <em>height</em> of the path is $\mathcal H(E)=\max_t\Per(E_t)$. The path is <em>nested</em> if $E_s\subset E_t$ for $s\le t$. A <em>raw path</em> satisfies (a) and (b) and has $\sup_t\Per(E_t)<\infty$. A path <em>changes only in</em> $K'$ if every $E_t\triangle E_0$ lies in $K'$. Admissible homotopies are defined in the same way, with the parameter in $[0,1]^2$. Concatenation and reversal of admissible paths with matching endpoints are admissible, and the height of a concatenation is the maximum of the heights.

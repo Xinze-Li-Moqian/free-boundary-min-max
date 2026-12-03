@@ -1,0 +1,47 @@
+\section{From almost minimizing sets to almost minimizing cycles}\label{app:norm-bridge}
+
+Definition~\ref{def:am} uses mass-continuous paths of sets, while the regularity theory uses chains of relative cycles that are fine in the flat norm (Section~\ref{ch:regularity}). In this appendix we pass from the former to the latter on slightly smaller annuli, without changing the approximating sets. We work in a fixed coordinate ball, or in a Fermi half-ball centered at a point of $\partial M$, with fixed metric comparison constants.
+
+\begin{lemma}\label{lem:filling}
+Let $B$ be such a ball. Every relative cycle $\sigma$ of finite mass supported in $\overline B$ is the relative boundary $T_Q$ of a unique Caccioppoli set $Q\subset\overline B$, and $\Vol(Q)\le c_B\mathbf M(\sigma)$. There is $q_0>0$, depending on $B$ and on an annulus $A=A(p;s,t)\subset B$, such that if $\operatorname{spt}\sigma\subset\overline A$ and $\mathbf M(\sigma)<q_0$, then $Q\subset\overline A$.
+\end{lemma}
+
+\begin{proof}
+In a full coordinate ball, coning from the center of the ball gives an $(n+1)$-dimensional flat chain with boundary $\sigma$ and mass bounded by a chart constant times $\mathbf M(\sigma)$. The cone stays in $\overline B$. A top-dimensional flat chain mod $2$ is represented by the indicator of a set, and finite boundary mass gives finite perimeter. In a half-ball, use an integral representative of the relative class, reflect across the flattened boundary, cone the resulting cycle and restrict to the half-ball. One may take integral representatives with wall corrections of arbitrarily small mass~\cite[Lemma~3.1 and Proposition~3.2]{GLWZ20}; the reflected mod $2$ chain cancels these corrections. Two fillings differ by a compactly supported set without relative boundary in the connected set $\intM$, hence by a null set. If $\operatorname{spt}\sigma\subset\overline A$, the filling has constant phase on the inner ball $B_s(p)$ and is empty in the exterior component of the annulus. The volume bound excludes phase one on the inner ball once $c_B\mathbf M(\sigma)<\Vol(B_s(p))$.
+\end{proof}
+
+\begin{lemma}\label{lem:set-to-mass}
+Let $A_1\Subset A_2$ be annuli in $B$, let $K\subset A_2$ be a compact set containing all fillings in Lemma~\ref{lem:filling} of cycles supported in $\overline{A_1}$, and let $C_K$ be the constant of Lemma~\ref{lem:fine-chains}. If $E$ is $\epsilon$-almost minimizing in $A_2$ and $0<q<\min\{q_0,\epsilon/(16C_K+16)\}$, then there is no chain $T_E=\tau_0,\dots,\tau_m$ with $\tau_i-T_E$ supported in $\overline{A_1}$, $\mathbf M(\tau_i-\tau_{i-1})\le q$, $\mathbf M(\tau_i)\le\mathbf M(T_E)+q$ and $\mathbf M(\tau_m)<\mathbf M(T_E)-\epsilon$.
+\end{lemma}
+
+\begin{proof}
+Given such a chain, Lemma~\ref{lem:filling} fills $\tau_i-\tau_{i-1}$ by a set $Q_i\subset K$, and $E_i=E_{i-1}\triangle Q_i$, $E_0=E$, satisfies $T_{E_i}=\tau_i$. Join $E_{i-1}$ to $E_i$ by Proposition~\ref{prop:mass-path}. The resulting mass-continuous path changes only in $K$ and has height at most $\mathbf M(T_E)+q+(C_K+1)q<\Per(E)+\epsilon/8$, and it ends at $E_m$ with $\Per(E_m)<\Per(E)-\epsilon$. This contradicts Definition~\ref{def:am}.
+\end{proof}
+
+\begin{lemma}\label{lem:flat-to-mass}
+Fix annuli $W\Subset B'$ in $B$, a Caccioppoli set $E$ with $\tau=T_E$, and $L_0,\delta>0$. There is $\theta>0$ such that any relative cycles $\sigma_1,\sigma_2$ with
+\[
+\operatorname{spt}(\sigma_i-\tau)\subset\overline W,\qquad \mathbf M(\sigma_i)\le L_0,\qquad \mathcal F(\sigma_1-\sigma_2)<\theta
+\]
+are joined by a chain $\sigma_1=\zeta_0,\dots,\zeta_N=\sigma_2$ with $\zeta_k-\tau$ supported in a fixed compact subset of $B'$, $\mathbf M(\zeta_k)\le L_0+\delta$ and $\mathbf M(\zeta_k-\zeta_{k-1})<\delta$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:filling}, each such $\sigma$ is $T_{E\triangle Q}$ with $Q\subset\overline B$. The mass bound gives a uniform perimeter bound on $Q$, and the support condition on $\sigma-\tau$ is closed since it is imposed on $\overline W$. Thus the class is flat-compact by $BV$ compactness. It suffices to show that every $\sigma_0$ has a flat neighborhood whose members are joined to $\sigma_0$ by such chains. A finite cover and a Lebesgue number then give $\theta$, by concatenating two chains through a common center.
+
+Suppose $\sigma_j\to\sigma_0$ in flat norm, and write $\sigma_i=T_{E\triangle Q_i}$ as above. The correction sets $Q_j$ converge to $Q_0$ in $L^1$ by compactness and uniqueness. Their indicators are constant on the inner component of the complement of $\overline W$, so they agree there for large $j$. All corrections vanish on the exterior component. The fillings $E\triangle Q_j$ and $E\triangle Q_0$ therefore agree outside $\overline W$, and the cell replacements can be confined to the buffered annulus. After taking a subsequence the varifolds of $\sigma_j$ converge to $V^\flat$ with $|V^\flat|\ge|\sigma_0|$ in the chart. Let $\alpha=\delta/100$.
+
+If every atom of $V^\flat$ has mass at most $\alpha$, cover the change region by boxes of $|V^\flat|$-mass less than $2\alpha$ with generic faces and pass from $\sigma_j$ to $\sigma_0$ cell by cell, ordering the cells as in Lemma~\ref{lem:cell-interpolation}. The completed-cell vertices have mass at most $\max\{\mathbf M(\sigma_j),\mathbf M(\sigma_0)\}$ plus face terms that tend to zero with $\Vol(E_j\triangle E_0)$, and consecutive vertices differ in mass by at most $5\alpha$ plus such terms.
+
+Atoms of mass larger than $\alpha$ are finitely many. Around each of them choose radii $r_j\to0$ such that the spherical slice $R_j$ of $\sigma_j$ satisfies $r_j\mathbf M(R_j)\to0$ and the mass of $\sigma_j$ in the ball tends to the mass of the atom. Replacing $\sigma_j$ inside the ball by its image under the homothety of ratio $\lambda\in[0,1]$ plus the cone over $R_j$ in the remaining shell gives a path of set boundaries whose mass does not increase, by the estimates of~\cite[Lemmas~B.4 and~B.5]{LZ17}; at $\lambda=0$ the atom is removed and the flat limit is unchanged. After removing all large atoms we are in the previous case. This is the codimension one version, for boundaries of sets in an annular region, of the interpolation lemma~\cite[Lemma~B.1]{LZ17}.
+\end{proof}
+
+\begin{proposition}\label{prop:norm-bridge}
+Let $E_j$ be $\epsilon_j$-almost minimizing in an annulus $A$, with $\Per(E_j)\le\Lambda$, and let $A_0\Subset A$ be a smaller concentric annulus. There are $\delta_j\to0$ such that $T_{E_j}\in\mathscr A_n(A_0;\epsilon_j,\delta_j;\mathcal F)$ for all large $j$.
+\end{proposition}
+
+\begin{proof}
+Insert $A_0\Subset A_1\Subset A$. By Lemma~\ref{lem:set-to-mass} with $A_2=A$ there are $q_j\to0$ such that $T_{E_j}$ admits no mass chain in $A_1$ of fineness $q_j$ and ceiling $\mathbf M(T_{E_j})+q_j$ lowering the mass by more than $\epsilon_j$. Apply Lemma~\ref{lem:flat-to-mass} with $W=A_0$, $B'=A_1$, $\tau=T_{E_j}$, $L_0=\mathbf M(T_{E_j})+q_j/4$ and $\delta=q_j/2$, obtaining $\theta_j$, and choose $0<\delta_j<\min\{\theta_j,q_j/4\}$. A flat chain in $A_0$ of fineness $\delta_j$ and ceiling $\mathbf M(T_{E_j})+\delta_j$ has vertices of mass at most $L_0$. Interpolating each step by Lemma~\ref{lem:flat-to-mass} gives a mass chain in $A_1$ of fineness at most $q_j/2$ and ceiling at most $\mathbf M(T_{E_j})+3q_j/4$, with the same final cycle. Hence the final mass is at least $\mathbf M(T_{E_j})-\epsilon_j$.
+\end{proof}
+
+The approximating sets are not changed in this appendix. In particular their total perimeters, their local varifold limit and the augmented critical state from which they were selected are retained.

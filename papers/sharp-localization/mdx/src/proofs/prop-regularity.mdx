@@ -1,0 +1,29 @@
+<em>Step 1: the input of the regularity theory.</em> Fix $p$ and annuli $A_0\Subset A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$. By <Ref to="prop-norm-bridge">Proposition B.4</Ref> there are $\delta_j\to0$ such that $T_{E_j}\in\mathscr A_n(A_0;\epsilon_j,\delta_j;\mathcal F)$ for large $j$. The currents $T_{E_j}$ are the same for all annuli, have mass $\Per(E_j)\le\Lambda$, and their varifolds converge to $V$ on every compact subset of $M$. Thus, near every point, $V$ satisfies the hypotheses of <span>[<a href="https://doi.org/10.1007/s00208-020-02096-0">GLWZ21</a>, Theorem 4.6]</span>: it is stationary with free boundary and $\Z_2$-almost minimizing in small annuli, with approximating cycles that converge only locally.
+
+<em>Step 2: localization of the proof.</em> The proof of <span>[<a href="https://doi.org/10.1007/s00208-020-02096-0">GLWZ21</a>, Theorem 4.6]</span> follows <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, §5]</span>: replacements are constructed in compact annular regions <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, Proposition 5.3]</span>, they are regular <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, Lemma 5.5]</span>, density bounds and tangent cones are analysed <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, Lemmas 5.6, 5.8 and Proposition 5.10]</span>, and successive replacements are glued and the center is removed <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, §5.3]</span>. The mod $2$ coefficients enter only through the regularity of locally mass minimizing currents, which <span>[<a href="https://doi.org/10.1007/s00208-020-02096-0">GLWZ21</a>, Theorem 4.6]</span> supplies. All these arguments take place in a fixed small chart around $p$, with three exceptions, which we handle as follows.
+
+<ol type="a">
+<li>
+
+<em>Constrained minimization.</em> For fixed $j$, the replacement $\tau^*_j$ minimizes mass among the endpoints of $\delta_j$-fine chains starting at $T_{E_j}$, with ceiling $\mathbf M(T_{E_j})+\delta_j$ and changes in a fixed compact annular region $K$. All competitors differ from $T_{E_j}$ only in $K$. They are boundaries of Caccioppoli sets contained in the compact set $\overline{E_j}\cup K$ (<Ref to="lem-filling">Lemma B.1</Ref>), so $BV$ compactness gives a minimizer for each $j$. No support bound uniform in $j$ is needed. The minimizer is locally mass minimizing in the interior of $K$ and is still $(\epsilon_j,\delta_j)$-almost minimizing, as in <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, Proposition 5.3]</span>.
+
+</li>
+<li>
+
+<em>Mass identities.</em> The identity $|V^*|(M)=|V|(M)$ for the replacement $V^*$ in <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, Proposition 5.3]</span> is replaced by a local one. Let $\psi\in C_c(M)$ be equal to one near $K$. Since $\tau^*_j$ and $T_{E_j}$ agree outside $K$, and $\mathbf M(T_{E_j})-\epsilon_j\le\mathbf M(\tau^*_j)\le\mathbf M(T_{E_j})$,
+
+$$
+\int\psi\,d\bigl(|\tau^*_j|-|T_{E_j}|\bigr)=\mathbf M(\tau^*_j)-\mathbf M(T_{E_j})\to0 .
+$$
+
+Hence $V^*=V$ outside $K$ and $|V^*|(B)=|V|(B)$ for every open $B$ containing a neighbourhood of $K$. This is the only form of the mass identity used in the subsequent analysis of tangent cones and gluing. Stationarity of $V^*$ across $\partial K$ follows from the almost minimality inherited by $\tau^*_j$.
+
+</li>
+<li>
+
+<em>Compactness of stable hypersurfaces.</em> The regularity and compactness of the replacements in the interior of $K$ use the stable compactness theorem <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, Theorem 2.13]</span> on simply connected relative open sets, with curvature estimates for stable free boundary minimal hypersurfaces <span>[<a href="#/s/references/bib-GLZ20">GLZ20</a>, Theorem 1.1]</span>. These are local estimates in a chart with bounded geometry; annular regions in dimension $n+1\ge3$ are simply connected, and Fermi half-annuli are contractible. Two-sidedness of the local minimizers comes from their set phases in the chart (<Ref to="lem-filling">Lemma B.1</Ref>), so no orientation of $M$ is needed.
+
+</li>
+</ol>
+
+With these modifications the proof of <span>[<a href="https://doi.org/10.1007/s00208-020-02096-0">GLWZ21</a>, Theorem 4.6]</span> shows that every point of $M$ has a neighbourhood in which $\operatorname{spt}V$ is empty or a smooth almost properly embedded free boundary minimal hypersurface carrying $V$ with locally constant positive integer multiplicity. These local descriptions agree on overlaps, $\operatorname{spt}V$ is closed, and the monotonicity formula and local finiteness of $|V|$ show that only finitely many sheets meet each compact set.

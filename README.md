@@ -1,26 +1,12 @@
-# Free Boundary Min-Max Theory in Complete Riemannian Manifolds
+# Free boundary min-max papers
 
-Xinze Li
+| Paper | PDF | LaTeX | Web chapters |
+| --- | --- | --- | --- |
+| Free Boundary Min-Max Theory in Complete Riemannian Manifolds | [PDF](papers/free-boundary-min-max/tex/main.pdf) | [Source](papers/free-boundary-min-max/main.tex) | [MDX](papers/free-boundary-min-max/mdx/src/notes) |
+| A Sharp Localized Min-Max Theorem for Free Boundary Minimal Hypersurfaces | [PDF](papers/sharp-localization/tex/main.pdf) | [Source](papers/sharp-localization/tex/main.tex) | [MDX](papers/sharp-localization/mdx/src/notes) |
 
-[Read the paper (PDF)](tex/main.pdf) · [LaTeX source](main.tex) · [Web reader source](mdx/src/notes)
+Run `npm ci` once at the repository root. Use `npm start` for the first paper or `npm run start:sharp` for the second. You can also run `npm start` or `latexmk -pdf main.tex` in either paper directory. `npm run build` at the root builds both offline readers, each at `papers/<paper>/mdx/dist/index.html`.
 
-To open the web reader locally, run:
+The [shared reader](reader/src) supplies the navigation, fonts, styles, equation rendering, object lookup, hover cards and proof disclosures. Each paper has its own chapter order, TeX macros and catalog of statements, equations and proofs. Labels resolve within the active paper.
 
-```sh
-npm ci
-npm start
-```
-
-The chapters, macros and bibliography are in [`tex/`](tex/). To compile the paper, run `latexmk -pdf main.tex`. The PDF is written to `tex/main.pdf`.
-
-## Editing the reader
-
-| To edit | Source |
-| --- | --- |
-| Chapter prose and order | [Chapters](mdx/src/notes) and [contents](mdx/src/notes/index.js) |
-| A statement and its proof | [Statements](mdx/src/statements) and [proofs](mdx/src/proofs), using the same filename |
-| A numbered formula | [Equations](mdx/src/equations) |
-| An interactive figure | [Figure 1.1 and its annotation cards](mdx/src/objects), [SVG artwork](mdx/src/figures), and [screen colors](mdx/build/figure-palette.js) |
-| What opens when following a label | [Object lookup](mdx/src/paperObjects.js) and [card interactions](mdx/src/components/ReadingCard.jsx) |
-
-The [reference guide](mdx/reference-model.md) includes the TikZ template and the syntax for linking words, formula tokens and curves. Run `npm run build` to regenerate the [offline reader](mdx/dist/index.html).
+In VS Code, open `papers/<paper>/main.tex` for the manuscript or `papers/<paper>/mdx/src/notes/` for its web chapters. The Explorer hides the first paper’s root compatibility links and generated output. Those paths remain available to scripts. See its [reference model](papers/free-boundary-min-max/mdx/reference-model.md) for its additional mathematical annotations.

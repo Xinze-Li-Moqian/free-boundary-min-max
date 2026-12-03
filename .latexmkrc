@@ -1,2 +1,1 @@
-$aux_dir = 'build/latex';
-$out_dir = 'tex';
+papers/free-boundary-min-max/.latexmkrc

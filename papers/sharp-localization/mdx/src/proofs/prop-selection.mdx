@@ -1,0 +1,32 @@
+The set $K$ of parameters satisfying <Ref to="eq-selected-slice">(5.3)</Ref> is compact, by continuity of the perimeter and upper semicontinuity of mass on the compact set $\overline{N_r(C)}$. It is nonempty by <Ref to="cor-closed-non-escape">Corollary 4.14</Ref>, and it misses $0$ and $1$ because the endpoint perimeters are at most $b<L-\epsilon$. Suppose that every $E_t$, $t\in K$, fails to be $\epsilon$-almost minimizing in some admissible pair $(B^t_1,B^t_2)$, with lowering paths in both members.
+
+<em>Disjoint choices.</em> For two pairs satisfying the separation condition with constant $2$, some member of the first pair has positive distance from some member of the second. Indeed, let $B$ have the smallest diameter among all four sets. If its distance from both members of the other pair were zero, the distance between those members would be at most $\diam B$, contradicting their separation. By <Ref to="lem-extension">Lemma 5.5</Ref>, the two lowering paths at $t$ extend to a common open interval around $t$. We can shrink each spatial region around the compact change set of its lowering path while retaining membership in $\pairs$ and separation.
+
+Choose a minimal finite subcover $I_1,\dots,I_m$ of $K$, ordered by left endpoints. Minimality excludes containment and therefore puts the right endpoints in the same order. If $I_i$ met $I_{i+2}$, their union would contain $I_{i+1}$, again contradicting minimality. Shrink the intervals slightly, preserving the cover of $K$, so that even the closures of non-adjacent intervals are disjoint. For each overlapping pair of adjacent intervals, choose two spatial regions at positive distance. If $I_i$ receives different choices from its two neighbors, split it into two overlapping intervals, placing their overlap between the two neighboring overlaps. The two regions on this new overlap belong to the same admissible pair and are separated. This gives a cover of $K$ in which at most two intervals meet at any parameter, and their assigned regions have positive distance. The construction is the one-parameter combinatorial argument of De Lellis–Tasnady <span>[<a href="https://doi.org/10.4310/jdg/1381931732">DLT13</a>, Lemma 3.3 and Proposition 3.4]</span>.
+
+<em>The competitor.</em> Activate each lowering path on its interval by a continuous cutoff equal to one on a slightly smaller interval, the smaller intervals still covering $K$. At each parameter at most two modifications act, with change sets at positive distance, so their effects on the perimeter add. Each adds less than $\epsilon/4$, and at each $t\in K$ one of them is fully active and lowers the perimeter by more than $\epsilon/2$. The new path $\{E'_t\}$ is mass-continuous and good, with the same endpoints, and:
+
+<ul>
+<li>
+
+if $t\in K$, then $\Per(E'_t)\le\Per(E_t)-\epsilon/4\le L-\epsilon/8$;
+
+</li>
+<li>
+
+if $\Per(E_t)<L-\epsilon$, then $\Per(E'_t)<L-\epsilon/2$;
+
+</li>
+<li>
+
+otherwise $\mu_{E_t}(\overline{N_r(C)})<\eta/2$. Only modifications in regions of the second type, $O\subset N_r(C)$, can change the perimeter measure on $\overline C$. Each such modification increases the mass in $O$ by less than $\epsilon/4$, since its changes have compact support in $O$ and the perimeter outside $O$ is unchanged. Bound all of the new mass in these regions by their original mass plus the excess, and count the remaining mass on $\overline C$ unchanged. The regions are disjoint and there are at most two, so
+
+$$
+\mu_{E'_t}(\overline C)
+\le\mu_{E_t}(\overline{N_r(C)})+\epsilon/2<\eta.
+$$
+
+</li>
+</ul>
+
+Hence no slice of $\{E'_t\}$ satisfies the conclusion of <Ref to="cor-closed-non-escape">Corollary 4.14</Ref>, a contradiction.

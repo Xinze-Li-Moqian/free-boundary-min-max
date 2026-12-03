@@ -1,0 +1,64 @@
+\section{Mass-continuous paths}\label{app:mass}
+
+In this appendix we prove Proposition~\ref{prop:mass-preparation}. Throughout, $K\subset M$ is compact and $\dmass(E,F)=\Per(E\triangle F)$.
+
+\begin{lemma}\label{lem:anchored}
+There is $a_K<\infty$ such that $\Vol(D)\le a_K\Per(D)$ for every Caccioppoli set $D\subset K$. The Caccioppoli sets contained in $K$ form a complete metric space for $\dmass$.
+\end{lemma}
+
+\begin{proof}
+Since $M$ is connected and noncompact, there are finitely many coordinate cubes or half-cubes $Q_0,\dots,Q_m$, with $\overline{Q_0}\cap K=\varnothing$, covering $K$ and connected through overlaps of positive volume. On each cube the Poincaré inequality $\int_{Q_i}|u-u_i|\le c_i|Du|(Q_i\cap\intM)$ holds for $u\in BV$, where $u_i$ is the mean value; no trace on $\partial M$ enters because the cubes are coordinate boxes. For $u=\chi_D$ we have $u_0=0$, and comparing mean values along a spanning tree of the overlap graph bounds every $u_i$, and then $\Vol(D)$, by a multiple of $\Per(D)$. If $\{E_j\}$ is $\dmass$-Cauchy, it is $L^1$-Cauchy by the first part, its limit $E$ has finite perimeter by lower semicontinuity, and lower semicontinuity applied to $E_j\triangle E_k$ gives $\dmass(E_j,E)\le\liminf_k\dmass(E_j,E_k)$.
+\end{proof}
+
+Testing the trace of $\chi_D$ on $\partial M$ with a compactly supported extension $Z$ of the outward normal of $\partial M$ near $K$ gives
+\begin{equation}\label{eq:full-perimeter}
+\int_{\partial M}\operatorname{tr}\chi_D\le\|\operatorname{div}Z\|_\infty\Vol(D)+\Per(D)\le z_K\Per(D)\qquad(D\subset K),
+\end{equation}
+so the perimeter of the extension of $D$ by zero across $\partial M$ is bounded by a multiple of $\Per(D)$.
+
+\begin{lemma}\label{lem:fine-chains}
+There is $C_K<\infty$ with the following property. If $E\triangle F\subset K$ and $\delta=\Per(E\triangle F)$, then for every $\epsilon>0$ there is a chain $E=H_0,H_1,\dots,H_N=F$ with
+\[
+\dmass(H_i,H_{i-1})<\epsilon,\qquad \dmass(H_i,E)\le C_K\delta ,
+\]
+such that every $H_i$ lies between $E\cap F$ and $E\cup F$, and the chain is monotone if $E\subset F$ or $F\subset E$.
+\end{lemma}
+
+\begin{proof}
+First let $A\subset\R^{d}$, $d=n+1$, have finite perimeter and compact support. For a coordinate $x_i$, the function $s\mapsto\mathcal H^{d-1}(A\cap\{x_i=s\})$ is a nonnegative compactly supported $BV$ function with total variation at most $\Per(A)$, so it is at most $\Per(A)/2$ almost everywhere. Take a fine grid of cubes, translated so that the faces are generic, and order the cubes lexicographically. The new boundary of $A\cap R$, for an initial segment $R$, lies in at most $2d-1$ hyperplanes, so $\Per(A\cap R)\le(d+1)\Per(A)$. Consecutive prefixes differ by $A\cap Q$ for one cube $Q$ of side $h$, with $\Per(A\cap Q)\le|D\chi_A|(Q)+2dh^{d-1}$, which tends to zero uniformly as $h\to0$ because $|D\chi_A|$ has no atoms.
+
+Now let $D=E\triangle F$. Cut $D$ along generic faces of a fixed finite system of boxes covering $K$ into pieces $D_\alpha$ lying in single charts. By coarea the new faces have area at most a constant times $\Vol(D)$, so by Lemma~\ref{lem:anchored} and~\eqref{eq:full-perimeter} the Euclidean perimeters of the chart images of the $D_\alpha$ sum to at most a constant times $\Per(D)$. Apply the construction above to the pieces one after another, and transfer it back. This gives an increasing chain $\varnothing=Q_0\subset\dots\subset Q_N=D$ with small steps and $\Per(Q_i)\le C_K\Per(D)$. Put $H_i=E\triangle Q_i$; symmetric difference with $E$ is an isometry for $\dmass$.
+\end{proof}
+
+\begin{proposition}\label{prop:mass-path}
+Under the hypotheses of Lemma~\ref{lem:fine-chains} there is a $\dmass$-continuous path $\{H_s\}$ from $E$ to $F$ with the same inclusions and monotonicity, changing only in $E\triangle F$, with
+\[
+\dmass(H_s,E)\le(C_K+1)\delta,\qquad \Per(H_s)\le\Per(E)+(C_K+1)\delta .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $r=1/(4C_K+4)$ and $\epsilon_k=\delta r^k$. Start with a chain from Lemma~\ref{lem:fine-chains} of fineness $\epsilon_1$, with vertices placed at increasing parameters. At stage $k+1$ refine every edge by Lemma~\ref{lem:fine-chains} with fineness $\epsilon_{k+1}$, keeping the old vertices. The left-endpoint step maps $h_k$ satisfy $\sup_s\dmass(h_{k+1}(s),h_k(s))\le C_K\epsilon_k$, which is summable with sum less than $\delta/4$. By Lemma~\ref{lem:anchored} they converge uniformly to a map $H$. Two parameters closer than the mesh of the $k$-th partition have values within $\epsilon_k+2\sum_{l\ge k}C_K\epsilon_l$, so $H$ is $\dmass$-continuous. Inclusions and monotonicity pass to the limit, and the perimeter bound follows from~\eqref{eq:mass-controls-F}.
+\end{proof}
+
+By~\eqref{eq:mass-controls-F} and Lemma~\ref{lem:anchored}, a $\dmass$-continuous path in $K$ is admissible.
+
+\begin{lemma}\label{lem:strict-bv}
+Let $\{E_t\}$ be an admissible path in $K$. For every $\xi>0$ there is $\delta>0$ such that if $H\subset K$, $|s-t|<\delta$, $\Vol(H\triangle E_s)<\delta$ and $\Per(H)\le\max\{\Per(E_s),\Per(E_t)\}+\delta$, then $\mathbf F_K(|\partial_IH|,|\partial_IE_s|)<\xi$ and $|\Per(H)-\Per(E_s)|<\xi$.
+\end{lemma}
+
+\begin{proof}
+Otherwise there are violating $H_k$, $s_k,t_k\to s_*$ and $\delta_k\to0$. Then $H_k\to E:=E_{s_*}$ in $L^1$, and continuity of $\Per(E_t)$ with lower semicontinuity gives $\Per(H_k)\to\Per(E)$. A subsequential varifold limit $V$ satisfies $|V|\ge\mu_E$ on $\intM$ and has the same total mass, so $|V|=\mu_E$. Lift the boundary measures to their unit normals and pass to a limit $\lambda$. Its base measure is $\mu_E$, and distributional convergence of the indicators shows that the conditional measure $\lambda_x$ has barycenter $\nu_E(x)$ for $\mu_E$-a.e.\ $x$. A probability measure on the unit sphere with barycenter a unit vector is the Dirac mass at that vector, so $V=|\partial_IE|$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mass-preparation}]
+Let $D_K=C_K+1$ and let $\delta_*$ be given by Lemma~\ref{lem:strict-bv} for the error $\xi/8$. Choose
+\[
+0<\nu<\min\Bigl\{\frac{\epsilon}{2(1+3D_K)},\ \frac{\delta_*}4,\ \frac{\xi}{48D_K},\ \frac{\xi}{48(1+a_K)D_K}\Bigr\}.
+\]
+By Lemma~\ref{lem:nonconcentration} choose the boxes of Lemma~\ref{lem:cell-interpolation} so that every slice has perimeter at most $\nu$ in every box, and let $B$ be their face constant. Sample the path so finely that consecutive samples $E_s,E_t$ differ in volume by less than $\min\{\delta_*/4,\xi/8,\nu/(2B+2)\}$, that $|s-t|<\delta_*$, and that the oscillation of the path on each sample interval is less than $\xi/8$ in volume, perimeter and $\mathbf F_K$. Between $E_s$ and $E_t$ take only the completed-cell vertices $F_k$ of the construction in Lemma~\ref{lem:cell-interpolation}, ordered as there. They lie between $E_s\cap E_t$ and $E_s\cup E_t$, and
+\[
+\Per(F_k)\le H+\nu,\qquad \dmass(F_k,F_{k+1})<3\nu .
+\]
+Join consecutive vertices by Proposition~\ref{prop:mass-path}. Along these bridges the height is at most $H+(1+3D_K)\nu<H+\epsilon$, the $\dmass$-distance to the nearest vertex is at most $3D_K\nu$, and the volume distance is at most $3a_KD_K\nu$. Lemma~\ref{lem:strict-bv} applies to the vertices, and~\eqref{eq:mass-controls-F} transfers its conclusion to the bridges. Together with the oscillation bound this gives the estimate of Proposition~\ref{prop:mass-preparation}. The endpoints and the compact set $K$ are unchanged.
+\end{proof}

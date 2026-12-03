@@ -1,0 +1,11 @@
+{
+  "name": "free-boundary-min-max-paper",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite mdx --open",
+    "dev": "vite mdx",
+    "build": "vite build mdx",
+    "preview": "vite preview mdx"
+  }
+}

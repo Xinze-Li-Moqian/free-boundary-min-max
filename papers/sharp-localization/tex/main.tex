@@ -1,0 +1,101 @@
+\documentclass[11pt,reqno]{amsart}
+
+% ---------- Page layout (standard centered arXiv layout) ----------
+\usepackage[margin=1.25in]{geometry}
+
+% ---------- Encoding & fonts ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------- Colors & TikZ ----------
+\usepackage[dvipsnames,svgnames,x11names]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,decorations.pathreplacing,patterns,positioning}
+
+% Print-friendly styles for the transition interval diagram.
+\colorlet{bindA}{black}
+\colorlet{fillC}{black!8}
+
+% ---------- Common packages ----------
+\usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
+\usepackage{stmaryrd}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xspace}
+\usepackage{calc}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{
+  pdftitle={A Sharp Localized Min-Max Theorem for Free Boundary Minimal Hypersurfaces},
+  pdfauthor={Xinze Li},
+  pdfsubject={Localized free boundary min-max theory on complete manifolds},
+  pdfkeywords={free boundary minimal hypersurfaces, min-max theory, localization, Morse index},
+  pdfdisplaydoctitle=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1
+}
+
+\emergencystretch=2em
+
+% ---------- Theorem environments (numbered by section) ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{notation}[theorem]{Notation}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Number figures, tables, and equations by section
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\counterwithin{equation}{section}
+
+% ---------- Macros ----------
+\input{macros}
+
+% ---------- Metadata ----------
+\begin{document}
+
+\title[Sharp localized free boundary min-max]{A Sharp Localized Min-Max Theorem for\\ Free Boundary Minimal Hypersurfaces}
+
+\author{Xinze Li}
+\address{Department of Mathematics, University of Toronto, Toronto, ON, Canada}
+\email{lixinze@math.utoronto.ca}
+\date{December 2026. Preprint for discussion.}
+
+\subjclass[2020]{Primary 53A10; Secondary 49Q05, 49Q20, 53C42}
+\keywords{Min-max theory, free boundary minimal hypersurfaces, noncompact manifolds, localization, Morse index}
+
+\begin{abstract}
+Let $M^{n+1}$ be connected, complete and noncompact with smooth nonempty boundary, where $2\leq n\leq6$. For a bounded open set $U$ with smooth boundary, let $W(U)$ be the width of paths of fillings from $\varnothing$ to $U$. If $W(U)>\mathcal H^n(\partial U\cap\operatorname{int}M)$, there is a complete, connected, almost properly embedded free boundary minimal hypersurface meeting $\overline U$, with area at most $W(U)$ and Morse index at most one. The strict inequality is sharp, as shown by the Euclidean half-space. The key estimate controls the perimeter cost of completing an almost full filling by the volume still missing, up to an arbitrarily small error. It yields a sharp non-escape estimate and a localized almost-minimizing selection in the original metric.
+\end{abstract}
+
+\maketitle
+
+\input{1-introduction}
+\input{2-preliminaries}
+\input{3-interpolation}
+\input{4-sharp-non-escape}
+\input{5-min-max}
+\input{6-index}
+\input{7-regularity}
+\input{8-proof-of-main-theorem}
+
+\appendix
+\input{appendix-mass-continuous}
+\input{appendix-norm-bridge}
+
+\bibliographystyle{amsalpha}
+\bibliography{refs}
+
+\end{document}

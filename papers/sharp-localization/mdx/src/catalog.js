@@ -1,0 +1,9 @@
+export const files = import.meta.glob(['./statements/*.mdx', './equations/*.mdx', './objects/*.mdx'], { eager: true });
+export const proofs = import.meta.glob('./proofs/*.mdx', { eager: true, import: 'default' });
+export const summaries = import.meta.glob('./summaries/*.mdx', { eager: true, import: 'default' });
+export const setups = import.meta.glob('./contexts/*.mdx', { eager: true, import: 'default' });
+export const parts = import.meta.glob('./parts/*/*.mdx', { eager: true });
+
+
+export const readings = {};
+export const termDefinitions = {};

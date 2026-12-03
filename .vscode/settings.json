@@ -1,0 +1,13 @@
+{
+  "files.exclude": {
+    "mdx": true,
+    "tex": true,
+    "main.tex": true,
+    ".latexmkrc": true,
+    "build": true,
+    "generated_images": true,
+    "**/node_modules": true,
+    "papers/*/build": true,
+    "papers/*/mdx/dist": true
+  }
+}

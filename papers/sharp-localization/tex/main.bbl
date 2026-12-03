@@ -1,0 +1,65 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{GLWZ21}
+
+\bibitem[ACS18]{ACS18}
+Lucas Ambrozio, Alessandro Carlotto, and Ben Sharp, \emph{Compactness analysis
+  for free boundary minimal hypersurfaces}, Calc. Var. Partial Differential
+  Equations \textbf{57} (2018), no.~1, 22.
+
+\bibitem[AFP00]{AFP00}
+Luigi Ambrosio, Nicola Fusco, and Diego Pallara, \emph{Functions of bounded
+  variation and free discontinuity problems}, Oxford Mathematical Monographs,
+  Oxford University Press, New York, 2000.
+
+\bibitem[BBI01]{BBI01}
+Dmitri Burago, Yuri Burago, and Sergei Ivanov, \emph{A course in metric
+  geometry}, Graduate Studies in Mathematics, vol.~33, American Mathematical
+  Society, Providence, RI, 2001.
+
+\bibitem[CL20]{CL20}
+Gregory~R. Chambers and Yevgeny Liokumovich, \emph{Existence of minimal
+  hypersurfaces in complete manifolds of finite volume}, Inventiones
+  mathematicae \textbf{219} (2020), no.~1, 179--217.
+
+\bibitem[DLT13]{DLT13}
+Camillo De~Lellis and Dominik Tasnady, \emph{{The existence of embedded minimal
+  hypersurfaces}}, Journal of Differential Geometry \textbf{95} (2013), no.~3,
+  355 -- 388.
+
+\bibitem[GLWZ21]{GLWZ20}
+Qiang Guang, Martin Man-chun Li, Zhichao Wang, and Xin Zhou, \emph{Min-max
+  theory for free boundary minimal hypersurfaces {II}: general {Morse} index
+  bounds and applications}, Math. Ann. \textbf{379} (2021), 1395--1424.
+
+\bibitem[GLZ20]{GLZ20}
+Qiang Guang, Martin Man-chun Li, and Xin Zhou, \emph{Curvature estimates for
+  stable free boundary minimal hypersurfaces}, J. Reine Angew. Math.
+  \textbf{759} (2020), 245--264.
+
+\bibitem[GWZ21]{GWZ21}
+Qiang Guang, Zhichao Wang, and Xin Zhou, \emph{Compactness and generic
+  finiteness for free boundary minimal hypersurfaces ({I})}, Pacific J. Math.
+  \textbf{310} (2021), no.~1, 85--114.
+
+\bibitem[Li26]{Li-I}
+Xinze Li, \emph{Free boundary min-max theory in complete {R}iemannian
+  manifolds}, 2026, Preprint.
+
+\bibitem[LZ21]{LZ17}
+Martin Man-chun Li and Xin Zhou, \emph{Min-max theory for free boundary minimal
+  hypersurfaces {I}: {R}egularity theory}, J. Differential Geom. \textbf{118}
+  (2021), no.~3, 487--553, Numbered references use
+  \href{https://arxiv.org/abs/1611.02612v3}{arXiv:1611.02612v3}.
+
+\bibitem[MN16]{MN16}
+Fernando~C. Marques and Andr\'e Neves, \emph{Morse index and multiplicity of
+  min-max minimal hypersurfaces}, Camb. J. Math. \textbf{4} (2016), no.~4,
+  463--511.
+
+\end{thebibliography}

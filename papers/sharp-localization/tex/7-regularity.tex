@@ -1,0 +1,38 @@
+\section{Regularity}\label{ch:regularity}
+
+The mod $2$ free boundary regularity theorem of Guang--Li--Wang--Zhou~\cite[Theorem~4.6]{GLWZ20} is stated on a compact ambient manifold. We use its replacement argument in local charts, following Li--Zhou~\cite{LZ17}. The point to check is that local varifold convergence suffices for the replacements, even when the masses of the approximating cycles need not converge to the total mass of their limit.
+
+For an open set $B$, a relative cycle $\tau\in\fcy_n(M,\partial M;\Z_2)$ is \emph{$(\epsilon,\delta)$-almost minimizing in $B$ with respect to the flat norm} if there is no finite sequence $\tau=\tau_0,\tau_1,\dots,\tau_m$ with all $\tau_i-\tau$ supported in a compact subset of $B$,
+\[
+\mathcal F(\tau_i-\tau_{i-1})\le\delta,\qquad \mathbf M(\tau_i)\le\mathbf M(\tau)+\delta,\qquad \mathbf M(\tau_m)<\mathbf M(\tau)-\epsilon ,
+\]
+where $\mathcal F$ is the relative flat norm~\cite[\S4]{LZ17}\cite[\S4]{GLWZ20}. We write $\tau\in\mathscr A_n(B;\epsilon,\delta;\mathcal F)$. The notion of Definition~\ref{def:am} implies this one on slightly smaller annuli (Proposition~\ref{prop:norm-bridge}).
+
+\begin{proposition}[Local regularity in the free boundary setting]\label{prop:regularity}
+Let $E_j$ be Caccioppoli sets with $\Per(E_j)\le\Lambda$ and $\epsilon_j\to0$, such that $|\partial_IE_j|$ converges locally to a stationary varifold $V$. Assume that every $p\in M$ has $r_{\mathrm{am}}(p)>0$ such that for every annulus $A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$, $E_j$ is $\epsilon_j$-almost minimizing in $A$ for $j\ge J(A)$. Then
+\[
+V=\sum_\alpha m_\alpha|\Sigma_\alpha|,\qquad m_\alpha\in\N ,
+\]
+where the support $\Sigma=\bigcup_\alpha\Sigma_\alpha$ is empty or a free boundary minimal hypersurface in the sense of Definition~\ref{def:fbmh} with connected components $\Sigma_\alpha$. The decomposition is locally finite.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: the input of the regularity theory.} Fix $p$ and annuli $A_0\Subset A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$. By Proposition~\ref{prop:norm-bridge} there are $\delta_j\to0$ such that $T_{E_j}\in\mathscr A_n(A_0;\epsilon_j,\delta_j;\mathcal F)$ for large $j$. The currents $T_{E_j}$ are the same for all annuli, have mass $\Per(E_j)\le\Lambda$, and their varifolds converge to $V$ on every compact subset of $M$. Thus, near every point, $V$ satisfies the hypotheses of~\cite[Theorem~4.6]{GLWZ20}: it is stationary with free boundary and $\Z_2$-almost minimizing in small annuli, with approximating cycles that converge only locally.
+
+\emph{Step 2: localization of the proof.} The proof of~\cite[Theorem~4.6]{GLWZ20} follows~\cite[\S5]{LZ17}: replacements are constructed in compact annular regions~\cite[Proposition~5.3]{LZ17}, they are regular~\cite[Lemma~5.5]{LZ17}, density bounds and tangent cones are analysed~\cite[Lemmas~5.6, 5.8 and Proposition~5.10]{LZ17}, and successive replacements are glued and the center is removed~\cite[\S5.3]{LZ17}. The mod $2$ coefficients enter only through the regularity of locally mass minimizing currents, which~\cite[Theorem~4.6]{GLWZ20} supplies. All these arguments take place in a fixed small chart around $p$, with three exceptions, which we handle as follows.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Constrained minimization.} For fixed $j$, the replacement $\tau^*_j$ minimizes mass among the endpoints of $\delta_j$-fine chains starting at $T_{E_j}$, with ceiling $\mathbf M(T_{E_j})+\delta_j$ and changes in a fixed compact annular region $K$. All competitors differ from $T_{E_j}$ only in $K$. They are boundaries of Caccioppoli sets contained in the compact set $\overline{E_j}\cup K$ (Lemma~\ref{lem:filling}), so $BV$ compactness gives a minimizer for each $j$. No support bound uniform in $j$ is needed. The minimizer is locally mass minimizing in the interior of $K$ and is still $(\epsilon_j,\delta_j)$-almost minimizing, as in~\cite[Proposition~5.3]{LZ17}.
+\item \emph{Mass identities.} The identity $|V^*|(M)=|V|(M)$ for the replacement $V^*$ in~\cite[Proposition~5.3]{LZ17} is replaced by a local one. Let $\psi\in C_c(M)$ be equal to one near $K$. Since $\tau^*_j$ and $T_{E_j}$ agree outside $K$, and $\mathbf M(T_{E_j})-\epsilon_j\le\mathbf M(\tau^*_j)\le\mathbf M(T_{E_j})$,
+\[
+\int\psi\,d\bigl(|\tau^*_j|-|T_{E_j}|\bigr)=\mathbf M(\tau^*_j)-\mathbf M(T_{E_j})\to0 .
+\]
+Hence $V^*=V$ outside $K$ and $|V^*|(B)=|V|(B)$ for every open $B$ containing a neighbourhood of $K$. This is the only form of the mass identity used in the subsequent analysis of tangent cones and gluing. Stationarity of $V^*$ across $\partial K$ follows from the almost minimality inherited by $\tau^*_j$.
+\item \emph{Compactness of stable hypersurfaces.} The regularity and compactness of the replacements in the interior of $K$ use the stable compactness theorem~\cite[Theorem~2.13]{LZ17} on simply connected relative open sets, with curvature estimates for stable free boundary minimal hypersurfaces~\cite[Theorem~1.1]{GLZ20}. These are local estimates in a chart with bounded geometry; annular regions in dimension $n+1\ge3$ are simply connected, and Fermi half-annuli are contractible. Two-sidedness of the local minimizers comes from their set phases in the chart (Lemma~\ref{lem:filling}), so no orientation of $M$ is needed.
+\end{enumerate}
+With these modifications the proof of~\cite[Theorem~4.6]{GLWZ20} shows that every point of $M$ has a neighbourhood in which $\operatorname{spt}V$ is empty or a smooth almost properly embedded free boundary minimal hypersurface carrying $V$ with locally constant positive integer multiplicity. These local descriptions agree on overlaps, $\operatorname{spt}V$ is closed, and the monotonicity formula and local finiteness of $|V|$ show that only finitely many sheets meet each compact set.
+\end{proof}
+
+
+\begin{remark}
+Since mass may escape to infinity, $|V|(M)$ may be strictly smaller than $\lim_j\Per(E_j)$. The proof above never identifies the two; it uses only the convergence of $|\partial_IE_j|$ on compact sets and the compactly supported identity in~(b).
+\end{remark}

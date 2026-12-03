@@ -1,0 +1,65 @@
+\section{The index bound}\label{ch:index}
+
+We deform a minimizing sequence so that its critical set contains no stationary state of index at least two. The argument is the one-parameter case of the deformation of Marques--Neves~\cite{MN16}, carried out in the space of augmented states. One point requires care on a noncompact manifold. The set of stationary states of index at least two need not be closed: stationary boundaries of slabs translated to infinity in a warped product can have two negative directions and still converge locally to zero. It is, however, relatively open in $\statL$, and we exhaust it by compact sets at positive distance from its complement.
+
+For a state $s$ and $X_1,X_2\in\Xtan$ write $A_s(v)=E(F_v\cdot s)$, where $F_v$ is the time-one flow of $v_1X_1+v_2X_2$.
+
+\begin{lemma}\label{lem:negative-disk}
+Suppose that on an open set $\mathcal O$ of states $D^2_vA_s(v)\le-\kappa\,\mathrm{Id}$ for $|v|\le\tau$, with $\kappa,\tau>0$. For every continuous path $s:[0,1]\to\mathcal O$ and every $e>0$ there is a continuous $w:[0,1]\to S^1$ with
+\[
+E\bigl(F_{u\tau w(t)}\cdot s(t)\bigr)\le E(s(t))+e\quad(u\in[0,1]),\qquad
+E\bigl(F_{\tau w(t)}\cdot s(t)\bigr)\le E(s(t))-\kappa\tau^2/4 .
+\]
+Every stationary state of index at least two has a neighbourhood $\mathcal O$ and fields $X_1,X_2$ with this property.
+\end{lemma}
+
+\begin{proof}
+Let $\beta(t)=D_vA_{s(t)}(0)\in\R^2$ and $0<\eta_0\le\min\{\kappa\tau/4,\sqrt{2\kappa e}\}$. A polygonal map uniformly $\eta_0$-close to $\beta$, with vertices perturbed so that no segment passes through the origin, gives a nowhere vanishing $\widetilde\beta$; put $w=-\widetilde\beta/|\widetilde\beta|$. Then $\beta\cdot w\le\eta_0$, and Taylor's formula gives, for $0\le q\le\tau$,
+\[
+A_{s(t)}(qw)-A_{s(t)}(0)\le\eta_0q-\kappa q^2/2\le\eta_0^2/(2\kappa)\le e,
+\]
+with the value at most $-\kappa\tau^2/4$ at $q=\tau$. At a stationary state of index at least two, choose $X_1,X_2$ spanning a negative space. By Lemma~\ref{lem:augmented} the Hessian $D^2_vA_s(0)$ is the negative definite matrix of $Q_V$ on this space, and continuity of $D^2_vA_s(v)$ in $(s,v)$ gives $\mathcal O$, $\kappa$ and $\tau$. The defect $a-|V|(M)$ is constant along the action and does not enter.
+\end{proof}
+
+\begin{lemma}\label{lem:avoidance}
+Let $K\subset\aug$ be a compact set of stationary states of energy $L$ and index at least two, and let $d_*>0$. There are $c,\rho>0$ such that, with $\theta=\min\{c/16,\Delta/32,1/16\}$, the following holds whenever $x\ge0$, $e>0$ and $x+2e<\theta$. Every good path of height at most $L+x$ is homotopic, through good paths with the same endpoints and of height at most $L+x+2e$, to a good path $s'$ with $d(s'([0,1]),K)\ge\rho$. Each state $s'(t)$ lies within $d_*$ of a state $s(\sigma)$ of the original path with $E(s(\sigma))\ge E(s'(t))-2e$. If $x_j,e_j\to0$ and $E(s'_j(t_j))\to L$, the corresponding $\sigma_j$ satisfy $E(s_j(\sigma_j))\to L$ and $d(s'_j(t_j),s_j(\sigma_j))\to0$.
+\end{lemma}
+
+\begin{proof}
+Cover $K$ by finitely many balls $B_{r_i}(s_i)$, $s_i\in K$, $r_i<\Delta/32$, such that Lemma~\ref{lem:negative-disk} applies on $B_{8r_i}(s_i)$ with constants $\kappa_i,\tau_i$. Put $r=\min_ir_i/20$, shrink the $\tau_i$ so that every disk moves every state of $\aug$ by less than $d_0=\min\{r/4,d_*/100\}$, and set $c=\min_i\kappa_i\tau_i^2/4$, $\rho=\min\{3r/4,c/2\}$. These constants are fixed before the path is chosen.
+
+Subdivide the parameter interval so that every edge has image of diameter less than $\min\{r,d_*/100\}$, and call an edge dangerous if its image meets $N_r(K)$; it then lies in one ball $B_{2r_i}(s_i)$. The endpoints of a good path have energy at most $b=L-\Delta/2$, so they lie on no dangerous edge. First move each vertex of a dangerous edge along the disk of Lemma~\ref{lem:negative-disk} assigned to one of its dangerous edges, with overshoot $e$; the vertex ends with energy at most $L+x-c$. Using reparametrizations that pause at the ends of each edge, insert the vertex tracks at the ends of the edges; this is a homotopy of height at most $L+x+e$ with fixed global endpoints. Each new dangerous edge, including its two vertex tracks, lies in the ball of its disk; push it along that disk by Lemma~\ref{lem:negative-disk} with overshoot $e$, keeping its ends fixed by the same pausing device. The homotopy has height at most $L+x+2e$. At the end every dangerous edge has energy at most $L+x+e-c<L-15c/16$, hence distance at least $c/2$ from $K$, and every safe edge, originally at distance at least $r$, has moved by less than $r/4$. Every point has moved by at most $2d_0+\min\{r,d_*/100\}<d_*$ from an original point of its edge, and used at most two overshoots. If the final energies tend to $L$, the points lie on safe edges and the disk parameters along vertex tracks tend to zero by the Taylor estimate, which gives the last assertion. The disks are compactly supported diffeomorphisms, so all paths remain good and admissible.
+\end{proof}
+
+\begin{proposition}\label{prop:index}
+Let $S\subset\good$ satisfy $\mathcal H\to L$ and $\crit(S)\subset\statL$. There is $\widehat S\subset\good$ with $\mathcal H\to L$, with the endpoints of the paths retained, such that $\crit(\widehat S)\subset\crit(S)$ and $\inda(V)\le1$ for every $(V,L)\in\crit(\widehat S)$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal B$ be the set of states in $\statL$ of index at least two. By Lemma~\ref{lem:augmented}, a negative definite matrix of $Q_V$ on a fixed pair of fields stays negative definite nearby, so $\mathcal B$ is relatively open in $\statL$. Its complement contains $(0,L)$. The sets
+\[
+K_k=\{s\in\statL:\ d(s,\statL\setminus\mathcal B)\ge1/k\}
+\]
+are compact and exhaust $\mathcal B$. Apply Lemma~\ref{lem:avoidance} to $K_k$ with displacement $d_k=2^{-k-4}\min\{1,\rho_1,\dots,\rho_{k-1}\}$ and record $c_k,\rho_k,\theta_k$. Choose $\epsilon_j\downarrow0$ with $(2j+1)\epsilon_j<\min\{1/j,\theta_1,\dots,\theta_j\}$, pass to a subsequence with heights at most $L+\epsilon_j$, and apply stages $1,\dots,j$ to the $j$-th path with $x=(2k-1)\epsilon_j$ and $e=\epsilon_j$ at stage $k$. Then the height after stage $k$ is at most $L+(2k+1)\epsilon_j$, and since $\sum_{k>m}d_k<\rho_m/16$ the final path stays at distance at least $15\rho_m/16$ from $K_m$ for $j\ge m$. Hence no critical state lies in $\mathcal B$. To see $\crit(\widehat S)\subset\crit(S)$, trace a near-critical final state back through the stages $j,\dots,m+1$: the energy drops by at most $2(j-m)\epsilon_j\to0$ and the distance by at most $\sum_{k>m}d_k$. The last assertion of Lemma~\ref{lem:avoidance} handles the first $m$ stages. Letting $m\to\infty$ and using that $\crit(S)$ is closed gives the claim.
+\end{proof}
+
+
+\begin{lemma}\label{lem:index-lsc}
+If stationary varifolds $V_j$ converge locally to $V$, then $V$ is stationary and $\inda(V)\le\liminf_j\inda(V_j)$.
+\end{lemma}
+
+\begin{proof}
+First variations and the entries of second variation matrices are integrals of continuous compactly supported functions on $G_n(M)$, so they converge. A negative definite limiting matrix is negative definite for all large $j$.
+\end{proof}
+
+\begin{lemma}\label{lem:multiplicity}
+Let $V=\sum_\alpha m_\alpha|\Sigma_\alpha|$ be a stationary varifold, where $\Sigma=\bigcup_\alpha\Sigma_\alpha$ is a free boundary minimal hypersurface with connected components $\Sigma_\alpha$, possibly one-sided, and $m_\alpha\in\N$. Then $|\Sigma|$ is stationary and $\inda(|\Sigma|)=\inda(V)$.
+\end{lemma}
+
+\begin{proof}
+Only finitely many components meet the support of finitely many fields in $\Xtan$, and their compact parts meeting that support are pairwise at positive distance. Let $f$ be a positive smooth function equal to the constant $m_\alpha^{-1/2}$ near the relevant compact part of $\Sigma_\alpha$ and to one far away. For $X$ in a finite-dimensional space of fields, $fX\in\Xtan$, and $f$ is constant wherever $X$ meets $\Sigma$, so
+\[
+Q_V(fX)=\sum_\alpha m_\alpha m_\alpha^{-1}Q_{|\Sigma_\alpha|}(X)=Q_{|\Sigma|}(X).
+\]
+Multiplication by $f$ is injective, so negative spaces of $|\Sigma|$ give negative spaces of $V$ of the same dimension; using $m_\alpha^{1/2}$ instead gives the converse. Using $m_\alpha^{-1}$ and first variations gives stationarity of $|\Sigma|$. No global normal is used.
+\end{proof}

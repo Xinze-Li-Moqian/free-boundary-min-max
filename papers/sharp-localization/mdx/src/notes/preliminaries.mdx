@@ -1,0 +1,54 @@
+<Place id="ch-preliminaries" />
+
+Throughout the paper $(M^{n+1},g)$ is a connected, complete, noncompact Riemannian manifold with smooth nonempty boundary $\partial M$, and $2\le n\le6$. We write $\intM=M\setminus\partial M$. Open sets, closures and topological boundaries are taken relative to $M$. Distances are measured in the intrinsic length metric $d$ of $(M,g)$, and for $D\subset M$ and $r>0$ we put
+
+$$
+N_r(D)=\{x\in M:d(x,\overline D)<r\}.
+$$
+
+## 2.1. The ambient manifold and smooth domains
+
+<Statement id="lem-hopf-rinow" />
+
+In particular $\overline{N_r(D)}$ is compact for every bounded $D$ and every $r>0$. No bound on the geometry of $M$ outside such sets is used.
+
+<Statement id="def-smooth-domain" />
+
+<Statement id="rmk-cracks" />
+
+## 2.2. Caccioppoli sets and relative perimeter
+
+A <em>Caccioppoli set</em> is a measurable set $E\subset M$ of compact closure, considered up to null sets, whose indicator has bounded variation in $\intM$. For a Borel set $B\subset M$ we write
+
+$$
+\Per(E;B)=|D\chi_E|(B\cap\intM),\qquad \Per(E)=\Per(E;M),\qquad \mu_E=|D\chi_E|\llcorner\intM ,
+$$
+
+where $D\chi_E$ is the distributional derivative in $\intM$. By De Giorgi's theorem, $\mu_E=\mathcal H^n\llcorner(\partial^*E\cap\intM)$, where $\partial^*E$ is the reduced boundary <span>[<a href="#/s/references/bib-AFP00">AFP00</a>, Theorem 3.59]</span>. We denote by $|\partial_IE|$ the unoriented multiplicity-one varifold on the Grassmann bundle $G_n(M)$ associated with $\partial^*E\cap\intM$; its weight is $\mu_E$. The part of $\partial^*E$ on $\partial M$ is never counted. Since $E$ has compact closure, its extension by zero across $\partial M$ in a smooth local extension of $M$ also has finite perimeter.
+
+<Statement id="lem-lattice" />
+
+<Statement id="lem-order-interval" />
+
+## 2.3. Paths and widths
+
+<Statement id="def-paths" />
+
+<Statement id="def-widths" />
+
+The width in <Ref to="thm-main">Theorem 1.1</Ref> is $W(U)$. All three widths are finite by <Ref to="lem-width-comparison">Lemma 4.1</Ref> below.
+
+## 2.4. Variations, free boundary minimal hypersurfaces and index
+
+Let $\Xtan$ denote the space of smooth compactly supported vector fields on $M$ that are tangent to $\partial M$ along $\partial M$, and let $\varphi^X_s$ be the flow of $X\in\Xtan$. For an $n$-varifold $V$ on $M$ of locally finite mass and $X\in\Xtan$ we write
+
+$$
+\delta V(X)=\int\operatorname{div}_SX\,dV(x,S),\qquad
+Q_V(X)=\int\frac{d^2}{ds^2}\Big|_{s=0}J_S\varphi^X_s(x)\,dV(x,S),
+$$
+
+where $J_S$ is the Jacobian along the plane $S$. We call $V$ <em>stationary</em> if $\delta V(X)=0$ for all $X\in\Xtan$. For stationary $V$, $Q_V$ is a quadratic form on $\Xtan$, and the <em>index</em> $\inda(V)$ is the supremum of the dimensions of linear subspaces of $\Xtan$ on which $Q_V$ is negative definite. All integrands have compact support, so these quantities are defined without any assumption on the total mass of $V$.
+
+<Statement id="def-fbmh" />
+
+A closed embedded hypersurface of the complete manifold $M$ is complete in the induced metric. The varifold $|\Sigma|$ is stationary. If $\Sigma'$ is a connected component of $\Sigma$, then $\mathcal H^n(\Sigma')\le\mathcal H^n(\Sigma)$ and $\inda(\Sigma')\le\inda(\Sigma)$: other components stay at positive distance from each compact piece of $\Sigma'$, so a field on which $Q_{|\Sigma'|}$ is negative can be cut off near the other components without changing $Q$. Thus it suffices to prove <Ref to="thm-main">Theorem 1.1</Ref> for a possibly disconnected $\Sigma$, and then to take a component that meets $\overline U$.

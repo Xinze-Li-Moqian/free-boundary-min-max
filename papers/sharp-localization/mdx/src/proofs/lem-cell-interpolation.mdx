@@ -1,0 +1,21 @@
+<em>Boxes.</em> Cover $K$ by the relative interiors of finitely many coordinate boxes $Q^-_a$, with slightly larger boxes $Q^-_a\Subset Q^+_a$ in the same charts; at $\partial M$ use half-boxes with one face on $\partial M$, which is never counted in the perimeter. By nonconcentration we may take the boxes so small that $\mu_H(Q^+_a)\le q/3$ for all $H\in\mathscr C$, and that every linear coordinate hyperplane meets $Q^+_a$ in $n$-area at most $q/3$. For every movable face $f$ of a box fix an interval of positions of length $\ell_f>0$ between $Q^-_a$ and $Q^+_a$, let $G_f$ bound the norm of the gradient of the corresponding coordinate, and put
+
+<PaperObject id="eq-face-constant" />
+
+<em>Cells.</em> Let $D=E\triangle F$. By the coarea formula, each face can be placed at a position where $\mathcal H^n(D\cap f)\le(2G_f/\ell_f)\Vol(D)$. This excludes at most half of the interval, so we may also require that the traces of $\chi_E,\chi_F$ exist on $f$ and that $\mu_E,\mu_F$ do not charge $f$. The chosen boxes $Q_a$ still cover $K$. Put $C_a=Q_a\setminus\bigcup_{b<a}Q_b$, $p_a=\mu_E(C_a)$ and $r_a=\mu_F(C_a)$, and reorder the cells so that those with $r_a\le p_a$ come first. Replacing $E$ by $F$ on all cells of an initial segment produces a set whose perimeter is
+
+$$
+\Per(E)+\sum_{\text{processed}}(r_a-p_a)+J,\qquad J\le B\Vol(D),
+$$
+
+where $J$ bounds the area of $D$ on the faces between processed and unprocessed cells. By the ordering, the partial sums first decrease and then increase, so they never exceed $\max\{\Per(E),\Per(F)\}$.
+
+<em>Moving one cell.</em> Within the current cell choose a linear coordinate $\phi$ by <Ref to="lem-generic-slicing">Lemma 3.2</Ref> for $\mu_E$, $\mu_F$, the cell faces and $\partial M$, and replace $E$ by $F$ on $C_a\cap\{\phi<s\}$ as $s$ increases. The perimeter in the current cell is at most $p_a+r_a\le p_a+q/3$, the moving interface $D\cap C_a\cap\{\phi=s\}$ has area at most $q/3$, and the fixed faces contribute at most $J$. Hence every intermediate set has perimeter at most
+
+$$
+\max\{\Per(E),\Per(F)\}+\tfrac{2q}{3}+B\Vol(D)<\max\{\Per(E),\Per(F)\}+q .
+$$
+
+Every point of every intermediate set carries the value of $\chi_E$ or of $\chi_F$, which gives the inclusions in <Ref to="eq-cell-interpolation">(3.1)</Ref>. If $E\subset F$ only points are added and the path increases; if $F\subset E$ it decreases. In general we first remove $E\setminus F$ from the current cell and then add $F\setminus E$, with the same estimate for each step.
+
+<em>Continuity.</em> Since no level of $\phi$ charges $\mu_E$, $\mu_F$, the faces or $\partial M$, the restrictions of $|\partial_IE|$ and $|\partial_IF|$ to the moving half-spaces vary continuously, the moving interface varies continuously by <Ref to="lem-generic-slicing">Lemma 3.2</Ref>, and the pieces on fixed faces vary by dominated convergence. This gives weak continuity of the varifolds, and $L^1$-continuity is clear.
