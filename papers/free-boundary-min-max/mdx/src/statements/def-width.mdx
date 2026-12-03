@@ -5,6 +5,6 @@ export const meta = {"kind": "Definition", "number": "2.22", "section": "prelimi
 The <em>ordinary width</em> of $U$ is
 
 $$
-W(U) := \inf\bigl\{ \mathcal H(S) : S \text{ sweeps out } U \text{ with smooth endpoints} \bigr\}.
+W(U) := \inf_{\Omega\in\mathcal S(U)}\mathcal H(\Omega).
 $$
-Here $\mathcal H(S)=\max_t\Per(\Omega_t;M)$ counts the whole slice. Intermediate fillings may extend outside $U$.
+Here $\mathcal S(U)$ consists of <Ref to="def-sweepout">sweepouts</Ref> with smooth <Ref to="def-sweepout#statement.inclusion">inclusion endpoints</Ref>. Each perimeter counts the whole slice in $M$. Intermediate fillings may extend outside $U$.

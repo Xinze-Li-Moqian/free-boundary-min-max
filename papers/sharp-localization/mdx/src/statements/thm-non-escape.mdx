@@ -2,10 +2,15 @@ export const meta = {"kind": "Proposition"};
 
 <b className="note-def-title"><ObjectLabel to="thm-non-escape" /> (Non-escape with a cutoff).</b>
 
-Let $\chi\in C_c(M;[0,1])$ with $\chi=1$ on $\overline U$. Every sweepout $\{\Omega_t\}$ of $U$ satisfying the <Ref to="def-good-class">endpoint bound</Ref> has a parameter $t$ with
-
+Let $\eta=\eta(U,g)>0$ be the constant in <Ref to="eq-constants" equation />. Fix $r>0$ and choose any cutoff $\chi\in C_c(M;[0,1])$ with $\chi=1$ on $\overline U$ and $\operatorname{spt}\chi\subset N_r(U)$. Every sweepout $\{\Omega_t\}$ of $U$ satisfying the <Ref to="def-good-class">endpoint bound</Ref> admits a parameter $t\in[0,1]$ for which
 $$
-\Per(\Omega_t)\ge \objref{free-boundary-min-max:def-width}{W(U)}\qquad\text{and}\qquad\int\chi\,d\|V_{\Omega_t}\|\ge\eta ,
+\begin{aligned}
+\Per(\Omega_t)
+&\ge \objref{free-boundary-min-max:def-width}{W(U)},\\[4pt]
+\|V_{\Omega_t}\|\bigl(N_r(U)\bigr)
+&\ge \int_M \chi\,d\|V_{\Omega_t}\|
+\ge \eta.
+\end{aligned}
 $$
 
-where $\eta>0$ is the constant <Ref to="eq-constants" equation />, which does not depend on $\chi$.
+The first inequality says that the selected slice reaches the width. The second says that the same slice has at least $\eta$ area in the neighborhood $N_r(U)$. As the neighborhood shrinks, the selected slice may change, but the lower bound $\eta$ stays the same.

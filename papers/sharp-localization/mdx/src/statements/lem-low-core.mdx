@@ -2,7 +2,7 @@ export const meta = {"kind": "Lemma"};
 
 <b className="note-def-title"><ObjectLabel to="lem-low-core" /> (A subcritical transition interval).</b>
 
-Let $\chi\in C_c(M;[0,1])$ equal one on $\overline U$, and let $\{\Omega_t\}$ be a sweepout of $U$ satisfying the <Ref to="def-good-class">endpoint bound</Ref>. Suppose no parameter $t$ satisfies both
+Let $\chi\in C_c(M;[0,1])$ equal one on $\overline U$, and let $\{\Omega_t\}$ be a sweepout of $U$ satisfying the <Ref to="def-good-class">endpoint bound</Ref>. With the <Ref to="eq-constants">constants chosen above</Ref>, suppose no parameter $t$ satisfies both
 
 $$
 \Per(\Omega_t)\ge \objref{free-boundary-min-max:def-width}{W(U)},\qquad \int\chi\,d\|V_{\Omega_t}\|\ge\eta.
@@ -11,9 +11,11 @@ $$
 Then there are $0\le a<c\le1$ and $d>0$ such that
 
 $$
-\max_{t\in[a,c]}\Per(\Omega_t)=\objref{free-boundary-min-max:def-width}{W(U)}-d,
+\max_{t\in[a,c]}\Per(\Omega_t)=\objref{free-boundary-min-max:def-width}{W(U)}-d.
 $$
 
-and the set $D=U\cap(\Omega_c\setminus\Omega_a)$ satisfies
+<Part of="lem-low-core" name="core" />
+
+The missing volume and the perimeter of $D$ satisfy
 
 <PaperObject id="eq-low-core" />

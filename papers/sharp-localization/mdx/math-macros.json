@@ -14,7 +14,7 @@
   "\\dmass": "d_{\\mathbf M}",
   "\\pairs": "\\mathscr A_r",
   "\\crit": "\\mathcal C",
-  "\\statL": "\\mathcal S_{W(U)}",
+  "\\statL": "\\mathcal K_{\\mathrm{stat}}(W(U))",
   "\\inda": "\\operatorname{ind}",
   "\\intM": "\\operatorname{int}M"
 }

@@ -1,21 +1,10 @@
-import './widths.css';
+import Classes from '../../../../free-boundary-min-max/mdx/src/objects/sweepout-classes.mdx';
+import { CurrentObject } from '@reader/components/ContentScope.jsx';
 
 export const meta = {"kind": "Definition"};
 
-<b className="note-def-title"><ObjectLabel to="def-widths" /> (Widths).</b>
+<b className="note-def-title"><ObjectLabel to="def-widths" /> (Sweepout classes and widths).</b>
 
-In each row take the infimum of the full height $\mathcal H(S)$ over <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> of $D$. The ordinary width is defined for bounded open targets. The other rows allow compactly supported Caccioppoli targets.
+<Place id="inclusion-width" /><Place id="inside-width" />
 
-<table className="sharp-path-widths">
-<thead><tr><th scope="col">Width</th><th scope="col">Endpoints</th><th scope="col">Intermediate fillings</th></tr></thead>
-<tbody>
-<tr><th scope="row"><Ref to="free-boundary-min-max:def-width">$W(D)$</Ref></th><td><Ref to="free-boundary-min-max:def-sweepout#statement.inclusion">Inclusion</Ref>, smooth</td><td>Anywhere in $M$</td></tr>
-<tr><th scope="row"><Place id="inclusion-width" /><Ref to="inclusion-width">$\Word(D)$</Ref></th><td><Ref to="free-boundary-min-max:def-sweepout#statement.inclusion">Inclusion</Ref>, finite perimeter</td><td>Anywhere in $M$</td></tr>
-<tr><th scope="row"><Ref to="exact-endpoint-width">$\Wex(D)$</Ref></th><td>$\varnothing$ to $D$</td><td>Anywhere in $M$</td></tr>
-<tr><th scope="row"><Place id="inside-width" /><Ref to="inside-width">$\Win(D)$</Ref></th><td>$\varnothing$ to $D$</td><td>Inside $D$</td></tr>
-</tbody>
-</table>
-
-For a smooth domain $D$, the <Ref to="free-boundary-min-max:def-relative-sweepout">relative width $W_\partial(D)$</Ref> uses <Ref to="free-boundary-min-max:def-nested-sweepout">nested sweepouts</Ref> in general position and counts only $\max_t\Per(\Omega_t;D)$.
-
-The <Ref to="free-boundary-min-max:def-nested-sweepout">nested width $W_{\mathrm{nest}}$</Ref> and <Ref to="free-boundary-min-max:def-good-sweepout">good width $W_{\mathrm{good}}$</Ref> use the full height. The latter imposes its perimeter bound on intervals near both smooth endpoints.
+<CurrentObject.Provider value="free-boundary-min-max:sweepout-classes"><Classes /></CurrentObject.Provider>

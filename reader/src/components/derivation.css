@@ -1,0 +1,35 @@
+.trace-calculation {
+  container: trace-proof / inline-size;
+  margin-block: 1em;
+}
+.trace-lines {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr) fit-content(8em);
+  gap: .5em .3em;
+}
+.trace-step {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+.trace-relation { grid-column: 2; }
+.trace-reason { padding-inline-start: .45em; font-size: .86em; color: var(--muted); }
+.trace-value .katex { white-space: nowrap; }
+
+@container trace-proof (width > 32em) {
+  .trace-lines { font-size: .94em; }
+}
+
+@container trace-proof (max-width: 32em) {
+  .trace-lines { grid-template-columns: max-content minmax(0, 1fr) fit-content(8em); }
+  .trace-start { grid-column: 1 / -1; }
+  .trace-relation { grid-column: 1; }
+}
+@container trace-proof (max-width: 26em) {
+  .trace-lines { grid-template-columns: max-content minmax(0, 1fr); }
+  .trace-reason { grid-column: 2; padding-inline-start: 0; }
+}
+@container trace-proof (max-width: 17em) {
+  .trace-value .katex:first-child { white-space: normal; }
+}

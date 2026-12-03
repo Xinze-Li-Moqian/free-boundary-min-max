@@ -7,25 +7,25 @@ export const meta = {"kind": "Claim", "number": "7.9.A", "section": "localizatio
 <span className="item-label">(i)</span> The width of <Ref to="def-filling-path-class">the class</Ref> can be computed using <Ref to="filling-path">filling paths</Ref> with exact endpoints:
 
 $$
-\mathbf L(\Pi;k)=
-\inf_{\substack{\Phi\ \text{a filling path}\\
-\Phi(0)=E_0,\ \Phi(1)=E_1}}
-\ \max_{t\in[0,1]}\Per_k(\Phi(t)).
+W_{k}(\mathcal S[\Omega^{\mathrm{ref}}])=
+\inf_{\substack{\Omega\ \text{a filling path}\\
+\Omega(0)=E_0,\ \Omega(1)=E_1}}
+\ \max_{t\in[0,1]}\Per_k(\Omega(t)).
 $$
 
 <span className="item-label">(ii)</span> If
 
 $$
-\mathbf L(\Pi;k)>\max\{\Per_k(E_0),\Per_k(E_1)\},
+W_{k}(\mathcal S[\Omega^{\mathrm{ref}}])>\max\{\Per_k(E_0),\Per_k(E_1)\},
 $$
 
-then every minimizing sequence $\{\Phi_i\}\in\Pi$ admits a minimizing sequence $\{\widehat\Phi_i\}\in\Pi$ such that, for every $i$,
+then every minimizing sequence $(\Omega^i)_i\in\mathcal S[\Omega^{\mathrm{ref}}]$ admits a minimizing sequence $(\widehat\Omega^i)_i\in\mathcal S[\Omega^{\mathrm{ref}}]$ such that, for every $i$,
 
 $$
 \begin{gathered}
-\widehat\Phi_i(0)=E_0,\qquad \widehat\Phi_i(1)=E_1,\\
-\max_{t\in[0,1]}\Per_k(\widehat\Phi_i(t))\longrightarrow\mathbf L(\Pi;k),\\
-\objref{critical-set-of-paths}{\mathcal C(\{\widehat\Phi_i\})}
-=\objref{critical-set-of-paths}{\mathcal C(\{\Phi_i\})}.
+\widehat\Omega^i(0)=E_0,\qquad \widehat\Omega^i(1)=E_1,\\
+\max_{t\in[0,1]}\Per_k(\widehat\Omega^i(t))\longrightarrow W_{k}(\mathcal S[\Omega^{\mathrm{ref}}]),\\
+\objref{critical-set-of-paths}{\mathcal C(\{\widehat\Omega^i\})}
+=\objref{critical-set-of-paths}{\mathcal C(\{\Omega^i\})}.
 \end{gathered}
 $$

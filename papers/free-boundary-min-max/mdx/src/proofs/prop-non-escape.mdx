@@ -1,3 +1,5 @@
+import { Derivation, Step, From, Bound, Reason } from '@reader/components/Derivation.jsx';
+
 import figure5 from '../figures/fig-time-axis-schematic.svg?paper-image';
 
 Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of <Ref to="lem-nested-sweepout-small-intersection" />, and suppose that <Ref to="prop-non-escape" /> fails for this $\eps$: there is a good sweepout $\br{\Omega_t^\flat}$ of $U$, with slices $\Gamma_t^\flat$, such that
@@ -161,10 +163,27 @@ $$
 \tfrac72\,\Per(U)+2\delta+\Per(U)+\eps_1<5\,\Per(U).
 $$
 
-Running the first family backwards, then $\{\check\Omega_t\}$, then the second family, and making the result constant near the two endpoints, we obtain a sweepout of $U$ from $\Xi^-$ to $\Xi^+$. It is a good sweepout, and all of its slices have area at most
-
+Name the two caps by their actual endpoint fillings. <Ref to="path-reversal">Reverse</Ref> the first cap, then <Ref to="path-concatenation">join</Ref> at $\check\Omega_0$ and $\check\Omega_1$:
 $$
-\max\bigl\{W_{\mathrm{good}}(U)-\delta,\ 5\,\Per(U)\bigr\}=W_{\mathrm{good}}(U)-\delta ,
+\Omega_{\Xi^-}^{\check\Omega_0}\star\check\Omega
+\star\Omega_{\check\Omega_1}^{\Xi^+}.
 $$
+The union of the three compact supports is compact. The smooth outer fillings miss and contain $U$, respectively. Insert constant intervals at both ends to preserve the bound $5\Per(U)$ throughout those intervals. Call the resulting member of $\mathcal S^{\mathrm{good}}(U)$ simply $\Omega$. Its height satisfies
 
-where we used $W_{\mathrm{good}}(U)\geq10\,\Per(U)$ from <EquationRef id="eq-width-chain" /> and <EquationRef id="eq-choice-of-delta" />. This contradicts the definition of $W_{\mathrm{good}}(U)$ and completes the proof of <Ref to="prop-non-escape" />. <span className="qed">□</span>
+<Derivation>
+<Step>
+<From>$\mathcal H(\Omega)$</From>
+<Bound relation="=">$\max\{\mathcal H(\Omega_{\Xi^-}^{\check\Omega_0}),$ $\mathcal H(\check\Omega),$ $\mathcal H(\Omega_{\check\Omega_1}^{\Xi^+})\}$</Bound>
+<Reason><Ref to="path-concatenation-height">joined height</Ref> and <Ref to="path-restriction">constant end intervals</Ref></Reason>
+</Step>
+<Step>
+<Bound>$\max\{W_{\mathrm{good}}(U)-\delta,$ $5\Per(U)\}$</Bound>
+<Reason><Ref to="lem-extension">two extensions</Ref> and <Ref to="lem-nested-sweepout-small-intersection">cap bounds</Ref></Reason>
+</Step>
+<Step>
+<Bound relation="=">$W_{\mathrm{good}}(U)-\delta$</Bound>
+<Reason><EquationRef id="eq-width-chain" /> and <EquationRef id="eq-choice-of-delta" /></Reason>
+</Step>
+</Derivation>
+
+Hence $\mathcal H(\Omega)\le W_{\mathrm{good}}(U)-\delta$. This contradicts the definition of $W_{\mathrm{good}}(U)$ and completes the proof of <Ref to="prop-non-escape" />. <span className="qed">□</span>

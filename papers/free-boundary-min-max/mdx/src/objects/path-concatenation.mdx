@@ -1,0 +1,15 @@
+export const meta = { kind: "Concept", label: "Concatenation at a common filling", section: "preliminaries" };
+
+If the last filling of $\Omega_A^B$ equals the first filling of $\Omega_B^C$ in $L^1$, concatenate the paths at $B$. On the unit interval put
+$$
+(\Omega_A^B\star\Omega_B^C)(t)=
+\begin{cases}\Omega_A^B(2t),&0\le t\le 1/2,\\
+\Omega_B^C(2t-1),&1/2\le t\le1.\end{cases}
+$$
+Agreement of the fillings gives <Ref to="def-sweepout#statement.continuity">(sw2)</Ref> at the join. Equality of their relative boundary cycles alone is insufficient. The union of two compact supports is compact. For adjacent parameter intervals and $A\subseteq B\subseteq C$, this gives
+$$
+[A,B]_{[a,b]}\star[B,C]_{[b,c]}\subseteq[A,C]_{[a,c]}.
+$$
+Taking relative boundaries commutes with the join: $\partial_I(\Omega_A^B\star\Omega_B^C)=\Phi_A^B\star\Phi_B^C$, where $\Phi_A^B(t)=\partial_I(\Omega_A^B(t))$ is the canonical cycle representative.
+
+Monotonicity survives concatenation of increasing pieces. For <Ref to="def-nested-sweepout">Morse sublevel families</Ref>, joining at a regular endpoint uses the collar construction with arbitrarily small height error.

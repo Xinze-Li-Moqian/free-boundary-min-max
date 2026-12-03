@@ -2,39 +2,39 @@ export const meta = {"kind": "Definition"};
 
 <b className="note-def-title"><ObjectLabel to="def-paths" />.</b>
 
-A <Ref to="free-boundary-min-max:filling-path">filling path</Ref> $S=\{\Omega_t\}_{t\in[0,1]}$ consists of <Ref to="free-boundary-min-max:notes-preliminaries-caccioppoli-set">Caccioppoli sets</Ref> satisfying <Ref to="free-boundary-min-max:def-sweepout#statement.continuity">(sw2)</Ref>. The indicators $t\mapsto\chi_{\Omega_t}$ are continuous in $L^1(M)$, and the slice varifolds $t\mapsto V_{\Omega_t}=|\Gamma_t|$, where $\Gamma_t=\partial^*\Omega_t\cap\intM$, are continuous in the <Ref to="free-boundary-min-max:def-F-metric">$\mathbf F$ distance</Ref>.
+Write $\Omega=\{\Omega_t\}_{t\in[0,1]}$ for a <Ref to="free-boundary-min-max:filling-path">filling path</Ref>. At time $t$, the filling is the <Ref to="free-boundary-min-max:notes-preliminaries-caccioppoli-set">Caccioppoli set</Ref> $\Omega_t$ and its slice is $\Gamma_t=\partial^*\Omega_t\cap\intM$. We use <Ref to="free-boundary-min-max:def-sweepout#statement.continuity">(sw2)</Ref> for the $L^1$ continuity of the fillings and the <Ref to="free-boundary-min-max:def-F-metric">$\mathbf F$ continuity</Ref> of their varifolds $V_{\Omega_t}=|\Gamma_t|$.
 
-A <Ref to="free-boundary-min-max:def-sweepout">sweepout</Ref> of $D$ is a filling path with <Ref to="free-boundary-min-max:statements-lem-sweepout-consequences-common-compact-support">common compact support</Ref> (one compact $K\subset M$ contains every $\Omega_t$) and <Ref to="free-boundary-min-max:def-sweepout#statement.inclusion">inclusion endpoints</Ref>
+For a <Ref to="free-boundary-min-max:def-sweepout">sweepout</Ref> of $D$, require <Ref to="free-boundary-min-max:statements-lem-sweepout-consequences-common-compact-support">common compact support</Ref> (one compact $K\subset M$ contains every $\Omega_t$) and <Ref to="free-boundary-min-max:def-sweepout#statement.inclusion">inclusion endpoints</Ref>
 $$
-\Omega_0\cap D=\varnothing,\qquad D\subseteq\Omega_1.
+D\subseteq\Omega_1\setminus\Omega_0.
 $$
 The <Ref to="free-boundary-min-max:statements-def-sweepout-sweepout-height">height</Ref> is
 $$
-\mathcal H(S)=\max_{t\in[0,1]}\Per(\Omega_t).
+\mathcal H(\Omega)=\max_{t\in[0,1]}\Per(\Omega_t).
 $$
-Smooth endpoints are an additional restriction on a width competitor.
+An <Ref to="free-boundary-min-max:inside-sweepout">inside sweepout</Ref> of $D$ runs from $\varnothing$ to $D$ and stays in $D$ throughout. Smooth endpoints are an additional restriction on a width competitor.
 
 <div className="definition-notes">
 
 <details>
 <summary>Continuity, mass and concentration</summary>
 
-Testing the boundary varifolds with a function equal to one over the common compact support gives <Ref to="free-boundary-min-max:def-sweepout#statement.finite-mass">mass continuity (sw3)</Ref>, so the maximum exists. <Ref to="free-boundary-min-max:lem-sweepout-consequences">Lemma 2.21</Ref> also gives <Ref to="free-boundary-min-max:def-sweepout#statement.no-concentration">no concentration (sw4)</Ref> at each point.
+Testing the boundary varifolds with a function equal to one over the common compact support gives <Ref to="free-boundary-min-max:def-sweepout#statement.finite-mass">continuity of total perimeter (sw3)</Ref>, so the maximum exists. <Ref to="free-boundary-min-max:lem-sweepout-consequences">Lemma 2.21</Ref> also gives <Ref to="free-boundary-min-max:def-sweepout#statement.no-concentration">no concentration (sw4)</Ref> at each point.
 
 </details>
 
 <details>
 <summary>Path conventions and operations</summary>
 
-A path is <em>monotone</em> if $\Omega_s\subset \Omega_t$ whenever $s\le t$.
+A path is <em>monotone</em> if $\Omega_s\subseteq\Omega_t$ whenever $s\le t$.
 
-A <em>raw path</em> has common compact support, is $L^1$-continuous, and satisfies $\sup_t\Per(\Omega_t)<\infty$.
+<Part of="def-paths" name="raw" />
 
 A path <em>changes only in</em> $K'$ if $\Omega_t\triangle \Omega_0\subset K'$ for every $t$.
 
 <Part of="def-paths" name="homotopy" />
 
-Reversing a filling path replaces $E_t$ by $E_{1-t}$. To concatenate $E$ and $F$ with $E_1=F_0$, use $E_{2t}$ for $0\le t\le 1/2$ and $F_{2t-1}$ for $1/2\le t\le1$. The two pieces agree at $t=1/2$, so the concatenation is a filling path. If the two paths have common compact supports $K_E$ and $K_F$, their concatenation is supported in $K_E\cup K_F$. Its height is $\max\{\mathcal H(E),\mathcal H(F)\}$.
+See <Ref to="free-boundary-min-max:path-operations">Path operations</Ref> for restriction, reversal and concatenation, and <Ref to="free-boundary-min-max:path-interval">set and path intervals</Ref> for the distinction between endpoints and intermediate fillings.
 
 </details>
 

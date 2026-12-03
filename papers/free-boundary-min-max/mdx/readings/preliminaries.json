@@ -236,10 +236,10 @@
       "Edge of the relative face",
       "The intersection of the relative boundary with the physical wall. For these transverse piecewise smooth faces its hypersurface area is zero."
     ],
-    "\\mathcal{S}(U)": [
+    "\\mathcal S(U)": [
       "notes-preliminaries-sweepout-class",
       "Sweepout class",
-      "The collection of all [sweepouts](@def-sweepout) of the given domain."
+      "The ordinary [sweepouts](@def-sweepout) with smooth inclusion endpoints and common compact support. See [sweepout classes and widths](@sweepout-classes)."
     ],
     "|\\Gamma_t|=V_{\\Omega_t}": [
       "notes-preliminaries-varifold-of-a-slice",
@@ -266,9 +266,9 @@
       "Slice family",
       "The time-indexed family of [reduced interior boundaries](@notes-preliminaries-sweepout-slice) of the fillings."
     ],
-    "\\mathcal H(\\{\\Gamma_t\\}) := \\mathcal H(\\{\\Omega_t\\})": [
+    "\\mathcal H(\\Omega)=\\max_t\\mathcal H^n(\\Gamma_t)": [
       "notes-preliminaries-height-of-a-slice-family",
-      "Height of a slice family",
+      "Height from the boundary slices",
       "Use the height of the associated filling family, the maximum [relative perimeter](@def-relative-perimeter) over time."
     ],
     "\\widehat\\Omega_t": [
@@ -327,10 +327,10 @@
       "Flux of the zero-extended filling",
       "Integrating divergence over the filling pairs the test field with the [outward normal measure](@outward-gauss-green-measure), including the trace on the wall."
     ],
-    "(\\operatorname{Tr}\\chi_E)\\nu_{\\partial M}\\,\\mathcal H^n\\llcorner\\partial M": [
+    "(\\operatorname{tr}_M\\chi_E)\\nu_{\\partial M}\\,\\mathcal H^n\\llcorner\\partial M": [
       "zero-extension-wall-term",
       "Wall term of the zero extension",
-      "Multiplying wall area by the interior trace and the inward wall normal gives the wall restriction of the [distributional derivative](@indicator-distributional-derivative). The [interior boundary](@def-boundary-decomposition) omits it."
+      "Multiplying wall area by the [interior trace](@bv-trace) and the inward wall normal gives the wall restriction of the [distributional derivative](@indicator-distributional-derivative). The [interior boundary](@def-boundary-decomposition) omits it."
     ]
   },
   "statements/def-F-metric.mdx": {
@@ -483,11 +483,6 @@
       "Notation in Definition 2.25",
       "A family of open fillings indexed by the indicated closed time interval."
     ],
-    "\\Omega_s \\subset \\Omega_t": [
-      "statements-def-nested-sweepout-earlier-fillings-are-contained-in-later-fillings",
-      "Notation in Definition 2.25",
-      "Earlier fillings are contained in later fillings throughout this interval."
-    ],
     "a \\leq s \\leq t \\leq b": [
       "statements-def-nested-sweepout-the-monotonicity-condition-is-imposed-on-every",
       "Notation in Definition 2.25",
@@ -537,17 +532,12 @@
       "The final strict sublevel has smooth boundary."
     ],
     "U": "notes-preliminaries-sweepout-domain",
-    "[0,1]": [
-      "statements-def-nested-sweepout-normalize-a-nested-sweepout-to-the-closed",
-      "Notation in Definition 2.25",
-      "Normalize a nested sweepout to the closed unit interval."
-    ],
-    "\\mathcal{S}_{\\mathrm{nest}}(U)": [
+    "\\mathcal S_I^{\\mathrm{nest}}(U)": [
       "statements-def-nested-sweepout-the-collection-of-all-nested-sweepouts-of",
       "Notation in Definition 2.25",
       "The collection of all [nested sweepouts](@def-nested-sweepout) of the given domain."
     ],
-    "W_{\\mathrm{nest}}(U) := \\inf_{S \\in \\mathcal{S}_{\\mathrm{nest}}(U)} \\mathcal H(S)": [
+    "W_{\\mathrm{nest}}(U) := \\inf_{\\Omega\\in\\mathcal S_I^{\\mathrm{nest}}(U)}\\mathcal H(\\Omega)": [
       "statements-def-nested-sweepout-nested-width",
       "Nested width",
       "Take the infimum of the full [heights](@def-sweepout) over the collection of nested sweepouts of the domain."
@@ -591,6 +581,16 @@
       "statements-def-nested-sweepout-the-nearby-level-graphs-converge-with-their",
       "Notation in Definition 2.25",
       "The nearby level graphs converge with their first derivatives to the common face."
+    ],
+    "\\Omega_s \\subseteq \\Omega_t": [
+      "statements-def-nested-sweepout-earlier-fillings-are-contained-in-later-fillings",
+      "Notation in Definition 2.25",
+      "Earlier fillings are contained in later fillings throughout this interval."
+    ],
+    "I=[0,1]": [
+      "statements-def-nested-sweepout-normalize-a-nested-sweepout-to-the-closed",
+      "Notation in Definition 2.25",
+      "Normalize a nested sweepout to the closed unit interval."
     ]
   },
   "statements/def-relative-cycle.mdx": {
@@ -667,7 +667,7 @@
     "\\Per(\\Omega;A)=\\mathbf M(\\partial_I\\Omega\\llcorner A)": "statements-def-relative-perimeter-relative-perimeter-and-restriction"
   },
   "statements/def-relative-sweepout.mdx": {
-    "W_\\partial(U) := \\inf\\Bigl\\{\\max_{t\\in[0,1]}\\mathcal{H}^n(\\Gamma_t\\cap U) : \\{\\Omega_t\\}\\in\\mathcal{S}_{\\mathrm{nest}}(U) \\text{ in general position}\\Bigr\\}.": [
+    "W_\\partial(U) := \\inf\\Bigl\\{\\max_{t\\in I}\\Per(\\Omega_t;U) : \\Omega\\in\\mathcal S_I^{\\mathrm{nest}}(U) \\text{ in general position}\\Bigr\\}.": [
       "statements-def-relative-sweepout-relative-width",
       "Relative width",
       "For each nested sweepout in general position maximize the slice area measured inside the open domain over time. Take the infimum of those maxima over all such [nested sweepouts](@def-nested-sweepout)."
@@ -703,7 +703,7 @@
     ]
   },
   "statements/def-width.mdx": {
-    "W(U) := \\inf\\bigl\\{ \\mathcal H(S) : S \\text{ sweeps out } U \\text{ with smooth endpoints} \\bigr\\}.": [
+    "W(U) := \\inf_{\\Omega\\in\\mathcal S(U)}\\mathcal H(\\Omega).": [
       "statements-def-width-ordinary-width",
       "Ordinary width",
       "Take the infimum of the [heights](@def-sweepout) of inclusion-endpoint sweepouts with smooth endpoints. Each height counts the largest perimeter in the entire ambient manifold."
@@ -792,12 +792,12 @@
     ]
   },
   "statements/prop-sweepout-cycle.mdx": {
-    "\\Phi: [0,1] \\to \\mathcal{Z}_n(M, \\partial M;\\mathbb{Z}_2), \\quad t \\mapsto \\partial\\llrr{\\Omega_t}": [
+    "T: [0,1] \\to \\mathcal{Z}_n(M, \\partial M;\\mathbb{Z}_2), \\quad t \\mapsto \\partial\\llrr{\\Omega_t}": [
       "statements-prop-sweepout-cycle-boundary-map-of-a-sweepout",
       "Boundary map of a sweepout",
       "Send each time to the full mod-two boundary current of its filling. Passing to its [relative class](@def-relative-cycle) discards the wall contribution."
     ],
-    "\\lim_{r \\to 0} \\sup_{t \\in [0,1]} \\|[\\Phi(t)]\\|(B_r(x)) = 0 \\quad \\text{for every } x \\in M.": [
+    "\\lim_{r \\to 0} \\sup_{t \\in [0,1]} \\|[T_t]\\|(B_r(x)) = 0 \\quad \\text{for every } x \\in M.": [
       "statements-prop-sweepout-cycle-no-concentration-of-cycle-mass",
       "No concentration of cycle mass",
       "At each fixed center take the supremum over all times of the mass measure of the relative class in the radius-r ball. This supremum tends to zero as the radius shrinks."
@@ -809,20 +809,20 @@
       "Flat distance",
       "Measure the smallest total mass cost of a flat decomposition of the difference. Here a difference of fillings supplies the filling part of that decomposition."
     ],
-    "[\\Phi(t)] \\in \\mathbf{Z}_n(M, \\partial M;\\mathbb{Z}_2)": "def-relative-cycle",
-    "\\mathbf{M}([\\Phi(t)]) = \\Per(\\Omega_t)": "notes-preliminaries-slice-area-and-perimeter",
+    "[T_t] \\in \\mathbf{Z}_n(M, \\partial M;\\mathbb{Z}_2)": "def-relative-cycle",
+    "\\mathbf{M}([T_t]) = \\Per(\\Omega_t)": "notes-preliminaries-slice-area-and-perimeter",
     "t": [
       "statements-prop-sweepout-cycle-the-time-at-which-the-boundary-cycle",
       "Notation in Proposition 2.23",
       "The time at which the boundary cycle is evaluated."
     ],
-    "[\\Phi(t)]": [
+    "[T_t]": [
       "statements-prop-sweepout-cycle-the-relative-class-of-the-full-boundary",
       "Notation in Proposition 2.23",
       "The relative class of the full boundary at the indicated time."
     ],
     "\\partial_I \\Omega_t": "def-boundary-decomposition",
-    "t\\mapsto\\mathbf{M}([\\Phi(t)])": [
+    "t\\mapsto\\mathbf{M}([T_t])": [
       "statements-prop-sweepout-cycle-the-time-dependent-mass-of-the-relative-cycle",
       "Notation in Proposition 2.23",
       "The time-dependent mass of the relative cycle is the continuous perimeter of the time filling."
@@ -1525,16 +1525,16 @@
       "Notation in Definition 2.20",
       "The domain together with its closed wall face is the pair being swept."
     ],
-    "S=\\{\\Omega_t\\}_{t \\in [0,1]}": [
-      "statements-def-sweepout-a-time-indexed-family-of-finite-perimeter-fillings-with",
-      "Notation in Definition 2.20",
-      "A time-indexed family of finite-perimeter fillings with one common compact support and the specified endpoint and continuity conditions."
-    ],
     "M": "notes-preliminaries-ambient-space",
-    "\\mathcal H(S) := \\max_{t \\in [0,1]} \\Per(\\Omega_t)": [
+    "\\mathcal H(\\Omega) := \\max_{t \\in [0,1]} \\Per(\\Omega_t)": [
       "statements-def-sweepout-sweepout-height",
       "Sweepout height",
       "Maximize the full [relative perimeter](@def-relative-perimeter) of the time fillings over the closed unit interval."
+    ],
+    "\\Omega=\\{\\Omega_t\\}_{t\\in I}": [
+      "statements-def-sweepout-a-time-indexed-family-of-finite-perimeter-fillings-with",
+      "Notation in Definition 2.20",
+      "A time-indexed family of finite-perimeter fillings with one common compact support and the specified endpoint and continuity conditions."
     ]
   },
   "statements/def-varifold.mdx": {
@@ -1754,12 +1754,12 @@
       "In the proof of Proposition 2.23",
       "The mod-two difference of the filling currents is carried by their symmetric difference."
     ],
-    "\\Phi(t) - \\Phi(s)": [
+    "T_t - T_s": [
       "proofs-prop-sweepout-cycle-the-difference-of-the-boundary-cycles-is",
       "In the proof of Proposition 2.23",
       "The difference of the boundary cycles is the boundary of that filling difference."
     ],
-    "\\mathcal{F}(\\Phi(t) - \\Phi(s)) \\leq \\mathcal{H}^{n+1}(\\Omega_t \\triangle \\Omega_s) \\to 0": [
+    "\\mathcal{F}(T_t - T_s) \\leq \\mathcal{H}^{n+1}(\\Omega_t \\triangle \\Omega_s) \\to 0": [
       "proofs-prop-sweepout-cycle-the-flat-distance-is-at-most-the",
       "In the proof of Proposition 2.23",
       "The flat distance is at most the symmetric-difference volume, which tends to zero by continuity of the fillings."

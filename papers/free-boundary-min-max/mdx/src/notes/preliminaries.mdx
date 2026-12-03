@@ -19,13 +19,15 @@ We use $A \Subset B$ to denote that $\overline{A}$ is compact and contained in $
 <PaperObject id="fermi-half-ball" />
 
 <strong>Conventions on sets and boundaries.</strong>
-Subsets of $M$ are also regarded as subsets of $M_{\mathrm{ext}}$. A measurable set $\Omega\subset M$ of finite volume is a <Ref to="notes-preliminaries-caccioppoli-set"><em>Caccioppoli set</em></Ref> if it has finite perimeter in $M_{\mathrm{ext}}$, and $\partial^*\Omega$ denotes its reduced boundary in $M_{\mathrm{ext}}$. On $\partial M$, its reduced boundary agrees $\mathcal H^n$-almost everywhere with the set where $\mathbf1_\Omega$ has interior trace one. <Ref to="relatively-open-convention" place="relatively-open-convention">“Open”</Ref> always means relatively open in $M$. For an open set $\Omega\subset M$ we write
+Subsets of $M$ are also regarded as subsets of $M_{\mathrm{ext}}$. A measurable set $\Omega\subset M$ of finite volume is a <Ref to="notes-preliminaries-caccioppoli-set"><em>Caccioppoli set</em></Ref> if it has finite perimeter in $M_{\mathrm{ext}}$, and $\partial^*\Omega$ denotes its reduced boundary in $M_{\mathrm{ext}}$. On $\partial M$, its reduced boundary agrees $\mathcal H^n$-almost everywhere with the set where $\mathbf1_\Omega$ has <Ref to="bv-trace">interior trace</Ref> one. <Ref to="relatively-open-convention" place="relatively-open-convention">“Open”</Ref> always means relatively open in $M$. For an open set $\Omega\subset M$ we write
 
 $$
 \partial\Omega:=\overline\Omega\setminus\Omega
 $$
 
 for its topological boundary relative to $M$; in particular $\Omega\cap\partial M$ is <em>not</em> part of $\partial\Omega$. A bounded open set $\Omega$ has <Ref to="smooth-relative-domain" place="smooth-relative-domain"><em>smooth boundary</em></Ref> if $\partial\Omega$ is a smooth, compact, embedded hypersurface with boundary $\partial(\partial\Omega)=\partial\Omega\cap\partial M$ which meets $\partial M$ transversally, with $\Omega$ locally on one side of its relative boundary (the empty set and sets with $\partial\Omega\cap\partial M=\varnothing$ are allowed). It has <Ref to="piecewise-smooth-relative-boundary" place="piecewise-smooth-relative-boundary"><em>piecewise smooth boundary</em></Ref> if $\partial\Omega$ is a finite union of compact smooth hypersurfaces with boundary, meeting each other and $\partial M$ transversally along their boundaries (corners), with $\Omega$ occupying exactly one local side of each open face.
+
+<PaperObject id="bv-trace" />
 
 ## 2.1. Currents and Varifolds.
 
@@ -42,7 +44,7 @@ $$
 \int_E\operatorname{div}Y\,d\operatorname{Vol}
 =-\int\langle Y,dD\chi_E\rangle .
 $$
-The wall term of $D\chi_E$ is $(\operatorname{Tr}\chi_E)\nu_{\partial M}\,\mathcal H^n\llcorner\partial M$, with $\nu_{\partial M}$ pointing into $M$. Restricting to $\operatorname{int}(M)$ removes this term.
+The wall term of $D\chi_E$ is $(\operatorname{tr}_M\chi_E)\nu_{\partial M}\,\mathcal H^n\llcorner\partial M$, with $\nu_{\partial M}$ pointing into $M$. Restricting to $\operatorname{int}(M)$ removes this term.
 
 <Statement id="prop-cacc-cycle" />
 
@@ -128,18 +130,22 @@ We use the <Ref to="morse-index-proper-subset">proper-subset convention</Ref> of
 
 We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers–Liokumovich [<Citation work="CL20">CL20</Citation>] and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>]. Their interior boundaries give relative cycles as in <Ref to="prop-sweepout-cycle" />. The same topology on fillings and their interior boundary varifolds is used in <Ref to="thm-prescribed-realization" />.
 
-<Statement id="def-sweepout" />
-
 <PaperObject id="filling-path" />
 
+<Statement id="def-sweepout" />
+
 <strong>Notation for slices.</strong>
-We denote by $\mathcal{S}(U)$ the collection of sweepouts of $U$ with smooth endpoints. For a sweepout $\{\Omega_t\}$, or more generally for any family of Caccioppoli sets, we write
+We denote by $\mathcal S(U)$ the collection of sweepouts of $U$ with smooth endpoints. For a sweepout $\{\Omega_t\}$, or more generally for any family of Caccioppoli sets, we write
 
 $$
 \Gamma_t := \partial^*\Omega_t \cap \operatorname{int}(M)
 $$
 
-for its <Ref to="notes-preliminaries-sweepout-slice"><em>slices</em></Ref>, so that $|\Gamma_t|=V_{\Omega_t}$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by <Ref to="prop-cacc-cycle" />; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. We refer to both $\{\Omega_t\}$ and $\{\Gamma_t\}$ as the sweepout, and set $\mathcal H(\{\Gamma_t\}) := \mathcal H(\{\Omega_t\})$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
+for its <Ref to="notes-preliminaries-sweepout-slice"><em>slices</em></Ref>, so that $|\Gamma_t|=V_{\Omega_t}$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by <Ref to="prop-cacc-cycle" />; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. The fillings $\{\Omega_t\}$ form the sweepout. The height of the filling path $\Omega$ can be read from its slices $\{\Gamma_t\}$: $\mathcal H(\Omega)=\max_t\mathcal H^n(\Gamma_t)$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
+
+<PaperObject id="path-interval" />
+
+<PaperObject id="inside-sweepout" />
 
 <PaperObject id="endpoint-gap" />
 
@@ -150,6 +156,13 @@ for its <Ref to="notes-preliminaries-sweepout-slice"><em>slices</em></Ref>, so t
 <Statement id="def-width" />
 
 <PaperObject id="exact-endpoint-width" />
+
+<details>
+<summary>Finite-perimeter inclusion endpoints</summary>
+
+<PaperObject id="inclusion-width" />
+
+</details>
 
 <PaperObject id="inside-width" />
 
@@ -164,6 +177,16 @@ The following proposition provides the bridge between the Caccioppoli sweepout f
 <Statement id="def-relative-sweepout" />
 
 The height defining $W_\partial(U)$ counts $\Per(\Omega_t;U)$ inside $U$. The heights defining $W(U)$, $W_{\mathrm{nest}}(U)$ and $W_{\mathrm{good}}(U)$ count $\Per(\Omega_t)$ in all of $M$. When the metric varies, we write it as a second argument, for example $W_\partial(U;b)$ and $W_{\mathrm{good}}(U;b)$.
+
+### Sweepout classes and widths
+
+The [notation appendix](#/s/sweepout-notation) collects this <Ref to="sweepout-classes">class table</Ref> and the conventions used in both papers.
+
+<PaperObject id="sweepout-classes" />
+
+### Path operations
+
+<PaperObject id="path-operations" />
 
 <Statement id="prop-width-inequalities" />
 

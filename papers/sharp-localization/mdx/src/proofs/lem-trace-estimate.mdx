@@ -1,7 +1,58 @@
-The edge $\partial U\cap\partial M$ is $\mathcal H^n$-null, so there is a closed strip $J_e\subset\partial U$ around it with $\mathcal H^n(J_e)<e$. Extend the outward unit normal $\nu_U$ of $\partial_I U$ to a unit vector field near $\partial U$, and multiply it by a cutoff that vanishes near $\partial M$, takes values in $[0,1]$, and equals one on $\partial_I U\setminus J_e$. The result is a smooth compactly supported field $Y$ vanishing near $\partial M$, with $|Y|\le1$, $Y\cdot\nu_U=1$ on $\partial_I U\setminus J_e$ and $0\le Y\cdot\nu_U\le1$ on $\partial_I U$. Put $D_e=\sup_U|\operatorname{div}Y|$. The Gauss–Green formula for the $BV$ function $\chi_E$ on the Lipschitz domain $U$, on whose face in $\partial M$ the field $Y$ vanishes, gives
+import './trace-calculation.css';
 
+Fix $\varepsilon>0$. Since $\mathcal H^n(\partial U\cap\partial M)=0$, choose a closed strip $J_\varepsilon\subset\partial U$ that contains a neighborhood of this edge in $\partial U$ and satisfies $\mathcal H^n(J_\varepsilon)<\varepsilon$.
+
+The closure of $\partial_I U\setminus J_\varepsilon$ lies in $\operatorname{int}M$. Choose a tubular neighborhood $T\Subset\operatorname{int}M$ of this portion of the boundary. Let $d_U$ be the signed distance to $\partial_I U$ in $T$, positive on the exterior side of $U$. Then
 $$
-\int_{\partial_I U}a\,(Y\cdot\nu_U)\,d\mathcal H^n=\int_U\chi_E\operatorname{div}Y+\int_CY\cdot dD\chi_E\le D_e\Vol(E\cap U)+\Per(E;U).
+\begin{aligned}
+|\nabla d_U| &= 1 &&\text{in }T,\\
+\nabla d_U &= \nu_U &&\text{on }T\cap\partial_I U.
+\end{aligned}
+$$
+Choose a cutoff $\psi_\varepsilon\in C_c^\infty(T)$ with $0\le\psi_\varepsilon\le1$ and $\psi_\varepsilon=1$ on $\partial_I U\setminus J_\varepsilon$. Set
+$$
+Y(x)=
+\begin{cases}
+\psi_\varepsilon(x)\nabla d_U(x), & x\in T,\\
+0, & x\notin T.
+\end{cases}
+$$
+Thus $|Y|\le1$. On $\partial_I U$ we have $0\le Y\cdot\nu_U\le1$, with $Y\cdot\nu_U=1$ off $J_\varepsilon$. Set
+$$
+c(U,g,\varepsilon)=1+\sup_U|\operatorname{div}Y|.
 $$
 
-The integral of $a$ over $J_e$ is at most $e$, which proves <Ref to="eq-trace-estimate" equation />.
+The <Ref to="free-boundary-min-max:bv-trace">interior trace</Ref> satisfies $0\le\operatorname{tr}_U\chi_E\le1$ almost everywhere on $\partial_I U$. Since $Y$ vanishes near $\partial M$, only the interior face contributes when we apply <Ref to="free-boundary-min-max:gauss-green-flux">Gauss–Green</Ref> on $U$. We obtain
+
+<div className="trace-calculation">
+<div className="trace-lines">
+
+<div className="trace-step">
+<span className="trace-start">$\displaystyle\int_{\partial_I U}\operatorname{tr}_U\chi_E\,d\mathcal H^n$</span>
+<span className="trace-relation">$\le$</span>
+<span className="trace-value">$\displaystyle\int_{\partial_I U}(\operatorname{tr}_U\chi_E)\allowbreak(Y\cdot\nu_U)\,d\mathcal H^n$ ${}+\mathcal H^n(J_\varepsilon)$</span>
+<span className="trace-reason">(error on the strip)</span>
+</div>
+
+<div className="trace-step">
+<span className="trace-relation">$=$</span>
+<span className="trace-value">$\displaystyle\int_{E\cap U}\operatorname{div}Y\,d\Vol$ $\displaystyle{}+\int_U Y\cdot dD\chi_E$ ${}+\mathcal H^n(J_\varepsilon)$</span>
+<span className="trace-reason">(<Ref to="free-boundary-min-max:gauss-green-flux">Gauss–Green</Ref>)</span>
+</div>
+
+<div className="trace-step">
+<span className="trace-relation">$\le$</span>
+<span className="trace-value">$c(U,g,\varepsilon)\Vol(E\cap U)$ ${}+\Per(E;U)$ ${}+\mathcal H^n(J_\varepsilon)$</span>
+<span className="trace-reason">(bounds on $Y$ and $\operatorname{div}Y$)</span>
+</div>
+
+<div className="trace-step">
+<span className="trace-relation">$\le$</span>
+<span className="trace-value">$\Per(E;U)$ ${}+c(U,g,\varepsilon)\Vol(E\cap U)$ ${}+\varepsilon$</span>
+<span className="trace-reason">(choice of $J_\varepsilon$).</span>
+</div>
+
+</div>
+</div>
+
+This proves <Ref to="eq-trace-estimate" equation />.

@@ -23,12 +23,12 @@ export const paperTerms = [
   [String.raw`\Per(\Omega_t)`, 'notes-preliminaries-slice-area-and-perimeter'],
 ];
 
-const fillingPathClass = [String.raw`\Pi`, 'def-filling-path-class'];
+const fillingPathClass = [String.raw`\mathcal S[\Omega^{\mathrm{ref}}]`, 'def-filling-path-class'];
 
 export const fixedClassTerms = [
   fillingPathClass,
-  [String.raw`\Phi_i(t)`, 'competing-path-filling'],
-  [String.raw`\Phi_i`, 'proofs-lem-metric-width-gap-a-particular-path-in-the-competing-sequence'],
+  [String.raw`\Omega^i(t)`, 'competing-path-filling'],
+  [String.raw`\Omega^i`, 'proofs-lem-metric-width-gap-a-particular-path-in-the-competing-sequence'],
 ];
 
 const boundaryFieldTerms = [
@@ -62,11 +62,11 @@ const tighteningTerms = [
   [String.raw`\mathcal K`, 'proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss'],
   ['X(V,m)', 'proofs-prop-pt-minimizing-tightening-field'],
   ['T(V,m)', 'proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at'],
-  ["S_j", 'tightening-original-sweepout'],
+  ["\\{\\Omega_t^j\\}_t", 'tightening-original-sweepout'],
   ["\\Omega_t^j", 'notes-preliminaries-time-filling'],
-  [String.raw`\mathcal H(S_j)`, 'statements-def-sweepout-sweepout-height'],
-  [String.raw`\mathcal H(S_{j_k})`, 'statements-def-sweepout-sweepout-height'],
-  [String.raw`\mathcal H(\widetilde S_j)`, 'statements-def-sweepout-sweepout-height'],
+  [String.raw`\max_t\Per(\Omega_t^j)`, 'statements-def-sweepout-sweepout-height'],
+  [String.raw`\max_t\Per(\Omega_t^{j_k})`, 'statements-def-sweepout-sweepout-height'],
+  [String.raw`\max_t\Per(\widetilde\Omega_t^j)`, 'statements-def-sweepout-sweepout-height'],
   ["V_t^j", 'tightening-original-slice-pair'],
   ["m_t^j", 'tightening-original-slice-pair'],
   ["V_{t_k}^{j_k}", 'tightening-original-slice-pair'],
@@ -77,14 +77,14 @@ const tighteningTerms = [
   ["T(V_t^j,m_t^j)", 'proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at'],
   ["\\chi_j(V_t^j,m_t^j)T(V_t^j,m_t^j)", 'proofs-prop-pt-minimizing-flow-time-equals-the-cutoff-times-the'],
   ["\\widetilde V_k", 'tightening-selected-deformed-slice'],
-  ["\\widetilde S_j", 'tightening-deformed-sweepout'],
+  ["\\{\\widetilde\\Omega_t^j\\}_t", 'tightening-deformed-sweepout'],
   ['\\eta_j', 'tightening-cutoff-profile'],
   ['\\chi_j(V,m)', 'proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the'],
   ['F_s^{V,m}', 'proofs-prop-pt-minimizing-flow-for-the-chosen-pair'],
   ['dV', 'def-varifold'],
-  [String.raw`\mathfrak d((V,m),\mathcal S)`, 'proofs-prop-pt-minimizing-distance-to-the-inactive-set'],
+  [String.raw`\mathfrak d((V,m),\mathcal K_{\mathrm{fix}})`, 'proofs-prop-pt-minimizing-distance-to-the-inactive-set'],
   [String.raw`(V,m)`, 'proofs-prop-pt-minimizing-the-pair-determining-the-choice-of-tightening'],
-  [String.raw`\mathcal S`, 'proofs-prop-pt-minimizing-inactive-or-stationary-pairs'],
+  [String.raw`\mathcal K_{\mathrm{fix}}`, 'proofs-prop-pt-minimizing-inactive-or-stationary-pairs'],
   [String.raw`\text{ is stationary }\allowbreak\text{with free boundary}`, 'def-stationary#statement.free-boundary'],
   [String.raw`C_0(\mathrm{Gr}_n(M))`, 'proofs-prop-pt-minimizing-continuous-functions-vanishing-at-infinity-on-the'],
   [String.raw`\mathrm{Gr}_n(M)`, 'statements-def-varifold-grassmann-bundle'],

@@ -1,9 +1,16 @@
-export const meta = {};
+export const meta = {label: "Constants for sharp non-escape"};
 
+<Place id="cap-error-tolerance" />First reserve part of the gap between the <Ref to="inside-width">inside width</Ref> and the perimeter of $U$ for the error in completing each end. Take
 $$
-\begin{aligned}
-q_0&=\frac{\objref{inside-width}{\Win(U)}-\Per(U)}{64},\\
-v_0&=\min\left\{\frac{\Vol(U)}8,\frac{\objref{inside-width}{\Win(U)}-\Per(U)}{128(c(U,g,q_0)+1)}\right\},\\
-\eta&=\min\bigl\{q_0,m(v_0)/4\bigr\}.
-\end{aligned}\tag{auto}
+\objref{cap-error-tolerance}{q_0}=\frac{\objref{inside-width}{\Win(U)}-\Per(U)}{64}.
+$$
+
+<Place id="phase-volume-threshold" />Fixing $\objref{cap-error-tolerance}{q_0}$ determines the coefficient $c(U,g,q_0)$ in <Ref to="prop-caps">Proposition <ObjectNumber to="prop-caps" /> (Caps)</Ref>. Choose the volume threshold $v_0$ so that, whenever the cap changes at most $2v_0$ of volume, its volume term costs at most $q_0$. Take
+$$
+\objref{phase-volume-threshold}{v_0}=\min\left\{\frac{\Vol(U)}8,\frac{q_0}{2(c(U,g,q_0)+1)}\right\}.
+$$
+
+<Place id="non-escape-area-threshold" />With $\objref{phase-volume-threshold}{v_0}$ fixed, <Ref to="lem-mixed-phase" /> gives the positive mixed-phase perimeter bound $m(v_0)$. Choose the local area threshold to lie below this bound and to leave room for both endpoint perimeter terms
+$$
+\objref{non-escape-area-threshold}{\eta}=\min\bigl\{q_0,m(v_0)/4\bigr\}.\tag{auto}
 $$

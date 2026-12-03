@@ -2,9 +2,9 @@ export const meta = {"kind": "Corollary"};
 
 <b className="note-def-title"><ObjectLabel to="cor-am-annuli" />.</b>
 
-Fix $r>0$. Let $S_j=\{\Omega_t^j\}$ be <Ref to="mass-continuity">mass-continuous</Ref> <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> of $U$ with the <Ref to="free-boundary-min-max:endpoint-gap">uniform endpoint gap</Ref> from <Ref to="cor-good-width" navigate />. Suppose $\epsilon_j>0$, $\epsilon_j\to0$, and
+Fix $r>0$. Let $\Omega^j=\{\Omega_t^j\}$ be <Ref to="mass-continuity">mass-continuous</Ref> <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> of $U$ with the <Ref to="free-boundary-min-max:endpoint-gap">uniform endpoint gap</Ref> from <Ref to="cor-good-width" navigate />. Suppose $\epsilon_j>0$, $\epsilon_j\to0$, and
 $$
-\mathcal H(S_j)\le \objref{free-boundary-min-max:def-width}{W(U)}+\epsilon_j/8.
+\max_t\Per(\Omega_t^j)\le \objref{free-boundary-min-max:def-width}{W(U)}+\epsilon_j/8.
 $$
 
 There are fillings $E_j=\Omega^j_{t_j}$ with $\Per(E_j)\to \objref{free-boundary-min-max:def-width}{W(U)}$. Along a subsequence, the following hold.
@@ -12,7 +12,7 @@ There are fillings $E_j=\Omega^j_{t_j}$ with $\Per(E_j)\to \objref{free-boundary
 
 **Local mass.** The slice varifolds $V_{E_j}$ converge locally to $V$, with
 $$
-(V,\objref{free-boundary-min-max:def-width}{W(U)})\in\objref{critical-states}{\crit(\{S_j\})},\qquad
+(V,\objref{free-boundary-min-max:def-width}{W(U)})\in\objref{critical-states}{\crit(\{\Omega^j\})},\qquad
 \|V\|(\overline{N_r(U)})\ge\eta/2.
 $$
 

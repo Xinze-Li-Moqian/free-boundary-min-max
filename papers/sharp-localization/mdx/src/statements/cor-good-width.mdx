@@ -2,10 +2,18 @@ export const meta = {"kind": "Corollary"};
 
 <b className="note-def-title"><ObjectLabel to="cor-good-width" />.</b>
 
-There are <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> $S_j=\{\Omega_t^j\}_{0\le t\le1}$ of $U$ with
+There are <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> $\{\Omega_t^j\}_{0\le t\le1}$ of $U$ satisfying
+
 $$
-\mathcal H(S_j)\longrightarrow \objref{free-boundary-min-max:def-width}{W(U)},\qquad
-\max_{i=0,1}\Per(\Omega_i^j)\le \objref{free-boundary-min-max:def-width}{W(U)}-\frac{\objref{inside-width}{\Win(U)}-\Per(U)}2
-\quad\text{for every }j.
+\max_t\Per(\Omega_t^j)\longrightarrow \objref{free-boundary-min-max:def-width}{W(U)},
 $$
-Thus the infimum of heights under <Ref to="def-good-class">this endpoint bound</Ref> is $\objref{free-boundary-min-max:def-width}{W(U)}$.
+
+$$
+{\max\bigl\{\Per(\Omega_0^j),\Per(\Omega_1^j)\bigr\}}\allowbreak
+{{}\le \objref{free-boundary-min-max:def-width}{W(U)}-\frac{\objref{inside-width}{\Win(U)}-\Per(U)}{2}}
+\allowbreak{\qquad\text{for every }j.}
+$$
+
+The sweepout heights approach the width, while both endpoint perimeters stay below it by a positive <Ref to="free-boundary-min-max:endpoint-gap">endpoint gap</Ref> independent of $j$.
+
+Thus $W(\objref{def-good-class}{\mathcal S^{\mathrm{gap}}(U)})=W(U)$.

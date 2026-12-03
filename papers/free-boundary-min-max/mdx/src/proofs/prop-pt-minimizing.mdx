@@ -1,10 +1,10 @@
 We deform a <Ref to="tightening-original-heights">minimizing sequence</Ref> of <Ref to="def-good-sweepout">good sweepouts</Ref> so that every local limit of its near-width slices is <Ref to="def-stationary#statement.free-boundary">stationary with free boundary</Ref>. If the original slice pairs stay a fixed positive distance from the <Ref to="proofs-prop-pt-minimizing-inactive-or-stationary-pairs">fixed set</Ref>, their deformations $\widetilde V_k$ eventually lose at least $c>0$ and satisfy
 
 $$
-\|\widetilde V_k\|(M)\leq \mathcal H(S_{j_k})-c.
+\|\widetilde V_k\|(M)\leq \max_t\Per(\Omega_t^{j_k})-c.
 $$
 
-Since the heights of the original sweepouts $S_{j_k}$ tend to $W_{\mathrm{good}}(U)$, these deformed masses cannot approach the width.
+Since the heights of the original sweepouts $\{\Omega_t^{j_k}\}_t$ tend to $W_{\mathrm{good}}(U)$, these deformed masses cannot approach the width.
 
 Fix $C>W_{\mathrm{good}}(U)$ to bound the slice masses. To allow for mass escaping in a local limit, consider
 
@@ -28,10 +28,10 @@ $$
 Under the mass bound $C$, density of the tests makes $\mathfrak d$ metrize <Ref to="local-varifold-convergence">local weak convergence</Ref> of varifolds and <Ref to="usual-topology-real-line">ordinary real convergence</Ref> of recorded masses. Both coordinates admit a common convergent subsequence by bounded-mass weak compactness and boundedness of the recorded masses. Lower semicontinuity of total mass keeps the limit in $\mathcal K$, so this space is compact. A slice gives $(V,\|V\|(M))$, but mass can drop in the first coordinate at the limit. The set
 
 $$
-\mathcal{S}=\{(V,m)\in\mathcal{K}:m\leq 5\Per(U)\allowbreak\text{ or }V\text{ is stationary }\allowbreak\text{with free boundary}\}
+\mathcal K_{\mathrm{fix}}=\{(V,m)\in\mathcal{K}:m\leq 5\Per(U)\allowbreak\text{ or }V\text{ is stationary }\allowbreak\text{with free boundary}\}
 $$
 
-is closed. Its low-mass branch protects the endpoints and is closed by continuity of $m$. Its stationary branch is closed because each first variation tests against a continuous, compactly supported tangential divergence. Thus pairs a fixed positive distance or more from $\mathcal S$ form a compact set.
+is closed. Its low-mass branch protects the endpoints and is closed by continuity of $m$. Its stationary branch is closed because each first variation tests against a continuous, compactly supported tangential divergence. Thus pairs a fixed positive distance or more from $\mathcal K_{\mathrm{fix}}$ form a compact set.
 
 We choose descending fields that tend to zero at the <Ref to="proofs-prop-pt-minimizing-inactive-or-stationary-pairs">fixed set</Ref>.
 

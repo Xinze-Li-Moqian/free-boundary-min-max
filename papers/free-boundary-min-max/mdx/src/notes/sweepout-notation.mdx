@@ -1,0 +1,57 @@
+import { CopyContext } from '@reader/components/ContentScope.jsx';
+import { paperHref } from '@reader/paperHref.js';
+
+<CopyContext.Provider value={true}>
+
+<h2 id="fillings-and-sweepouts">Fillings, paths and targets</h2>
+
+Let $I=[a,b]$. The three expressions below distinguish a filling, a path with prescribed endpoints, and a sweepout of a target.
+
+| Notation | What it specifies |
+| --- | --- |
+| <Ref to="path-interval">$\Omega_t\in[A,B]$</Ref> | At time $t$, the filling contains $A$ and lies in $B$, up to volume zero. |
+| <Ref to="path-interval">$\Omega_A^B\in[A,B]_I$</Ref> | The chosen path starts at $A$, ends at $B$, and stays between them. The endpoint symbols $\Omega_A^B$ alone specify only the endpoints. |
+| <Ref to="def-sweepout">$\Omega\in\mathcal S_I(U)$</Ref> | The path sweeps out the target $U$ and has smooth inclusion endpoints. |
+
+<PaperObject id="filling-path" />
+
+A path with <Ref to="statements-lem-sweepout-consequences-common-compact-support">common compact support</Ref> sweeps out $U$ when <Ref to="def-sweepout#statement.inclusion">$U\subseteq\Omega_b\setminus\Omega_a$</Ref>. Keep the subscript $I$ in $[A,B]_I$ even when $I=[0,1]$. The superscript in <Ref to="path-interval">$[A,B]_I^{\mathrm{mon}}$</Ref> additionally requires $\Omega_s\subseteq\Omega_t$ for $s\le t$.
+
+<h2 id="slices-and-perimeter">From a filling to its slice</h2>
+
+At time $t$ put $E=\Omega_A^B(t)$. The filling determines the following objects.
+
+| Notation | Object |
+| --- | --- |
+| $\llbracket E\rrbracket$ | The mod-two current of integration over the filling. |
+| <Ref to="def-boundary-decomposition">$\Gamma_t=\partial^*E\cap\operatorname{int}M$</Ref> | The geometric slice in the interior of $M$. |
+| <Ref to="def-relative-perimeter">$\Phi_A^B(t)=\partial_I E$</Ref> | The canonical representative of the relative boundary cycle. The cycle path starts at $\partial_I A$ and ends at $\partial_I B$. |
+| <Ref to="def-varifold">$V_E=\lvert\Phi_A^B(t)\rvert$</Ref> | The varifold induced by the slice. Its mass measure is $\lVert V_E\rVert$. |
+| <Ref to="def-relative-perimeter">$\operatorname{Per}_g(E;R)=\lVert V_E\rVert_g(R)$</Ref> | The perimeter measured in the Borel region $R$. Omit $R$ for the full perimeter. |
+
+<h2 id="sweepout-classes-and-widths">Sweepout classes and widths</h2>
+
+<PaperObject id="sweepout-classes" />
+
+<h2 id="path-operations">Path operations</h2>
+
+<PaperObject id="path-operations" />
+
+In <a href={paperHref('sharp-localization', 'sharp-non-escape', 'proof-claim-non-escape-inside-width')}>Sharp's comparison of inside widths</a>, the family $[\varnothing,D]_I\star\{\Omega_D^U\}$ varies the sweepout from $\varnothing$ to $D$ and holds the cap from $D$ to $U$ fixed. The two pieces join at the filling $D$. The <Ref to="path-fixed-join-width">fixed-join formula</Ref> therefore applies.
+
+<h2 id="sequences-and-limits">Path sequences and local limits</h2>
+
+On the compact manifold $X$ in Free Boundary, an element of the <Ref to="def-filling-path-class">relative class $\mathcal S[\Omega^{\mathrm{ref}}]$</Ref> is an entire sequence of filling paths. Each path satisfies <Ref to="def-sweepout#statement.continuity">(sw2)</Ref>. The comparison homotopies are jointly $L^1$-continuous on the parameter square, and their two endpoint tracks converge uniformly in the <Ref to="filling-distance">filling distance</Ref> to the prescribed endpoint fillings. The width <Ref to="eq-fixed-class-width">$W_b(\mathcal S[\Omega^{\mathrm{ref}}])$</Ref> is the infimum, over these sequences, of the limit superior of their $b$-heights. Varying the metric changes the heights and leaves the class fixed.
+
+In Sharp, a <a href={paperHref('sharp-localization', 'preliminaries', 'part-def-paths-raw')}>raw path</a> has common compact support, $L^1$ continuity and uniformly bounded perimeter. A <a href={paperHref('sharp-localization', 'sharp-non-escape', 'mass-continuity')}>mass-continuous filling path</a> has common compact support and is continuous for the boundary mass distance $d_{\mathbf M}(E,F)=\operatorname{Per}(E\triangle F)$.
+
+For near-width slices on a noncompact manifold, Sharp records two limits in the same <a href={paperHref('sharp-localization', 'pull-tight', 'augmented-state')}>augmented state</a>:
+$$
+\begin{aligned}
+V_{\Omega^j_{t_j}}&\rightharpoonup V \quad\text{locally},\\
+\operatorname{Per}(\Omega^j_{t_j})&\longrightarrow W(U).
+\end{aligned}
+$$
+The pair is $(V,W(U))$. If area escapes to infinity, the total mass $\|V\|(M)$ can be strictly smaller than the recorded perimeter limit.
+
+</CopyContext.Provider>

@@ -6,7 +6,7 @@ $$
 
 exhaust the nonstationary pairs at the width. Skip empty sets and reindex the remaining ones. If none remain, the original sequence already has the required property.
 
-Choose stage $k$ by <Ref to="claim-sharp-deform-sweepout" /> with displacement bound $d_k=2^{-k-4}\min\{1,\rho_1,\ldots,\rho_{k-1}\}$, where $\rho_k=\min\{r_k,\gamma_k/2\}$ is its exclusion radius. Choose $\epsilon_j\downarrow0$ with $\epsilon_j<\min\{1,\gamma_1/4,\ldots,\gamma_j/4\}$ and pass to a subsequence with $\mathcal H(S_j)\le W(U)+\epsilon_j$. Apply stages $1,\ldots,j$ to $S_j$. Each stage fixes the endpoints and decreases or preserves every slice perimeter, so the hypotheses of the next stage still hold. The resulting sweepout has height at least $\Word(U)=W(U)$ by <Ref to="lem-width-comparison" />, and at most $\mathcal H(S_j)$.
+Choose stage $k$ by <Ref to="claim-sharp-deform-sweepout" /> with displacement bound $d_k=2^{-k-4}\min\{1,\rho_1,\ldots,\rho_{k-1}\}$, where $\rho_k=\min\{r_k,\gamma_k/2\}$ is its exclusion radius. Choose $\epsilon_j\downarrow0$ with $\epsilon_j<\min\{1,\gamma_1/4,\ldots,\gamma_j/4\}$ and pass to a subsequence with $\max_t\Per(\Omega_t^j)\le W(U)+\epsilon_j$. Apply stages $1,\ldots,j$ to the $j$-th sweepout. Each stage fixes the endpoints and decreases or preserves every slice perimeter, so the hypotheses of the next stage still hold. The resulting sweepout has height at least $\Word(U)=W(U)$ by <Ref to="lem-width-comparison" />, and at most $\max_t\Per(\Omega_t^j)$.
 
 For each fixed $m$, the later stages move the pairs by less than $\sum_{k>m}d_k<\rho_m/8$. Thus the final pairs stay at least $7\rho_m/8$ away from $K_m$ for every $j\ge m$. A near-width limit has second coordinate $W(U)$ and belongs to none of the $K_m$, so its varifold is stationary with free boundary.
 
@@ -15,7 +15,7 @@ Now choose any subsequence $j_l$ and times $t_l$ whose deformed slice perimeters
 $$
 \Per(\widetilde\Omega^{j_l}_{t_l})
 \le\Per(\Omega^{j_l}_{t_l})
-\le\mathcal H(S_{j_l})\longrightarrow W(U).
+\le\max_t\Per(\Omega_t^{j_l})\longrightarrow W(U).
 $$
 
 The original perimeters tend to the width, so the total loss tends to zero. Each fixed stage has nonnegative loss at least $\gamma_k w_k(s)$, where $s$ is its input pair. Hence $w_k(s)\to0$. The finite sum defining $X_s$ then tends to zero in $C^1$ on its common compact support. Its time-$\tau_k$ map tends to the identity in $C^1$. With bounded slice masses, the area formula gives vanishing displacement in the pair distance at this stage. For the first $m$ stages the displacements therefore tend to zero; the remaining ones total at most $\sum_{k>m}d_k$. Let $m\to\infty$. The original and final pairs have the same limit, proving the inclusion in the original <Ref to="critical-states">critical set</Ref>.

@@ -1,6 +1,6 @@
 {
   "statements/prop-pt-minimizing.mdx": {
-    "S_{j_k}": [
+    "\\{\\Omega_t^{j_k}\\}_t": [
       "subsequence-of-tightened-sweepouts",
       "Subsequence of good sweepouts",
       "Choose any strictly increasing sequence of sweepout indices. Its kth member is the [good sweepout](@def-good-sweepout) with the corresponding index in the tightened sequence."
@@ -22,8 +22,8 @@
     ],
     "V_k\\rightharpoonup V": "local-varifold-convergence",
     "V": "def-varifold",
-    "S_j=\\{\\Omega_t^j\\}_{t\\in[0,1]},\\qquad j=1,2,\\ldots,": "tightening-original-heights",
-    "\\mathcal H(S_j)": "statements-def-sweepout-sweepout-height",
+    "\\{\\Omega_t^j\\}_{t\\in[0,1]},\\qquad j=1,2,\\ldots,": "tightening-original-heights",
+    "\\max_t\\Per(\\Omega_t^j)": "statements-def-sweepout-sweepout-height",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
     "5\\Per(U)<W_{\\mathrm{good}}(U)<\\infty": [
       "statements-prop-pt-minimizing-the-finite-good-width-strictly-exceeds-the",
@@ -80,14 +80,14 @@
     "W_{\\mathrm{good}}(U)": "def-good-sweepout"
   },
   "proofs/prop-pt-minimizing.mdx": {
-    "S_{j_k}": "tightening-original-sweepout",
+    "\\{\\Omega_t^{j_k}\\}_t": "tightening-original-sweepout",
     "\\widetilde V_k": "tightening-selected-deformed-slice",
     "c>0": [
       "tightening-uniform-loss-floor",
       "A uniform loss along a subsequence",
       "Every pair on this subsequence stays a fixed positive distance from the [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs). The full-time loss then has one positive lower bound for all of them."
     ],
-    "\\|\\widetilde V_k\\|(M)\\leq \\mathcal H(S_{j_k})-c.": [
+    "\\|\\widetilde V_k\\|(M)\\leq \\max_t\\Per(\\Omega_t^{j_k})-c.": [
       "tightening-loss-contradiction",
       "Why a uniform loss is impossible",
       "The original slice has area at most the height of its sweepout. Subtracting a [fixed positive loss](@tightening-uniform-loss-floor) would leave the selected deformed slices strictly below the limiting width."
@@ -157,20 +157,20 @@
       "In the proof of Proposition 6.1",
       "Embed a slice varifold as the pair consisting of itself and its actual total mass."
     ],
-    "\\mathcal{S}=\\{(V,m)\\in\\mathcal{K}:m\\leq 5\\Per(U)\\allowbreak\\text{ or }V\\text{ is stationary }\\allowbreak\\text{with free boundary}\\}": [
+    "\\mathcal K_{\\mathrm{fix}}=\\{(V,m)\\in\\mathcal{K}:m\\leq 5\\Per(U)\\allowbreak\\text{ or }V\\text{ is stationary }\\allowbreak\\text{with free boundary}\\}": [
       "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
       "Inactive or stationary pairs",
       "The flow fixes a [pair](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss) if its recorded mass is at most five times the domain perimeter or its varifold is [stationary with free boundary](@def-stationary#statement.free-boundary). The latter condition tests all [wall-tangent fields](@notes-preliminaries-wall-tangent-variations), including the fields used for [interior stationarity](@def-stationary#statement.interior)."
     ],
-    "\\mathcal S": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs"
+    "\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs"
   },
   "proofs/claim-tightening-deformed-sweepouts.mdx": {
-    "S_j=\\{\\Omega_t^j\\}_{t\\in[0,1]}": [
+    "\\{\\Omega_t^j\\}_{t\\in[0,1]}": [
       "tightening-original-sweepout",
       "Original good sweepout",
       "Fix $j$ to select one [good sweepout](@def-good-sweepout). Its parameter $t$ runs from zero to one. Each slice below is compared with the deformed slice at the same $j$ and $t$."
     ],
-    "\\mathcal H(S_j)<C,\\qquad \\mathcal H(S_j)\\longrightarrow W_{\\mathrm{good}}(U).": [
+    "\\max_t\\Per(\\Omega_t^j)<C,\\qquad \\max_t\\Per(\\Omega_t^j)\\longrightarrow W_{\\mathrm{good}}(U).": [
       "tightening-original-heights",
       "Minimizing sequence of good sweepouts",
       {
@@ -182,7 +182,7 @@
       "Original slice and its recorded mass",
       "The first coordinate is the multiplicity-one varifold of the interior boundary of the original filling. The second is its [relative perimeter](@def-relative-perimeter). For an actual slice this equals the total mass of the first coordinate. The two coordinates are kept separately when taking a local limit."
     ],
-    "\\|V_t^j\\|(M)=m_t^j\\leq \\mathcal H(S_j)<C": [
+    "\\|V_t^j\\|(M)=m_t^j\\leq \\max_s\\Per(\\Omega_s^j)<C": [
       "tightening-slice-mass-ceiling",
       "Why each slice gives an admissible pair",
       "The mass of each [original slice](@tightening-original-slice-pair) is bounded by the largest perimeter in its sweepout. The [chosen heights](@tightening-original-heights) are below the ceiling of the [compact space of pairs](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss)."
@@ -199,7 +199,7 @@
       "Where the flow is stopped",
       "Throughout this closed neighborhood of the [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) the [cutoff](@proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the) is zero. Use the identity map for both the filling and its slice, including at the inner threshold."
     ],
-    "\\mathcal S": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
+    "\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
     "1/j": [
       "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
       "Where full flow time begins",
@@ -212,14 +212,14 @@
       "For sweepout $j$, the input is a nonnegative distance and the output is a fraction between zero and one. The middle rule starts at zero at the inner threshold and reaches one at the outer threshold. Halfway between them it gives half the available time. The [cutoff for a slice](@proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the) uses its distance to the fixed set as the input."
     ],
     "\\chi_j": "proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the",
-    "\\mathfrak d((V,m),\\mathcal S)": [
+    "\\mathfrak d((V,m),\\mathcal K_{\\mathrm{fix}})": [
       "proofs-prop-pt-minimizing-distance-to-the-inactive-set",
       "Distance to the inactive set",
       {
         "template": "tightening-distance-to-set.mdx"
       }
     ],
-    "\\chi_j(V,m)=\\eta_j\\!\\left(\\mathfrak d((V,m),\\mathcal S)\\right).": [
+    "\\chi_j(V,m)=\\eta_j\\!\\left(\\mathfrak d((V,m),\\mathcal K_{\\mathrm{fix}})\\right).": [
       "proofs-prop-pt-minimizing-a-continuous-cutoff-in-distance-to-the",
       "Fraction of flow time for a slice",
       {
@@ -247,8 +247,8 @@
     "\\chi_j=0": "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
     "\\widetilde\\Omega_t^j=\\Omega_t^j": "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
     "T": "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
-    "\\mathcal K\\setminus\\mathcal S": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
-    "\\mathfrak d((V,m),\\mathcal S)\\geq1/(2j)": [
+    "\\mathcal K\\setminus\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
+    "\\mathfrak d((V,m),\\mathcal K_{\\mathrm{fix}})\\geq1/(2j)": [
       "proofs-prop-pt-minimizing-this-compact-region-away-from-the-inactive",
       "Common compact support for one sweepout",
       "These pairs form a closed subset of the compact [parameter space](@proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss) because distance to the [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) is continuous. Their positive distance keeps them in its complement. There each pair has a neighborhood whose [fields](@proofs-prop-pt-minimizing-tightening-field) share a compact support in the manifold. Take a finite subcover of the parameter set. The union of the corresponding spatial supports is compact and contains the support of every field actually used. Adjoining it to the [original support of the fillings](@statements-lem-sweepout-consequences-common-compact-support) gives a common compact support for the deformed sweepout. This compact set may depend on $j$."
@@ -278,14 +278,14 @@
       "Area comparison at a fixed time",
       "At positive cutoff the time is in the interval where the [mass change](@proofs-prop-pt-minimizing-mass-change-under-tightening) is negative. At zero cutoff the filling stays fixed and the two perimeters agree."
     ],
-    "\\widetilde S_j=\\{\\widetilde\\Omega_t^j\\}_{t\\in[0,1]}": [
+    "\\{\\widetilde\\Omega_t^j\\}_{t\\in[0,1]}": [
       "tightening-deformed-sweepout",
       "Deformed good sweepout",
       "The index and the slice parameter are inherited from the [original sweepout](@tightening-original-sweepout). To obtain a [good sweepout](@def-good-sweepout), the images must share a compact support, depend continuously on the parameter in both required senses, and satisfy the original end conditions."
     ]
   },
   "proofs/claim-tightening-descending-fields.mdx": {
-    "(V,m)\\in\\mathcal K\\setminus\\mathcal S": [
+    "(V,m)\\in\\mathcal K\\setminus\\mathcal K_{\\mathrm{fix}}": [
       "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
       "Choosing a field outside the fixed set",
       "Both alternatives in the [definition of the fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) fail. The recorded mass exceeds the threshold and [free boundary stationarity](@def-stationary#statement.free-boundary) fails, so at least one [admissible field](@notes-preliminaries-wall-tangent-variations) has nonzero first variation. Its [sign can be chosen](@first-variation-choice-of-sign) to decrease area."
@@ -296,7 +296,7 @@
       "The [recorded mass](@recorded-mass) exceeds the threshold for leaving a low-mass pair fixed. Outside the [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs), the varifold also fails [free boundary stationarity](@def-stationary#statement.free-boundary). It is this second condition that supplies a field with nonzero first variation."
     ],
     "V": "proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first",
-    "\\mathcal S": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
+    "\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
     "X": "notes-preliminaries-wall-tangent-variations",
     "\\partial M": "notes-introduction-physical-boundary",
     "\\delta V(X)\\ne 0": [
@@ -328,17 +328,17 @@
       "One decreasing field on a whole neighborhood",
       "Choose the field at the center and keep it fixed. By [continuity of its first variation](@first-variation-continuity-for-a-fixed-field), the pairs where that variation is strictly negative form an open set for the [pair distance](@proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs). A sufficiently small ball about the center lies in this set."
     ],
-    "\\mathcal K\\setminus\\mathcal S": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
+    "\\mathcal K\\setminus\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
     "X(V,m)": [
       "proofs-prop-pt-minimizing-tightening-field",
       "Tightening field",
       "First choose one [field that decreases area throughout each neighborhood](@negative-first-variation-on-a-pair-neighborhood). At each pair the partition of unity averages the fields using nonnegative weights that sum to one. Every field with positive weight has negative [first variation](@def-first-variation) there, so the average does too. Rescaling by a positive factor preserves its sign."
     ],
     "C^1": "proofs-prop-pt-minimizing-continuity-of-diffeomorphisms-and-their-first-derivatives",
-    "\\mathfrak d((V,m),\\mathcal S)": "proofs-prop-pt-minimizing-distance-to-the-inactive-set"
+    "\\mathfrak d((V,m),\\mathcal K_{\\mathrm{fix}})": "proofs-prop-pt-minimizing-distance-to-the-inactive-set"
   },
   "proofs/claim-tightening-stationary-limits.mdx": {
-    "\\widetilde S_{j_k}": "subsequence-of-tightened-sweepouts",
+    "\\{\\widetilde\\Omega_t^{j_k}\\}_t": "subsequence-of-tightened-sweepouts",
     "t_k\\in[0,1]": "selected-sweepout-times",
     "\\widetilde V_k:=V_{\\widetilde\\Omega_{t_k}^{j_k}}": [
       "tightening-selected-deformed-slice",
@@ -347,7 +347,7 @@
     ],
     "V": "proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
-    "\\|\\widetilde V_k\\|(M)\\leq m_{t_k}^{j_k}\\leq \\mathcal H(S_{j_k}),": [
+    "\\|\\widetilde V_k\\|(M)\\leq m_{t_k}^{j_k}\\leq \\max_t\\Per(\\Omega_t^{j_k}),": [
       "tightening-selected-mass-bounds",
       "Squeezing the original slice masses",
       "The left side is the deformed perimeter at the chosen time. The middle is the original perimeter at that time. The right side is the maximum over every time in the original sweepout. Both outer quantities tend to the good width, so the middle one does too."
@@ -357,7 +357,7 @@
       "Area lost at the selected slice",
       "Subtract the deformed area from the original area at the same indices. The difference is nonnegative and tends to zero by the [two mass bounds](@tightening-selected-mass-bounds). On a moving slice it equals the negative of the [mass change](@proofs-prop-pt-minimizing-mass-change-under-tightening) at the actual time."
     ],
-    "\\mathfrak d((V_{t_k}^{j_k},m_{t_k}^{j_k}),\\mathcal S)\\to0": [
+    "\\mathfrak d((V_{t_k}^{j_k},m_{t_k}^{j_k}),\\mathcal K_{\\mathrm{fix}})\\to0": [
       "tightening-selected-pairs-approach",
       "Why near-width slices approach the fixed set",
       "If these distances failed to tend to zero, a single positive distance would bound them below on a subsequence. Those pairs eventually receive the [full flow time](@proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed). The [positive minimum of the full-time loss](@proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair) on that compact region contradicts the [vanishing loss of the selected slices](@tightening-selected-mass-loss)."
@@ -369,12 +369,12 @@
     ],
     "1/j_k\\leq a": "proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed",
     "\\chi_{j_k}=1": "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
-    "\\mathfrak d((V,m),\\mathcal S)\\geq a": [
+    "\\mathfrak d((V,m),\\mathcal K_{\\mathrm{fix}})\\geq a": [
       "proofs-prop-pt-minimizing-pairs-at-distance-at-least-the-fixed",
       "Full time away from the fixed set",
       "For any fixed $a>0$, every index with $1/j\\leq a$ gives cutoff one on this entire set. If the set is nonempty, the [full-time mass loss](@proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair) is continuous and positive there and has a positive minimum by compactness. Thus the lower bound applies uniformly to these pairs for all sufficiently large indices."
     ],
-    "\\mathcal K\\setminus\\mathcal S": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
+    "\\mathcal K\\setminus\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
     "-D(V,m,T(V,m))": [
       "proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair",
       "Uniform loss at full time",
@@ -386,7 +386,7 @@
       "Limit of the original slice pairs",
       "Compactness yields a locally weak limit for the original varifolds and an ordinary real limit for the recorded masses. The latter is the good width by the [mass bounds](@tightening-selected-mass-bounds). The distance to the closed [fixed set](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs) tends to zero, so the limit belongs to that set. Its mass coordinate exceeds the low-mass threshold, leaving free boundary stationarity. This argument allows the varifold itself to lose mass at infinity."
     ],
-    "\\mathcal S": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
+    "\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
     "W_{\\mathrm{good}}(U)>5\\Per(U)": [
       "proofs-prop-pt-minimizing-the-good-width-lies-above-the-entire",
       "In the proof of Proposition 6.1",
@@ -429,44 +429,44 @@
       "In the proof of Proposition 6.1",
       "The interval of positive times on which that mass decrease is guaranteed."
     ],
-    "\\mathcal K\\setminus\\mathcal S": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
+    "\\mathcal K\\setminus\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
     "-D(V,m,T(V,m))": "proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair"
   },
   "statements/claim-tightening-deformed-sweepouts.mdx": {
-    "S_j": "tightening-original-sweepout",
+    "\\{\\Omega_t^j\\}_t": "tightening-original-sweepout",
     "C": "proofs-prop-pt-minimizing-the-fixed-mass-ceiling-in-the-compact",
-    "\\widetilde S_j": "tightening-deformed-sweepout",
+    "\\{\\widetilde\\Omega_t^j\\}_t": "tightening-deformed-sweepout",
     "j": "proofs-prop-pt-minimizing-index-of-the-chosen-good-sweepout-and",
     "1/(2j)": "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
-    "\\mathcal S": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
+    "\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
     "1/j": "proofs-prop-pt-minimizing-the-cutoff-is-one-at-distance-at",
-    "W_{\\mathrm{good}}(U)\\leq \\mathcal H(\\widetilde S_j)\\leq \\mathcal H(S_j)\\longrightarrow W_{\\mathrm{good}}(U).": [
+    "W_{\\mathrm{good}}(U)\\leq \\max_t\\Per(\\widetilde\\Omega_t^j)\\leq \\max_t\\Per(\\Omega_t^j)\\longrightarrow W_{\\mathrm{good}}(U).": [
       "tightening-deformed-heights",
       "Why the deformed sequence is minimizing",
       "The [good width](@def-good-sweepout) bounds the height of every good sweepout from below, including the deformed one. Taking the maximum in the [slice-by-slice area comparison](@tightening-slice-perimeter-bound) gives the upper bound. Both bounds converge to the good width."
     ]
   },
   "statements/claim-tightening-descending-fields.mdx": {
-    "\\mathcal K\\setminus\\mathcal S": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
+    "\\mathcal K\\setminus\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
     "X(V,m)": "proofs-prop-pt-minimizing-tightening-field",
     "\\delta V(X(V,m))<0": "proofs-prop-pt-minimizing-the-mass-derivative-at-time-zero-is",
     "M": "proofs-prop-pt-minimizing-the-complete-ambient-manifold-on-which-the",
     "C^1": "proofs-prop-pt-minimizing-continuity-of-diffeomorphisms-and-their-first-derivatives",
-    "\\sup_M\\bigl(|X(V,m)|+|\\nabla X(V,m)|\\bigr)\\leq\\min\\{1,\\mathfrak d((V,m),\\mathcal S)\\}.": [
+    "\\sup_M\\bigl(|X(V,m)|+|\\nabla X(V,m)|\\bigr)\\leq\\min\\{1,\\mathfrak d((V,m),\\mathcal K_{\\mathrm{fix}})\\}.": [
       "proofs-prop-pt-minimizing-the-uniform-sizes-of-the-field-and",
       "Why the push fades near the fixed set",
       "The closer $(V,m)$ is to [the pairs the flow leaves fixed](@proofs-prop-pt-minimizing-inactive-or-stationary-pairs), the smaller the push allowed anywhere on $M$. The bound on the gradient also limits how much the velocity can change from point to point. As the distance tends to zero, [the flow](@proofs-prop-pt-minimizing-flow-for-the-chosen-pair) approaches the identity in $C^1$ on compact sets."
     ]
   },
   "statements/claim-tightening-stationary-limits.mdx": {
-    "\\widetilde S_{j_k}": "subsequence-of-tightened-sweepouts",
+    "\\{\\widetilde\\Omega_t^{j_k}\\}_t": "subsequence-of-tightened-sweepouts",
     "t_k\\in[0,1]": "selected-sweepout-times",
     "V": "proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout"
   },
   "statements/claim-tightening-uniform-loss.mdx": {
     "s": "flow-time",
-    "\\mathcal K\\setminus\\mathcal S": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
+    "\\mathcal K\\setminus\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
     "0<T(V,m)\\leq1": "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
     "D(V,m,s)<0": "proofs-prop-pt-minimizing-flowing-an-active-pair-decreases-the-mass",
     "0<s\\leq T(V,m)": "proofs-prop-pt-minimizing-the-interval-of-positive-times-on-which",

@@ -59,7 +59,7 @@ Lemma 7.8 is a useful first implementation case because its statement relies on 
 | `eq-fixed-class-width` | Equation (7.14), defining the width of the fixed class. The label stays valid when the printed number changes. |
 | `lem-metric-width-gap#proof` | The existing argument. It invokes Lemma 5.3 to connect endpoints and Proposition 7.1 to find the slice used for the lower bound. |
 
-In particular, the summary makes no assertion of strict increase between every pair of parameter values. The upper and lower bounds use the fixed setup, including $0<\eta<a\varepsilon(U)/4$. Merely copying the displayed lemma into another chapter would leave the meaning of $\Pi$, $h_s$ and $\eta$ implicit.
+In particular, the summary makes no assertion of strict increase between every pair of parameter values. The upper and lower bounds use the fixed setup, including $0<\eta<a\varepsilon(U)/4$. Merely copying the displayed lemma into another chapter would leave the meaning of $\mathcal S[\Omega^{\mathrm{ref}}]$, $h_s$ and $\eta$ implicit.
 
 ## Acceptance checks
 

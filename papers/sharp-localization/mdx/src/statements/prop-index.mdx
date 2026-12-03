@@ -2,10 +2,13 @@ export const meta = {"kind": "Proposition"};
 
 <b className="note-def-title"><ObjectLabel to="prop-index" />.</b>
 
-Let $(S_j)_j$ be a sequence of sweepouts of $U$ satisfying the <Ref to="def-good-class">endpoint bound</Ref> with $\mathcal H(S_j)\to \objref{free-boundary-min-max:def-width}{W(U)}$ and $\crit(\{S_j\})\subset\objref{stationary-width-states}{\statL}$. There are <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> $\widehat S_j$ with the same endpoints and
+Let $\Omega^j=\{\Omega_t^j\}_{t\in[0,1]}$ be a sequence of <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> of $U$ satisfying the <Ref to="def-good-class">endpoint bound</Ref> with $\max_t\Per(\Omega_t^j)\to \objref{free-boundary-min-max:def-width}{W(U)}$ and $\crit(\{\Omega^j\})\subset\objref{stationary-width-states}{\statL}$. There are <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> $\widehat\Omega^j=\{\widehat\Omega_t^j\}_{t\in[0,1]}$ with the same endpoints and
 
 $$
-\mathcal H(\widehat S_j)\longrightarrow W(U),\qquad \crit(\{\widehat S_j\})\subset\crit(\{S_j\}).
+\begin{gathered}
+\max_t\Per(\widehat\Omega_t^j)\longrightarrow W(U),\\
+\crit(\{\widehat\Omega^j\})\subset\crit(\{\Omega^j\}).
+\end{gathered}
 $$
 
 Every pair $(V,W(U))$ in the resulting <Ref to="critical-states">critical set</Ref> satisfies $\inda(V)\le1$.

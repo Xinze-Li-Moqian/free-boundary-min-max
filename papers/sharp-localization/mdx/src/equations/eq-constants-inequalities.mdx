@@ -1,7 +1,10 @@
-export const meta = {};
+export const meta = {label: "Perimeter budget for the caps"};
 
+The choices in <Ref to="eq-constants" equation /> bound the volume term, the full cost of a cap, and the total error after allowing $2\eta$ for the endpoint perimeter, respectively.
 $$
-2c(U,g,q_0)v_0\le q_0,\qquad
-q_0+2c(U,g,q_0)v_0\le2q_0,\qquad
-2\eta+q_0+2c(U,g,q_0)v_0\le4q_0.\tag{auto}
+\begin{aligned}
+2c(U,g,q_0)\objref{phase-volume-threshold}{v_0} &\le \objref{cap-error-tolerance}{q_0},\\
+q_0+2c(U,g,q_0)v_0 &\le 2q_0,\\
+2\objref{non-escape-area-threshold}{\eta}+q_0+2c(U,g,q_0)v_0 &\le 4q_0.
+\end{aligned}\tag{auto}
 $$

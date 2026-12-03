@@ -12,7 +12,7 @@ const tex = String.raw;
 
 test('the membership, path and time evaluation in the fixed class retain their own meanings', () => {
   const index = compileComponents(fixedClassTerms, options);
-  const value = bindComponents(tex`\Phi_i(t)\in\Pi`, index, options, 'membership', 'membership');
+  const value = bindComponents(tex`\Omega^i(t),\quad (\Omega^i)_i\in\mathcal S[\Omega^{\mathrm{ref}}]`, index, options, 'membership', 'membership');
   assert.match(value, /objref\{competing-path-filling\}/);
   assert.match(value, /mathrel\{\\objref\{membership\}\{\\in\}/);
   assert.match(value, /objref\{def-filling-path-class\}/);

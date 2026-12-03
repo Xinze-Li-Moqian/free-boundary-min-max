@@ -2,8 +2,8 @@ export const meta = {"kind": "Definition", "number": "2.26", "section": "prelimi
 
 <b className="note-def-title">Definition 2.26 (Relative width).</b>
 
-Let $U\subset M$ be a bounded open set with smooth boundary. A nested sweepout $\{\Omega_t\}=\{f<t\}$ of $U$ is <em>in general position</em> (with respect to $\partial U$) if $f|_{\partial U}$ is a Morse function; then $\mathcal{H}^n(\Gamma_t\cap\partial U)=0$ for every $t$, and $t\mapsto\mathcal{H}^n(\Gamma_t\cap U)$ is continuous. The family $\{\Gamma_t\cap U\}$ of the slices restricted to $U$ is called a <em>relative sweepout</em> of $U$, and the <em>relative width</em> of $U$ is
+Let $U\subset M$ be a bounded open set with smooth boundary. On $I=[0,1]$, a <Ref to="def-nested-sweepout">nested sweepout</Ref> $\{\Omega_t\}=\{f<t\}$ of $U$ is <em>in general position</em> (with respect to $\partial U$) if $f|_{\partial U}$ is a Morse function; then $\mathcal{H}^n(\Gamma_t\cap\partial U)=0$ for every $t$, and $t\mapsto\mathcal{H}^n(\Gamma_t\cap U)$ is continuous. The family $\{\Gamma_t\cap U\}$ of the slices restricted to $U$ is called a <em>relative sweepout</em> of $U$, and the <em>relative width</em> of $U$ is
 
 $$
-W_\partial(U) := \inf\Bigl\{\max_{t\in[0,1]}\mathcal{H}^n(\Gamma_t\cap U) : \{\Omega_t\}\in\mathcal{S}_{\mathrm{nest}}(U) \text{ in general position}\Bigr\}.
+W_\partial(U) := \inf\Bigl\{\max_{t\in I}\Per(\Omega_t;U) : \Omega\in\mathcal S_I^{\mathrm{nest}}(U) \text{ in general position}\Bigr\}.
 $$

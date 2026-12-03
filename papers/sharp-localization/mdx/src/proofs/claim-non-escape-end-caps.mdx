@@ -1,0 +1,33 @@
+import { Derivation, Step, From, Bound, Reason } from '../components/Derivation.jsx';
+
+Apply <Ref to="prop-caps">Caps</Ref> with error $\objref{cap-error-tolerance}{q_0}$ to the ends in <Ref to="claim-non-escape-paired-ends" />. The decreasing cap changes only $E_-\cap U$ and the increasing cap only $U\setminus E_+$. Because $E_-\cap D=\varnothing$ and $D\subseteq E_+$, both changed regions lie in $U\setminus D$. Its volume is at most $2\objref{phase-volume-threshold}{v_0}$.
+
+<Place id="paired-cap-heights" />The larger of the two heights therefore satisfies
+
+<Derivation>
+<Step>
+<From>$\max_{\pm}\max_t\Per(F_t^\pm)$</From>
+<Bound>$\max_{\pm}\Per(E_\pm)$ ${}+c(U,g,q_0)\Vol(U\setminus D)$ ${}+q_0$</Bound>
+<Reason><Ref to="prop-caps">Caps</Ref> and the inclusions above</Reason>
+</Step>
+<Step>
+<Bound>$\max_{\pm}\Per(E_\pm)$ ${}+2c(U,g,q_0)v_0$ ${}+q_0$</Bound>
+<Reason><Ref to="eq-low-core">missing volume</Ref></Reason>
+</Step>
+<Step>
+<Bound>$\max_{\pm}\Per(E_\pm)$ ${}+2q_0$</Bound>
+<Reason><Ref to="eq-constants-inequalities">cap budget (<ObjectNumber to="eq-constants-inequalities" />)</Ref></Reason>
+</Step>
+<Step>
+<Bound>$W(U)$ ${}-7d/8$ ${}-\bigl(\Win(U)-\Per(U)\bigr)$ ${}+2\eta$ ${}+2q_0$</Bound>
+<Reason><Ref to="claim-non-escape-paired-ends">paired endpoint bound</Ref></Reason>
+</Step>
+<Step>
+<Bound>$W(U)$ ${}-7d/8$ ${}-\bigl(\Win(U)-\Per(U)\bigr)$ ${}+4q_0$</Bound>
+<Reason><Ref to="non-escape-area-threshold">$\eta\le q_0$</Ref></Reason>
+</Step>
+<Step>
+<Bound relation="<">$W(U)$ ${}-\frac{\Win(U)-\Per(U)}{2}$</Bound>
+<Reason><Ref to="cap-error-tolerance">choice of $q_0$</Ref> and $d>0$</Reason>
+</Step>
+</Derivation>

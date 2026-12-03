@@ -2,13 +2,13 @@ export const meta = {"kind": "Definition", "number": "2.25", "section": "prelimi
 
 <b className="note-def-title">Definition 2.25 (Nested families and nested sweepouts).</b>
 
-A family of open sets $\{\Omega_t\}_{t\in[a,b]}$ is <em>monotone</em> if $\Omega_s \subset \Omega_t$ <span className="math-phrase">for all $a \leq s \leq t \leq b$.</span> It is <em>nested</em> if there exists a proper $\partial$-transverse Morse function $f: M \to \mathbb{R}$ (<Ref to="def-boundary-transverse" />), bounded below, such that $a$ and $b$ are regular values of $f$ and of $f|_{\partial M}$ and
+A family of open sets $\{\Omega_t\}_{t\in[a,b]}$ is <em>monotone</em> if $\Omega_s \subseteq \Omega_t$ <span className="math-phrase">for all $a \leq s \leq t \leq b$.</span> It is <em>nested</em> if there exists a proper $\partial$-transverse Morse function $f: M \to \mathbb{R}$ (<Ref to="def-boundary-transverse" />), bounded below, such that $a$ and $b$ are regular values of $f$ and of $f|_{\partial M}$ and
 
 $$
 \Omega_t = f^{-1}((-\infty, t))\qquad\text{for all } t\in[a,b].
 $$
 
-A <em>nested sweepout</em> of $U$ is a sweepout of $U$ which is a nested family on $[0,1]$. We denote the collection of nested sweepouts of $U$ by $\mathcal{S}_{\mathrm{nest}}(U)$, and write $W_{\mathrm{nest}}(U) := \inf_{S \in \mathcal{S}_{\mathrm{nest}}(U)} \mathcal H(S)$.
+A <em>nested sweepout</em> of $U$ is a <Ref to="def-sweepout">sweepout</Ref> of $U$ which is a nested family on $I=[0,1]$. We denote the collection of nested sweepouts of $U$ by $\mathcal S_I^{\mathrm{nest}}(U)$, and write $W_{\mathrm{nest}}(U) := \inf_{\Omega\in\mathcal S_I^{\mathrm{nest}}(U)}\mathcal H(\Omega)$.
 
 <div className="definition-notes">
 

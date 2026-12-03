@@ -2,15 +2,13 @@ export const meta = {"kind": "Definition", "number": "7.6", "section": "localiza
 
 <b className="note-def-title">Definition 7.6 (Critical set of a minimizing sequence).</b>
 
-Fix a smooth metric $k$ on the compact model $X$. For a <Ref to="minimizing-filling-path-sequence">minimizing sequence</Ref> of <Ref to="filling-path">filling paths</Ref> $\{\Phi_i\}\in\Pi$, define its **critical set** by
+Fix a smooth metric $k$ on the compact model $X$. For a <Ref to="minimizing-filling-path-sequence">minimizing sequence</Ref> of <Ref to="filling-path">filling paths</Ref> $(\Omega^i)_i\in\mathcal S[\Omega^{\mathrm{ref}}]$, a varifold $V$ belongs to the **critical set** $\mathcal C(\{\Omega^i\})$ exactly when there are indices $i_j\uparrow\infty$ and times $t_j\in[0,1]$ such that
 
 $$
-\mathcal C(\{\Phi_i\})=
-\left\{V:\begin{gathered}
-\text{there exist }i_j\uparrow\infty,\ t_j\in[0,1]\text{ such that}\\
-V_{\Phi_{i_j}(t_j)}\rightharpoonup V,\\
-\Per_k(\Phi_{i_j}(t_j))\longrightarrow\mathbf L(\Pi;k)
-\end{gathered}\right\}.
+\begin{aligned}
+V_{\Omega^{i_j}(t_j)} &\rightharpoonup V,\\
+\Per_k(\Omega^{i_j}(t_j)) &\longrightarrow W_{k}(\mathcal S[\Omega^{\mathrm{ref}}]).
+\end{aligned}
 $$
 
-The arrow denotes <Ref to="local-varifold-convergence">weak varifold convergence</Ref>. For discrete cycle paths $\varphi_i$, use vertices $a_j$ in place of $t_j$, $|\varphi_{i_j}(a_j)|$ in place of $V_{\Phi_{i_j}(t_j)}$, and $\mathbf M_k(\varphi_{i_j}(a_j))$ for the mass.
+The arrow denotes <Ref to="local-varifold-convergence">weak varifold convergence</Ref>. For discrete cycle paths $\varphi_i$, use vertices $a_j$ in place of $t_j$, $|\varphi_{i_j}(a_j)|$ in place of $V_{\Omega^{i_j}(t_j)}$, and $\mathbf M_k(\varphi_{i_j}(a_j))$ for the mass.

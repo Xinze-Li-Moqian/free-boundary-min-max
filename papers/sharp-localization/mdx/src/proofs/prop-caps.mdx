@@ -1,19 +1,53 @@
-Let $e=q/4$, and let $a,b$ be the inner and outer traces of $\chi_E$ on $\partial_I U$. By <Ref to="perimeter-gluing">(<ObjectNumber to="eq-trace-formula" />)</Ref>, $b-|a-b|\le a$ and <Ref to="lem-trace-estimate" />,
+import { Derivation, Step, From, Bound, Reason } from '../components/Derivation.jsx';
 
-$$
-\Per(E\setminus U)-\Per(E)\le\int_{\partial_I U}a\,d\mathcal H^n-\Per(E;U)\le D_e\Vol(E\cap U)+e .
-$$
+**Emptying $U$.** Cutting $E$ down to $E\setminus U$ sets its <Ref to="free-boundary-min-max:bv-trace">interior trace</Ref> to zero and leaves $\operatorname{tr}_{M\setminus\overline U}\chi_E$ unchanged. By the reverse triangle inequality the absolute jump can increase by at most $\operatorname{tr}_U\chi_E$. The cut also removes all the perimeter in $U$. Using <Ref to="eq-trace-estimate" equation /> with error $\varepsilon/4$ gives
 
-Similarly $(1-b)-|a-b|\le1-a$, and $1-a$ is the inner trace of $\chi_{U\setminus E}$, whose perimeter in $U$ equals $\Per(E;U)$. <Ref to="lem-trace-estimate" /> applied to $U\setminus E$ gives
+<Derivation>
+<Step>
+<From>$\Per(E\setminus U)$ ${}-\Per(E)$</From>
+<Bound>$\displaystyle\int_{\partial_I U}\operatorname{tr}_U\chi_E\,d\mathcal H^n$ ${}-\Per(E;U)$</Bound>
+<Reason><Ref to="perimeter-gluing">perimeter gluing</Ref></Reason>
+</Step>
+<Step>
+<Bound>$c(U,g,\varepsilon/4)\Vol(E\cap U)$ ${}+\varepsilon/4$</Bound>
+<Reason><Ref to="lem-trace-estimate" /></Reason>
+</Step>
+</Derivation>
 
-$$
-\Per(E\cup U)-\Per(E)\le D_e\Vol(U\setminus E)+e .
-$$
+**Filling $U$.** Filling $E$ up to $E\cup U$ sets the interior trace to one. The jump can now increase by at most $1-\operatorname{tr}_U\chi_E=\operatorname{tr}_U\chi_{U\setminus E}$. Inside $U$, the removed perimeter is $\Per(E;U)=\Per(U\setminus E;U)$. Thus
 
-For $F=E\setminus U$ or $F=E\cup U$, <Ref to="lem-lattice">the perimeter inequalities</Ref> gives $\|V_F\|\le\|V_E\|+\mathcal H^n\llcorner\partial_I U$, and $E\triangle F\subset\overline U$. <Ref to="lem-domination" /> with $K'=\overline U$, $\mu=\mathcal H^n\llcorner\partial_I U$ and error $e$ gives a monotone <Ref to="free-boundary-min-max:filling-path">filling path</Ref> of height at most
+<Derivation>
+<Step>
+<From>$\Per(E\cup U)$ ${}-\Per(E)$</From>
+<Bound>$\displaystyle\int_{\partial_I U}\operatorname{tr}_U\chi_{U\setminus E}\,d\mathcal H^n$ ${}-\Per(U\setminus E;U)$</Bound>
+<Reason><Ref to="perimeter-gluing">perimeter gluing</Ref></Reason>
+</Step>
+<Step>
+<Bound>$c(U,g,\varepsilon/4)\Vol(U\setminus E)$ ${}+\varepsilon/4$</Bound>
+<Reason><Ref to="lem-trace-estimate" /> applied to $U\setminus E$</Reason>
+</Step>
+</Derivation>
 
-$$
-\Per(E)+(D_e+B)\Vol(E\triangle F)+3e .
-$$
+**Height of the path.** Take $F=E\setminus U$ or $F=E\cup U$. In either case $E\triangle F\subset\overline U$, and the <Ref to="lem-lattice">perimeter inequalities</Ref> give $\|V_F\|\le\|V_E\|+\mathcal H^n\llcorner\partial_I U$. Apply <Ref to="lem-domination" /> with $K'=\overline U$, the finite atomless measure $\mu=\mathcal H^n\llcorner\partial_I U$, and interpolation error $\varepsilon/4$. It gives a monotone <Ref to="free-boundary-min-max:filling-path">filling path</Ref> $\{\Omega_t\}$ from $E$ to $F$ with common compact support, changing only in $E\triangle F$. With $B$ the interpolation coefficient, its height satisfies
 
-Thus $c(U,g,q)=D_{q/4}+B(\overline U,\mathcal H^n\llcorner\partial_I U,q/4)$ works.
+<Derivation>
+<Step>
+<From>$\objref{free-boundary-min-max:statements-def-sweepout-sweepout-height}{\max_t\Per(\Omega_t)}$</From>
+<Bound>$\max\{\Per(E),\Per(F)\}$ ${}+2(\varepsilon/4)$ ${}+B\Vol(E\triangle F)$</Bound>
+<Reason><Ref to="lem-domination" /></Reason>
+</Step>
+<Step>
+<Bound>$\Per(E)$ ${}+c(U,g,\varepsilon/4)\Vol(E\triangle F)$ ${}+\varepsilon/4$ ${}+2(\varepsilon/4)$ ${}+B\Vol(E\triangle F)$</Bound>
+<Reason>endpoint perimeter bound</Reason>
+</Step>
+<Step>
+<Bound relation="=">$\Per(E)$ ${}+\bigl(c(U,g,\varepsilon/4)+B\bigr)\Vol(E\triangle F)$ ${}+3\varepsilon/4$</Bound>
+<Reason>collecting the costs</Reason>
+</Step>
+<Step>
+<Bound>$\Per(E)$ ${}+c(U,g,\varepsilon)\Vol(E\triangle F)$ ${}+\varepsilon$</Bound>
+<Reason>choice of the cap constant</Reason>
+</Step>
+</Derivation>
+
+For Caps, take $c(U,g,\varepsilon)$ to be the sum of the trace coefficient at $\varepsilon/4$ and $B$. Both depend only on $U,g,\varepsilon$. The decreasing path changes $E\cap U$, and the increasing path changes $U\setminus E$, giving the two stated volume terms.

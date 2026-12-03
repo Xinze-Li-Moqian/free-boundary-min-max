@@ -32,6 +32,11 @@ export const chapters = [
     "title": "Regularity and proof of the main theorem"
   },
   {
+    "id": "sweepout-notation",
+    "title": "Appendix. Sweepout notation",
+    "unnumbered": true
+  },
+  {
     "id": "references",
     "title": "References",
     "unnumbered": true

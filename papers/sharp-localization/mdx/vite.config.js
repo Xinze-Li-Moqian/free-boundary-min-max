@@ -23,6 +23,7 @@ const citedReadings = [
   'notes-preliminaries-reduced-boundary',
   'notes-preliminaries-varifold-of-a-slice',
   'filling-boundary-varifold',
+  'gauss-green-flux',
   'outward-gauss-green-measure',
   'indicator-distributional-derivative',
   'statements-lem-sweepout-consequences-common-compact-support',

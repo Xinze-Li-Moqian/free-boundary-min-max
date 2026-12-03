@@ -43,6 +43,12 @@ export const SECTIONS = [
     "number": "7"
   },
   {
+    "id": "sweepout-notation",
+    "title": "Appendix. Sweepout notation",
+    "number": "",
+    "groupedContents": true
+  },
+  {
     "id": "references",
     "title": "References",
     "number": ""

@@ -2,11 +2,11 @@
 
 <Statement id="cor-closed-non-escape" />
 
-We first test the local area against a cutoff equal to one on $\overline U$. If each slice crossing the width has too little local area, a segment of the sweepout that changes the phase in $U$ lies below the width. The caps below complete this segment to a competing sweepout. Their cost must fit inside the saving $\Win(U)-\Per(U)$.
+We first test the local area against a cutoff equal to one on $\overline U$. If each slice crossing the width has too little local area, a segment of the sweepout that changes the phase in $U$ lies below the width. The caps below complete this segment to a competing sweepout. Their cost must fit inside the saving $\objref{inside-width}{\Win(U)}-\Per(U)$.
 
 <Subsection id="5-1-endpoint-caps-with-volume-control">Endpoint caps with volume control</Subsection>
 
-Cutting a set $E$ along $\partial_I U$ creates the part of $\partial_I U$ on which the traces of $E$ do not jump; its area can be as large as $\mathcal H^n(\partial_I U)$. The following estimate shows that, up to an arbitrarily small error, this new area is paid for by the perimeter of $E$ inside $U$, which is removed at the same time.
+Cutting a set $E$ along $\partial_I U$ creates the part of $\partial_I U$ on which both <Ref to="free-boundary-min-max:bv-trace">traces</Ref> of $\chi_E$ are one; its area can be as large as $\mathcal H^n(\partial_I U)$. When $\Vol(E\cap U)$ is small, the <Ref to="free-boundary-min-max:def-relative-perimeter">relative perimeter of $E$ in $U$</Ref> pays for this new area up to a prescribed error.
 
 <Statement id="lem-trace-estimate" />
 
@@ -16,21 +16,29 @@ Cutting a set $E$ along $\partial_I U$ creates the part of $\partial_I U$ on whi
 
 <Subsection id="5-2-phase-transition-and-the-width-contradiction">Phase transition and the width contradiction</Subsection>
 
+The <Ref to="prop-caps">caps</Ref> of §5.1 can complete a path from a filling that almost misses $U$ to one that almost fills it. The first cap removes what lies in $U$ at the start, and the second adds what is missing at the end. Suppose non-escape fails for a sweepout satisfying the <Ref to="def-good-class">endpoint bound</Ref>. We will find such a transition strictly below the width, with enough room at its ends to attach both caps.
+
+If $\Omega_t$ fills at least $v_0$ of the volume of $U$ and leaves at least $v_0$ unfilled, <Ref to="lem-mixed-phase" /> gives a positive lower bound for its <Ref to="free-boundary-min-max:def-relative-perimeter">relative perimeter in $U$</Ref>. Since $0\le\chi\le1$ and $\chi=1$ on $\overline U$,
+$$
+\int_M\chi\,d\|V_{\Omega_t}\|\ge\Per(\Omega_t;U)\ge m(v_0).
+$$
+We will choose $\eta<m(v_0)$. If non-escape fails, every such slice must have total perimeter strictly below $W(U)$. <Ref to="lem-low-core" /> uses continuity to find a whole interval below the width, from a nearly empty filling to a nearly full one in $U$.
+
 <Statement id="lem-mixed-phase" />
 
-We fix the constants
+Choose the following three constants in order. All depend only on $U$ and $g$.
 
 <PaperObject id="eq-constants" />
-
-They depend only on $U$ and $g$, and satisfy
 
 <PaperObject id="eq-constants-inequalities" />
 
 <Statement id="lem-low-core" />
 
-<Statement id="thm-non-escape" />
-
 <PaperObject id="fig-low-core" />
+
+We now use the transition interval to construct a competing sweepout of $U$.
+
+<Statement id="thm-non-escape" />
 
 <Statement id="remark-4-15" />
 
@@ -80,4 +88,4 @@ $$
 
 The prepared sweepouts are mass-continuous and retain the same endpoints and endpoint gap, their heights tend to $W(U)$, and their critical set is contained in the previous one. Its states are stationary with index at most one.
 
-Apply <Ref to="cor-am-annuli" /> to the prepared sequence, discarding finitely many terms and choosing $\epsilon_j\to0$ satisfying $\mathcal H(\widetilde S_j)\le W(U)+\epsilon_j/8$ and $\epsilon_j<\min\{\eta,\frac{\Win(U)-\Per(U)}{4}\}$. It gives a critical state $(V,W(U))$, so $V$ is stationary with $\inda(V)\le1$ and $\|V\|(M)\le W(U)$, together with $\|V\|(\overline{N_r(U)})\ge\eta/2$ and the almost minimizing property in small annuli.
+Apply <Ref to="cor-am-annuli" /> to the prepared sequence, discarding finitely many terms and choosing $\epsilon_j\to0$ satisfying $\max_t\Per(\widetilde\Omega_t^j)\le W(U)+\epsilon_j/8$ and $\epsilon_j<\min\{\eta,\frac{\Win(U)-\Per(U)}{4}\}$. It gives a critical state $(V,W(U))$, so $V$ is stationary with $\inda(V)\le1$ and $\|V\|(M)\le W(U)$, together with $\|V\|(\overline{N_r(U)})\ge\eta/2$ and the almost minimizing property in small annuli.

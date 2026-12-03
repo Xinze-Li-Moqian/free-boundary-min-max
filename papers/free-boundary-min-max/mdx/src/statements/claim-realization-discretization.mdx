@@ -4,7 +4,7 @@ export const meta = {"kind": "Claim", "number": "7.9.B", "section": "localizatio
 
 <b className="note-def-title">Claim 7.9.B (Discretization with fixed fillings).</b>
 
-Let $\{\Phi_i\}\in\Pi$ be a <Ref to="minimizing-filling-path-sequence">minimizing sequence</Ref> of <Ref to="filling-path">filling paths</Ref> with $\Phi_i(0)=E_0$ and $\Phi_i(1)=E_1$. There exist integers $N_i\ge1$ and discrete paths of relative cycle classes
+Let $(\Omega^i)_i\in\mathcal S[\Omega^{\mathrm{ref}}]$ be a <Ref to="minimizing-filling-path-sequence">minimizing sequence</Ref> of <Ref to="filling-path">filling paths</Ref> with $\Omega^i(0)=E_0$ and $\Omega^i(1)=E_1$. There exist integers $N_i\ge1$ and discrete paths of relative cycle classes
 
 $$
 \varphi_i:\{0,\ldots,N_i\}\longrightarrow\mathbf Z_n(X,\partial X;\mathbb Z_2)
@@ -24,17 +24,17 @@ $$
 $$
 \begin{aligned}
 f_i&:=\max_{0\le a<N_i}\mathbf M_k\bigl(\varphi_i(a+1)-\varphi_i(a)\bigr)\longrightarrow0,\\
-H_i&:=\max_{0\le a\le N_i}\mathbf M_k(\varphi_i(a))\longrightarrow\mathbf L(\Pi;k).
+H_i&:=\max_{0\le a\le N_i}\mathbf M_k(\varphi_i(a))\longrightarrow W_{k}(\mathcal S[\Omega^{\mathrm{ref}}]).
 \end{aligned}
 $$
 
-<span className="item-label">(iii)</span> **Interpolation preserving the fillings:** there is a mass-norm continuous cycle path $\widetilde\varphi_i:[0,1]\to\mathbf Z_n(X,\partial X;\mathbb Z_2)$ and a <Ref to="filling-path">filling path</Ref> $\Psi_i$ lifting it, with
+<span className="item-label">(iii)</span> **Interpolation preserving the fillings:** there is a mass-norm continuous cycle path $\widetilde\varphi_i:[0,1]\to\mathbf Z_n(X,\partial X;\mathbb Z_2)$ and a <Ref to="filling-path">filling path</Ref> $\widetilde\Omega^i$ lifting it, with
 
 $$
 \begin{gathered}
 \widetilde\varphi_i(a/N_i)=\varphi_i(a)\quad(0\le a\le N_i),\\
-\partial_I\Psi_i(t)=\widetilde\varphi_i(t),\qquad
-\Psi_i(0)=E_0,\quad\Psi_i(1)=E_1.
+\partial_I\widetilde\Omega^i(t)=\widetilde\varphi_i(t),\qquad
+\widetilde\Omega^i(0)=E_0,\quad\widetilde\Omega^i(1)=E_1.
 \end{gathered}
 $$
 
@@ -53,7 +53,7 @@ where $C_0$ depends only on $(X,k)$.
 $$
 \objref{critical-set-of-paths}{\mathcal C(\{\varphi_i\})}
 \subset
-\objref{critical-set-of-paths}{\mathcal C(\{\Phi_i\})}.
+\objref{critical-set-of-paths}{\mathcal C(\{\Omega^i\})}.
 $$
 
 On the left the <Ref to="critical-set-of-paths">critical set</Ref> is taken over the discrete vertices; on the right it is taken over the slices of the original <Ref to="filling-path">filling paths</Ref>.

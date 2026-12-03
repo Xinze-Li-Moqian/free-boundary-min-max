@@ -1,0 +1,21 @@
+import { Derivation, Step, From, Bound, Reason } from '../components/Derivation.jsx';
+
+Apply <Ref to="lem-paired-ends">paired ends</Ref> to the monotone sweepout in <Ref to="claim-non-escape-core-sweepout" />. It gives endpoints $E_-\subseteq E_+$ with $E_-\cap D=\varnothing$ and $D\subseteq E_+$. Take the path error to be $d/8$. The path joining them then has height at most $(W(U)-7d/8)+d/8=W(U)-3d/4$.
+
+<Place id="paired-end-perimeter-cost" />The endpoint estimate uses the height of the input sweepout, before this last interpolation error.
+
+<Derivation>
+<Step>
+<From>$\max_{\pm}\Per(E_\pm)$</From>
+<Bound>$W(U)-7d/8$ ${}+\Per(D)$ ${}-\Win(D)$</Bound>
+<Reason><Ref to="eq-paired-ends">paired ends estimate</Ref></Reason>
+</Step>
+<Step>
+<Bound>$W(U)-7d/8$ ${}+\Per(D)$ ${}-\Win(U)$</Bound>
+<Reason><Ref to="claim-non-escape-inside-width" /></Reason>
+</Step>
+<Step>
+<Bound>$W(U)-7d/8$ ${}-\bigl(\Win(U)-\Per(U)\bigr)$ ${}+2\objref{non-escape-area-threshold}{\eta}$</Bound>
+<Reason><Ref to="eq-low-core">perimeter of $D$</Ref></Reason>
+</Step>
+</Derivation>

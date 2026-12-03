@@ -1,11 +1,11 @@
 {
   "contexts/metric-deformation.mdx": {
-    "\\Phi_0": [
+    "\\Omega^{\\mathrm{ref}}": [
       "contexts-metric-deformation-reference-path",
       "Reference path",
       "The fixed [filling path](@filling-path) determines the [relative class](@def-filling-path-class). In the width-gap argument it is chosen to be a [good sweepout](@def-good-sweepout)."
     ],
-    "\\Phi_0(t)": [
+    "\\Omega^{\\mathrm{ref}}(t)": [
       "contexts-metric-deformation-filling-at-a-path-time",
       "Filling at a path time",
       "Evaluating the [reference path](@contexts-metric-deformation-reference-path) at a time gives a finite-perimeter set. For a competing path the same evaluation gives the set whose [perimeter](@def-relative-perimeter) is maximized in [Equation (7.14)](@eq-fixed-class-width)."
@@ -93,14 +93,14 @@
     ]
   },
   "equations/eq-fixed-class-width.mdx": {
-    "\\mathbf L(\\Pi;b)=\n\\inf_{\\{\\Phi_i\\}\\in\\Pi}\\ \\limsup_{i\\to\\infty}\\ \\max_{t\\in[0,1]}\\Per_{b}(\\Phi_i(t)).\\tag{7.14}": [
+    "W_{b}(\\mathcal S[\\Omega^{\\mathrm{ref}}])=\n\\inf_{(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]}\\ \\limsup_{i\\to\\infty}\\ \\mathcal H_b(\\Omega^i).\\tag{7.14}": [
       "eq-fixed-class-width",
       "Width of a fixed filling class",
       "For each [sequence of paths](@contexts-metric-deformation-competing-sequence-of-paths) in the [fixed class](@def-filling-path-class), take the maximum [relative perimeter](@def-relative-perimeter) of the [fillings at each time](@competing-path-filling) in the chosen [metric](@riemannian-metric). Take the limit superior of those maxima as the path index tends to infinity, then the infimum over the competing sequences."
     ]
   },
   "parts/lem-metric-width-gap/width-bounds.mdx": {
-    "W_{\\mathrm{good}}(U;h)+s\\eps(U)\\leq\\mathbf L(\\Pi;h_s)\\leq(1+s)\\bigl(W_{\\mathrm{good}}(U;h)+\\eta\\bigr).": [
+    "W_{\\mathrm{good}}(U;h)+s\\eps(U)\\leq W_{h_s}(\\mathcal S[\\Omega^{\\mathrm{ref}}])\\leq(1+s)\\bigl(W_{\\mathrm{good}}(U;h)+\\eta\\bigr).": [
       "parts-lem-metric-width-gap-width-bounds-width-throughout-the-deformation",
       "Width throughout the deformation",
       "For each allowed parameter the [fixed-class width](@eq-fixed-class-width) in the [deformed metric](@deformed-metric-h-s) lies between the background good width plus the parameter times the localization constant, and the product of one plus the parameter with the sum of the background good width and the tolerance."
@@ -548,12 +548,12 @@
   },
   "statements/lem-metric-width-gap.mdx": {
     "h_s": "deformed-metric-h-s",
-    "\\mathbf L(\\Pi;h_a)>\\mathbf L(\\Pi;h)": [
+    "W_{h_a}(\\mathcal S[\\Omega^{\\mathrm{ref}}])>W_{h}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": [
       "statements-lem-metric-width-gap-endpoint-width-increase",
       "Endpoint width increase",
       "In the [fixed class](@def-filling-path-class), the width at the final deformed background metric strictly exceeds the initial width."
     ],
-    "\\mathbf L(\\Pi;h_s)": [
+    "W_{h_s}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": [
       "statements-lem-metric-width-gap-the-fixed-class-width-measured-in-the-background",
       "Notation in Lemma 7.8",
       "The [fixed-class width](@eq-fixed-class-width) measured in the background metric deformed at this parameter."
@@ -587,16 +587,16 @@
     ]
   },
   "proofs/lem-metric-width-gap.mdx": {
-    "\\Phi_0": "contexts-metric-deformation-reference-path",
+    "\\Omega^{\\mathrm{ref}}": "contexts-metric-deformation-reference-path",
     "h": "localization-background-metric",
     "h_s": "deformed-metric-h-s",
-    "\\{\\Phi_i\\}\\in\\Pi": "contexts-metric-deformation-competing-sequence-of-paths",
+    "(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "contexts-metric-deformation-competing-sequence-of-paths",
     "5\\Per_{h}(U)+o(1)": [
       "proofs-lem-metric-width-gap-the-connector-heights-in-the-background-metric",
       "In the proof of Lemma 7.8",
       "The connector heights in the background metric are at most five times the good-set perimeter plus a vanishing error."
     ],
-    "\\Phi_i": [
+    "\\Omega^i": [
       "proofs-lem-metric-width-gap-a-particular-path-in-the-competing-sequence",
       "In the proof of Lemma 7.8",
       "A particular path in the competing sequence of fillings."
@@ -651,19 +651,19 @@
     ]
   },
   "proofs/prop-compact-detection.mdx": {
-    "\\Pi": "def-filling-path-class",
+    "\\mathcal S[\\Omega^{\\mathrm{ref}}]": "def-filling-path-class",
     "b\\to h": "smooth-convergence-of-metrics",
     "b": "riemannian-metric",
     "X": "localization-space",
     "h": "localization-background-metric",
-    "\\mathbf L(\\Pi;b_s)": [
+    "W_{b_s}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": [
       "proofs-prop-compact-detection-the-width-of-the-fixed-filling-class",
       "In the proof of Proposition 7.10",
       "The width of the fixed filling class with perimeter measured after deforming the perturbed base metric at this parameter."
     ],
     "s": "deformation-parameter",
-    "\\mathbf L(\\Pi;h_s)": "statements-lem-metric-width-gap-the-fixed-class-width-measured-in-the-background",
-    "\\mathbf L(\\Pi;b_a)>\\mathbf L(\\Pi;b)": [
+    "W_{h_s}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": "statements-lem-metric-width-gap-the-fixed-class-width-measured-in-the-background",
+    "W_{b_a}(\\mathcal S[\\Omega^{\\mathrm{ref}}])>W_{b}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": [
       "proofs-prop-compact-detection-for-sufficiently-close-perturbed-base-metrics-the",
       "In the proof of Proposition 7.10",
       "For sufficiently close perturbed base metrics the width at the final deformed metric is strictly greater than the width at the base."
@@ -710,7 +710,7 @@
       "In the proof of Proposition 7.10",
       "Width values are real numbers. A connected countable subset of the real line has at most one point."
     ],
-    "\\mathbf L(\\Pi;b_s)\\le (1+a)\\bigl(W_{\\mathrm{good}}(U;h)+\\eta\\bigr)+o(1)": "statements-prop-compact-detection-uniform-upper-area-bound"
+    "W_{b_s}(\\mathcal S[\\Omega^{\\mathrm{ref}}])\\le (1+a)\\bigl(W_{\\mathrm{good}}(U;h)+\\eta\\bigr)+o(1)": "statements-prop-compact-detection-uniform-upper-area-bound"
   },
   "contexts/exhaustion.mdx": {
     "2\\le n\\le6": "notes-abstract-dimension-range",
@@ -1316,11 +1316,6 @@
       "Endpoint perimeter budget",
       "Adding the cap bound, both smoothing errors and the local-change cost gives strictly less than five times the interior face mass, as required for a [good sweepout](@def-good-sweepout)."
     ],
-    "\\max\\bigl\\{W_{\\mathrm{good}}(U)-\\delta,\\ 5\\,\\Per(U)\\bigr\\}=W_{\\mathrm{good}}(U)-\\delta ,": [
-      "proofs-prop-non-escape-strict-height-contradiction",
-      "Strict height contradiction",
-      "The interior height bound dominates the endpoint bound. The joined good sweepout therefore has height at most the good width minus a positive tolerance, contradicting its definition."
-    ],
     "\\eps_0": "eq-value-of-eps0",
     "\\eps": "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
     "U": "def-good-set",
@@ -1868,7 +1863,12 @@
       "The smooth terminal endpoint of the final connector contains the whole original domain."
     ],
     "\\Xi^+": "proofs-prop-non-escape-the-smooth-terminal-endpoint-of-the-final",
-    "W_{\\mathrm{good}}(U)\\geq10\\,\\Per(U)": "eq-width-chain"
+    "W_{\\mathrm{good}}(U)\\geq10\\,\\Per(U)": "eq-width-chain",
+    "\\mathcal H(\\Omega)\\le W_{\\mathrm{good}}(U)-\\delta": [
+      "proofs-prop-non-escape-strict-height-contradiction",
+      "Strict height contradiction",
+      "The interior height bound dominates the endpoint bound. The joined good sweepout therefore has height at most the good width minus a positive tolerance, contradicting its definition."
+    ]
   },
   "equations/eq-width-chain.mdx": {
     "W_{\\mathrm{good}}(U) = W(U) \\geq W_\\partial(U) \\geq 10\\,\\Per(U).\\tag{7.1}": [
@@ -2053,7 +2053,7 @@
   },
   "contexts/localized-stationary-limit.mdx": {
     "5\\Per(U)<W_{\\mathrm{good}}(U)<\\infty": "statements-prop-pt-minimizing-the-finite-good-width-strictly-exceeds-the",
-    "\\widetilde S_j": "tightening-deformed-sweepout",
+    "\\{\\widetilde\\Omega_t^j\\}_t": "tightening-deformed-sweepout",
     "j": "proofs-prop-pt-minimizing-index-of-the-chosen-good-sweepout-and",
     "t_j": "selected-sweepout-times",
     "\\Omega_j=\\widetilde\\Omega^j_{t_j}": [
@@ -2071,7 +2071,7 @@
       "Width and local mass on one slice",
       "[Slice non-escape](@prop-non-escape) gives these simultaneous bounds with the same positive constant for every sweepout."
     ],
-    "\\Per(\\Omega_j)\\le \\mathcal H(\\widetilde S_j)\\to W_{\\mathrm{good}}(U)": [
+    "\\Per(\\Omega_j)\\le \\max_t\\Per(\\widetilde\\Omega_t^j)\\to W_{\\mathrm{good}}(U)": [
       "localized-slice-height-squeeze",
       "Area of the selected slices",
       "The good width bounds the area from below and the [tightened sweepout heights](@tightening-deformed-heights) bound it from above."
@@ -2106,12 +2106,12 @@
     "\\partial_I E": "proofs-thm-prescribed-realization-send-a-filling-to-the-relative-class"
   },
   "statements/thm-prescribed-realization.mdx": {
-    "\\mathbf L(\\Pi;k)>\\max\\{\\Per_{k}(E_0),\\Per_{k}(E_1)\\},": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])>\\max\\{\\Per_{k}(E_0),\\Per_{k}(E_1)\\},": [
       "statements-thm-prescribed-realization-strict-endpoint-gap",
       "Strict endpoint gap",
       "Measure both prescribed endpoint [perimeters](@def-relative-perimeter) in the fixed metric. The [width of the class](@eq-fixed-class-width) must strictly exceed the larger endpoint perimeter."
     ],
-    "\\mathbf L(\\Pi;k)=\\sum_{i=1}^{\\ell} m_i\\,\\mathcal H^n_{k}(\\Sigma_i),\n\\allowbreak\\qquad \\sum_{i=1}^{\\ell}\\operatorname{index}_{k}(\\Sigma_i)\\le1.": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])=\\sum_{i=1}^{\\ell} m_i\\,\\mathcal H^n_{k}(\\Sigma_i),\n\\allowbreak\\qquad \\sum_{i=1}^{\\ell}\\operatorname{index}_{k}(\\Sigma_i)\\le1.": [
       "statements-thm-prescribed-realization-realization-with-support-index-at-most-one",
       "Realization with support index at most one",
       "Add the component areas with their positive integer multiplicities to obtain the width. Sum the [indices](@free-boundary-morse-index) of the distinct components once each to get the [support index](@support-index), which is at most one."
@@ -2122,7 +2122,7 @@
       "Fixed metric in Claim D",
       "Fix one [metric](@riemannian-metric) in the [generic set](@generic-metrics) chosen in [Claim D](@claim-realization-generic-candidates)."
     ],
-    "\\Pi": "def-filling-path-class",
+    "\\mathcal S[\\Omega^{\\mathrm{ref}}]": "def-filling-path-class",
     "E_0,E_1": [
       "statements-thm-prescribed-realization-prescribed-endpoints",
       "Prescribed endpoints",
@@ -2148,28 +2148,28 @@
     "C^\\infty": "generic-metrics"
   },
   "statements/claim-realization-exact-fillings.mdx": {
-    "\\mathbf L(\\Pi;k)=\n\\inf_{\\substack{\\Phi\\ \\text{a filling path}\\\\\n\\Phi(0)=E_0,\\ \\Phi(1)=E_1}}\n\\ \\max_{t\\in[0,1]}\\Per_k(\\Phi(t)).": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])=\n\\inf_{\\substack{\\Omega\\ \\text{a filling path}\\\\\n\\Omega(0)=E_0,\\ \\Omega(1)=E_1}}\n\\ \\max_{t\\in[0,1]}\\Per_k(\\Omega(t)).": [
       "proofs-thm-prescribed-realization-prescribed-width",
       "Width with exact endpoints",
       "Take the infimum of the maximum perimeter over [filling paths](@filling-path) with the two [prescribed endpoints](@statements-thm-prescribed-realization-prescribed-endpoints). Claim A identifies this value with the width of the original class."
     ],
-    "\\mathbf L(\\Pi;k)>\\max\\{\\Per_k(E_0),\\Per_k(E_1)\\},": "statements-thm-prescribed-realization-strict-endpoint-gap",
-    "\\{\\Phi_i\\}\\in\\Pi": "minimizing-filling-path-sequence",
-    "\\{\\widehat\\Phi_i\\}\\in\\Pi": "minimizing-filling-path-sequence",
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])>\\max\\{\\Per_k(E_0),\\Per_k(E_1)\\},": "statements-thm-prescribed-realization-strict-endpoint-gap",
+    "(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "minimizing-filling-path-sequence",
+    "(\\widehat\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "minimizing-filling-path-sequence",
     "i": "proofs-thm-prescribed-realization-index-of-the-path-in-the-minimizing",
-    "\\begin{gathered}\n\\widehat\\Phi_i(0)=E_0,\\qquad \\widehat\\Phi_i(1)=E_1,\\\\\n\\max_{t\\in[0,1]}\\Per_k(\\widehat\\Phi_i(t))\\longrightarrow\\mathbf L(\\Pi;k),\\\\\n\\objref{critical-set-of-paths}{\\mathcal C(\\{\\widehat\\Phi_i\\})}\n=\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Phi_i\\})}.\n\\end{gathered}": [
+    "\\begin{gathered}\n\\widehat\\Omega^i(0)=E_0,\\qquad \\widehat\\Omega^i(1)=E_1,\\\\\n\\max_{t\\in[0,1]}\\Per_k(\\widehat\\Omega^i(t))\\longrightarrow W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]),\\\\\n\\objref{critical-set-of-paths}{\\mathcal C(\\{\\widehat\\Omega^i\\})}\n=\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.\n\\end{gathered}": [
       "exact-endpoint-sequence-replacement",
       "Exact endpoint replacement",
       "Each replacement starts and ends at the prescribed fillings. The maximum perimeters still tend to the class width and the [critical set](@critical-set-of-paths) is preserved."
     ]
   },
   "proofs/claim-realization-exact-fillings.mdx": {
-    "\\mathbf L(\\Pi;k)": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": [
       "proofs-thm-prescribed-realization-use-equation-7-1-with-the-fixed-compact",
       "In the proof of Theorem 7.9",
       "Use [Equation (7.14)](@eq-fixed-class-width) with the fixed compact metric and the [prescribed filling class](@def-filling-path-class)."
     ],
-    "\\Pi": "def-filling-path-class",
+    "\\mathcal S[\\Omega^{\\mathrm{ref}}]": "def-filling-path-class",
     "E": [
       "proofs-thm-prescribed-realization-a-finite-perimeter-filling-identified-up-to-volume",
       "In the proof of Theorem 7.9",
@@ -2265,7 +2265,7 @@
       "In the proof of Theorem 7.9",
       "The larger prescribed endpoint perimeter is a lower bound on the limsup of the original heights."
     ],
-    "\\gamma=\\mathbf L(\\Pi;k)-\\max_j\\Per_k(E_j)>0": [
+    "\\gamma=W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])-\\max_j\\Per_k(E_j)>0": [
       "proofs-thm-prescribed-realization-endpoint-gap",
       "Endpoint gap",
       "Subtract the larger endpoint perimeter from the fixed width. Strict positivity keeps the appended connectors away from critical height."
@@ -2404,12 +2404,12 @@
     ]
   },
   "objects/minimizing-filling-path-sequence.mdx": {
-    "\\limsup_{i\\to\\infty}\\max_{t\\in[0,1]}\\Per_k(\\Phi_i(t))=\\mathbf L(\\Pi;k).": "minimizing-filling-path-sequence"
+    "\\limsup_{i\\to\\infty}\\max_{t\\in[0,1]}\\Per_k(\\Omega^i(t))=W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]).": "minimizing-filling-path-sequence"
   },
   "statements/claim-realization-discretization.mdx": {
-    "\\{\\Phi_i\\}\\in\\Pi": "minimizing-filling-path-sequence",
-    "\\Phi_i(0)=E_0": "statements-thm-prescribed-realization-prescribed-endpoints",
-    "\\Phi_i(1)=E_1": "statements-thm-prescribed-realization-prescribed-endpoints",
+    "(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "minimizing-filling-path-sequence",
+    "\\Omega^i(0)=E_0": "statements-thm-prescribed-realization-prescribed-endpoints",
+    "\\Omega^i(1)=E_1": "statements-thm-prescribed-realization-prescribed-endpoints",
     "N_i\\ge1": "prescribed-discrete-cycle-path",
     "\\varphi_i:\\{0,\\ldots,N_i\\}\\longrightarrow\\mathbf Z_n(X,\\partial X;\\mathbb Z_2)": [
       "prescribed-discrete-cycle-path",
@@ -2421,7 +2421,7 @@
       "Endpoint cycles",
       "The first and last vertices are the relative boundaries of the [prescribed fillings](@statements-thm-prescribed-realization-prescribed-endpoints)."
     ],
-    "\\begin{aligned}\nf_i&:=\\max_{0\\le a<N_i}\\mathbf M_k\\bigl(\\varphi_i(a+1)-\\varphi_i(a)\\bigr)\\longrightarrow0,\\\\\nH_i&:=\\max_{0\\le a\\le N_i}\\mathbf M_k(\\varphi_i(a))\\longrightarrow\\mathbf L(\\Pi;k).\n\\end{aligned}": [
+    "\\begin{aligned}\nf_i&:=\\max_{0\\le a<N_i}\\mathbf M_k\\bigl(\\varphi_i(a+1)-\\varphi_i(a)\\bigr)\\longrightarrow0,\\\\\nH_i&:=\\max_{0\\le a\\le N_i}\\mathbf M_k(\\varphi_i(a))\\longrightarrow W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]).\n\\end{aligned}": [
       "prescribed-discretization-estimates",
       "Fineness and height",
       "The [largest mass step](@proofs-thm-prescribed-realization-the-maximal-mass-jump-of-the-finite) tends to zero. The [largest vertex mass](@proofs-thm-prescribed-realization-discrete-height) tends to the class width."
@@ -2431,8 +2431,8 @@
       "Interpolated cycle path",
       "The [relative cycles](@def-relative-cycle) vary continuously in the mass norm. Choosing the initial filling determines a [lift](@claim-realization-boundary-cover)."
     ],
-    "\\Psi_i": "filling-path",
-    "\\begin{gathered}\n\\widetilde\\varphi_i(a/N_i)=\\varphi_i(a)\\quad(0\\le a\\le N_i),\\\\\n\\partial_I\\Psi_i(t)=\\widetilde\\varphi_i(t),\\qquad\n\\Psi_i(0)=E_0,\\quad\\Psi_i(1)=E_1.\n\\end{gathered}": [
+    "\\widetilde\\Omega^i": "filling-path",
+    "\\begin{gathered}\n\\widetilde\\varphi_i(a/N_i)=\\varphi_i(a)\\quad(0\\le a\\le N_i),\\\\\n\\partial_I\\widetilde\\Omega^i(t)=\\widetilde\\varphi_i(t),\\qquad\n\\widetilde\\Omega^i(0)=E_0,\\quad\\widetilde\\Omega^i(1)=E_1.\n\\end{gathered}": [
       "prescribed-interpolated-end-fillings",
       "Lift with exact endpoints",
       "Interpolation retains every vertex. At every time the cycle is the relative boundary of its [filling](@notes-preliminaries-filling-current), and both endpoint fillings are preserved."
@@ -2445,16 +2445,16 @@
       "Compact Riemannian model",
       "Here the compact manifold with boundary carries the fixed [smooth metric](@riemannian-metric) used for mass and perimeter."
     ],
-    "\\objref{critical-set-of-paths}{\\mathcal C(\\{\\varphi_i\\})}\n\\subset\n\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Phi_i\\})}.": "critical-set-of-paths"
+    "\\objref{critical-set-of-paths}{\\mathcal C(\\{\\varphi_i\\})}\n\\subset\n\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.": "critical-set-of-paths"
   },
   "proofs/claim-realization-discretization.mdx": {
-    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": "proofs-thm-prescribed-realization-prescribed-width",
     "f_i\\to0": [
       "proofs-thm-prescribed-realization-the-maximal-mass-jump-of-the-finite",
       "In the proof of Theorem 7.9",
       "The maximal mass jump of the finite path tends to zero along the sequence."
     ],
-    "H_i\\to \\mathbf L(\\Pi;k)": [
+    "H_i\\to W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": [
       "proofs-thm-prescribed-realization-along-a-minimizing-sequence-the-discrete-heights",
       "In the proof of Theorem 7.9",
       "Along a minimizing sequence the discrete heights converge to the fixed width."
@@ -2484,7 +2484,7 @@
       "In the proof of Theorem 7.9",
       "The path-specific positive approximation tolerance bounds the discretization errors."
     ],
-    "\\mathbf L(\\Pi;k)\\le H_i+C_0f_i": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])\\le H_i+C_0f_i": [
       "proofs-thm-prescribed-realization-the-width-is-bounded-by-the-discrete",
       "In the proof of Theorem 7.9",
       "The width is bounded by the discrete height plus the largest possible edge oscillation because the interpolation lifts with exact endpoints."
@@ -2661,19 +2661,19 @@
     "k": "riemannian-metric",
     "X^{n+1}": "notes-appendix-compact-ambient-manifold",
     "2\\le n\\le6": "notes-abstract-dimension-range",
-    "\\mathbf L(\\Pi;k)>\\max\\{\\Per_k(E_0),\\Per_k(E_1)\\}": "statements-thm-prescribed-realization-strict-endpoint-gap",
-    "\\{\\Phi_i\\}\\in\\Pi": "minimizing-filling-path-sequence",
-    "V\\in\\mathcal C(\\{\\Phi_i\\})": "critical-set-of-paths"
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])>\\max\\{\\Per_k(E_0),\\Per_k(E_1)\\}": "statements-thm-prescribed-realization-strict-endpoint-gap",
+    "(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "minimizing-filling-path-sequence",
+    "V\\in\\mathcal C(\\{\\Omega^i\\})": "critical-set-of-paths"
   },
   "proofs/claim-realization-regular-critical-limit.mdx": {
-    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
-    "H_i\\to \\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-along-a-minimizing-sequence-the-discrete-heights",
-    "C>\\mathbf L(\\Pi;k)": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": "proofs-thm-prescribed-realization-prescribed-width",
+    "H_i\\to W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": "proofs-thm-prescribed-realization-along-a-minimizing-sequence-the-discrete-heights",
+    "C>W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": [
       "proofs-thm-prescribed-realization-choose-a-finite-mass-ceiling-strictly-above",
       "In the proof of Theorem 7.9",
       "Choose a finite mass ceiling strictly above the width for the compact tightening argument."
     ],
-    "\\mathbf L(\\Pi;k)-\\gamma/2": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])-\\gamma/2": [
       "proofs-thm-prescribed-realization-the-tightening-is-inactive-below-the-width",
       "In the proof of Theorem 7.9",
       "The tightening is inactive below the width minus half the [endpoint gap](@proofs-thm-prescribed-realization-endpoint-gap)."
@@ -2695,14 +2695,14 @@
     ],
     "2\\le n\\le6": "notes-abstract-dimension-range",
     "V\\in K": "proofs-thm-prescribed-realization-critical-vertex-limits",
-    "\\|V\\|(X)=\\mathbf L(\\Pi;k)>0": "lem-critical-varifold-mass"
+    "\\|V\\|(X)=W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])>0": "lem-critical-varifold-mass"
   },
   "statements/claim-realization-annular-deformation.mdx": {
-    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": "proofs-thm-prescribed-realization-prescribed-width",
     "K": "proofs-thm-prescribed-realization-critical-vertex-limits"
   },
   "proofs/claim-realization-annular-deformation.mdx": {
-    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": "proofs-thm-prescribed-realization-prescribed-width",
     "T": "proofs-thm-prescribed-realization-a-relative-cycle-with-mod-two-coefficients",
     "D": "proofs-thm-prescribed-realization-in-the-symmetric-difference-continuity-estimate-this-denotes",
     "s": "proofs-thm-prescribed-realization-progress-parameter-of-the-homotopy-between-the",
@@ -2847,7 +2847,7 @@
       "In the proof of Theorem 7.9",
       "Choose the height tolerance strictly between zero and one quarter of the smaller of the common drop and the endpoint gap."
     ],
-    "\\mathbf L(\\Pi;k)-\\tau": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])-\\tau": [
       "proofs-thm-prescribed-realization-vertices-in-the-cover-at-or-above",
       "In the proof of Theorem 7.9",
       "Vertices in the cover at or above this height are high, while both endpoints are low."
@@ -2962,7 +2962,7 @@
       "In the proof of Theorem 7.9",
       "Upper height bound for the second and third segments of a high–high edge, including both transfer and interpolation errors."
     ],
-    "\\mathbf L(\\Pi;k)-\\tau+f_i": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])-\\tau+f_i": [
       "proofs-thm-prescribed-realization-if-either-endpoint-is-low-both-original",
       "In the proof of Theorem 7.9",
       "If either endpoint is low, both original vertex masses are bounded by the low threshold plus the edge fineness."
@@ -2972,12 +2972,12 @@
       "In the proof of Theorem 7.9",
       "With at most one nonzero chain the discrete increment at either endpoint is at most one step allowance plus twice the fineness."
     ],
-    "\\mathbf L(\\Pi;k)-\\tau+(3+C_0)f_i+(1+C_0)\\delta_i": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])-\\tau+(3+C_0)f_i+(1+C_0)\\delta_i": [
       "proofs-thm-prescribed-realization-height-ceiling-on-a-low-adjacent-edge-after",
       "In the proof of Theorem 7.9",
       "Height ceiling on a low-adjacent edge after including the old edge oscillation and all interpolation errors."
     ],
-    "\\mathbf L(\\Pi;k)-\\min(e,\\tau)/2": [
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])-\\min(e,\\tau)/2": [
       "proofs-thm-prescribed-realization-for-sufficiently-late-paths-the-new-height",
       "In the proof of Theorem 7.9",
       "For sufficiently late paths the new height is strictly below the width minus half the smaller positive drop or tolerance."
@@ -3010,7 +3010,7 @@
     "C^\\infty": "generic-metrics"
   },
   "proofs/claim-realization-generic-candidates.mdx": {
-    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": "proofs-thm-prescribed-realization-prescribed-width",
     "X": "notes-appendix-compact-ambient-manifold",
     "r": "proofs-thm-prescribed-realization-radius-of-a-local-relative-flat-ball",
     "\\mathcal R": "realization-metric-set",
@@ -3100,10 +3100,10 @@
   },
   "statements/claim-realization-index-avoidance.mdx": {
     "k\\in\\mathcal R": "realization-metric-set",
-    "\\{\\Phi_i\\}\\in\\Pi": "minimizing-filling-path-sequence"
+    "(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "minimizing-filling-path-sequence"
   },
   "proofs/claim-realization-index-avoidance.mdx": {
-    "\\mathbf L(\\Pi;k)": "proofs-thm-prescribed-realization-prescribed-width",
+    "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": "proofs-thm-prescribed-realization-prescribed-width",
     "\\partial X": "proofs-thm-prescribed-realization-the-physical-boundary-of-the-compact-ambient",
     "j": "proofs-thm-prescribed-realization-the-sample-index-is-chosen-successively-larger",
     "V": "proofs-thm-prescribed-realization-the-candidate-limiting-varifold-under-discussion-in",
@@ -3124,7 +3124,7 @@
       "In the proof of Theorem 7.9",
       "Deformation parameter at a given time on the indexed path, scaled to zero for the homotopy."
     ],
-    "\\le \\mathbf L(\\Pi;k)+1/j": [
+    "\\le W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])+1/j": [
       "proofs-thm-prescribed-realization-choose-the-diagonal-path-with-height-at",
       "In the proof of Theorem 7.9",
       "Choose the diagonal path with height at most the width plus the reciprocal diagonal index."
@@ -3236,31 +3236,26 @@
     ]
   },
   "statements/def-filling-path-class.mdx": {
-    "\\Pi": "def-filling-path-class",
-    "\\{\\Phi_i\\}": [
-      "contexts-metric-deformation-competing-sequence-of-paths",
-      "Competing sequence of paths",
-      "A competitor in the [relative class](@def-filling-path-class) is an entire sequence. At each index, the corresponding [filling path](@filling-path) runs over the time interval."
-    ],
+    "\\mathcal S[\\Omega^{\\mathrm{ref}}]": "def-filling-path-class",
     "([0,1],\\{0,1\\})": [
       "contexts-metric-deformation-the-parameter-space-is-the-closed-interval",
       "Notation in the setup",
       "The parameter space is the closed interval with both endpoints distinguished for the relative homotopies."
     ],
-    "\\Phi_0": "contexts-metric-deformation-reference-path",
+    "\\Omega^{\\mathrm{ref}}": "contexts-metric-deformation-reference-path",
     "X": "localization-space",
-    "E_0=\\Phi_0(0)": "statements-thm-prescribed-realization-prescribed-endpoints",
-    "E_1=\\Phi_0(1)": "statements-thm-prescribed-realization-prescribed-endpoints",
-    "\\Phi_i": "filling-path",
+    "E_0=\\Omega^{\\mathrm{ref}}(0)": "statements-thm-prescribed-realization-prescribed-endpoints",
+    "E_1=\\Omega^{\\mathrm{ref}}(1)": "statements-thm-prescribed-realization-prescribed-endpoints",
+    "\\Omega^i": "filling-path",
     "i": "proofs-thm-prescribed-realization-index-of-the-path-in-the-minimizing",
     "H_i(s,t)": "filling-path-homotopy-square",
-    "(s,t)\\in[0,1]^2,\\qquad H_i(0,t)=\\Phi_0(t),\\quad H_i(1,t)=\\Phi_i(t).": [
+    "(s,t)\\in[0,1]^2,\\qquad H_i(0,t)=\\Omega^{\\mathrm{ref}}(t),\\quad H_i(1,t)=\\Omega^i(t).": [
       "filling-path-homotopy-square",
       "Homotopy of fillings",
       "The first parameter moves between the reference path and its competitor. The second is the time along either path. The indicators vary continuously in the integral norm over the whole square."
     ],
     "L^1(X)": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
-    "\\lim_{u\\to t}\\mathbf F\\bigl(\\Phi_i(u),\\Phi_i(t)\\bigr)=0 \\qquad(t\\in[0,1]).": [
+    "\\lim_{u\\to t}\\mathbf F\\bigl(\\Omega^i(u),\\Omega^i(t)\\bigr)=0 \\qquad(t\\in[0,1]).": [
       "filling-path-class-path-continuity",
       "Continuity of each path",
       "At a fixed path index, nearby times give nearby fillings in the [filling distance](@filling-distance). These are the two continuity requirements of [(sw2)](@def-sweepout#statement.continuity)."
@@ -3269,26 +3264,31 @@
       "contexts-metric-deformation-the-entire-endpoint-homotopy-track-approaches-the",
       "Uniform endpoint convergence",
       "At each end of the time interval, take the largest [filling distance](@filling-distance) over the entire homotopy track. This tends to zero with the path index. A finite-index competitor can have different endpoints."
+    ],
+    "(\\Omega^i)_i": [
+      "contexts-metric-deformation-competing-sequence-of-paths",
+      "Competing sequence of paths",
+      "A competitor in the [relative class](@def-filling-path-class) is an entire sequence. At each index, the corresponding [filling path](@filling-path) runs over the time interval."
     ]
   },
   "statements/critical-set-of-paths.mdx": {
-    "\\mathcal C(\\{\\Phi_i\\})=\n\\left\\{V:\\begin{gathered}\n\\text{there exist }i_j\\uparrow\\infty,\\ t_j\\in[0,1]\\text{ such that}\\\\\nV_{\\Phi_{i_j}(t_j)}\\rightharpoonup V,\\\\\n\\Per_k(\\Phi_{i_j}(t_j))\\longrightarrow\\mathbf L(\\Pi;k)\n\\end{gathered}\\right\\}.": "critical-set-of-paths",
     "\\varphi_i": "prescribed-discrete-cycle-path",
     "a_j": "prescribed-discrete-cycle-path",
     "t_j": "contexts-metric-deformation-the-time-in-the-unit-parameter-interval",
     "|\\varphi_{i_j}(a_j)|": "def-varifold",
-    "V_{\\Phi_{i_j}(t_j)}": "def-varifold",
+    "V_{\\Omega^{i_j}(t_j)}": "def-varifold",
     "\\mathbf M_k(\\varphi_{i_j}(a_j))": "notes-preliminaries-current-mass",
-    "\\{\\Phi_i\\}\\in\\Pi": "minimizing-filling-path-sequence",
+    "(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "minimizing-filling-path-sequence",
     "k": "riemannian-metric",
-    "X": "notes-appendix-compact-ambient-manifold"
+    "X": "notes-appendix-compact-ambient-manifold",
+    "\\begin{aligned}\nV_{\\Omega^{i_j}(t_j)} &\\rightharpoonup V,\\\\\n\\Per_k(\\Omega^{i_j}(t_j)) &\\longrightarrow W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]).\n\\end{aligned}": "critical-set-of-paths"
   },
   "statements/lem-critical-varifold-mass.mdx": {
     "X": "notes-appendix-compact-ambient-manifold",
-    "\\{\\Phi_i\\}\\in\\Pi": "minimizing-filling-path-sequence",
+    "(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "minimizing-filling-path-sequence",
     "k": "riemannian-metric",
-    "V\\in\\mathcal C(\\{\\Phi_i\\})": "critical-set-of-paths",
-    "\\|V\\|(X)=\\mathbf L(\\Pi;k).": "lem-critical-varifold-mass"
+    "V\\in\\mathcal C(\\{\\Omega^i\\})": "critical-set-of-paths",
+    "\\|V\\|(X)=W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]).": "lem-critical-varifold-mass"
   },
   "proofs/lem-critical-varifold-mass.mdx": {
     "i_j\\to\\infty": [
@@ -3297,7 +3297,7 @@
       "The path indices tend to infinity. One time is selected on each of these paths as in the [critical set](@critical-set-of-paths)."
     ],
     "t_j\\in[0,1]": "contexts-metric-deformation-the-time-in-the-unit-parameter-interval",
-    "V_{\\Phi_{i_j}(t_j)}\\rightharpoonup V,\\qquad\n\\Per_k(\\Phi_{i_j}(t_j))\\longrightarrow\\mathbf L(\\Pi;k).": "critical-set-of-paths",
+    "V_{\\Omega^{i_j}(t_j)}\\rightharpoonup V,\\qquad\n\\Per_k(\\Omega^{i_j}(t_j))\\longrightarrow W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]).": "critical-set-of-paths",
     "X": "notes-appendix-compact-ambient-manifold",
     "1": [
       "compact-constant-test",
@@ -3305,7 +3305,7 @@
       "The constant function on the [Grassmann bundle](@statements-def-varifold-grassmann-bundle) counts the whole mass. Its support is compact here because the base and the Grassmann fibers are compact."
     ],
     "\\mathrm{Gr}_n(X)": "statements-def-varifold-grassmann-bundle",
-    "\\|V\\|(X)=\\lim_{j\\to\\infty}\\Per_k(\\Phi_{i_j}(t_j))\n=\\mathbf L(\\Pi;k).": "lem-critical-varifold-mass"
+    "\\|V\\|(X)=\\lim_{j\\to\\infty}\\Per_k(\\Omega^{i_j}(t_j))\n=W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]).": "lem-critical-varifold-mass"
   },
   "parts/claim-realization-regular-critical-limit/almost-minimization.mdx": {
     "V": "def-varifold",
@@ -3329,12 +3329,12 @@
     "S_\\alpha": "proofs-thm-prescribed-realization-one-distinct-connected-component-of-the-minimal"
   },
   "parts/claim-realization-index-avoidance/exact-endpoints.mdx": {
-    "\\Phi_i(0)=\\objref{statements-thm-prescribed-realization-prescribed-endpoints}{E_0},\\qquad \\Phi_i(1)=\\objref{statements-thm-prescribed-realization-prescribed-endpoints}{E_1}.": "claim-realization-index-avoidance#statement.exact-endpoints"
+    "\\Omega^i(0)=\\objref{statements-thm-prescribed-realization-prescribed-endpoints}{E_0},\\qquad \\Omega^i(1)=\\objref{statements-thm-prescribed-realization-prescribed-endpoints}{E_1}.": "claim-realization-index-avoidance#statement.exact-endpoints"
   },
   "parts/claim-realization-index-avoidance/index-avoidance.mdx": {
     "V": "proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by",
     "S_\\alpha": "proofs-thm-prescribed-realization-one-distinct-connected-component-of-the-minimal",
-    "\\objref{support-index}{\\sum_\\alpha\\operatorname{index}_k(S_\\alpha)}\\ge2\n\\quad\\Longrightarrow\\quad V\\notin\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Phi_i\\})}.": "claim-realization-index-avoidance#statement.index-avoidance"
+    "\\objref{support-index}{\\sum_\\alpha\\operatorname{index}_k(S_\\alpha)}\\ge2\n\\quad\\Longrightarrow\\quad V\\notin\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.": "claim-realization-index-avoidance#statement.index-avoidance"
   },
   "parts/claim-realization-bounded-spectrum/bounded-spectrum.mdx": {
     "S_H": "proofs-thm-prescribed-realization-bounded-area-spectrum",

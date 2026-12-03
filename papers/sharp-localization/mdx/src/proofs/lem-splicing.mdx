@@ -1,7 +1,25 @@
+import { Derivation, Step, From, Bound, Reason } from '@reader/components/Derivation.jsx';
+
 By <Ref to="lem-order-interval">perimeter minimization under inclusion constraints</Ref> choose $E$ minimizing $\Per$ among sets with $B_0\subset E\subset A_1$. The sets $A_t\cup E$ and $B_t\cap E$ lie in the same order interval, so <Ref to="lem-lattice">(<ObjectNumber to="eq-submodular" />)</Ref> gives
 
 $$
 \Per(A_t\cap E)\le\Per(A_t),\qquad \Per(B_t\cup E)\le\Per(B_t).
 $$
 
-The raw paths $\{A_t\cap E\}$ from $A_0\cap E$ to $E$ and $\{B_t\cup E\}$ from $E$ to $B_1\cup E$ are monotone and have uniformly nonconcentrating perimeters by <Ref to="lem-nonconcentration" />. Repair both with error $q$ by <Ref to="lem-repair" /> and concatenate.
+The <Ref to="def-paths#statement.raw">raw paths</Ref> $\{A_t\cap E\}$ from $A_0\cap E$ to $E$ and $\{B_t\cup E\}$ from $E$ to $B_1\cup E$ are monotone and have uniformly nonconcentrating perimeters by <Ref to="lem-nonconcentration" />. Repair both with error $q$ by <Ref to="lem-repair" />, preserving their common filling $E$. Write $\Omega_{A_0\cap E}^{E}$ and $\Omega_E^{B_1\cup E}$ for the repaired pieces. Their joined height satisfies
+
+<Derivation>
+<Step>
+<From>$\mathcal H(\Omega_{A_0\cap E}^{E}\star\Omega_E^{B_1\cup E})$</From>
+<Bound relation="=">$\max\{\mathcal H(\Omega_{A_0\cap E}^{E}),$ $\mathcal H(\Omega_E^{B_1\cup E})\}$</Bound>
+<Reason><Ref to="free-boundary-min-max:path-concatenation-height">height at the join</Ref></Reason>
+</Step>
+<Step>
+<Bound>$\max\{\max_t\Per(A_t),$ $\max_t\Per(B_t)\}+q$</Bound>
+<Reason><Ref to="lem-repair">repair of each piece</Ref></Reason>
+</Step>
+<Step>
+<Bound>$H+q$</Bound>
+<Reason>original height bounds</Reason>
+</Step>
+</Derivation>
