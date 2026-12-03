@@ -1,13 +1,13 @@
 import '../figures/transition.css';
 import diagram from '../figures/transition.svg?inline';
 
-export const meta = {"kind": "Figure", "number": "5.1", "section": "sharp-non-escape"};
+export const meta = {"kind": "Figure"};
 
 <figure className="source-figure">
 <img src={diagram} alt="Perimeter along the path over the subcritical interval from a to c." />
 <figcaption>
 
-<strong>Figure 5.1.</strong> The subcritical interval $[a,c]$ in <Ref to="lem-low-core">Lemma 5.6</Ref>. If all slices of perimeter at least $\Word(C)$ carry little area near $\overline C$, the filling of $C$ from nearly empty to nearly full takes place below $\Word(C)$. The endpoint construction extends this interval to a good path of height below $\Word(C)$.
+<strong><ObjectLabel to="fig-low-core" />.</strong> The subcritical interval $[a,c]$ in <Ref to="lem-low-core" />. If all slices of perimeter at least $\objref{free-boundary-min-max:def-width}{W(U)}$ carry little area near $\overline U$, the filling of $U$ from nearly empty to nearly full takes place below $\objref{free-boundary-min-max:def-width}{W(U)}$. The endpoint construction extends this interval to a <Ref to="free-boundary-min-max:def-sweepout">sweepout</Ref> of $U$ of height below $\objref{free-boundary-min-max:def-width}{W(U)}$.
 
 </figcaption>
 </figure>

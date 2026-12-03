@@ -94,3 +94,26 @@
     text-overflow: ellipsis;
   }
 }
+
+.chapter-menu { display: none; }
+.chapter-links ul { list-style: none; margin: 0; padding: 0; }
+.chapter-links li > ul { padding-left: .65rem; }
+.chapter-links a { display: block; }
+
+@media (max-width: 1180px) {
+  .chapter-menu {
+    display: block;
+    margin-block: .5rem 1.5rem;
+    border-block: 1px solid var(--rule);
+  }
+  .chapter-menu summary { padding: .65rem 0; color: var(--muted); cursor: pointer; }
+  .chapter-menu .chapter-links { max-height: 55dvh; overflow-y: auto; padding-bottom: .6rem; }
+  .chapter-menu a {
+    color: var(--muted);
+    padding: .36rem .6rem;
+    border-left: 1px solid var(--rule);
+    font-size: .95rem;
+    text-decoration: none;
+  }
+  .chapter-menu a.on { color: var(--link); border-color: var(--wine); }
+}

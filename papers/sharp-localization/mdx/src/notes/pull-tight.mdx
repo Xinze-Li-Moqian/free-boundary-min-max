@@ -1,42 +1,24 @@
 <Place id="ch-min-max" />
 
-Start with the good minimizing sequence from <Ref to="cor-good-width">Corollary 3.13</Ref>. Its endpoint perimeters lie a fixed distance below $\Word(C)$, so we can deform near-width slices while fixing both endpoints. First we obtain stationarity of every critical limit. We then exclude stationary states with two independent negative directions.
+Tightening fixes the endpoint fillings and never increases a slice perimeter. After tightening, every local varifold limit of slices whose perimeters approach the ordinary width of $U$ is <Ref to="free-boundary-min-max:def-stationary#statement.free-boundary">stationary with free boundary</Ref>.
 
-## 4.1. Augmented states and stationarity
+<Subsection id="4-1-tightening-a-minimizing-sequence">Tightening a minimizing sequence</Subsection>
 
-Fix $\Lambda=\Word(C)+2$. An <em>augmented state</em> is a pair $(V,a)$ of a nonnegative $n$-varifold $V$ on $M$ and a number $a\ge\|V\|(M)$. The number $a$ records the total perimeter, including the part lost at infinity. Let
-
-$$
-\aug=\{(V,a):\|V\|(M)\le a\le\Lambda\},
-$$
-
-with the local weak topology on $V$ and the usual topology on $a$. Choose compactly supported Lipschitz tests $\{\varphi_i\}_{i\ge1}$ dense in the supremum-norm unit ball of $C_0(\mathrm{Gr}_n(M))$. The <Ref to="free-boundary-min-max:proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs">pair distance</Ref> is
-
-$$
-\mathfrak d\bigl((V,a),(V',a')\bigr)=|a-a'|+\sum_{i=1}^\infty 2^{-i}\min\{1,|(V-V')(\varphi_i)|\}.
-$$
-
-A Caccioppoli set $E$ defines the state $s(E)=(V_E,\Per(E))$. We call $E(V,a)=a$ the <em>energy</em>.
-
-<Statement id="lem-augmented" />
-
-For a sequence $\mathscr P=(S_j)_{j\ge1}$ of good paths $S_j=\{\Omega_t^j\}$ with $\mathcal H(S_j)\to \Word(C)$, its <em>critical set</em> $\crit(\mathscr P)$ is the set of limits $(V,\Word(C))$ of states $s(\Omega^{j_k}_{t_k})$ with $j_k\to\infty$. It is a compact subset of $\aug$. Let
-
-$$
-\statL=\{(V,\Word(C))\in\aug: V\text{ is stationary}\},
-$$
-
-which is compact by continuity of first variations, and contains $(0,\Word(C))$.
+The sweepouts from <Ref to="cor-good-width" /> have a <Ref to="free-boundary-min-max:endpoint-gap">uniform endpoint gap</Ref>. This leaves room to deform near-width slices while keeping both endpoints fixed.
 
 <Statement id="prop-pull-tight" />
 
+A stationary local limit can still be zero. The next step controls the <Ref to="ambient-morse-index">ambient index</Ref> of critical limits.
+
 <Place id="ch-index" />
 
-## 4.2. Avoiding critical states of index at least two
+<Subsection id="4-2-avoiding-critical-states-of-index-at-least-two">Avoiding critical states of index at least two</Subsection>
 
-We deform a minimizing sequence so that its critical set contains no stationary state of index at least two. The argument is the one-parameter case of the deformation of Marques–Neves <span>[<a href="#/s/references/bib-MN16">MN16</a>]</span>, carried out in the space of augmented states. One point requires care on a noncompact manifold. The set of stationary states of index at least two need not be closed: stationary boundaries of slabs translated to infinity in a warped product can have two negative directions and still converge locally to zero. It is, however, relatively open in $\statL$, and we exhaust it by compact sets at positive distance from its complement.
+We use the one-parameter case of the deformation of Marques–Neves <span>[<a href="#/s/references/bib-MN16">MN16</a>]</span>, carried out in the space of augmented states. One point requires care on a noncompact manifold. The set of stationary states of index at least two need not be closed: stationary boundaries of slabs translated to infinity in a warped product can have two negative directions and still converge locally to zero. It is, however, relatively open in $\statL$, and we exhaust it by compact sets at positive distance from its complement.
 
-For a state $s$ and $X_1,X_2\in\Xtan$ write $A_s(v)=E(F_v\cdot s)$, where $F_v$ is the time-one flow of $v_1X_1+v_2X_2$.
+At a stationary varifold, two negative directions for the <Ref to="ambient-morse-index">ambient second variation</Ref> give a disk of deformations along which the second coordinate is strictly concave.
+
+<PaperObject id="state-second-variation" />
 
 <Statement id="lem-negative-disk" />
 
@@ -44,4 +26,4 @@ For a state $s$ and $X_1,X_2\in\Xtan$ write $A_s(v)=E(F_v\cdot s)$, where $F_v$ 
 
 <Statement id="prop-index" />
 
-We henceforth take the minimizing sequence given by <Ref to="prop-index">Proposition 4.5</Ref>. Every critical state has stationary first coordinate and ambient index at most one. The zero varifold still satisfies both conditions.
+We henceforth take the minimizing sequence given by <Ref to="prop-index" />. Every critical state has stationary first coordinate and ambient index at most one. The zero varifold still satisfies both conditions.

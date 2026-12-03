@@ -5,6 +5,10 @@ import {allowMathObject, mathObjects} from '../../free-boundary-min-max/mdx/buil
 import {paperFigures} from '../../free-boundary-min-max/mdx/build/figures.js';
 import {paperReader} from '../../../reader/vite.js';
 
+import {fileURLToPath} from 'node:url';
+import {sharpNumbering} from './build/numbering.js';
+
+const numbering = sharpNumbering(fileURLToPath(new URL('./src', import.meta.url)));
 const citedReadings = [
   'negative-first-variation-on-a-pair-neighborhood',
   'pair-metric-test-family',
@@ -38,6 +42,6 @@ const citedReadings = [
 
 export default paperReader(import.meta.url, {
   katex: {macros: {...sourceMacros, ...macros, '\\objref': '\\href{paper-object:#1}{#2}'}, strict: 'ignore', trust: allowMathObject},
-  plugins: [paperFigures(), formulaReadings({include: citedReadings})],
+  plugins: [numbering, paperFigures(), formulaReadings({include: citedReadings})],
   rehype: [mathObjects],
 });

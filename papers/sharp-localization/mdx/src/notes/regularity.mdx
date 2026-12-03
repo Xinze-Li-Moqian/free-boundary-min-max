@@ -1,24 +1,16 @@
-import MainProof from '../proofs/thm-main.mdx';
-
 <Place id="ch-regularity" />
 
-## 6.1. From sets to relative cycles
+<Subsection id="6-1-from-sets-to-relative-cycles">From sets to relative cycles</Subsection>
 
-At each fixed radius the selected fillings retain area near $\overline C$. To obtain a hypersurface there, we pass from these fillings to their relative boundary cycles and apply local regularity.
+At each fixed radius the selected fillings retain area near $\overline U$. To obtain a hypersurface there, we pass from these fillings to their relative boundary cycles and apply local regularity.
 
-For an open set $B$, a relative cycle $\tau\in\fcy_n(M,\partial M;\Z_2)$ is <em>$(\epsilon,\delta)$-almost minimizing in $B$ with respect to the flat norm</em> if there is no finite sequence $\tau=\tau_0,\tau_1,\dots,\tau_m$ with all $\tau_i-\tau$ supported in a compact subset of $B$,
-
-$$
-\mathcal F(\tau_i-\tau_{i-1})\le\delta,\qquad \mathbf M(\tau_i)\le\mathbf M(\tau)+\delta,\qquad \mathbf M(\tau_m)<\mathbf M(\tau)-\epsilon ,
-$$
-
-where $\mathcal F$ is the relative flat norm <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>, §4]</span><span>[<a href="https://doi.org/10.1007/s00208-020-02096-0">GLWZ21</a>, §4]</span>. We write $\tau\in\mathscr A_n(B;\epsilon,\delta;\mathcal F)$.
+<PaperObject id="flat-almost-minimization" />
 
 The next proposition uses the selected sets themselves. Their boundary cycles inherit almost minimization on smaller annuli, so the local varifold limit, the perimeter of each slice, and the selected augmented critical state are preserved.
 
 <Statement id="prop-norm-bridge" />
 
-## 6.2. Local regularity
+<Subsection id="6-2-local-regularity">Local regularity</Subsection>
 
 The mod $2$ free boundary regularity theorem of Guang–Li–Wang–Zhou <span>[<a href="https://doi.org/10.1007/s00208-020-02096-0">GLWZ21</a>, Theorem 4.6]</span> is stated on a compact ambient manifold. We use its replacement argument in local charts, following Li–Zhou <span>[<a href="https://doi.org/10.4310/jdg/1625860624">LZ21</a>]</span>. The point to check is that local varifold convergence suffices for the replacements, even when the masses of the approximating cycles need not converge to the total mass of their limit.
 
@@ -26,7 +18,7 @@ The mod $2$ free boundary regularity theorem of Guang–Li–Wang–Zhou <span>
 
 <Statement id="remark-7-2" />
 
-## 6.3. Realization at a fixed radius
+<Subsection id="6-3-realization-at-a-fixed-radius">Realization at a fixed radius</Subsection>
 
 <Statement id="lem-index-lsc" />
 
@@ -34,7 +26,7 @@ The mod $2$ free boundary regularity theorem of Guang–Li–Wang–Zhou <span>
 
 <Statement id="prop-fixed-r" />
 
-## 6.4. Passing to the target closure
+<Subsection id="6-4-passing-to-the-target-closure">Passing to the target closure</Subsection>
 
 <Statement id="lem-lower-density" />
 
@@ -42,8 +34,6 @@ The mod $2$ free boundary regularity theorem of Guang–Li–Wang–Zhou <span>
 
 <Place id="ch-proof" />
 
-<Place id="proof-thm-main" />
+<Subsection id="6-5-proof-of-the-main-theorem">Proof of the main theorem</Subsection>
 
-## 6.5. Proof of the main theorem
-
-<MainProof />
+<PlacedProof id="thm-main" />

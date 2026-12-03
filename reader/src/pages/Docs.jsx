@@ -47,24 +47,69 @@ function Sidebar({ current }) {
   );
 }
 
+// KaTeX supplies both a visual rendering and MathML; read each title symbol once.
+function contentsTitle(node) {
+  const copy = node.cloneNode(true);
+  for (const math of copy.querySelectorAll('.katex')) {
+    math.replaceWith(math.querySelector('.katex-html')?.textContent ?? '');
+  }
+  return copy.textContent.trim();
+}
+
 /** What is in the section, on the right: read from its headings and statements once it is drawn. */
-function useContents(body, id) {
+function useContents(body, id, grouped) {
   const [items, setItems] = useState([]);
   useLayoutEffect(() => {
     const used = new Set();
-    const found = [...body.current.querySelectorAll('h2, h3, .note-def[id]:not([data-kind="Claim"])')].map((el) => {
+    const entries = body.current.querySelectorAll('h2, h3, .note-def[id]:not([data-kind="Claim"])');
+    const found = [];
+    let heading = null;
+    for (const el of entries) {
+      const folded = el.closest('details');
       if (el.matches('.note-def')) {
-        return { id: el.id, text: el.querySelector('.note-def-title').textContent, kind: el.closest('details') ? 'st nested' : 'st' };
+        if (grouped && !['Definition', 'Lemma', 'Proposition', 'Theorem'].includes(el.dataset.kind)) continue;
+        const titleNode = el.querySelector(':scope > .statement-body .note-def-title');
+        if (!titleNode) continue;
+        const title = grouped ? contentsTitle(titleNode) : titleNode.textContent;
+        const text = grouped ? title.replace(/\.$/, '').replace(/^([\w ]+ [\w.]+) \((.*)\)$/, '$1 — $2') : title;
+        found.push({id: el.id, text, heading, kind: folded ? 'st nested' : 'st'});
+      } else {
+        if (grouped && folded) continue;
+        let name = el.id || slug(el.textContent) || 'part';
+        while (used.has(name)) name += '-';
+        used.add(name);
+        el.id = name;
+        heading = name;
+        found.push({id: name, text: el.textContent, heading, kind: el.tagName.toLowerCase()});
       }
-      let name = slug(el.textContent) || 'part';
-      while (used.has(name)) name += '-';
-      used.add(name);
-      el.id = name;
-      return { id: name, text: el.textContent, kind: el.tagName.toLowerCase() };
-    });
+    }
     setItems(found);
-  }, [body, id]);
+  }, [body, id, grouped]);
   return items;
+}
+
+// Statements preceding the first subsection are collected at the top of the list.
+function ChapterLinks({ items, section, at }) {
+  const groups = [];
+  const activeHeading = items.find(item => item.id === at)?.heading;
+  for (const item of items) {
+    if (item.heading === item.id) groups.push({ heading: item, entries: [] });
+    else {
+      if (!groups.length) groups.push({ entries: [] });
+      groups[groups.length - 1].entries.push(item);
+    }
+  }
+  const link = item => (
+    <a href={`#/s/${section}/${item.id}`}
+      className={`${item.kind}${item.id === at || item.id === activeHeading ? ' on' : ''}`}
+      aria-current={item.id === at ? 'location' : undefined}>{item.text}</a>
+  );
+  return <ul>{groups.map(({ heading, entries }) => (
+    <li key={heading?.id ?? 'opening'}>
+      {heading && link(heading)}
+      {entries.length > 0 && <ul>{entries.map(item => <li key={item.id}>{link(item)}</li>)}</ul>}
+    </li>
+  ))}</ul>;
 }
 
 const TOP = 110; // a place counts as reached when it is this close to the top of the window
@@ -72,7 +117,7 @@ const TOP = 110; // a place counts as reached when it is this close to the top o
 
 export function Docs({ section, n, place }) {
   const body = useRef(null);
-  const items = useContents(body, section.id);
+  const items = useContents(body, section.id, section.groupedContents);
   const [at, setAt] = useState(null);
 
   // which place the reader is at
@@ -110,7 +155,16 @@ export function Docs({ section, n, place }) {
     const prefix = `#/s/${section.id}/`;
     if (!href?.startsWith(prefix)) return;
     const id = href.slice(prefix.length);
-    if (link.closest('.docs-toc')) {
+    const menu = link.closest('.chapter-menu');
+    if (menu) {
+      menu.open = false;
+      const target = document.getElementById(id);
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({preventScroll: true});
+      }
+    }
+    if (link.closest('.docs-toc') && !section.groupedContents) {
       event.preventDefault();
       revealPlace(id, 'smooth');
       window.history.replaceState(null, '', href);
@@ -135,6 +189,14 @@ export function Docs({ section, n, place }) {
                 part === 'Min-Max' ? <span className="title-term" key={i}>{part}</span> : part
               )}
             </h1>
+            {section.groupedContents && items.length > 0 && (
+              <details className="chapter-menu">
+                <summary>On this page</summary>
+                <nav className="chapter-links" aria-label="On this page">
+                  <ChapterLinks items={items} section={section.id} at={at} />
+                </nav>
+              </details>
+            )}
             <div className="note-body" ref={body}>
               <ReadingProvider><section.Body /></ReadingProvider>
             </div>
@@ -145,7 +207,12 @@ export function Docs({ section, n, place }) {
             <a className="font-source" href={fontSource} download="CM-Super-font-sources.zip">CM-Super font sources &amp; license</a>
           </article>
       </main>
-      {!section.chapterOnlyNavigation && <nav className="docs-toc" aria-label="On this page">
+      {section.groupedContents ? items.length > 0 && (
+        <nav className="docs-toc chapter-links" aria-label="On this page">
+          <span className="nav-label">On this page</span>
+          <ChapterLinks items={items} section={section.id} at={at} />
+        </nav>
+      ) : <nav className="docs-toc" aria-label="On this page">
         {items.length > 0 && <span className="nav-label">On this page</span>}
         {items.map((item) => (
           <a key={item.id} href={`#/s/${section.id}/${item.id}`} className={`${item.kind}${item.id === at ? ' on' : ''}`}>

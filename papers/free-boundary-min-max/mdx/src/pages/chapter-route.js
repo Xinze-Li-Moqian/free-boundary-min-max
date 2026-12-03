@@ -21,6 +21,7 @@ export function canonicalObjectId(id) {
 }
 
 export function canonicalChapter(section, place, objectSection) {
+  if (section === 'preliminaries' && place === '2-2-sweepouts-width-and-good-sets') return [section, 'sec-sweepouts'];
   if (section === 'localization' || section === 'appendix') {
     const target = previousDefinitions[place];
     if (Object.hasOwn(previousDefinitions, place)) return [objectSection(target), target];

@@ -1,5 +1,11 @@
-export const meta = {"kind": "Lemma", "number": "3.2", "section": "sweepout-constructions"};
+export const meta = {"kind": "Lemma"};
 
-<b className="note-def-title">Lemma 3.2.</b>
+<b className="note-def-title"><ObjectLabel to="lem-generic-slicing" />.</b>
 
-Let $\lambda_1,\dots,\lambda_k$ be finite $n$-rectifiable measures in a bounded coordinate chart of dimension $n+1$. There is a linear coordinate $\phi$ such that every level set of $\phi$ has $\lambda_i$-measure zero for all $i$. If $H$ is a Caccioppoli set compactly supported in the chart and $\|V_H\|$ is among the $\lambda_i$, the slices of $\chi_H$ along $\phi$ have an $L^1$-continuous representative.
+Let $\mu_1,\ldots,\mu_k$ be finite $n$-rectifiable measures in a bounded coordinate chart of dimension $n+1$. There is a linear coordinate $\phi$ such that
+
+$$
+\mu_i(\{\phi=a\})=0\qquad(a\in\mathbb R,\ 1\le i\le k).
+$$
+
+If $H$ is a Caccioppoli set compactly supported in the chart and its <Ref to="free-boundary-min-max:def-relative-perimeter">interior perimeter measure</Ref> $|D\chi_H|\llcorner\intM$ is among these measures, the slices of $\chi_H$ along this same $\phi$ have an $L^1$-continuous representative.

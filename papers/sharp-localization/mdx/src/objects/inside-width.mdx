@@ -1,9 +1,6 @@
-export const meta = { kind: "Concept", label: "Inside width", section: "sweepout-constructions" };
+import Source from '../../../../free-boundary-min-max/mdx/src/objects/inside-width.mdx';
+import { CurrentObject } from '@reader/components/ContentScope.jsx';
 
-For a compactly supported Caccioppoli set $D$, take <Ref to="def-paths">admissible paths</Ref> $S=\{\Omega_t\}$ from $\varnothing$ to $D$. The inside width restricts the intermediate fillings to $D$.
+export const meta = { kind: "Concept", label: "Inside width", section: "preliminaries" };
 
-$$
-\Win(D)=\inf\bigl\{\mathcal H(S):\ \Omega_t\subseteq D\ \text{for all }t\bigr\}.
-$$
-
-The height counts the full perimeter in $M$. The <Ref to="free-boundary-min-max:def-relative-sweepout">relative width $W_\partial(D)$</Ref>, when defined, counts only $\Per(\Omega_t;D)$ along its relative sweepouts.
+<CurrentObject.Provider value="free-boundary-min-max:inside-width"><Source /></CurrentObject.Provider>

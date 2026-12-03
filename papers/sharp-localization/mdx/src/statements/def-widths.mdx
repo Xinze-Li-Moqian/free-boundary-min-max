@@ -1,28 +1,21 @@
 import './widths.css';
 
-export const meta = {"kind": "Definition", "number": "2.7", "section": "preliminaries"};
+export const meta = {"kind": "Definition"};
 
-<b className="note-def-title">Definition 2.7 (Widths).</b>
+<b className="note-def-title"><ObjectLabel to="def-widths" /> (Widths).</b>
 
-Let $D$ be a compactly supported <Ref to="free-boundary-min-max:notes-preliminaries-caccioppoli-set">Caccioppoli set</Ref>. In each class of <Ref to="def-paths">admissible paths</Ref>, take the infimum of the <Ref to="free-boundary-min-max:statements-def-sweepout-sweepout-height">height</Ref>
-
-$$
-\mathcal H(S)=\max_{t\in[0,1]}\objref{free-boundary-min-max:def-relative-perimeter}{\Per(\Omega_t;M)}.
-$$
+In each row take the infimum of the full height $\mathcal H(S)$ over <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> of $D$. The ordinary width is defined for bounded open targets. The other rows allow compactly supported Caccioppoli targets.
 
 <table className="sharp-path-widths">
-  <thead><tr><th scope="col">Width</th><th scope="col">Endpoints</th></tr></thead>
-  <tbody>
-    <tr>
-      <th scope="row">$\objref{exact-endpoint-width}{\Wex(D)}$</th>
-      <td><span>$\Omega_0=\varnothing$,</span> <span>$\Omega_1=D$</span></td>
-    </tr>
-    <tr>
-      <th scope="row">$\Word(D)$</th>
-      <td><span>$\Omega_0\cap D=\varnothing$,</span> <span>$D\subseteq\Omega_1$</span></td>
-    </tr>
-  </tbody>
-
+<thead><tr><th scope="col">Width</th><th scope="col">Endpoints</th><th scope="col">Intermediate fillings</th></tr></thead>
+<tbody>
+<tr><th scope="row"><Ref to="free-boundary-min-max:def-width">$W(D)$</Ref></th><td><Ref to="free-boundary-min-max:def-sweepout#statement.inclusion">Inclusion</Ref>, smooth</td><td>Anywhere in $M$</td></tr>
+<tr><th scope="row"><Place id="inclusion-width" /><Ref to="inclusion-width">$\Word(D)$</Ref></th><td><Ref to="free-boundary-min-max:def-sweepout#statement.inclusion">Inclusion</Ref>, finite perimeter</td><td>Anywhere in $M$</td></tr>
+<tr><th scope="row"><Ref to="exact-endpoint-width">$\Wex(D)$</Ref></th><td>$\varnothing$ to $D$</td><td>Anywhere in $M$</td></tr>
+<tr><th scope="row"><Place id="inside-width" /><Ref to="inside-width">$\Win(D)$</Ref></th><td>$\varnothing$ to $D$</td><td>Inside $D$</td></tr>
+</tbody>
 </table>
 
-Both classes allow finite-perimeter endpoints and intermediate fillings anywhere in $M$. For bounded relatively open $D$, the <Ref to="free-boundary-min-max:def-width">ordinary width $W(D)$</Ref> is the last infimum restricted to smooth endpoints, as in <Ref to="free-boundary-min-max:def-sweepout#statement.boundary">(sw1)</Ref>.
+For a smooth domain $D$, the <Ref to="free-boundary-min-max:def-relative-sweepout">relative width $W_\partial(D)$</Ref> uses <Ref to="free-boundary-min-max:def-nested-sweepout">nested sweepouts</Ref> in general position and counts only $\max_t\Per(\Omega_t;D)$.
+
+The <Ref to="free-boundary-min-max:def-nested-sweepout">nested width $W_{\mathrm{nest}}$</Ref> and <Ref to="free-boundary-min-max:def-good-sweepout">good width $W_{\mathrm{good}}$</Ref> use the full height. The latter imposes its perimeter bound on intervals near both smooth endpoints.

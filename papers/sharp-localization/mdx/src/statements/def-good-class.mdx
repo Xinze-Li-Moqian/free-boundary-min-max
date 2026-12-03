@@ -1,10 +1,10 @@
-export const meta = {"kind": "Definition", "number": "3.12", "section": "sweepout-constructions"};
+export const meta = {"kind": "Definition"};
 
-<b className="note-def-title">Definition 3.12.</b>
+<b className="note-def-title"><ObjectLabel to="def-good-class" />.</b>
 
-A good path for $C$ is a <Ref to="free-boundary-min-max:filling-path">filling path</Ref> $S=\{\Omega_t\}$ with common compact support, $\Omega_0\cap C=\varnothing$ and $C\subseteq\Omega_1$, whose endpoints satisfy
+For a <Ref to="free-boundary-min-max:def-sweepout">sweepout</Ref> of $U$ we use the following <Ref to="free-boundary-min-max:endpoint-gap">endpoint gap</Ref> below $\objref{free-boundary-min-max:def-width}{W(U)}$:
 $$
 \max\{\Per(\Omega_0),\Per(\Omega_1)\}
-\le \Word(C)-\frac{\Win(C)-\Per(C)}{2}.
+\le \objref{free-boundary-min-max:def-width}{W(U)}-\frac{\objref{inside-width}{\Win(U)}-\Per(U)}{2}.
 $$
-Write $\good$ for these paths. This bound applies at $t=0,1$; the endpoints may be nonsmooth and may vary from path to path. In Free Boundary the <Ref to="free-boundary-min-max:def-good-sweepout">good-sweepout bound</Ref> $5\Per(C)$ instead holds on a whole parameter interval near each smooth endpoint.
+The bound is imposed at the two endpoints. They may vary among sweepouts and need only have finite perimeter.

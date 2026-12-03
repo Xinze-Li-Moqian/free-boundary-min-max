@@ -12,11 +12,9 @@
   "\\Word": "W_{\\mathrm{ord}}",
   "\\Xtan": "\\mathfrak X_{\\mathrm{tan}}(M)",
   "\\dmass": "d_{\\mathbf M}",
-  "\\good": "\\mathscr G",
   "\\pairs": "\\mathscr A_r",
-  "\\aug": "\\mathcal K_\\Lambda",
   "\\crit": "\\mathcal C",
-  "\\statL": "\\mathcal S_{\\Word(C)}",
+  "\\statL": "\\mathcal S_{W(U)}",
   "\\inda": "\\operatorname{ind}",
   "\\intM": "\\operatorname{int}M"
 }

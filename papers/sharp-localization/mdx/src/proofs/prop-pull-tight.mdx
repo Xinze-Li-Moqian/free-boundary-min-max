@@ -1,17 +1,36 @@
-Let $K$ be a compact subset of $\{a=\Word(C)\}\setminus\statL$ and $d_*>0$. For each state in $K$ choose $X\in\Xtan$ with negative first variation. By compactness there are finitely many states $s_i\in K$, fields $X_i$, numbers $c_i>0$ and radii $r_i<\frac{\Win(C)-\Per(C)}{32}$ such that the balls $B_{r_i}(s_i)$ cover $K$ and $\delta V(X_i)\le-c_i$ for $(V,a)\in B_{4r_i}(s_i)$. With cutoffs $\beta_i$ equal to one on $B_{2r_i}(s_i)$ and supported in $B_{3r_i}(s_i)$, put
+A slice that still approaches the width after tightening can have lost only a vanishing amount of perimeter. We arrange a definite loss near each compact set of nonstationary limits, then compare the surviving slices with the original ones.
+
+**Compactness.** A local varifold limit can lose mass at infinity. For a filling $\Omega$ use the pair $(V_\Omega,\Per(\Omega))$ so that a limit remembers the total perimeter as well.
+
+<PaperObject id="augmented-state" />
+
+Discard finitely many sweepouts so that their heights lie below $W(U)+2$. Choose compactly supported Lipschitz functions $\varphi_i$ dense in the supremum-norm unit ball of $C_0(\mathrm{Gr}_n(M))$. Use the <Ref to="free-boundary-min-max:proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs">pair distance</Ref>
 
 $$
-\alpha_i=\frac{\beta_i}{\max\{1,\sum_j\beta_j\}},\qquad w=\sum_i\alpha_i,\qquad X_s=\sum_i\alpha_i(s)X_i .
+\mathfrak d\bigl((V,a),(V',a')\bigr)
+=|a-a'|+\sum_{i=1}^{\infty}2^{-i}\min\{1,|(V-V')(\varphi_i)|\}.
 $$
 
-Then $\delta V(X_s)\le-cw(s)$ with $c=\min_ic_i$, $w=1$ on $N_{4r}(K)$ for $r=\frac14\min_ir_i$, and $X_s=0$ when $E(s)\le \Word(C)-\frac{\Win(C)-\Per(C)}{2}$, since every active ball lies above this endpoint bound. The energy $A_s(t)=E(\varphi^{X_s}_t\cdot s)$ satisfies $|A_s''|\le B_0w(s)^2$ for a constant $B_0$, because the fields range in a compact family. Choose $\tau\le\min\{1,c/(2B_0+2)\}$ so small that the flows up to time $\tau$ move every state by less than $\min\{r,d_*\}$. Then $A_s'\le-cw/2$ on $[0,\tau]$ and $A_s(\tau)\le E(s)-\gamma w(s)$ with $\gamma=c\tau/2$.
+The common mass bound and density of the tests give exactly the stated convergence. Every sequence has a subsequence on which both coordinates converge. Lower semicontinuity gives $\|V\|(M)\le\liminf_i\|V_i\|(M)\le a$, so the limit lies in $\mathcal K$.
 
-Apply $t\mapsto\varphi^{X_{s(t)}}_{u\tau}(E_t)$, $u\in[0,1]$, to a good path of height at most $\Word(C)+\epsilon$ with $\epsilon<\gamma/2$. This is an admissible homotopy of good paths with fixed endpoints, and no perimeter increases. Slices within distance $2r$ of $K$ end with energy below $\Word(C)-\gamma/2$, and the other slices move by less than $r$; since $d\ge|a-c|$, the output stays at distance at least $\rho=\min\{r,\gamma/2\}$ from $K$.
+<PaperObject id="critical-states" />
 
-Exhaust $\{a=\Word(C)\}\setminus\statL$ by the compact sets
+<PaperObject id="stationary-width-states" />
 
-$$
-K_k=\{E(s)=\Word(C),\ \mathfrak d(s,\statL)\ge1/k\} .
-$$
+**One stage of tightening.** Fix a nonempty compact set $K\subset\{(V,a)\in\mathcal K:a=W(U)\}\setminus\statL$ and a displacement bound $d_*>0$. First choose fields that decrease perimeter near $K$ and vanish at the protected endpoints.
 
-Fix the data of the $k$-th stage with displacement bound $d_k=2^{-k-4}\min\{1,\rho_1,\dots,\rho_{k-1}\}$. Choose $\epsilon_j\downarrow0$ with $\epsilon_j<\min_{k\le j}\gamma_k/4$, pass to a subsequence with $\mathcal H(S_j)\le \Word(C)+\epsilon_j$, and apply the first $j$ stages to $S_j$. Later stages move states by less than $\sum_{k>m}d_k<\rho_m/8$, so the $j$-th output avoids $K_m$ for $j\ge m$, and every critical state of $\mathscr P'$ is stationary. If output states at parameters $t_j$ have energies tending to $\Word(C)$, the input states at $t_j$ have energies tending to $\Word(C)$ as well, since no stage increases perimeter, and for each fixed $m$ the first $m$ stages move them by amounts tending to zero, because $w\to0$ when the energy drop tends to zero. With the summable tail this shows $\crit(\mathscr P')\subset\crit(\mathscr P)$. The outputs are good paths, so their heights are at least $\Word(C)$ by <Ref to="cor-good-width">Corollary 3.13</Ref>, and they tend to $\Word(C)$.
+<Statement id="claim-sharp-descending-fields" />
+
+A negative first variation gives an initial rate. We need a positive time for which that rate gives a uniform perimeter loss near $K$.
+
+<Statement id="claim-sharp-finite-time" />
+
+Use the flow on the filling at each parameter. The endpoint gap and the common support of the fields keep this a homotopy of sweepouts.
+
+<Statement id="claim-sharp-deform-sweepout" />
+
+**Passing to the sequence.** Exhaust the nonstationary pairs at the width and apply finitely many stages to each sweepout. Later stages must preserve the exclusions already obtained.
+
+<Statement id="claim-sharp-critical-limits" />
+
+The last claim gives both the endpoint-preserving sequence and the asserted inclusion of critical sets.

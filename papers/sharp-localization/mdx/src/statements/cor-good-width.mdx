@@ -1,5 +1,11 @@
-export const meta = {"kind": "Corollary", "number": "3.13", "section": "sweepout-constructions"};
+export const meta = {"kind": "Corollary"};
 
-<b className="note-def-title">Corollary 3.13.</b>
+<b className="note-def-title"><ObjectLabel to="cor-good-width" />.</b>
 
-The class $\good$ is nonempty, and $\inf\{\mathcal H(S):S\in\good\}=\Word(C)$.
+There are <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> $S_j=\{\Omega_t^j\}_{0\le t\le1}$ of $U$ with
+$$
+\mathcal H(S_j)\longrightarrow \objref{free-boundary-min-max:def-width}{W(U)},\qquad
+\max_{i=0,1}\Per(\Omega_i^j)\le \objref{free-boundary-min-max:def-width}{W(U)}-\frac{\objref{inside-width}{\Win(U)}-\Per(U)}2
+\quad\text{for every }j.
+$$
+Thus the infimum of heights under <Ref to="def-good-class">this endpoint bound</Ref> is $\objref{free-boundary-min-max:def-width}{W(U)}$.

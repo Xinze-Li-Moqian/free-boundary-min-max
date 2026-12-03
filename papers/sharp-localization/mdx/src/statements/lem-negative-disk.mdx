@@ -1,12 +1,20 @@
-export const meta = {"kind": "Lemma", "number": "4.3", "section": "pull-tight"};
+export const meta = {"kind": "Lemma"};
 
-<b className="note-def-title">Lemma 4.3.</b>
+<b className="note-def-title"><ObjectLabel to="lem-negative-disk" />.</b>
 
-Suppose that on an open set $\mathcal O$ of states $D^2_vA_s(v)\le-\kappa\,\mathrm{Id}$ for $|v|\le\tau$, with $\kappa,\tau>0$. For every continuous path $s:[0,1]\to\mathcal O$ and every $e>0$ there is a continuous $w:[0,1]\to S^1$ with
+Fix $X_1,X_2\in\Xtan$ and let $F_v$ be the time-one flow of $v_1X_1+v_2X_2$. Suppose there are $\kappa,\tau>0$ and an open set $\mathcal O$ of <Ref to="augmented-state">augmented states</Ref> such that for every $(V,a)\in\mathcal O$ the second coordinate $a_v$ of $F_v\cdot(V,a)$ satisfies
 
 $$
-E\bigl(F_{u\tau w(t)}\cdot s(t)\bigr)\le E(s(t))+e\quad(u\in[0,1]),\qquad
-E\bigl(F_{\tau w(t)}\cdot s(t)\bigr)\le E(s(t))-\kappa\tau^2/4 .
+D^2_v a_v\le-\kappa\,\mathrm{Id}\qquad(|v|\le\tau).
+$$
+
+Let $s(t)=(V_t,a_t)$ be a continuous path in $\mathcal O$, $0\le t\le1$, and write $a_{t,v}$ for the second coordinate after applying $F_v$ to $s(t)$. For every $e>0$ there is a continuous $w:[0,1]\to S^1$ with
+
+$$
+\begin{aligned}
+a_{t,u\tau w(t)}&\le a_t+e &&(0\le t,u\le1),\\
+a_{t,\tau w(t)}&\le a_t-\kappa\tau^2/4 &&(0\le t\le1).
+\end{aligned}
 $$
 
 Every stationary state of index at least two has a neighbourhood $\mathcal O$ and fields $X_1,X_2$ with this property.

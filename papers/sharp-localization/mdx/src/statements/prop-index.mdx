@@ -1,5 +1,11 @@
-export const meta = {"kind": "Proposition", "number": "4.5", "section": "pull-tight"};
+export const meta = {"kind": "Proposition"};
 
-<b className="note-def-title">Proposition 4.5.</b>
+<b className="note-def-title"><ObjectLabel to="prop-index" />.</b>
 
-Let $\mathscr P=(S_j)_j$ be a sequence in $\good$ with $\mathcal H(S_j)\to \Word(C)$ and $\crit(\mathscr P)\subset\statL$. There is a sequence $\widehat{\mathscr P}=(\widehat S_j)_j$ in $\good$ with $\mathcal H(\widehat S_j)\to \Word(C)$, with the endpoints of the paths retained, such that $\crit(\widehat{\mathscr P})\subset\crit(\mathscr P)$ and $\inda(V)\le1$ for every $(V,\Word(C))\in\crit(\widehat{\mathscr P})$.
+Let $(S_j)_j$ be a sequence of sweepouts of $U$ satisfying the <Ref to="def-good-class">endpoint bound</Ref> with $\mathcal H(S_j)\to \objref{free-boundary-min-max:def-width}{W(U)}$ and $\crit(\{S_j\})\subset\objref{stationary-width-states}{\statL}$. There are <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> $\widehat S_j$ with the same endpoints and
+
+$$
+\mathcal H(\widehat S_j)\longrightarrow W(U),\qquad \crit(\{\widehat S_j\})\subset\crit(\{S_j\}).
+$$
+
+Every pair $(V,W(U))$ in the resulting <Ref to="critical-states">critical set</Ref> satisfies $\inda(V)\le1$.

@@ -85,5 +85,5 @@ export function getObject(to) {
     throw Error('Unknown reference: ' + to);
   }
   return { id, part, piece, meta, Body, Proof, Summary: summaries[`./summaries/${id}.mdx`],
-    label: `${meta.kind} ${meta.number}`, href: sourceHref(anchor) };
+    label: meta.label ?? `${meta.kind} ${meta.number}`, href: sourceHref(anchor) };
 }

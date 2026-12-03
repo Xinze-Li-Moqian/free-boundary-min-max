@@ -4,7 +4,13 @@ import consequencesProof from '../../../free-boundary-min-max/mdx/src/proofs/lem
 import embeddedSetup from '../../../free-boundary-min-max/mdx/src/contexts/embedded-hypersurface.mdx';
 import sourceReadings from 'virtual:formula-readings';
 
-export const files = import.meta.glob(['./statements/*.mdx', './equations/*.mdx', './objects/*.mdx'], { eager: true });
+import {placements} from 'virtual:sharp-numbering';
+
+const localModules = import.meta.glob(['./statements/*.mdx', './equations/*.mdx', './objects/*.mdx'], { eager: true });
+export const files = Object.fromEntries(Object.entries(localModules).map(([path, entry]) => {
+  const id = path.split('/').pop().slice(0, -4);
+  return [path, {...entry, meta: {...entry.meta, ...placements[id]}}];
+}));
 export const proofs = import.meta.glob('./proofs/*.mdx', { eager: true, import: 'default' });
 proofs['./proofs/free-boundary-min-max:lem-smooth-obstacles.mdx'] = smoothCompetitorProof;
 proofs['./proofs/free-boundary-min-max:lem-sweepout-consequences.mdx'] = consequencesProof;
@@ -24,8 +30,8 @@ export const termDefinitions = {};
 
 // Cited cards keep their source paper's labels, parts and canonical chapter anchors.
 const citedModules = import.meta.glob([
-  '../../../free-boundary-min-max/mdx/src/statements/{lem-smooth-obstacles,def-width,def-boundary-decomposition,def-morse-index,def-good-sweepout,def-good-set,def-relative-sweepout,def-varifold,def-relative-perimeter,def-mass-equivalence-class,def-canonical-rep,def-F-metric,def-first-variation,def-sweepout,def-stationary,def-almost-proper,lem-sweepout-consequences}.mdx',
-  '../../../free-boundary-min-max/mdx/src/objects/{proofs-prop-pt-minimizing-flow-for-the-chosen-pair,proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test,filling-path,morse-index-touching-set,statements-def-almost-proper-a-smooth-hypersurface-together-with-its-own,relatively-open-convention,smooth-relative-domain,good-set-interior-face,free-boundary-orthogonality,free-boundary-minimal-hypersurface,vector-field-flow,fig-boundary-behavior}.mdx',
+  '../../../free-boundary-min-max/mdx/src/statements/{lem-smooth-obstacles,def-width,def-boundary-decomposition,def-morse-index,def-good-sweepout,def-good-set,def-nested-sweepout,def-relative-sweepout,def-varifold,def-relative-perimeter,def-mass-equivalence-class,def-canonical-rep,def-F-metric,def-first-variation,def-sweepout,def-stationary,def-almost-proper,lem-sweepout-consequences}.mdx',
+  '../../../free-boundary-min-max/mdx/src/objects/{radon-measure,endpoint-gap,exact-endpoint-width,inside-width,proofs-prop-pt-minimizing-flow-for-the-chosen-pair,proofs-prop-pt-minimizing-weight-the-difference-on-the-indexed-test,filling-path,morse-index-touching-set,statements-def-almost-proper-a-smooth-hypersurface-together-with-its-own,relatively-open-convention,smooth-relative-domain,good-set-interior-face,free-boundary-orthogonality,free-boundary-minimal-hypersurface,vector-field-flow,fig-boundary-behavior}.mdx',
   '../../../free-boundary-min-max/mdx/src/equations/{eq-boundary-tangent-fields,morse-index-second-variation}.mdx',
 ], {eager: true});
 

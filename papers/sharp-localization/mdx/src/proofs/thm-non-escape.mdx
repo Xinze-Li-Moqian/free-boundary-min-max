@@ -1,30 +1,30 @@
-Suppose not, and let $a<c$, $d$ and $D$ be given by <Ref to="lem-low-core">Lemma 5.6</Ref> (<Ref to="fig-low-core">Figure 5.1</Ref>).
+Suppose not, and let $a<c$, $d$ and $D$ be given by <Ref to="lem-low-core" /> (<Ref to="fig-low-core" />).
 
-<em>Step 1: $\Win(D)\ge\Win(C)$.</em> Since $D\subset C$, <Ref to="prop-caps">Proposition 5.3</Ref>(b) applied to $D$ gives an increasing path from $D$ to $C$ inside $C$ of height at most
-
-$$
-\Per(D)+\kappa_{q_0}\Vol(C\setminus D)+q_0
-\le \Per(C)+4q_0<\Win(C),
-$$
-
-by <Ref to="eq-low-core">(5.4)</Ref> and <Ref to="eq-constants-inequalities">(5.3)</Ref>. Concatenating inside paths of $D$ with this cap gives inside paths of $C$. Hence $\Win(C)\le\max\{\Win(D),\Per(C)+4q_0\}$, and therefore $\Win(D)\ge\Win(C)$.
-
-<em>Step 2: the core is ordinary for $D$.</em> Apply <Ref to="prop-monotonization">Proposition 3.10</Ref> to the restriction of the path to $[a,c]$ with error $d/8$. The resulting monotone path $\{\Xi_t\}$ has height at most $\Word(C)-7d/8$, and $\Xi_0\subset\Omega_a$, $\Omega_c\subset\Xi_1$. Since $D\cap\Omega_a=\varnothing$ and $D\subset\Omega_c$, it is ordinary for $D$.
-
-<em>Step 3: paired ends.</em> <Ref to="lem-paired-ends">Lemma 3.11</Ref> gives $E_-\subset E_+$, with $E_-\cap D=\varnothing$ and $D\subset E_+$, joined by a monotone path of height at most $\Word(C)-3d/4$, and by Step 1 and <Ref to="eq-low-core">(5.4)</Ref>
+<em>Step 1: $\Win(D)\ge\Win(U)$.</em> Since $D\subset U$, <Ref to="prop-caps" />(b) applied to $D$ gives an increasing path from $D$ to $U$ inside $U$ of height at most
 
 $$
-\Per(E_\pm)\le \Word(C)-\frac{7d}8+\Per(D)-\Win(D)\le \Word(C)-\frac{7d}8-(\Win(C)-\Per(C))+2\eta .
+\Per(D)+\kappa_{q_0}\Vol(U\setminus D)+q_0
+\le \Per(U)+4q_0<\Win(U),
 $$
 
-<em>Step 4: caps.</em> Since $E_-\cap C\subset C\setminus D$ and $C\setminus E_+\subset C\setminus D$, both volumes are at most $2v_0$. <Ref to="prop-caps">Proposition 5.3</Ref> with $q=q_0$ gives a decreasing path from $E_-$ to $E_-\setminus C$ and an increasing path from $E_+$ to $E_+\cup C$, both of height at most
+by <Ref to="eq-low-core" equation /> and <Ref to="eq-constants-inequalities" equation />. Concatenating inside sweepouts of $D$ with this cap gives inside sweepouts of $U$. Hence $\Win(U)\le\max\{\Win(D),\Per(U)+4q_0\}$, and therefore $\Win(D)\ge\Win(U)$.
+
+<em>Step 2: the core is ordinary for $D$.</em> Apply <Ref to="prop-monotonization" /> to the restriction of the path to $[a,c]$ with error $d/8$. The resulting monotone path $\{\Xi_t\}$ has height at most $W(U)-7d/8$, and $\Xi_0\subset\Omega_a$, $\Omega_c\subset\Xi_1$. Since $D\cap\Omega_a=\varnothing$ and $D\subset\Omega_c$, it is ordinary for $D$.
+
+<em>Step 3: paired ends.</em> <Ref to="lem-paired-ends" /> gives $E_-\subset E_+$, with $E_-\cap D=\varnothing$ and $D\subset E_+$, joined by a monotone path of height at most $W(U)-3d/4$, and by Step 1 and <Ref to="eq-low-core" equation />
+
+$$
+\Per(E_\pm)\le W(U)-\frac{7d}8+\Per(D)-\Win(D)\le W(U)-\frac{7d}8-(\Win(U)-\Per(U))+2\eta .
+$$
+
+<em>Step 4: caps.</em> Since $E_-\cap U\subset U\setminus D$ and $U\setminus E_+\subset U\setminus D$, both volumes are at most $2v_0$. <Ref to="prop-caps" /> with $q=q_0$ gives a decreasing path from $E_-$ to $E_-\setminus U$ and an increasing path from $E_+$ to $E_+\cup U$, both of height at most
 
 $$
 \begin{aligned}
 \max\{\text{cap heights}\}
-&\le \Word(C)-7d/8-(\Win(C)-\Per(C))+4q_0\\
-&< \Word(C)-\frac{\Win(C)-\Per(C)}2 .
+&\le W(U)-7d/8-(\Win(U)-\Per(U))+4q_0\\
+&< W(U)-\frac{\Win(U)-\Per(U)}2 .
 \end{aligned}
 $$
 
-<em>Step 5: contradiction.</em> Traverse the first cap backwards, then the path from $E_-$ to $E_+$, then the second cap. The result starts at $E_-\setminus C$, which is disjoint from $C$, ends at $E_+\cup C$, which contains $C$, satisfies the good endpoint bound, and has height strictly below $\Word(C)$ since each of the three pieces does. It is a good path below $\Word(C)$, contradicting <Ref to="cor-good-width">Corollary 3.13</Ref>.
+<em>Step 5: contradiction.</em> Traverse the first cap backwards, then the path from $E_-$ to $E_+$, then the second cap. The result starts at $E_-\setminus U$, which is disjoint from $U$, ends at $E_+\cup U$, which contains $U$, satisfies the <Ref to="def-good-class">endpoint bound</Ref>, and has height strictly below $W(U)$ since each of the three pieces does. It is a sweepout of $U$ below $W(U)$, contradicting <Ref to="cor-good-width" />.

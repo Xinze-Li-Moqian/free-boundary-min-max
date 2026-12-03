@@ -1,5 +1,18 @@
-export const meta = {"kind": "Proposition", "number": "4.2", "section": "pull-tight"};
+export const meta = {"kind": "Proposition"};
 
-<b className="note-def-title">Proposition 4.2 (Pull-tight).</b>
+<b className="note-def-title"><ObjectLabel to="prop-pull-tight" /> (Pull-tight).</b>
 
-Every sequence $\mathscr P=(S_j)_j$ in $\good$ with $\mathcal H(S_j)\to \Word(C)$ has a subsequence that can be deformed, with all endpoints fixed and without increasing any perimeter, into a sequence $\mathscr P'=(S'_j)_j$ in $\good$ with $\mathcal H(S'_j)\to \Word(C)$ and $\crit(\mathscr P')\subset\crit(\mathscr P)\cap\statL$.
+Let $S_j=\{\Omega_t^j\}_{t\in[0,1]}$ be <Ref to="free-boundary-min-max:def-sweepout">sweepouts</Ref> of $U$ whose heights tend to $\objref{free-boundary-min-max:def-width}{W(U)}$. Suppose they have a <Ref to="free-boundary-min-max:endpoint-gap">uniform endpoint gap</Ref> of size $\delta>0$ below $W(U)$.
+
+After passing to a subsequence, deform each $S_j$ through sweepouts with both endpoint fillings fixed. The resulting $S'_j=\{\widetilde\Omega_t^j\}$ retain the same gap and satisfy
+
+$$
+\Per(\widetilde\Omega_t^j)\le\Per(\Omega_t^j)\quad(0\le t\le1),
+\qquad \mathcal H(S'_j)\longrightarrow W(U).
+$$
+
+Every local varifold limit of deformed slices whose perimeters tend to $W(U)$ is <Ref to="free-boundary-min-max:def-stationary#statement.free-boundary">stationary with free boundary</Ref> and already occurs as a near-width limit of the original sequence. In terms of the <Ref to="critical-states">critical sets</Ref>,
+
+$$
+\crit(\{S'_j\})\subset\crit(\{S_j\})\cap\objref{stationary-width-states}{\statL}.
+$$

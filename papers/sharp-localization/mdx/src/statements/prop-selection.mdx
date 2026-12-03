@@ -1,9 +1,14 @@
-export const meta = {"kind": "Proposition", "number": "5.12", "section": "sharp-non-escape"};
+export const meta = {"kind": "Proposition"};
 
-<b className="note-def-title">Proposition 5.12 (Localized almost-minimizing selection).</b>
+<b className="note-def-title"><ObjectLabel to="prop-selection" /> (Localized almost-minimizing selection).</b>
 
-Let $r>0$ and $0<\epsilon<\min\{\eta,\frac{\Win(C)-\Per(C)}{4}\}$. Let $S=\{\Omega_t\}\in\good$ be mass-continuous with $\mathcal H(S)\le \Word(C)+\epsilon/8$. Then some $t$ satisfies
+Use the <Ref to="cor-closed-non-escape">non-escape bound</Ref> with <Ref to="eq-constants">$\eta$ from (<ObjectNumber to="eq-constants" />)</Ref>. Fix $r>0$ and $0<\epsilon<\min\{\eta,(\objref{inside-width}{\Win(U)}-\Per(U))/4\}$. Let $S=\{\Omega_t\}$ be a <Ref to="mass-continuity">mass-continuous</Ref> <Ref to="free-boundary-min-max:def-sweepout">sweepout</Ref> of $U$ with the <Ref to="free-boundary-min-max:endpoint-gap">endpoint gap</Ref> from <Ref to="cor-good-width" navigate />. Assume
+$$
+\mathcal H(S)\le \objref{free-boundary-min-max:def-width}{W(U)}+\epsilon/8.
+$$
+
+There is a parameter $t$ whose slice satisfies
 
 <PaperObject id="eq-selected-slice" />
 
-and $\Omega_t$ is $\epsilon$-almost minimizing in every admissible pair.
+The same filling $\Omega_t$ is $\epsilon$-almost minimizing in every <Ref to="def-am#statement.pair">admissible pair</Ref>.

@@ -100,6 +100,35 @@
   padding: .1em 0 .1em .85em;
   border-left: 1px solid var(--rule);
 }
+/* The summary and source link share the first row. The open outline spans the card. */
+.statement-proof-actions {
+  border-top: 1px solid var(--rule);
+  border-left: 3px solid var(--card-tone);
+  background: color-mix(in srgb, var(--card-tone) 10%, var(--ground));
+  padding-inline: 1em;
+}
+.statement-proof-actions summary,
+.statement-proof-actions .full-proof-link {
+  display: block;
+  width: fit-content;
+  padding: .4em 0;
+  font-size: .95em;
+}
+.statement-proof-actions summary { border: 0; background: none; list-style: none; }
+.statement-proof-actions summary::-webkit-details-marker { display: none; }
+.outline-marker { display: inline-block; color: var(--card-tone); }
+.statement-proof-actions details[open] .outline-marker { transform: rotate(90deg); }
+.statement-proof-actions .proof-body { margin: 0 0 .65em; }
+.statement-proof-actions ol { margin: 0; padding-inline-start: 1.4em; }
+.statement-proof-actions li + li { margin-top: .45em; }
+
+@supports selector(details::details-content) {
+  .statement-proof-actions { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1em; }
+  .statement-proof-actions details { display: contents; }
+  .statement-proof-actions .full-proof-link { order: 1; margin-inline-start: auto; }
+  .statement-proof-actions details::details-content { order: 2; flex: 0 0 100%; min-width: 0; }
+  .statement-proof-actions details:not([open])::details-content { display: none; }
+}
 .note-def-title {
   display: block;
   margin-bottom: .45em;

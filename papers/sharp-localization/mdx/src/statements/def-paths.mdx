@@ -1,16 +1,16 @@
-export const meta = {"kind": "Definition", "number": "2.6", "section": "preliminaries"};
+export const meta = {"kind": "Definition"};
 
-<b className="note-def-title">Definition 2.6.</b>
+<b className="note-def-title"><ObjectLabel to="def-paths" />.</b>
 
-An admissible path is a <Ref to="free-boundary-min-max:filling-path">filling path</Ref> with <Ref to="free-boundary-min-max:statements-lem-sweepout-consequences-common-compact-support">common compact support</Ref>.
-
-Write $S=\{\Omega_t\}_{t\in[0,1]}$ and $\Gamma_t=\partial^*\Omega_t\cap\intM$. Its <Ref to="free-boundary-min-max:statements-def-sweepout-sweepout-height">height</Ref> is
-
+A <Ref to="free-boundary-min-max:def-sweepout">sweepout</Ref> of $D$ is a <Ref to="free-boundary-min-max:filling-path">filling path</Ref> $S=\{\Omega_t\}_{0\le t\le1}$ with <Ref to="free-boundary-min-max:statements-lem-sweepout-consequences-common-compact-support">common compact support</Ref> and <Ref to="free-boundary-min-max:def-sweepout#statement.inclusion">inclusion endpoints</Ref>
 $$
-\objref{free-boundary-min-max:statements-def-sweepout-sweepout-height}{\mathcal H(S)}=\max_{t\in[0,1]}\objref{free-boundary-min-max:def-relative-perimeter}{\Per(\Omega_t)}.
+\Omega_0\cap D=\varnothing,\qquad D\subseteq\Omega_1.
 $$
-
-An <Ref to="free-boundary-min-max:def-sweepout">ordinary sweepout</Ref> of $U$ also satisfies <Ref to="free-boundary-min-max:def-sweepout#statement.boundary">(sw1)</Ref>. Its endpoints are smooth relatively open sets with $\Omega_0\cap U=\varnothing$ and $U\subseteq\Omega_1$. Finite-perimeter endpoints are allowed where explicitly specified.
+The fillings are continuous in $L^1(M)$ and the slice varifolds $V_{\Omega_t}=|\Gamma_t|$, with $\Gamma_t=\partial^*\Omega_t\cap\intM$, are $\mathbf F$-continuous, as in <Ref to="free-boundary-min-max:def-sweepout#statement.continuity">(sw2)</Ref>. On a common compact support this is weak varifold continuity. The <Ref to="free-boundary-min-max:statements-def-sweepout-sweepout-height">height</Ref> is
+$$
+\mathcal H(S)=\max_{t\in[0,1]}\Per(\Omega_t).
+$$
+A filling path with common compact support is called admissible even when used only to connect two fillings. Smooth endpoints are an additional restriction on a width competitor.
 
 <div className="definition-notes">
 

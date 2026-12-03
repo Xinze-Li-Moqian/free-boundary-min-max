@@ -1,11 +1,24 @@
-export const meta = {"kind": "Proposition", "number": "6.1", "section": "regularity"};
+export const meta = {"kind": "Proposition"};
 
-<b className="note-def-title">Proposition 6.1 (Local regularity in the free boundary setting).</b>
+<b className="note-def-title"><ObjectLabel to="prop-regularity" /> (Local regularity in the free boundary setting).</b>
 
-Let $E_j$ be Caccioppoli sets with $\Per(E_j)\le\Lambda$ and $\epsilon_j\to0$, such that $V_{E_j}$ converges locally to a stationary varifold $V$. Assume that every $p\in M$ has $r_{\mathrm{am}}(p)>0$ such that for every annulus $A$ centered at $p$ with outer radius less than $r_{\mathrm{am}}(p)$, $E_j$ is $\epsilon_j$-almost minimizing in $A$ for $j\ge J(A)$. Then
+Let $E_j$ be Caccioppoli sets and suppose
 
 $$
-V=\sum_\alpha m_\alpha|\Sigma_\alpha|,\qquad m_\alpha\in\N ,
+\Per(E_j)\le\Lambda,\qquad \epsilon_j\to0,\qquad V_{E_j}\rightharpoonup V\ \text{locally},
 $$
 
-where the support $\Sigma=\bigcup_\alpha\Sigma_\alpha$ is empty or a free boundary minimal hypersurface in the sense of <Ref to="def-fbmh">Definition 2.8</Ref> with connected components $\Sigma_\alpha$. The decomposition is locally finite.
+where $V$ is <Ref to="free-boundary-min-max:def-stationary#statement.free-boundary">stationary</Ref>. For every $p\in M$, assume there is $r_{\mathrm{am}}(p)>0$ such that each annulus $A$ centered at $p$ of outer radius less than $r_{\mathrm{am}}(p)$ satisfies the <Ref to="def-am#statement.region">almost-minimizing condition</Ref>:
+
+$$
+E_j\ \text{is }\epsilon_j\text{-almost minimizing in }A
+\qquad(j\ge J(A)).
+$$
+
+Then $V$ has a locally finite decomposition
+
+$$
+V=\sum_\alpha m_\alpha|\Sigma_\alpha|,\qquad m_\alpha\in\N.
+$$
+
+Its support is empty or a <Ref to="def-fbmh">free boundary minimal hypersurface</Ref>, with connected components $\Sigma_\alpha$.

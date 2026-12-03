@@ -1,11 +1,11 @@
-export const meta = {"kind": "Theorem", "number": "5.1", "section": "sharp-non-escape"};
+export const meta = {"kind": "Theorem"};
 
-<b className="note-def-title">Theorem 5.1 (Sharp non-escape).</b>
+<b className="note-def-title"><ObjectLabel to="cor-closed-non-escape" /> (Sharp non-escape).</b>
 
-For the component $C$ chosen in <Ref to="prop-target">Proposition 3.8</Ref>, there exists $\eta=\eta(C,g)>0$ such that every <Ref to="def-good-class">good path</Ref> $S=\{\Omega_t\}_{t\in[0,1]}$ for $C$ has a parameter $t$ satisfying
+For the component $U$ chosen in <Ref to="prop-target" />, there exists $\eta=\eta(U,g)>0$ such that every sweepout $S=\{\Omega_t\}_{t\in[0,1]}$ of $U$ satisfying the <Ref to="def-good-class">endpoint bound</Ref> has a parameter $t$ satisfying
 
 $$
-\Per(\Omega_t)\ge\Word(C)
+\Per(\Omega_t)\ge\objref{free-boundary-min-max:def-width}{W(U)}
 \qquad\text{and}\qquad
-\|V_{\Omega_t}\|(\overline C)\ge\eta .
+\|V_{\Omega_t}\|(\overline U)\ge\eta .
 $$

@@ -1,21 +1,18 @@
-By <Ref to="rmk-cracks">Remark 2.3</Ref> we may assume that $U$ is a smooth domain. The proof of <Ref to="prop-target">Proposition 3.8</Ref>, applied under <Ref to="eq-main-hypothesis">(1.1)</Ref>, gives a connected component $C$ with $\Win(C)>\Per(C)$. Every exact-endpoint path for the smooth target $U$ is a sweepout of $U$, so $\Word(C)\le W(U)\le \objref{exact-endpoint-width}{\Wex(U)}$. We first localize at each positive radius and then pass to the limit as the radius tends to zero.
+Let $U_0$ be the original target and $U$ the connected target from <Ref to="prop-target" />. We pass from a hypersurface near $U$ at each positive radius to one meeting its closure.
 
-For $j\in\N$ let $\Sigma_j$ be given by <Ref to="prop-fixed-r">Proposition 6.5</Ref> with $r=1/j$, and choose $p_j\in\Sigma_j\cap\overline{N_{1/j}(C)}$. These points lie in the <Ref to="lem-hopf-rinow">compact set $\overline{N_1(C)}$</Ref>, so after passing to a subsequence $p_j\to p\in\overline C$, and by <Ref to="prop-index-compactness">Proposition 6.7</Ref> $|\Sigma_j|\to V$ locally.
+For $j\in\N$ let $\Sigma_j$ be given by <Ref to="prop-fixed-r" /> with $r=1/j$, and choose $p_j\in\Sigma_j\cap\overline{N_{1/j}(U)}$. These points lie in the <Ref to="lem-hopf-rinow">compact set $\overline{N_1(U)}$</Ref>, so after passing to a subsequence $p_j\to p\in\overline U$, and by <Ref to="prop-index-compactness" /> $|\Sigma_j|\to V$ locally.
 
-Let $\rho>0$ be small. For large $j$, $B_{\rho/2}(p_j)\subset\overline B_\rho(p)$, and <Ref to="lem-lower-density">Lemma 6.6</Ref> with $K=\overline{N_1(C)}$ and upper semicontinuity of weak convergence on the compact set $\overline B_\rho(p)$ give
+Let $\rho>0$ be small. For large $j$, $B_{\rho/2}(p_j)\subset\overline B_\rho(p)$, and <Ref to="lem-lower-density" /> with $K=\overline{N_1(U)}$ and upper semicontinuity of weak convergence on the compact set $\overline B_\rho(p)$ give
 
 $$
 \|V\|\bigl(\overline B_\rho(p)\bigr)\ge\limsup_j\mathcal H^n\bigl(\Sigma_j\cap\overline B_\rho(p)\bigr)\ge c_K(\rho/2)^n>0 .
 $$
 
-Hence $p\in\operatorname{spt}V$, so $\Sigma=\operatorname{spt}V$ is a free boundary minimal hypersurface with
-
+Hence $p\in\operatorname{spt}V$. The connected component $\Sigma$ of $\operatorname{spt}V$ through $p$ is complete. By <Ref to="prop-index-compactness" /> and the component index bound following <Ref to="def-fbmh" />, $\inda(\Sigma)\le1$. Returning to the original target by <Ref to="eq-target" equation /> gives
 $$
 \begin{aligned}
-\mathcal H^n(\Sigma)&\le\|V\|(M)\le\Word(C),\\
-\inda(\Sigma)&\le 1,\\
-p&\in\Sigma\cap\overline C\subset\Sigma\cap\overline U .
+p&\in\Sigma\cap\overline U\subseteq\Sigma\cap\overline{U_0},\\
+\mathcal H^n(\Sigma)&\le\|V\|(M)\le W(U)\le W(U_0)\le\objref{exact-endpoint-width}{\Wex(U_0)}.
 \end{aligned}
 $$
-
-The connected component of $\Sigma$ through $p$ is complete, and by the remark after <Ref to="def-fbmh">Definition 2.8</Ref> it satisfies the area and index bounds of <Ref to="thm-main">Theorem 1.1</Ref>.
+This proves <Ref to="thm-main" />.

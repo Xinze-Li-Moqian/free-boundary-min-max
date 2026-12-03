@@ -1,72 +1,50 @@
 <Place id="ch-interpolation" />
 
-Interpolation lets us compare the endpoint conditions and choose a component of the target. Monotonization and splicing then give paths approaching its ordinary width with both endpoint perimeters uniformly below that level.
+We work with the connected target $U$ from <Ref to="prop-target" />. Its strict gap $\Win(U)>\Per(U)$ will give sweepouts approaching the ordinary width $W(U)$ whose endpoint perimeters stay uniformly below it.
 
-## 3.1. Nonconcentration and generic slicing
+<Subsection id="3-1-nonconcentration-and-generic-slicing">Nonconcentration and generic slicing</Subsection>
 
-A family $\mathscr C$ of Caccioppoli sets has <em>uniformly nonconcentrating perimeters</em> if
-
-$$
-\lim_{r\to0}\ \sup_{E\in\mathscr C,\ x\in M}\|V_E\|(B_r(x))=0 .
-$$
+<PaperObject id="uniform-nonconcentration" />
 
 <Statement id="lem-nonconcentration" />
 
 <Statement id="lem-generic-slicing" />
 
-## 3.2. Interpolation
+<Subsection id="3-2-interpolation">Interpolation</Subsection>
 
 <Statement id="lem-cell-interpolation" />
 
-The next lemma is the form in which interpolation enters the cap estimate of <a href="#/s/sharp-non-escape/ch-non-escape">Section 5</a>. There the old set $E$ is arbitrary, and its perimeter may concentrate. The point is that the old perimeter is counted only once.
+The next lemma is the form in which interpolation enters the cap estimate of <ChapterRef id="sharp-non-escape" />. There the old set $E$ is arbitrary, and its perimeter may concentrate. The point is that the old perimeter is counted only once.
 
 <Statement id="lem-domination" />
 
 <Statement id="lem-repair" />
 
-## 3.3. Choosing the target component
-
-<PaperObject id="inside-width" />
+<Subsection id="3-3-width-comparison-and-component-decomposition">Width comparison and component decomposition</Subsection>
 
 <Statement id="lem-width-comparison" />
 
 <Statement id="lem-components" />
 
-Under the exact-endpoint hypothesis of <Ref to="thm-main">Theorem 1.1</Ref>, every inside path is an exact-endpoint competitor. Hence $\Win(U)>\Per(U)$, the inequality used to find a component with $\Win(C)>\Per(C)$.
-
-<Statement id="prop-target" />
-
-Fix such a component $C$.
-
-## 3.4. Monotonization
+<Subsection id="3-4-monotonization">Monotonization</Subsection>
 
 <Statement id="lem-splicing" />
 
 <Statement id="prop-monotonization" />
 
-## 3.5. Paired ends and the good class
+<Subsection id="3-5-paired-ends-and-the-endpoint-gap">Paired ends and the endpoint gap</Subsection>
 
 <Statement id="lem-paired-ends" />
 
-For $D=C$, the estimate reads
+For $D=U$, the estimate reads
 $$
 \max\{\Per(\Omega_-),\Per(\Omega_+)\}
-\le \mathcal H(S)+\Per(C)-\Win(C).
+\le \mathcal H(S)+\Per(U)-\Win(U).
 $$
-Since $\Win(C)>\Per(C)$, both endpoints have perimeter strictly below the height of the original path.
+Since $\Win(U)>\Per(U)$, both endpoints have perimeter strictly below the height of the original sweepout.
 
 <Statement id="def-good-class" />
 
 <Statement id="cor-good-width" />
 
-For the component $C$ fixed above, choose good paths $S_j=\{\Omega_t^j\}$ with
-
-$$
-\begin{gathered}
-\mathcal H(S_j)\longrightarrow \Word(C),\\
-\max_{i=0,1}\Per(\Omega_i^j)
-\le \Word(C)-\frac{\Win(C)-\Per(C)}{2}<\Word(C).
-\end{gathered}
-$$
-
-Here $\Word(C)=W(C)$ since $C$ is smooth. The gap is independent of $j$. It protects both endpoints during pull-tight.
+The same positive margin protects both endpoints throughout pull-tight.

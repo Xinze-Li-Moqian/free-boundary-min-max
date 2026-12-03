@@ -1,6 +1,6 @@
-export const meta = {"kind": "Example", "number": "1.2", "section": "introduction"};
+export const meta = {"kind": "Example"};
 
-<b className="note-def-title">Example 1.2.</b>
+<b className="note-def-title"><ObjectLabel to="ex-half-space" />.</b>
 
 Let $M=\{x\in\R^{n+1}:x_{n+1}\ge0\}$ with the Euclidean metric, and let $U$ be a bounded smooth domain. Sweep $U$ by the fillings $U\cap\{x_1<t\}$. For any point of the moving face in $\intM$, the ray in the positive $e_1$ direction leaves $U$ through $\partial_IU\cap\{x_1>t\}$. Orthogonal projection onto $\{x_1=t\}$ bounds the area of the moving face by the area of that part of $\partial_I U$. Thus for almost every $t$,
 
@@ -13,6 +13,6 @@ $$
 \end{aligned}
 $$
 
-The raw path has uniformly nonconcentrating perimeters. Its fixed face is controlled by the boundary measure of $U$, and each moving face has at most the area of an affine hyperplane in any given ball. By $L^1$ continuity and lower semicontinuity of perimeter the bound holds at every parameter. <Ref to="lem-repair">Lemma 3.5</Ref> gives admissible paths with height arbitrarily close to this bound, so $\objref{exact-endpoint-width}{\Wex(U)}=\mathcal H^n(\partial_IU)$.
+The raw path has <Ref to="uniform-nonconcentration">uniformly nonconcentrating perimeters</Ref>. Its fixed face is controlled by the boundary measure of $U$, and each moving face has at most the area of an affine hyperplane in any given ball. By $L^1$ continuity and lower semicontinuity of perimeter the bound holds at every parameter. <Ref to="lem-repair" /> gives admissible paths with height arbitrarily close to this bound, so $\objref{exact-endpoint-width}{\Wex(U)}=\mathcal H^n(\partial_IU)$.
 
 If a free boundary minimal hypersurface of finite area existed in $M$, reflection across $\partial M$ would give a nonzero stationary integral varifold of finite mass in $\R^{n+1}$. At any point in its support, the monotonicity formula gives a mass lower bound of order $R^n$ in balls of radius $R$, a contradiction as $R\to\infty$.

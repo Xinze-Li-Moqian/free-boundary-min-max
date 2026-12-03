@@ -2,7 +2,11 @@ export const meta = {"kind": "Definition", "number": "2.20", "section": "prelimi
 
 <b className="note-def-title">Definition 2.20 (Sweepout).</b>
 
-Let $U \subset M$ be a bounded open set. A <em>sweepout of $U$</em> (more precisely, of the pair $(U, \partial_F U)$) is a family $S=\{\Omega_t\}_{t \in [0,1]}$ of Caccioppoli sets, all contained in a fixed compact subset of $M$, satisfying:
+A sweepout of a target $U$ is a family $S=\{\Omega_t\}_{t \in [0,1]}$ of <Ref to="notes-preliminaries-caccioppoli-set">Caccioppoli fillings</Ref> with common compact support, satisfying the continuity condition below. Its endpoints satisfy the following inclusions.
+
+<Part of="def-sweepout" name="inclusion" />
+
+Its slice at $t$ is $\Gamma_t=\partial^*\Omega_t\cap\operatorname{int}M$. For the bounded open targets in this paper (the pair $(U, \partial_F U)$), we use smooth endpoints as specified in (sw1) unless another endpoint class is stated.
 
 <div className="paper-list" role="list">
 

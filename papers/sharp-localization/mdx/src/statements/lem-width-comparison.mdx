@@ -1,12 +1,12 @@
-export const meta = {"kind": "Lemma", "number": "3.6", "section": "sweepout-constructions"};
+export const meta = {"kind": "Lemma"};
 
-<b className="note-def-title">Lemma 3.6.</b>
+<b className="note-def-title"><ObjectLabel to="lem-width-comparison" />.</b>
 
 For every Caccioppoli set $D$,
 
 $$
 \Per(D)\le\objref{inside-width}{\Win(D)},\qquad
-\Word(D)\le \objref{exact-endpoint-width}{\Wex(D)}\le\objref{inside-width}{\Win(D)}\le\Word(D)+\Per(D)<\infty .
+\objref{inclusion-width}{\Word(D)}\le \objref{exact-endpoint-width}{\Wex(D)}\le\objref{inside-width}{\Win(D)}\le\objref{inclusion-width}{\Word(D)}+\Per(D)<\infty .
 $$
 
-For a smooth domain $D$, <Ref to="free-boundary-min-max:def-width">$W(D)$</Ref> equals $\Word(D)$.
+For a smooth domain $D$, <Ref to="free-boundary-min-max:def-width">$W(D)$</Ref> equals $\objref{inclusion-width}{\Word(D)}$.

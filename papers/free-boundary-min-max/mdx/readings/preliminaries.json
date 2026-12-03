@@ -703,10 +703,10 @@
     ]
   },
   "statements/def-width.mdx": {
-    "W(U) := \\inf\\bigl\\{ \\mathcal H(S) : S \\text{ is a sweepout of } U \\bigr\\}.": [
+    "W(U) := \\inf\\bigl\\{ \\mathcal H(S) : S \\text{ sweeps out } U \\text{ with smooth endpoints} \\bigr\\}.": [
       "statements-def-width-ordinary-width",
       "Ordinary width",
-      "Take the infimum of the [heights](@def-sweepout) of all sweepouts of the domain. Each height counts the largest perimeter in the entire ambient manifold."
+      "Take the infimum of the [heights](@def-sweepout) of inclusion-endpoint sweepouts with smooth endpoints. Each height counts the largest perimeter in the entire ambient manifold."
     ],
     "U": "notes-preliminaries-sweepout-domain"
   },
@@ -1781,7 +1781,7 @@
       "Sweepout notation",
       "Initially no point of the open domain lies in the filling."
     ],
-    "U \\subset \\Omega_1": [
+    "U \\subseteq \\Omega_1": [
       "parts-def-sweepout-boundary-at-the-final-time-every-point-of",
       "Sweepout notation",
       "At the final time every point of the domain lies in the filling."

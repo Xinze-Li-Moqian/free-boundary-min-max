@@ -1,5 +1,16 @@
-export const meta = {"kind": "Lemma", "number": "A.4", "section": "sharp-non-escape"};
+export const meta = {"kind": "Lemma"};
 
-<b className="note-def-title">Lemma A.4.</b>
+<b className="note-def-title"><ObjectLabel to="lem-strict-bv" />.</b>
 
-Let $\{E_t\}$ be an admissible path in $K$. For every $\xi>0$ there is $\delta>0$ such that if $H\subset K$, $|s-t|<\delta$, $\Vol(H\triangle E_s)<\delta$ and $\Per(H)\le\max\{\Per(E_s),\Per(E_t)\}+\delta$, then $\mathbf F_K(V_H,V_{E_s})<\xi$ and $|\Per(H)-\Per(E_s)|<\xi$.
+Fix an <Ref to="def-paths">admissible path</Ref> $\{E_t\}$ in $K$. For every $\xi>0$ there exists $\delta>0$ such that whenever $H\subset K$ and
+
+$$
+|s-t|<\delta,\qquad \Vol(H\triangle E_s)<\delta,\qquad
+\Per(H)\le\max\{\Per(E_s),\Per(E_t)\}+\delta,
+$$
+
+one has
+
+$$
+\objref{free-boundary-min-max:def-F-metric}{\mathbf F_K}(V_H,V_{E_s})<\xi,\qquad |\Per(H)-\Per(E_s)|<\xi.
+$$

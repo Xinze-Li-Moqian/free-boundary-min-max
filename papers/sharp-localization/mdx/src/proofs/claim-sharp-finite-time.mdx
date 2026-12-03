@@ -1,0 +1,9 @@
+Keep the initial pair fixed while following its <Ref to="free-boundary-min-max:vector-field-flow">flow</Ref>. To compute the change in perimeter, apply the area formula to each tangent plane.
+
+<PaperObject id="state-deformation" />
+
+The area change integrates a continuous test supported where $F_u$ differs from the identity. The flow and its spatial derivative depend continuously on the coefficients of $X_s$ and on time. Together with the common support and mass bound, this gives continuity of the pushed pair. Differentiating the tangential Jacobian at zero gives $a'_0=\delta V(X_s)$.
+
+Where $w(s)>0$, the field $X_s/w(s)$ is a convex combination of the finitely many fields $X_i$. Its flow for time $u\,w(s)$ is $F_u$. The combinations have uniform bounds on all derivatives on a common compact set. Differentiating the area formula twice on $0\le u\le1$ gives $|a''_u|\le B_0 w(s)^2$ for a fixed $B_0$; the same bound holds when the field is zero. On $0\le u\le\min\{1,c/(2B_0+2)\}$ the initial bound $a'_0\le-cw(s)$ therefore gives $a'_u\le-cw(s)/2$. The pushed pair remains in $\mathcal K$ because its second coordinate is nonincreasing, and the difference $a_u-\|V_u\|(M)$ stays constant, where $V_u=(F_u)_\#V$.
+
+By continuity of the pushed pair at time zero and compactness of $\mathcal K$, choose a common $\tau>0$ in this interval for which the displacement is less than $\min\{r,d_*\}$ throughout $[0,\tau]$. Integrating the derivative gives $a_\tau\le a-\gamma w(s)$ with $\gamma=c\tau/2$.

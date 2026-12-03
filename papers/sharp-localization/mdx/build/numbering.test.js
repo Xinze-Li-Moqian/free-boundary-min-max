@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import test from 'node:test';
+import {indexDocument} from './numbering.js';
+
+test('moving a formal proof subtree renumbers its descendants, while previews never count', t => {
+  const src = mkdtempSync(join(tmpdir(), 'sharp-numbering-'));
+  t.after(() => rmSync(src, {recursive: true, force: true}));
+  for (const dir of ['notes', 'statements', 'proofs', 'equations']) mkdirSync(join(src, dir));
+  const put = (name, source) => writeFileSync(join(src, name + '.mdx'), source);
+  const chapters = [{id: 'first', number: '1'}, {id: 'second', number: '2'}];
+  put('statements/bridge', 'export const meta = {kind: "Proposition"};');
+  put('statements/helper', 'export const meta = {kind: "Lemma"};');
+  put('proofs/bridge', '<Statement id="helper" />');
+  put('proofs/helper', '<PaperObject id="estimate" />');
+  put('equations/estimate', '$$\nx=y\n$$');
+  const preview = '<Ref to="bridge" />';
+  const formal = '<Statement id="bridge" />';
+  put('notes/first', preview + '\n\n' + formal);
+  put('notes/second', preview);
+  const original = indexDocument(src, chapters);
+  assert.equal(original.bridge.number, '1.1');
+  assert.equal(original.helper.number, '1.2');
+  assert.equal(original.estimate.number, '1.1');
+  put('notes/first', preview);
+  put('notes/second', formal + '\n\n' + preview);
+  const moved = indexDocument(src, chapters);
+  assert.deepEqual(Object.keys(moved), Object.keys(original));
+  assert.deepEqual(moved.helper, {section: 'second', number: '2.2'});
+  assert.deepEqual(moved.estimate, {section: 'second', number: '2.1'});
+  put('notes/first', formal);
+  assert.throws(() => indexDocument(src, chapters), /Multiple formal placements of bridge/);
+});
