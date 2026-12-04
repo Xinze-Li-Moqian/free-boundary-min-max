@@ -1,0 +1,175 @@
+// The object registry: every mathematical object of the notation package and of both papers,
+// gathered from its sources into one table, with every reference between objects.
+//
+// An object has a global id: a package object keeps its bare id (`path-interval`), a paper
+// object is `paper:id` (`sharp-localization:prop-caps`). A reference is written relative to
+// the file that contains it and is resolved here by the same rule the reader uses.
+
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { basename, dirname, join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { globalId, resolveReference, PACKAGE } from './resolve.js';
+
+export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+export { PACKAGE };
+export const PAPERS = ['free-boundary-min-max', 'sharp-localization'];
+const SOURCE = 'free-boundary-min-max';
+const DIRECTORIES = ['statements', 'equations', 'objects', 'contexts', 'proofs', 'parts', 'notes', 'summaries', 'figures'];
+
+const read = path => readFileSync(path, 'utf8');
+const mdxFiles = dir => existsSync(dir)
+  ? readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.mdx')).map(f => join(dir, f)) : [];
+const srcOf = paper => join(ROOT, 'papers', paper, 'mdx/src');
+const stem = file => basename(file, '.mdx');
+
+// `export const meta = {...};` written as JSON or as a JS object literal.
+export function metaOf(text) {
+  const literal = text.match(/^export const meta = (\{.*?\});?$/m)?.[1];
+  if (!literal) return {};
+  try { return JSON.parse(literal); } catch {}
+  // Some meta literals compute values from imports; the registry only needs the plain fields.
+  try { return Function('return ' + literal)(); } catch { return {}; }
+}
+
+// The alias tables of a paper's chapter routes, read from their source.
+function aliasesOf(paper) {
+  const text = read(join(srcOf(paper), 'pages/chapter-route.js'));
+  const literal = text.match(/const (?:previousDefinitions|objectAliases) = (\{[\s\S]*?\n\});/)?.[1];
+  return literal ? Function('return ' + literal)() : {};
+}
+
+export function buildRegistry() {
+  const objects = new Map();
+  const files = [];   // [{ path, home, text }]: every source whose references are checked
+  const problems = [];
+
+  const add = (id, record) => {
+    if (objects.has(id)) problems.push({ level: 'error', kind: 'duplicate', id, sources: [objects.get(id).source, record.source] });
+    else objects.set(id, { id, ...record, parts: new Set(), proof: false });
+  };
+  const rel = path => relative(ROOT, path);
+
+  // The package.
+  for (const file of mdxFiles(join(ROOT, PACKAGE))) {
+    const text = read(file);
+    files.push({ path: file, home: PACKAGE, text });
+    if (dirname(file) === join(ROOT, PACKAGE)) continue;   // the appendix page itself
+    const meta = metaOf(text);
+    add(stem(file), { home: PACKAGE, kind: meta.entry ?? 'card', label: meta.label, meta, source: rel(file), text });
+  }
+
+  // The papers.
+  for (const paper of PAPERS) {
+    const src = srcOf(paper);
+    for (const dir of DIRECTORIES) {
+      for (const file of mdxFiles(join(src, dir))) {
+        const text = read(file);
+        files.push({ path: file, home: paper, text });
+        const id = stem(file);
+        if (dir === 'statements' || dir === 'equations' || dir === 'objects') {
+          const meta = metaOf(text);
+          add(paper + ':' + id, { home: paper, kind: dir === 'equations' ? 'equation' : dir === 'statements' ? 'statement' : 'card',
+            label: meta.label, meta, source: rel(file), text });
+        } else if (dir === 'contexts') {
+          add(paper + ':setup:' + id, { home: paper, kind: 'setup', source: rel(file), text });
+        }
+      }
+    }
+    for (const file of mdxFiles(join(src, 'proofs'))) {
+      const record = objects.get(paper + ':' + stem(file));
+      if (record) { record.proof = true; record.proofText = read(file); }
+    }
+    for (const file of mdxFiles(join(src, 'parts'))) {
+      const record = objects.get(paper + ':' + basename(dirname(file)));
+      if (record) { record.parts.add(stem(file)); record.text += '\n' + read(file); }
+    }
+  }
+
+  // Free Boundary's formula readings: each defining row is a card of its own.
+  const readings = join(ROOT, 'papers', SOURCE, 'mdx/readings');
+  const bindings = [];   // [{ scope, tex, to }]
+  for (const name of readdirSync(readings)) {
+    const path = join(readings, name);
+    if (name.endsWith('.mdx')) { files.push({ path, home: SOURCE, text: read(path) }); continue; }
+    if (!name.endsWith('.json')) continue;
+    for (const [scope, rows] of Object.entries(JSON.parse(read(path)))) {
+      if (!existsSync(join(srcOf(SOURCE), scope))) problems.push({ level: 'error', kind: 'reading-scope', id: scope, sources: [rel(path)] });
+      for (const [tex, value] of Object.entries(rows)) {
+        if (typeof value === 'string') { bindings.push({ scope, tex, to: value, source: rel(path) }); continue; }
+        const [id, title, prose] = value;
+        const text = typeof prose === 'string' ? prose.replace(/\]\(@([\w:-]+)\)/g, '<Ref to="$1">')
+          : prose?.template ? read(join(readings, prose.template)) : '';
+        if (!scope.startsWith('equations/')) add(SOURCE + ':' + id, { home: SOURCE, kind: 'reading', label: title, source: rel(path), text: tex + '\n' + text });
+        if (typeof prose === 'string') files.push({ path, home: SOURCE, text });
+        for (const [, target] of tex.matchAll(/\\objref\{([^}]+)\}/g)) bindings.push({ scope, tex, to: target, source: rel(path) });
+      }
+    }
+  }
+
+  const aliases = Object.fromEntries(PAPERS.map(paper => [paper, aliasesOf(paper)]));
+  const packageIds = new Set([...objects.values()].filter(r => r.home === PACKAGE).map(r => r.id));
+  const registry = { objects, files, bindings, problems, aliases, packageIds };
+  registry.borrowed = Object.fromEntries(PAPERS.map(paper => [paper,
+    Object.fromEntries(PAPERS.filter(other => other !== paper).map(other => [other, borrowedBy(registry, paper, other)]))]));
+  return registry;
+}
+
+// The references written in a source text.
+const PATTERNS = [
+  [/<Ref\s+to=["']([^"']+)["']/g, m => m[1]],
+  [/\\objref\{([^}]+)\}/g, m => m[1]],
+  [/<(?:PaperObject|Statement|Equation|EquationRef|ProofLink)\s+id=["']([^"']+)["']/g, m => m[1]],
+  [/<(?:ObjectLabel|ObjectNumber)\s+to=["']([^"']+)["']/g, m => m[1]],
+  [/<Part\s+of=["']([^"']+)["']\s+name=["']([^"']+)["']/g, m => m[1] + '#statement.' + m[2]],
+];
+export const referencesIn = text => PATTERNS.flatMap(([pattern, target]) => [...text.matchAll(pattern)].map(target));
+
+// The objects a text renders in place: unlike a reference, an embedded object must be present.
+const EMBEDS = [
+  [/<(?:Statement|PaperObject|Equation)\s+id=["']([^"']+)["']/g, m => m[1]],
+  [/<(?:ObjectLabel|ObjectNumber)\s+to=["']([^"']+)["']/g, m => m[1]],
+  [/<Part\s+of=["']([^"']+)["']\s+name=["']([^"']+)["']/g, m => m[1] + '#statement.' + m[2]],
+];
+export const embedsIn = text => EMBEDS.flatMap(([pattern, target]) => [...text.matchAll(pattern)].map(target));
+
+/** The objects of `source` that the reader of `paper` shows as cards: every object of `source`
+ *  reached from the paper's own files and the package, following the statements, parts and
+ *  readings of the borrowed cards, with the setups they use. A borrowed statement brings its
+ *  proof; the objects that proof embeds come too, while its references stay links. */
+export function borrowedBy(registry, paper, source) {
+  const roots = registry.files.filter(f => f.home === paper || f.home === PACKAGE);
+  const borrowed = new Set(), setups = new Set();
+  const visit = (text, home, find = referencesIn) => {
+    for (const to of find(text)) {
+      const ref = resolveReference(to, { owner: null, paper: home === PACKAGE ? paper : home,
+        packageIds: registry.packageIds, aliases: registry.aliases });
+      if (ref.home !== source || borrowed.has(ref.id)) continue;
+      const record = registry.objects.get(globalId(ref));
+      if (!record) continue;
+      borrowed.add(ref.id);
+      if (typeof record.meta?.setup === 'string') setups.add(record.meta.setup);
+      visit(record.text ?? '', source);
+      if (record.proofText) visit(record.proofText, source, embedsIn);
+    }
+  };
+  for (const { text, home } of roots) visit(text, home);
+  return { borrowed, setups };
+}
+
+// Resolve a reference written in a file of `home`, as seen by a reader of `paper`.
+export function resolve(registry, to, home, paper) {
+  const ref = resolveReference(to, { owner: null, paper: home === PACKAGE ? paper : home,
+    packageIds: registry.packageIds, aliases: registry.aliases });
+  if (ref.home !== PACKAGE && !PAPERS.includes(ref.home)) return { status: 'unknown-paper', target: ref.home };
+  const record = registry.objects.get(globalId(ref));
+  if (!record) return { status: 'missing', id: globalId(ref) };
+  return check(registry, record, ref.part, paper);
+}
+
+function check(registry, record, part, paper) {
+  if (part === 'proof' && !record.proof) return { status: 'missing-proof', id: record.id };
+  if (part?.startsWith('statement.') && !record.parts.has(part.slice(10))) return { status: 'missing-part', id: record.id, part };
+  const shown = record.home === PACKAGE || record.home === paper
+    || registry.borrowed[paper][record.home]?.borrowed.has(record.id.slice(record.home.length + 1));
+  return { status: shown ? 'card' : 'link', id: record.id };
+}

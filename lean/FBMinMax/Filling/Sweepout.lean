@@ -1,4 +1,4 @@
-import FBMinMax.Filling.Operations
+import FBMinMax.Filling.Height
 
 /-!
 # Sweepout classes

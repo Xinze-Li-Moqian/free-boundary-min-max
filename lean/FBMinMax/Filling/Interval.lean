@@ -43,19 +43,4 @@ card_symbol "monotone-path-interval" => fun (A B : F) (Ω : FillingPath A B) => 
 theorem monPathInterval_subset (A B : F) : monPathInterval A B ⊆ pathInterval A B :=
   fun _ h ↦ h.1
 
-/-- Card: `path-interval-concatenation`. `[A,B]_I ⋆ [B,C]_I ⊆ [A,C]_I`. The order `A ⊆ B ⊆ C`
-follows from the endpoints of the two paths. Compact support and monotonicity of the
-joined path are not formalized here. -/
-theorem trans_mem_pathInterval {A B C : F} {Ω : FillingPath A B} {Ω' : FillingPath B C}
-    (hΩ : Ω ∈ pathInterval A B) (hΩ' : Ω' ∈ pathInterval B C) :
-    Ω.trans Ω' ∈ pathInterval A C := by
-  have hAB : A ≤ B := by simpa using (hΩ 1).1
-  have hBC : B ≤ C := by simpa using (hΩ' 0).2
-  intro t
-  have ht : (Ω.trans Ω') t ∈ Set.range (Ω.trans Ω') := ⟨t, rfl⟩
-  rw [Path.trans_range] at ht
-  rcases ht with ⟨s, hs⟩ | ⟨s, hs⟩
-  · rw [← hs]; exact ⟨(hΩ s).1, (hΩ s).2.trans hBC⟩
-  · rw [← hs]; exact ⟨hAB.trans (hΩ' s).1, (hΩ' s).2⟩
-
 end FBMinMax

@@ -80,6 +80,7 @@ def realizedFields : MetaM (Array (String × String)) := do
   let mut skipped : Array Json := #[]
   let mut assumptions : Array Json := #[]
   let mut stated : Array Json := #[]
+  let mut uses : Array Json := #[]
   let modules := env.header.moduleNames
   for i in [0:modules.size] do
     unless (`FBMinMax).isPrefixOf modules[i]! do continue
@@ -97,6 +98,25 @@ def realizedFields : MetaM (Array (String × String)) := do
         for card in cards do
           stated := stated.push <| Json.mkObj [("card", card), ("name", toString name)]
       let some (.thmInfo info) := env.find? name | continue
+      -- The cards a theorem is about: the tagged definitions its statement mentions, in its
+      -- conclusion and hypotheses; the types of its variables do not count.
+      let mentioned ← forallTelescope info.type fun xs body ↦ do
+        let mut found := body.getUsedConstants
+        for x in xs do
+          let type ← inferType x
+          if ← isProp type then found := found ++ type.getUsedConstants
+        return found
+      for constant in mentioned.toList.eraseDups do
+        if constant == name then continue
+        let some cdoc ← findDocString? env constant | continue
+        -- A type such as `FillingPath A B` is the setting of a statement, not what it is about.
+        let some cinfo := env.find? constant | continue
+        if cinfo matches .thmInfo _ then continue
+        if ← forallTelescope cinfo.type fun _ body ↦ pure body.isSort then continue
+        do
+          for target in cardIds cdoc do
+            for card in cards do
+              uses := uses.push <| Json.mkObj [("rule", card), ("card", target), ("name", toString name)]
       match ← statementTex info.type with
       | some tex =>
         for card in cards do
@@ -109,7 +129,7 @@ def realizedFields : MetaM (Array (String × String)) := do
   let out := Json.mkObj
     [("symbols", Json.mkObj symbols), ("statements", Json.arr statements),
      ("assumptions", Json.arr assumptions), ("realized", Json.arr realized),
-     ("stated", Json.arr stated),
+     ("stated", Json.arr stated), ("uses", Json.arr uses),
      ("skipped", Json.arr skipped)]
   IO.FS.writeFile "notation-tex.json" (out.pretty ++ "\n")
   IO.println s!"{symbols.length} symbols, {statements.size} statements, {assumptions.size} assumption records, {realized.size} realized fields, {skipped.size} skipped"

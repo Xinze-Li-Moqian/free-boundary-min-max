@@ -1,15 +1,21 @@
 import {paperHref} from './paperHref.js';
 import {citedDefinitions, files, proofs, summaries, setups, parts, termDefinitions, readings} from '@paper/catalog.js';
-import {canonicalObjectId as paperCanonicalId} from '@paper/pages/chapter-route.js';
-import notation from 'virtual:notation-index';
+import objectData from 'virtual:objects';
+import {localKey, resolveReference} from '../registry/resolve.js';
 
-// Notation cards come from the shared upstream package; a paper prefix on them is redundant.
-const upstream = new Set(notation.ids);
-const withoutPaper = id => id.slice(id.indexOf(':') + 1);
-const isUpstream = id => upstream.has(withoutPaper(id).split('#')[0]);
-// A reference qualified by the current paper's own name is a local reference.
-const ownPrefix = __PAPER__ + ':';
-const canonicalObjectId = id => isUpstream(id) || id.startsWith(ownPrefix) ? paperCanonicalId(withoutPaper(id)) : paperCanonicalId(id);
+// Every reference resolves by the one rule shared with the build-time registry.
+const context = {paper: objectData.paper, packageIds: new Set(objectData.packageIds), aliases: objectData.aliases};
+
+/** The key under which this reader holds the object a reference names, written inside `owner`. */
+export function relativeObjectId(owner, to) {
+  const ref = resolveReference(to, {...context, owner});
+  return localKey(ref, context.paper) + (ref.part === undefined ? '' : '#' + ref.part);
+}
+const keyOf = to => relativeObjectId(null, to).split('#')[0];
+
+/** Everything known about an object beyond its MDX: its symbol, its Lean source and status. */
+export const objectInfo = key => objectData.info[key] ?? {};
+export const notation = objectData;
 
 const objects = new Map();
 for (const [path, entry] of [...Object.entries(files), ...Object.entries(termDefinitions)]) {
@@ -24,15 +30,8 @@ for (const [id, {directory, entry}] of Object.entries(citedDefinitions)) {
   objects.set(id, {directory, entry, paper, sourceId});
 }
 
-// Resolve unqualified references inside a borrowed card in its author's namespace.
-export function relativeObjectId(owner, to) {
-  if (isUpstream(to)) return withoutPaper(to);
-  const colon = owner?.indexOf(':') ?? -1;
-  return colon < 0 || to.includes(':') ? to : owner.slice(0, colon + 1) + to;
-}
-
 export function hasObject(to) {
-  return objects.has(canonicalObjectId(to.split('#')[0]));
+  return objects.has(keyOf(to));
 }
 
 for (const [id, entry] of Object.entries(readings)) {
@@ -47,7 +46,7 @@ for (const [id, entry] of Object.entries(readings)) {
 }
 
 export function objectSection(id) {
-  return objects.get(canonicalObjectId(id))?.entry.meta.section;
+  return objects.get(keyOf(id))?.entry.meta.section;
 }
 
 export function getSetup(id) {
@@ -63,8 +62,8 @@ export function getStatementPart(id, name) {
 }
 
 export function getObject(to) {
-  const [key, requested, extra] = to.split('#');
-  const id = canonicalObjectId(key);
+  const [, requested, extra] = to.split('#');
+  const id = keyOf(to);
   const object = objects.get(id);
   if (!object || extra !== undefined) throw Error('Unknown reference: ' + to);
   const { directory, entry, paper, sourceId = id } = object;

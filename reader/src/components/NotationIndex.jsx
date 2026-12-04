@@ -1,28 +1,19 @@
 import { useContext } from 'react';
-import notation from 'virtual:notation-index';
-import leanCards from 'virtual:lean-cards';
-import { getObject, relativeObjectId } from '../paperObjects.js';
+import { getObject, notation, objectInfo, relativeObjectId } from '../paperObjects.js';
 import { CurrentObject } from './ContentScope.jsx';
 import { Ref } from './ReadingCard.jsx';
 import { CardButton } from './CardView.jsx';
 import './notation.css';
 
-// Notation cards are owned by one paper's namespace; the package itself uses bare ids.
-const bareId = id => id.slice(id.indexOf(':') + 1);
-
-// Formalized cards carry a mark; the status comes from the Lean sources, not from the card.
-// Lean data is keyed by bare ids, or by `paper:id` for a paper's own statements.
-const lookup = (table, id) => table[bareId(id)] ?? table[__PAPER__ + ':' + bareId(id)];
-
+// A formalized card carries a mark; its status comes from the Lean sources, not from the card.
 export function LeanMark({ id }) {
-  const lean = leanCards[relativeObjectId(useContext(CurrentObject), id)];
+  const { lean, stated, fields = [] } = objectInfo(relativeObjectId(useContext(CurrentObject), id).split('#')[0]);
   if (!lean) return null;
-  const names = lean.map(d => d.name.replace(/^FBMinMax\./, '')).join(', ');
-  if (lookup(notation.stated, id)) {
+  const names = lean.map(d => d.name).join(', ');
+  if (stated) {
     const tip = 'The statement is formalized in Lean (' + names + '); its proof is left as sorry.';
     return <span className="lean-mark lean-mark-assumed" tabIndex="0" role="img" aria-label={tip} data-tip={tip}>⊢</span>;
   }
-  const fields = lookup(notation.assumptions, id) ?? [];
   const open = fields.filter(field => !notation.realized[field]);
   const realized = fields.filter(field => notation.realized[field]);
   const tip = 'Formalized in Lean: ' + names + '. '
@@ -62,9 +53,9 @@ function Chains({ chains, rule }) {
       {rule ? <Ref to={rule}>Inclusions</Ref> : 'Inclusions'}{rule && <LeanMark id={rule} />}
     </span>
     {chains.map(chain => {
-      const widths = chain.filter(id => notation.widths[id]).reverse().map(id => ({ id, html: notation.widths[id] }));
+      const widths = chain.filter(id => objectInfo(id).width).reverse().map(id => ({ id, html: objectInfo(id).width }));
       return <div className="notation-chain" key={chain.join()}>
-        <div>{joined(chain.map(id => ({ id, html: notation.symbols[id] })), 'subseteq')}</div>
+        <div>{joined(chain.map(id => ({ id, html: objectInfo(id).symbol })), 'subseteq')}</div>
         {widths.length > 1 && <div>{joined(widths, 'le')}</div>}
       </div>;
     })}
@@ -73,14 +64,12 @@ function Chains({ chains, rule }) {
 
 // The fixed frame of a notation or rule card: symbol above the body, rules or owners below it.
 export function NotationHeader({ object }) {
-  const symbol = notation.symbols[bareId(object.id)];
+  const { symbol } = objectInfo(object.id);
   return symbol ? <div className="notation-card-symbol" dangerouslySetInnerHTML={{ __html: symbol }} /> : null;
 }
 
 export function NotationFooter({ object }) {
-  const { rules } = object.meta;
-  const owners = notation.owners[bareId(object.id)];
-  const generated = notation.statements[bareId(object.id)];
+  const { rules, about: owners, statements: generated } = objectInfo(object.id);
   return <>
     {generated && <div className="notation-block notation-generated">
       <span className="notation-block-title">Statement rendered from <code>lean</code></span>
@@ -109,12 +98,11 @@ export function Remarks({ children }) {
   return <div className="notation-block"><span className="notation-block-title">Remarks</span>{children}</div>;
 }
 
-// The Lean declarations of a card, with their source. A proposition defined in Lean but not
-// proved is labelled as a formalized statement.
+// The Lean declarations of a card, with their source. A theorem left as sorry is labelled as a
+// formalized statement.
 export function LeanSource({ id }) {
-  const lean = leanCards[id];
+  const { lean, stated } = objectInfo(id);
   if (!lean) return null;
-  const stated = lookup(notation.stated, id);
   return <details className="reading-disclosure" data-part="lean">
     <summary>lean{stated && <span className="lean-stated"> · statement only</span>}</summary>
     <div>

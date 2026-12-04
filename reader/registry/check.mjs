@@ -1,0 +1,118 @@
+// Check the object graph offline: every reference in the package, both papers, the formula
+// readings and the Lean sources resolves to an object, and no id is defined twice.
+//
+//   node reader/registry/check.mjs           summary, errors and warnings
+//   node reader/registry/check.mjs --json    the full report as JSON
+
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { buildRegistry, referencesIn, resolve, PACKAGE, PAPERS, ROOT } from './registry.mjs';
+import { termCards } from '../../papers/free-boundary-min-max/mdx/build/term-cards.js';
+
+const registry = buildRegistry();
+const { objects, files, bindings, problems } = registry;
+
+// Free Boundary's generated term cards are cards too.
+const terms = termCards();
+for (const [, id] of terms.load('\0virtual:paper-term-cards').matchAll(/"virtual:paper-term\/([^"]+)\.mdx"/g)) {
+  objects.set('free-boundary-min-max:' + id, { id: 'free-boundary-min-max:' + id, home: 'free-boundary-min-max', kind: 'term', parts: new Set(), proof: false });
+}
+
+const errors = [...problems.filter(p => p.level === 'error')];
+const warnings = [...problems.filter(p => p.level !== 'error')];
+const counts = { references: 0, card: 0, link: 0 };
+
+function checkReference(to, home, source) {
+  counts.references++;
+  // A package file is shown in both papers, so it must resolve in both.
+  for (const paper of home === PACKAGE ? PAPERS : [home]) {
+    const result = resolve(registry, to, home, paper);
+    if (result.status === 'card' || result.status === 'link') counts[result.status]++;
+    else errors.push({ kind: result.status, reference: to, in: source, paper, ...result });
+  }
+}
+
+for (const { path, home, text } of files) {
+  const source = relative(ROOT, path);
+  for (const to of referencesIn(text)) checkReference(to, home, source);
+  for (const [, setup] of text.matchAll(/<Setup\s+id=["']([^"']+)["']/g)) {
+    const [paper, id] = setup.includes(':') ? setup.split(':') : [home, setup];
+    if (!objects.has(paper + ':setup:' + id)) errors.push({ kind: 'missing-setup', reference: setup, in: source });
+  }
+}
+for (const { to, source } of bindings) checkReference(to, 'free-boundary-min-max', source);
+for (const paper of PAPERS) {
+  const math = JSON.parse(readFileSync(join(ROOT, 'papers', paper, 'mdx/math-macros.json'), 'utf8'));
+  for (const to of referencesIn(Object.values(math).join(' '))) checkReference(to, paper, `papers/${paper}/mdx/math-macros.json`);
+}
+
+// Package metadata: rules, places and the inclusion chains.
+for (const [id, record] of objects) {
+  if (record.home !== PACKAGE) continue;
+  for (const rule of record.meta.rules ?? []) checkReference(rule, PACKAGE, record.source + ' (rules)');
+  if (record.meta.place) checkReference(record.meta.place, PACKAGE, record.source + ' (place)');
+}
+const categories = JSON.parse(readFileSync(join(ROOT, PACKAGE, 'categories.json'), 'utf8'));
+for (const category of categories) {
+  for (const id of [...(category.chains ?? []).flat(), category.chainRule].filter(Boolean)) {
+    checkReference(id, PACKAGE, 'notation/categories.json');
+  }
+}
+
+// Lean: every `Card:` tag names an object.
+const lean = join(ROOT, 'lean/FBMinMax');
+for (const file of readdirSync(lean, { recursive: true }).filter(f => f.endsWith('.lean'))) {
+  const text = readFileSync(join(lean, file), 'utf8');
+  for (const [, tags] of text.matchAll(/\/--[^]*?Card:((?:\s*`[\w:-]+`,?)+)/g)) {
+    for (const [, card] of tags.matchAll(/`([\w:-]+)`/g)) {
+      const home = card.includes(':') ? card.split(':')[0] : objects.get(card)?.home === PACKAGE ? PACKAGE : 'free-boundary-min-max';
+      const result = resolve(registry, card, home, home === PACKAGE ? PAPERS[0] : home);
+      if (result.status !== 'card' && result.status !== 'link') errors.push({ kind: 'lean-' + result.status, reference: card, in: 'lean/FBMinMax/' + file });
+    }
+  }
+}
+
+// A package card must not shadow an object of a paper.
+for (const [id, record] of objects) {
+  if (record.home !== PACKAGE) continue;
+  for (const paper of PAPERS) {
+    if (objects.has(paper + ':' + id)) warnings.push({ kind: 'shadowed', id, paper, sources: [record.source, objects.get(paper + ':' + id).source] });
+  }
+}
+
+// One symbol per object: Lean's card symbol and a hand-written meta.symbol disagree in source.
+const exported = JSON.parse(readFileSync(join(ROOT, 'lean/notation-tex.json'), 'utf8'));
+for (const id of Object.keys(exported.symbols)) {
+  if (objects.get(id)?.meta?.symbol) errors.push({ kind: 'symbol-twice', id, sources: [objects.get(id).source, 'lean'] });
+}
+// A rule that Lean already relates to a card is not listed by hand.
+const derived = new Set((exported.uses ?? []).map(({ rule, card }) => card + ' ' + rule));
+for (const [id, record] of objects) {
+  for (const rule of record.home === PACKAGE ? record.meta.rules ?? [] : []) {
+    if (derived.has(id + ' ' + rule)) errors.push({ kind: 'rule-twice', id: id + ' → ' + rule, sources: [record.source, 'lean'] });
+  }
+}
+// Every notation row has exactly one symbol.
+for (const [id, record] of objects) {
+  if (record.home === PACKAGE && record.kind === 'notation' && !record.meta.symbol && !exported.symbols[id]) {
+    errors.push({ kind: 'no-symbol', id, sources: [record.source] });
+  }
+}
+
+const kinds = {};
+for (const record of objects.values()) kinds[record.home + ' ' + record.kind] = (kinds[record.home + ' ' + record.kind] ?? 0) + 1;
+
+if (process.argv.includes('--json')) {
+  console.log(JSON.stringify({ objects: kinds, counts, errors, warnings }, null, 2));
+} else {
+  console.log('Objects');
+  for (const [key, n] of Object.entries(kinds).sort()) console.log('  ' + key.padEnd(40) + n);
+  console.log(`References  ${counts.references} checked: ${counts.card} open as cards, ${counts.link} link to the other paper`);
+  const group = list => Object.entries(Object.groupBy(list, x => x.kind)).map(([k, v]) => `${k} ${v.length}`).join(', ') || 'none';
+  console.log(`Errors      ${errors.length} (${group(errors)})`);
+  console.log(`Warnings    ${warnings.length} (${group(warnings)})`);
+  for (const e of errors.slice(0, 40)) console.log('  ✖ ' + e.kind.padEnd(16) + (e.reference ?? e.id) + (e.in ? '  in ' + e.in : '') + (e.paper ? '  [' + e.paper + ']' : '') + (e.sources ? '  ' + e.sources.join(' | ') : ''));
+  if (errors.length > 40) console.log(`  … ${errors.length - 40} more (use --json)`);
+  for (const w of warnings.slice(0, 20)) console.log('  ⚠ ' + w.kind.padEnd(16) + w.id + (w.paper ? '  [' + w.paper + ']' : '') + '  ' + w.sources.join(' | '));
+}
+process.exitCode = errors.length ? 1 : 0;

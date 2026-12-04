@@ -1,4 +1,4 @@
-import FBMinMax.Filling.Interval
+import FBMinMax.Filling.Operations
 
 /-!
 # Height and width
@@ -39,12 +39,12 @@ theorem height_eq_iSup_range (R : Region) (Ω : FillingPath A B) :
 
 /-- Card: `path-concatenation-height`. `𝓗(Ω ⋆ Ω') = max {𝓗(Ω), 𝓗(Ω')}`. -/
 theorem height_trans (R : Region) (Ω : FillingPath A B) (Ω' : FillingPath B C) :
-    height R (Ω.trans Ω') = height R Ω ⊔ height R Ω' := by
-  simp only [height_eq_iSup_range, Path.trans_range, iSup_union]
+    height R (Ω.concat Ω') = height R Ω ⊔ height R Ω' := by
+  simp only [height_eq_iSup_range, FillingPath.concat, Path.trans_range, iSup_union]
 
 /-- Card: `path-reversal-height`. Reversal preserves the height. -/
-theorem height_symm (R : Region) (Ω : FillingPath A B) : height R Ω.symm = height R Ω := by
-  simp only [height_eq_iSup_range, Path.symm, Path.coe_mk_mk]
+theorem height_symm (R : Region) (Ω : FillingPath A B) : height R Ω.reverse = height R Ω := by
+  simp only [height_eq_iSup_range, FillingPath.reverse, Path.symm, Path.coe_mk_mk]
   rw [unitInterval.symm_bijective.surjective.range_comp]
 
 /-- Card: `path-reparametrization-height`. A continuous reparametrization fixing the endpoints
@@ -52,8 +52,8 @@ preserves the height. The card asks for a nondecreasing surjection; continuity a
 endpoints already suffice. -/
 theorem height_reparam (R : Region) (Ω : FillingPath A B) {f : unitInterval → unitInterval}
     (hf : Continuous f) (hf₀ : f 0 = 0) (hf₁ : f 1 = 1) :
-    height R (Ω.reparam f hf hf₀ hf₁) = height R Ω := by
-  simp only [height_eq_iSup_range, Path.range_reparam]
+    height R (Ω.reparametrize f hf hf₀ hf₁) = height R Ω := by
+  simp only [height_eq_iSup_range, FillingPath.reparametrize, Path.range_reparam]
 
 /-- Card: `path-endpoint-bound`. Every filling of the path has perimeter at most the height. -/
 theorem per_le_height (R : Region) (Ω : FillingPath A B) (t : unitInterval) : per R (Ω t) ≤ height R Ω :=
@@ -81,7 +81,7 @@ common filling `B` gives `W(𝒜 ⋆ ℬ) = max {W(𝒜), W(ℬ)}`. No family ne
 since `inf ∅ = ∞`. Here all paths of `𝒜` start at one filling `A`
 and all paths of `ℬ` end at one filling `C`; the card allows varying outer endpoints. -/
 theorem width_join (R : Region) (𝒜 : Set (FillingPath A B)) (ℬ : Set (FillingPath B C)) :
-    width R (Set.image2 Path.trans 𝒜 ℬ) = width R 𝒜 ⊔ width R ℬ := by
+    width R (Set.image2 FillingPath.concat 𝒜 ℬ) = width R 𝒜 ⊔ width R ℬ := by
   simp only [width, iInf_image2, height_trans, iInf_sup_eq, sup_iInf_eq]
   exact iInf₂_comm _
 
@@ -94,5 +94,12 @@ theorem width_pathInterval_le (R : Region) :
   apply width_anti
   rintro _ ⟨Ω, hΩ, Ω', hΩ', rfl⟩
   exact trans_mem_pathInterval hΩ hΩ'
+
+/-- Card: `path-restriction-height`. A restriction visits only fillings of the path, so its
+height is at most the height of the path. -/
+theorem height_restrict_le (R : Region) (Ω : FillingPath A B) (c d : ℝ) :
+    height R (Ω.restrict c d) ≤ height R Ω := by
+  simp only [height_eq_iSup_range]
+  exact biSup_mono fun _ h ↦ Path.truncate_range Ω h
 
 end FBMinMax

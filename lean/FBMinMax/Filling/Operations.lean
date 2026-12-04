@@ -1,4 +1,4 @@
-import FBMinMax.Filling.Height
+import FBMinMax.Filling.Interval
 
 /-!
 # Path operations
@@ -10,14 +10,9 @@ as an elaborated term. Concatenation, reversal and reparametrization are Mathlib
 path constantly outside the unit interval.
 -/
 
-open scoped ENNReal
-
 namespace FBMinMax
 
-open FillingModel
-
-variable {F Region : Type*} [PartialOrder F] [TopologicalSpace F] [Preorder Region]
-  [FillingModel F Region]
+variable {F : Type*} [PartialOrder F] [TopologicalSpace F]
 variable {A B C : F}
 
 /-- Card: `path-concatenation`. Join two paths at their common filling `B`. -/
@@ -49,11 +44,19 @@ card_symbol "path-reparametrization" => fun (A B : F) (Ω : FillingPath A B)
   (σ : unitInterval → unitInterval) (hσ : Continuous σ) (h₀ : σ 0 = 0) (h₁ : σ 1 = 1) =>
   Ω.reparametrize σ hσ h₀ h₁
 
-/-- Card: `path-restriction-height`. A restriction visits only fillings of the path, so its
-height is at most the height of the path. -/
-theorem height_restrict_le (R : Region) (Ω : FillingPath A B) (c d : ℝ) :
-    height R (Ω.restrict c d) ≤ height R Ω := by
-  simp only [height_eq_iSup_range]
-  exact biSup_mono fun _ h ↦ Path.truncate_range Ω h
+/-- Card: `path-interval-concatenation`. `[A,B]_I ⋆ [B,C]_I ⊆ [A,C]_I`. The order `A ⊆ B ⊆ C`
+follows from the endpoints of the two paths. Compact support and monotonicity of the
+joined path are not formalized here. -/
+theorem trans_mem_pathInterval {A B C : F} {Ω : FillingPath A B} {Ω' : FillingPath B C}
+    (hΩ : Ω ∈ pathInterval A B) (hΩ' : Ω' ∈ pathInterval B C) :
+    Ω.concat Ω' ∈ pathInterval A C := by
+  have hAB : A ≤ B := by simpa using (hΩ 1).1
+  have hBC : B ≤ C := by simpa using (hΩ' 0).2
+  intro t
+  have ht : (Ω.concat Ω') t ∈ Set.range (Path.trans Ω Ω') := ⟨t, rfl⟩
+  rw [Path.trans_range] at ht
+  rcases ht with ⟨s, hs⟩ | ⟨s, hs⟩
+  · rw [← hs]; exact ⟨(hΩ s).1, (hΩ s).2.trans hBC⟩
+  · rw [← hs]; exact ⟨hAB.trans (hΩ' s).1, (hΩ' s).2⟩
 
 end FBMinMax
