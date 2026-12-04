@@ -1862,8 +1862,6 @@
       "In the proof of Proposition 7.1",
       "The smooth terminal endpoint of the final connector contains the whole original domain."
     ],
-    "\\Xi^+": "proofs-prop-non-escape-the-smooth-terminal-endpoint-of-the-final",
-    "W_{\\mathrm{good}}(U)\\geq10\\,\\Per(U)": "eq-width-chain",
     "\\mathcal H(\\Omega)\\le W_{\\mathrm{good}}(U)-\\delta": [
       "proofs-prop-non-escape-strict-height-contradiction",
       "Strict height contradiction",
@@ -2061,7 +2059,7 @@
       "The selected filling",
       "Take the filling at the time supplied by <Ref to=\"prop-non-escape\">slice non-escape</Ref> in this tightened sweepout."
     ],
-    "\\Gamma_j=\\partial_I E_j": [
+    "\\Gamma_j=\\partial^*E_j\\cap\\operatorname{int}(M)": [
       "localized-selected-slice",
       "The selected slice",
       "The reduced interior boundary of this <Ref to=\"localized-selected-filling\">filling</Ref> satisfies both estimates at the same time."

@@ -4,14 +4,14 @@
 //   node reader/registry/check.mjs           summary, errors and warnings
 //   node reader/registry/check.mjs --json    the full report as JSON
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { buildRegistry, referencesIn, resolve, symbolsOf, PACKAGE, PAPERS, ROOT } from './registry.mjs';
 import { cardsIn } from './card-math.mjs';
 import { termCards } from '../../papers/free-boundary-min-max/mdx/build/term-cards.js';
 
 const registry = buildRegistry();
-const { objects, files, bindings, problems } = registry;
+const { objects, files, bindings, readingKeys, problems } = registry;
 
 // Free Boundary's generated term cards are cards too.
 const terms = termCards();
@@ -39,6 +39,27 @@ for (const { path, home, text } of files) {
   for (const to of referencesIn(text)) checkReference(to, home, source);
 }
 for (const { to, source } of bindings) checkReference(to, 'free-boundary-min-max', source);
+
+// A formula reading row takes effect where its scope writes that whole formula, or, for a named
+// local term, wherever the term occurs in its scope. A row that takes effect nowhere survives only
+// while something still opens its reading by id.
+const opened = new Set(files.flatMap(({ text }) => referencesIn(text)).map(to => to.split('#')[0].replace(/^free-boundary-min-max:/, '')));
+const formulasOf = text => {
+  const displays = [...text.matchAll(/\$\$([\s\S]*?)\$\$|```math\n([\s\S]*?)```/g)].map(m => (m[1] ?? m[2]).trim());
+  const inline = [...text.replace(/\$\$[\s\S]*?\$\$|```math\n[\s\S]*?```/g, '').matchAll(/\$([^$]+)\$/g)].map(m => m[1].trim());
+  return new Set([...displays, ...inline]);
+};
+const scopes = new Map();
+for (const { scope, tex, id, local, source } of readingKeys) {
+  if (!scopes.has(scope)) {
+    const path = join(ROOT, 'papers/free-boundary-min-max/mdx/src', scope);
+    const text = existsSync(path) ? readFileSync(path, 'utf8') : '';
+    scopes.set(scope, { text, formulas: formulasOf(text) });
+  }
+  const { text, formulas } = scopes.get(scope);
+  if (formulas.has(tex.trim()) || (local && text.includes(local)) || (id && opened.has(id))) continue;
+  errors.push({ kind: 'stale-reading', reference: tex, in: source + ' › ' + scope });
+}
 
 // One way to write each thing. A reference in prose is <Ref>, in a formula \card, an object shown in
 // place is <Embed>, and a link to a place in the text is <Link>. The forms these replaced are errors.

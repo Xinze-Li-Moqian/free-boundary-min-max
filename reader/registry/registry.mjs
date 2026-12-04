@@ -9,6 +9,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { globalId, resolveReference, PACKAGE } from './resolve.js';
+import { localTermCandidates } from '../../papers/free-boundary-min-max/mdx/build/reading-components.js';
 
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export { PACKAGE };
@@ -88,6 +89,7 @@ export function buildRegistry() {
   // Free Boundary's formula readings: each defining row is a card of its own.
   const readings = join(ROOT, 'papers', SOURCE, 'mdx/readings');
   const bindings = [];   // [{ scope, tex, to }]
+  const readingKeys = [];   // [{ scope, tex, id, source }]: the formula each reading row is keyed by
   for (const name of readdirSync(readings)) {
     const path = join(readings, name);
     if (name.endsWith('.mdx')) { files.push({ path, home: SOURCE, text: read(path) }); continue; }
@@ -95,6 +97,8 @@ export function buildRegistry() {
     for (const [scope, rows] of Object.entries(JSON.parse(read(path)))) {
       if (!existsSync(join(srcOf(SOURCE), scope))) problems.push({ level: 'error', kind: 'reading-scope', id: scope, sources: [rel(path)] });
       for (const [tex, value] of Object.entries(rows)) {
+        const [local] = localTermCandidates([[tex, null]], scope)[0] ?? [];
+        readingKeys.push({ scope, tex, id: typeof value === 'string' ? undefined : value[0], local, source: rel(path) });
         if (typeof value === 'string') { bindings.push({ scope, tex, to: value, source: rel(path) }); continue; }
         const [id, title, prose] = value;
         const text = typeof prose === 'string' ? prose
@@ -108,27 +112,30 @@ export function buildRegistry() {
 
   const aliases = Object.fromEntries(PAPERS.map(paper => [paper, aliasesOf(paper)]));
   const packageIds = new Set([...objects.values()].filter(r => r.home === PACKAGE).map(r => r.id));
-  const registry = { objects, files, bindings, problems, aliases, packageIds };
+  const registry = { objects, files, bindings, readingKeys, problems, aliases, packageIds };
   registry.borrowed = Object.fromEntries(PAPERS.map(paper => [paper,
     Object.fromEntries(PAPERS.filter(other => other !== paper).map(other => [other, borrowedBy(registry, paper, other)]))]));
   return registry;
 }
 
 // The references written in a source text.
-const PATTERNS = [
-  [/<Ref\s+to=["']([^"']+)["']/g, m => m[1]],
-  [/\\card\{([^}]+)\}/g, m => m[1]],
-  [/<Embed\s+id=["']([^"']+)["']/g, m => m[1]],
-];
-export const referencesIn = text => PATTERNS.flatMap(([pattern, target]) => [...text.matchAll(pattern)].map(target));
+// A tag's attributes, in whatever order they are written.
+const TAG = /<(Ref|Embed)\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
+const attributesOf = text => Object.fromEntries([...text.matchAll(/([\w-]+)=(?:"([^"]*)"|'([^']*)')/g)].map(m => [m[1], m[2] ?? m[3]]));
+function tagsIn(text) {
+  return [...text.matchAll(TAG)].map(m => ({ name: m[1], ...attributesOf(m[2]) }));
+}
 
-// The objects a text renders in place: unlike a reference, an embedded object must be present.
-const EMBEDS = [
-  [/<Embed\s+id=["']([^"']+)["']/g, m => m[1]],
-  // A reference that shows the object's label, number or symbol needs the object itself.
-  [/<Ref\s+to=["']([^"']+)["']\s+view=["'][^"']+["']/g, m => m[1]],
+/** Every object a text names: references in prose, `\card` in formulas, and embedded objects. */
+export const referencesIn = text => [
+  ...tagsIn(text).flatMap(tag => tag.name === 'Ref' ? [tag.to] : [tag.id]).filter(Boolean),
+  ...[...text.matchAll(/\\card\{([^}]+)\}/g)].map(m => m[1]),
 ];
-export const embedsIn = text => EMBEDS.flatMap(([pattern, target]) => [...text.matchAll(pattern)].map(target));
+
+/** The objects a text renders in place: unlike a reference, an embedded object must be present.
+ *  A reference that shows the object's label, number or symbol needs the object itself. */
+export const embedsIn = text => tagsIn(text)
+  .flatMap(tag => tag.name === 'Embed' ? [tag.id] : tag.view !== undefined ? [tag.to] : []).filter(Boolean);
 
 /** The objects of `source` that the reader of `paper` shows as cards: every object of `source`
  *  reached from the paper's own files and the package, following the statements, parts and

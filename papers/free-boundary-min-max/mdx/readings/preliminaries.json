@@ -818,7 +818,6 @@
       "Notation in Proposition 2.23",
       "The relative class of the full boundary at the indicated time."
     ],
-    "\\partial_I \\Omega_t": "def-boundary-decomposition",
     "t\\mapsto\\mathbf{M}([T_t])": [
       "statements-prop-sweepout-cycle-the-time-dependent-mass-of-the-relative-cycle",
       "Notation in Proposition 2.23",
@@ -1515,7 +1514,6 @@
     "X \\in \\mathfrak{X}_{\\mathrm{tan}}(M)": "notes-preliminaries-wall-tangent-variations"
   },
   "statements/def-sweepout.mdx": {
-    "U \\subset M": "notes-preliminaries-sweepout-domain",
     "U": "notes-preliminaries-sweepout-domain",
     "(U, \\partial_F U)": [
       "statements-def-sweepout-the-domain-together-with-its-closed-wall",

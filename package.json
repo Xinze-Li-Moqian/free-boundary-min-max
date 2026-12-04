@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "node reader/registry/check.mjs",
+    "test": "node --test reader/registry/registry.test.mjs papers/sharp-localization/mdx/build/numbering.test.js",
     "start": "npm --prefix papers/free-boundary-min-max start",
     "dev": "npm --prefix papers/free-boundary-min-max run dev",
     "build": "npm run build:free-boundary && npm run build:sharp",
