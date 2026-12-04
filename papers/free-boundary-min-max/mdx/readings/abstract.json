@@ -3,7 +3,7 @@
     "M^{n+1}": [
       "notes-abstract-ambient-manifold",
       "Ambient manifold",
-      "The ambient space is connected, complete and noncompact. It has smooth nonempty boundary and dimension one greater than the hypersurfaces in [Theorem 1.1](@thm-main)."
+      "The ambient space is connected, complete and noncompact. It has smooth nonempty boundary and dimension one greater than the hypersurfaces in <Ref to=\"thm-main\">Theorem 1.1</Ref>."
     ],
     "2\\leq n\\leq6": [
       "notes-abstract-dimension-range",
@@ -14,17 +14,17 @@
     "\\overline U\\cap\\partial M\\ne\\varnothing": [
       "notes-abstract-wall-contact",
       "Wall contact",
-      "The closure of the [good set](@def-good-set) contains at least one point on the physical boundary of the ambient manifold."
+      "The closure of the <Ref to=\"def-good-set\">good set</Ref> contains at least one point on the physical boundary of the ambient manifold."
     ],
     "\\overline U": [
       "notes-abstract-closure-of-the-good-set",
       "Closure of the good set",
-      "Take the closure of the [good set](@def-good-set) in the ambient manifold, including its limit points on the physical boundary."
+      "Take the closure of the <Ref to=\"def-good-set\">good set</Ref> in the ambient manifold, including its limit points on the physical boundary."
     ],
     "W_\\partial(U)+\\mathbf M(\\partial_I U)": [
       "notes-abstract-area-bound",
       "Area bound",
-      "Add the [relative width](@def-relative-sweepout) to the area of the [interior face](@good-set-interior-face). Their sum bounds the area of the hypersurface in [Theorem 1.1](@thm-main)."
+      "Add the <Ref to=\"def-relative-sweepout\">relative width</Ref> to the area of the <Ref to=\"good-set-interior-face\">interior face</Ref>. Their sum bounds the area of the hypersurface in <Ref to=\"thm-main\">Theorem 1.1</Ref>."
     ]
   }
 }

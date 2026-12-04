@@ -19,11 +19,11 @@ const compiled = new Map();
 const vocabulary = new RegExp('\\b('+Object.keys(readingWords).sort((a,b)=>b.length-a.length).join('|')+')\\b','gi');
 const wordTargets = new Map(Object.entries(readingWords).map(([w,to])=>[w.toLowerCase(),to]));
 function readingText(text, id) {
-  // Preserve explicit links. Only link the first use of an established term.
+  // Preserve written references. Only link the first use of an established term.
   const used = new Set([id]);
-  const pieces=text.split(/(\[[^\]]+\]\(@[\w.#-]+\))/g);
+  const pieces=text.split(/(<Ref\b[^>]*\/>|<Ref\b[^>]*>.*?<\/Ref>)/g);
   return pieces.map((piece,i)=>{
-    if(i%2) return piece.replace(/^\[([^\]]+)\]\(@([\w.#-]+)\)$/, '<Ref to="$2">$1</Ref>');
+    if(i%2) return piece;
     return piece.replace(vocabulary,word=>{
       const to=wordTargets.get(word.toLowerCase());
       if(used.has(to)) return word;

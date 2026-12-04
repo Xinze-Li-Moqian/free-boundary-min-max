@@ -112,7 +112,7 @@
     "\\|V_{\\Omega_s}\\|": [
       "proofs-lem-preliminary-modification-the-slice-perimeter-measure-evaluated-at-the",
       "In the proof of Lemma 5.2",
-      "The [slice perimeter measure](@proofs-lem-preliminary-modification-slice-perimeter-measure) evaluated at the reference time."
+      "The <Ref to=\"proofs-lem-preliminary-modification-slice-perimeter-measure\">slice perimeter measure</Ref> evaluated at the reference time."
     ],
     "\\beta/(10k)": [
       "proofs-lem-preliminary-modification-per-cell-error-budget-obtained-by-dividing-the",
@@ -363,7 +363,7 @@
     "\\{\\widetilde\\Omega_t\\}_{0\\leq t\\leq1}": [
       "statements-prop-nested-sweepout-a-new-increasing-family-given-by-sublevels",
       "Notation in Proposition 5.1",
-      "A new [increasing family](@def-nested-sweepout) given by sublevels of one Morse function."
+      "A new <Ref to=\"def-nested-sweepout\">increasing family</Ref> given by sublevels of one Morse function."
     ],
     "A+\\eps": [
       "statements-prop-nested-sweepout-its-largest-perimeter-is-at-most-the",
@@ -423,7 +423,7 @@
     "\\overline{\\Omega_0^b}\\subset\\Omega_1^a": [
       "statements-prop-gluing-two-nested-the-closed-initial-filling-of-the-second",
       "Notation in Proposition 5.4",
-      "The closed [initial filling](@proofs-prop-gluing-two-nested-the-initial-obstacle-of-the-second-family) of the second family must lie in the [final open filling](@proofs-prop-gluing-two-nested-the-terminal-obstacle-of-the-first-family) of the first."
+      "The closed <Ref to=\"proofs-prop-gluing-two-nested-the-initial-obstacle-of-the-second-family\">initial filling</Ref> of the second family must lie in the <Ref to=\"proofs-prop-gluing-two-nested-the-terminal-obstacle-of-the-first-family\">final open filling</Ref> of the first."
     ],
     "\\eta>0": [
       "statements-prop-gluing-two-nested-arbitrary-positive-extra-height-allowed-when-gluing",
@@ -549,13 +549,13 @@
     "E{\\setminus}F": [
       "first-sample-only",
       "Part lost in the replacement",
-      "Points in the [first filling](@proofs-lem-preliminary-modification-the-first-sample-supplies-the-contents-outside) outside the [second filling](@proofs-lem-preliminary-modification-the-second-sample-supplies-the-contents-of). Their intersection with the first cutting ball is removed in the middle panel.",
+      "Points in the <Ref to=\"proofs-lem-preliminary-modification-the-first-sample-supplies-the-contents-outside\">first filling</Ref> outside the <Ref to=\"proofs-lem-preliminary-modification-the-second-sample-supplies-the-contents-of\">second filling</Ref>. Their intersection with the first cutting ball is removed in the middle panel.",
       "fig-2670"
     ],
     "F{\\setminus}E": [
       "second-sample-only",
       "Part gained in the replacement",
-      "Points in the [second filling](@proofs-lem-preliminary-modification-the-second-sample-supplies-the-contents-of) outside the [first filling](@proofs-lem-preliminary-modification-the-first-sample-supplies-the-contents-outside). Their intersection with the first cutting ball is added in the right panel.",
+      "Points in the <Ref to=\"proofs-lem-preliminary-modification-the-second-sample-supplies-the-contents-of\">second filling</Ref> outside the <Ref to=\"proofs-lem-preliminary-modification-the-first-sample-supplies-the-contents-outside\">first filling</Ref>. Their intersection with the first cutting ball is added in the right panel.",
       "fig-2670"
     ]
   }

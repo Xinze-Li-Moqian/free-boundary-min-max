@@ -18,12 +18,12 @@
     "l \\subset \\R^{n + 1}": [
       "statements-thm-falconer-projection-line",
       "Projection line",
-      "Choose a line in Euclidean space giving the uniform [parallel section estimate](@statements-thm-falconer-parallel-section-estimate)."
+      "Choose a line in Euclidean space giving the uniform <Ref to=\"statements-thm-falconer-parallel-section-estimate\">parallel section estimate</Ref>."
     ],
     "l": [
       "statements-thm-falconer-choose-a-line-in-euclidean-space-giving",
       "Notation in Theorem 4.3",
-      "Choose a line in Euclidean space giving the uniform [parallel section estimate](@statements-thm-falconer-parallel-section-estimate)."
+      "Choose a line in Euclidean space giving the uniform <Ref to=\"statements-thm-falconer-parallel-section-estimate\">parallel section estimate</Ref>."
     ],
     "p_l": [
       "statements-thm-falconer-orthogonal-projection-onto-the-chosen-line-its",
@@ -168,12 +168,12 @@
     "|D|": [
       "statements-lem-existence-nested-between-sets-ambient-volume-of-the-difference-region",
       "Notation in Lemma 4.5",
-      "Ambient volume of the [difference region](@statements-lem-existence-nested-between-sets-difference-region)."
+      "Ambient volume of the <Ref to=\"statements-lem-existence-nested-between-sets-difference-region\">difference region</Ref>."
     ],
     "\\eta>0": [
       "statements-lem-existence-nested-between-sets-an-arbitrarily-small-positive-addition-to-the",
       "Notation in Lemma 4.5",
-      "An arbitrarily small positive addition to the [one-chart height bound](@statements-lem-existence-nested-between-sets-height-in-one-coordinate-chart)."
+      "An arbitrarily small positive addition to the <Ref to=\"statements-lem-existence-nested-between-sets-height-in-one-coordinate-chart\">one-chart height bound</Ref>."
     ]
   },
   "proofs/lem-extension.mdx": {
@@ -252,7 +252,7 @@
     "f": [
       "proofs-lem-extension-original-defining-function-of-the-nested-family",
       "In the proof of Lemma 4.1",
-      "Original defining function of the [nested family](@def-nested-sweepout)."
+      "Original defining function of the <Ref to=\"def-nested-sweepout\">nested family</Ref>."
     ],
     "C^2": "notes-morse-foliations-twice-continuously-differentiable-topology",
     "f\\leq f_j\\leq f+\\eta_j": [
@@ -326,7 +326,7 @@
     "\\eps/4": [
       "proofs-lem-extension-error-allotted-to-the-foliation-modification",
       "In the proof of Lemma 4.1",
-      "Error allotted to the [foliation modification](@lem-morse-foliation-1)."
+      "Error allotted to the <Ref to=\"lem-morse-foliation-1\">foliation modification</Ref>."
     ],
     "\\Per(E_t^j)+\\eps/3+\\eps/4": [
       "proofs-lem-extension-area-budget-after-the-obstacle-estimate-and",
@@ -446,7 +446,7 @@
     "D": [
       "notes-splitting-and-extension-the-smooth-obstacle-is-intersected-with-fillings",
       "Notation in this chapter",
-      "The smooth obstacle is intersected with fillings in part I and adjoined in part II of the [extension lemma](@lem-extension)."
+      "The smooth obstacle is intersected with fillings in part I and adjoined in part II of the <Ref to=\"lem-extension\">extension lemma</Ref>."
     ]
   },
   "statements/lem-extension.mdx": {
@@ -473,7 +473,7 @@
     "\\Gamma": [
       "statements-lem-extension-the-smooth-relative-boundary-of-the-prescribed",
       "Notation in Lemma 4.1",
-      "The smooth relative boundary of the [prescribed obstacle](@statements-lem-extension-prescribed-obstacle)."
+      "The smooth relative boundary of the <Ref to=\"statements-lem-extension-prescribed-obstacle\">prescribed obstacle</Ref>."
     ],
     "D\\subset\\Omega_1": [
       "statements-lem-extension-for-the-terminal-extension-the-obstacle-lies",
@@ -713,13 +713,13 @@
     "\\tilde{\\Omega}_0": [
       "extension-model-initial-filling",
       "Model initial filling",
-      "Intersect the [old initial filling](@statements-lem-extension-the-filling-at-the-starting-time-of) with the [prescribed terminal obstacle](@statements-lem-extension-prescribed-obstacle) before smoothing the levels in part I.",
+      "Intersect the <Ref to=\"statements-lem-extension-the-filling-at-the-starting-time-of\">old initial filling</Ref> with the <Ref to=\"statements-lem-extension-prescribed-obstacle\">prescribed terminal obstacle</Ref> before smoothing the levels in part I.",
       "fig-2674"
     ],
     "\\tilde{\\Omega}_1": [
       "extension-model-final-filling",
       "Model final filling",
-      "Take the union of the [old terminal filling](@statements-lem-extension-the-old-terminal-filling-retained-exactly-in) with the [prescribed initial obstacle](@statements-lem-extension-prescribed-obstacle) before smoothing the levels in part II.",
+      "Take the union of the <Ref to=\"statements-lem-extension-the-old-terminal-filling-retained-exactly-in\">old terminal filling</Ref> with the <Ref to=\"statements-lem-extension-prescribed-obstacle\">prescribed initial obstacle</Ref> before smoothing the levels in part II.",
       "fig-2674"
     ]
   }

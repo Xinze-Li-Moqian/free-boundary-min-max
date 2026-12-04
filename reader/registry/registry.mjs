@@ -97,7 +97,7 @@ export function buildRegistry() {
       for (const [tex, value] of Object.entries(rows)) {
         if (typeof value === 'string') { bindings.push({ scope, tex, to: value, source: rel(path) }); continue; }
         const [id, title, prose] = value;
-        const text = typeof prose === 'string' ? prose.replace(/\]\(@([\w:-]+)\)/g, '<Ref to="$1">')
+        const text = typeof prose === 'string' ? prose
           : prose?.template ? read(join(readings, prose.template)) : '';
         if (!scope.startsWith('equations/')) add(SOURCE + ':' + id, { home: SOURCE, kind: 'reading', label: title, source: rel(path), text: tex + '\n' + text });
         if (typeof prose === 'string') files.push({ path, home: SOURCE, text });

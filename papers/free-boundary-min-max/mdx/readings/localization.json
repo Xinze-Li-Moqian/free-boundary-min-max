@@ -3,17 +3,17 @@
     "\\Omega^{\\mathrm{ref}}": [
       "contexts-metric-deformation-reference-path",
       "Reference path",
-      "The fixed [filling path](@filling-path) determines the [relative class](@def-filling-path-class). In the width-gap argument it is chosen to be a [good sweepout](@def-good-sweepout)."
+      "The fixed <Ref to=\"filling-path\">filling path</Ref> determines the <Ref to=\"def-filling-path-class\">relative class</Ref>. In the width-gap argument it is chosen to be a <Ref to=\"def-good-sweepout\">good sweepout</Ref>."
     ],
     "\\Omega^{\\mathrm{ref}}(t)": [
       "contexts-metric-deformation-filling-at-a-path-time",
       "Filling at a path time",
-      "Evaluating the [reference path](@contexts-metric-deformation-reference-path) at a time gives a finite-perimeter set. For a competing path the same evaluation gives the set whose [perimeter](@def-relative-perimeter) is maximized in [Equation (7.14)](@eq-fixed-class-width)."
+      "Evaluating the <Ref to=\"contexts-metric-deformation-reference-path\">reference path</Ref> at a time gives a finite-perimeter set. For a competing path the same evaluation gives the set whose <Ref to=\"def-relative-perimeter\">perimeter</Ref> is maximized in <Ref to=\"eq-fixed-class-width\">Equation (7.14)</Ref>."
     ],
     "10\\Per_{h}(U)\\leq W_{\\mathrm{good}}(U;h)\\leq W_\\partial(U;h)+\\Per_{h}(U) .": [
       "contexts-metric-deformation-compact-background-width-bounds",
       "Compact background width bounds",
-      "In the fixed compact model the good width is at least ten times the positive perimeter of the good set and at most the sum of its relative width and perimeter, all measured in the [background metric](@localization-background-metric)."
+      "In the fixed compact model the good width is at least ten times the positive perimeter of the good set and at most the sum of its relative width and perimeter, all measured in the <Ref to=\"localization-background-metric\">background metric</Ref>."
     ],
     "(X,h)": "compact-background-model",
     "X": "localization-space",
@@ -23,7 +23,7 @@
     "U\\subset X": [
       "contexts-metric-deformation-the-fixed-good-set-is-contained-in",
       "Notation in the setup",
-      "The fixed [good set](@def-good-set) is contained in the underlying compact model."
+      "The fixed <Ref to=\"def-good-set\">good set</Ref> is contained in the underlying compact model."
     ],
     "\\Per_{h}(U)>0": [
       "contexts-metric-deformation-its-relative-perimeter-in-the-background-metric",
@@ -33,7 +33,7 @@
     "\\eps(U)>0": [
       "contexts-metric-deformation-the-positive-non-escape-constant-is-taken-in",
       "Notation in the setup",
-      "The positive non-escape constant is taken in the fixed [compact background model](@compact-background-model)."
+      "The positive non-escape constant is taken in the fixed <Ref to=\"compact-background-model\">compact background model</Ref>."
     ],
     "f:X\\to\\mathbb R": [
       "contexts-metric-deformation-a-real-valued-morse-function-on-the-compact",
@@ -68,7 +68,7 @@
     "1+s\\psi": [
       "contexts-metric-deformation-area-multiplier",
       "Area multiplier",
-      "The [conformal change](@deformed-metric-b-s) multiplies each hypersurface area element by one plus the parameter times the [cutoff](@deformation-cutoff)."
+      "The <Ref to=\"deformed-metric-b-s\">conformal change</Ref> multiplies each hypersurface area element by one plus the parameter times the <Ref to=\"deformation-cutoff\">cutoff</Ref>."
     ],
     "0<\\eta<a\\eps(U)/4": [
       "contexts-metric-deformation-choose-the-positive-near-minimality-tolerance-strictly-below",
@@ -89,21 +89,21 @@
     "W_{\\mathrm{good}}(U;h)": [
       "contexts-metric-deformation-background-good-width",
       "Background good width",
-      "Apply <Ref to=\"def-good-sweepout\" /> using the [background metric](@localization-background-metric) for both the endpoint perimeter bound and the sweepout height."
+      "Apply <Ref to=\"def-good-sweepout\" /> using the <Ref to=\"localization-background-metric\">background metric</Ref> for both the endpoint perimeter bound and the sweepout height."
     ]
   },
   "equations/eq-fixed-class-width.mdx": {
     "W_{b}(\\mathcal S[\\Omega^{\\mathrm{ref}}])=\n\\inf_{(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]}\\ \\limsup_{i\\to\\infty}\\ \\mathcal H_b(\\Omega^i).\\tag{7.14}": [
       "eq-fixed-class-width",
       "Width of a fixed filling class",
-      "For each [sequence of paths](@contexts-metric-deformation-competing-sequence-of-paths) in the [fixed class](@def-filling-path-class), take the maximum [relative perimeter](@def-relative-perimeter) of the [fillings at each time](@competing-path-filling) in the chosen [metric](@riemannian-metric). Take the limit superior of those maxima as the path index tends to infinity, then the infimum over the competing sequences."
+      "For each <Ref to=\"contexts-metric-deformation-competing-sequence-of-paths\">sequence of paths</Ref> in the <Ref to=\"def-filling-path-class\">fixed class</Ref>, take the maximum <Ref to=\"def-relative-perimeter\">relative perimeter</Ref> of the <Ref to=\"competing-path-filling\">fillings at each time</Ref> in the chosen <Ref to=\"riemannian-metric\">metric</Ref>. Take the limit superior of those maxima as the path index tends to infinity, then the infimum over the competing sequences."
     ]
   },
   "parts/lem-metric-width-gap/width-bounds.mdx": {
     "W_{\\mathrm{good}}(U;h)+s\\eps(U)\\leq W_{h_s}(\\mathcal S[\\Omega^{\\mathrm{ref}}])\\leq(1+s)\\bigl(W_{\\mathrm{good}}(U;h)+\\eta\\bigr).": [
       "parts-lem-metric-width-gap-width-bounds-width-throughout-the-deformation",
       "Width throughout the deformation",
-      "For each allowed parameter the [fixed-class width](@eq-fixed-class-width) in the [deformed metric](@deformed-metric-h-s) lies between the background good width plus the parameter times the localization constant, and the product of one plus the parameter with the sum of the background good width and the tolerance."
+      "For each allowed parameter the <Ref to=\"eq-fixed-class-width\">fixed-class width</Ref> in the <Ref to=\"deformed-metric-h-s\">deformed metric</Ref> lies between the background good width plus the parameter times the localization constant, and the product of one plus the parameter with the sum of the background good width and the tolerance."
     ],
     "0\\leq s\\leq a": "deformation-parameter"
   },
@@ -111,7 +111,7 @@
     "\\limsup_{j\\to\\infty}\\mathcal H^n_{g_j}(S_j)\\le H<\\infty,\n\\qquad \\operatorname{index}_{g_j}(S_j)\\le1 .": [
       "statements-lem-local-compactness-area-and-index-hypotheses",
       "Area and index hypotheses",
-      "The upper limit of the model areas is bounded by the fixed finite area budget, and each model hypersurface has [index](@free-boundary-morse-index) at most one in its own metric."
+      "The upper limit of the model areas is bounded by the fixed finite area budget, and each model hypersurface has <Ref to=\"free-boundary-morse-index\">index</Ref> at most one in its own metric."
     ],
     "S_j\\subset (X_j,g_j)": [
       "statements-lem-local-compactness-model-hypersurfaces",
@@ -142,7 +142,7 @@
     "V": [
       "statements-lem-local-compactness-limit-varifold",
       "Limit varifold",
-      "Local weak limit of the model hypersurfaces on the identified regions. It is [stationary with free boundary](@def-stationary#statement.free-boundary)."
+      "Local weak limit of the model hypersurfaces on the identified regions. It is <Ref to=\"def-stationary#statement.free-boundary\">stationary with free boundary</Ref>."
     ],
     "g": "riemannian-metric",
     "H": [
@@ -387,7 +387,7 @@
     "S=\\operatorname{spt}V": [
       "exhaustion-unweighted-support",
       "Unweighted limiting support",
-      "Count each connected component of the limiting support once when computing the [support index](@support-index)."
+      "Count each connected component of the limiting support once when computing the <Ref to=\"support-index\">support index</Ref>."
     ],
     "Q_g": "morse-index-second-variation",
     "n>2": [
@@ -490,7 +490,7 @@
     "a_U(t) := \\mathcal{H}^n(\\Gamma_t\\cap U) = \\Per(\\Omega_t;U),\n\\qquad\nv_U(t) := \\mathcal{H}^{n+1}(\\Omega_t\\cap U),\\qquad t\\in[0,1].": [
       "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
       "Area and volume inside the domain",
-      "At each sweepout time the first function measures the area of the [slice](@notes-preliminaries-sweepout-slice) inside the open domain, equivalently the localized [perimeter](@def-relative-perimeter). The second measures the volume occupied there by the filling."
+      "At each sweepout time the first function measures the area of the <Ref to=\"notes-preliminaries-sweepout-slice\">slice</Ref> inside the open domain, equivalently the localized <Ref to=\"def-relative-perimeter\">perimeter</Ref>. The second measures the volume occupied there by the filling."
     ],
     "U": "def-good-set",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
@@ -502,7 +502,7 @@
     "\\Per(U)=\\mathbf M(\\partial_I U)>0": [
       "notes-no-escape-to-infinity-interior-face-mass",
       "Interior face mass",
-      "The [relative perimeter](@def-relative-perimeter) of the fixed good set is the mass of its interior face and is strictly positive."
+      "The <Ref to=\"def-relative-perimeter\">relative perimeter</Ref> of the fixed good set is the mass of its interior face and is strictly positive."
     ],
     "\\overline{U}": "notes-abstract-closure-of-the-good-set",
     "v_U(0)=0": [
@@ -551,12 +551,12 @@
     "W_{h_a}(\\mathcal S[\\Omega^{\\mathrm{ref}}])>W_{h}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": [
       "statements-lem-metric-width-gap-endpoint-width-increase",
       "Endpoint width increase",
-      "In the [fixed class](@def-filling-path-class), the width at the final deformed background metric strictly exceeds the initial width."
+      "In the <Ref to=\"def-filling-path-class\">fixed class</Ref>, the width at the final deformed background metric strictly exceeds the initial width."
     ],
     "W_{h_s}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": [
       "statements-lem-metric-width-gap-the-fixed-class-width-measured-in-the-background",
       "Notation in Lemma 7.8",
-      "The [fixed-class width](@eq-fixed-class-width) measured in the background metric deformed at this parameter."
+      "The <Ref to=\"eq-fixed-class-width\">fixed-class width</Ref> measured in the background metric deformed at this parameter."
     ],
     "s\\in[0,a]": "deformation-parameter"
   },
@@ -578,7 +578,7 @@
     "\\operatorname{spt}\\psi": [
       "statements-prop-compact-detection-support-of-the-cutoff",
       "Support of the cutoff",
-      "The closure of the set where the [cutoff](@deformation-cutoff) is nonzero. A realizing component must meet this closed set."
+      "The closure of the set where the <Ref to=\"deformation-cutoff\">cutoff</Ref> is nonzero. A realizing component must meet this closed set."
     ],
     "(1+a)\\bigl(W_{\\mathrm{good}}(U;h)+\\eta\\bigr)+o(1)": [
       "statements-prop-compact-detection-uniform-upper-area-bound",
@@ -681,7 +681,7 @@
     "s\\in D": [
       "proofs-prop-compact-detection-at-every-chosen-parameter-the-deformed-generic",
       "In the proof of Proposition 7.10",
-      "At each chosen parameter, the deformed metric belongs to the [generic set](@generic-metrics) of the [compact realization theorem](@thm-prescribed-realization), so the width has a regular realization."
+      "At each chosen parameter, the deformed metric belongs to the <Ref to=\"generic-metrics\">generic set</Ref> of the <Ref to=\"thm-prescribed-realization\">compact realization theorem</Ref>, so the width has a regular realization."
     ],
     "b\\mapsto b_s": [
       "proofs-prop-compact-detection-at-fixed-parameter-multiply-a-smooth-metric",
@@ -809,7 +809,7 @@
     "\\mathcal{H}^n(\\Gamma_{t'}) \\geq W_{\\mathrm{good}}(U)\n\\qquad\\text{and}\\qquad\n\\mathcal{H}^n(\\Gamma_{t'}\\cap \\overline{U}) \\geq \\eps(U).": [
       "statements-prop-non-escape-one-slice-satisfies-both-bounds",
       "One slice satisfies both bounds",
-      "Every good sweepout has a single time when the total slice area is at least the [good width](@def-good-sweepout) and the area in the closed domain is at least the positive constant attached to the domain."
+      "Every good sweepout has a single time when the total slice area is at least the <Ref to=\"def-good-sweepout\">good width</Ref> and the area in the closed domain is at least the positive constant attached to the domain."
     ],
     "U": "def-good-set",
     "\\br{\\Omega_t}": "def-sweepout",
@@ -876,7 +876,7 @@
     "\\br{\\Xi_t}_{t\\in[0,1]}": [
       "statements-lem-nested-sweepout-small-intersection-continuous-path-of-modified-fillings",
       "Continuous path of modified fillings",
-      "This path obeys [sweepout continuity](@def-sweepout#statement.continuity) and the local support and total perimeter bounds."
+      "This path obeys <Ref to=\"def-sweepout#statement.continuity\">sweepout continuity</Ref> and the local support and total perimeter bounds."
     ],
     "\\Xi_0 = E": [
       "statements-lem-nested-sweepout-small-intersection-the-path-starts-at-the-originally-prescribed",
@@ -1001,17 +1001,17 @@
     "\\eps := \\min\\Bigl\\{ \\tfrac{1}{4}\\, c(U)^{-1} \\eps_0^{\\frac{n}{n+1}},\\ \\tfrac{1}{20}\\,\\Per(U) \\Bigr\\}.": [
       "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
       "Localization area threshold",
-      "Choose the smaller of one quarter of the [isoperimetric](@eq-rel-isoperimetric) lower bound at the chosen volume threshold and one twentieth of the interior face mass."
+      "Choose the smaller of one quarter of the <Ref to=\"eq-rel-isoperimetric\">isoperimetric</Ref> lower bound at the chosen volume threshold and one twentieth of the interior face mass."
     ],
     "\\mathbf{M}(\\partial_I E\\llcorner U) \\;\\geq\\; c(U)^{-1} \\eps_0^{\\frac{n}{n+1}} \\;\\geq\\; 4\\eps \\;>\\; 2\\eps,": [
       "proofs-lem-nested-sweepout-small-intersection-two-substantial-phases",
       "Two substantial phases",
-      "When both phases occupy at least the threshold volume inside the domain, [relative isoperimetry](@eq-rel-isoperimetric) bounds the interior perimeter below by at least four times the chosen area threshold, hence strictly more than twice that threshold."
+      "When both phases occupy at least the threshold volume inside the domain, <Ref to=\"eq-rel-isoperimetric\">relative isoperimetry</Ref> bounds the interior perimeter below by at least four times the chosen area threshold, hence strictly more than twice that threshold."
     ],
     "Q_{i,t}=U^+\\cap\\bigl(W_{i-1}\\cup(B_i'\\cap\\{h_i<t\\})\\bigr).": [
       "proofs-lem-nested-sweepout-small-intersection-moving-cut-in-one-ball",
       "Moving cut in one ball",
-      "Inside the [enlarged domain](@proofs-lem-nested-sweepout-small-intersection-outer-parallel-domain) take the union of the previously swept balls and the part of the [current ball](@proofs-lem-nested-sweepout-small-intersection-the-indexed-coordinate-ball-at-this-selected) below the moving level. Remove this region in case A and adjoin it in case B."
+      "Inside the <Ref to=\"proofs-lem-nested-sweepout-small-intersection-outer-parallel-domain\">enlarged domain</Ref> take the union of the previously swept balls and the part of the <Ref to=\"proofs-lem-nested-sweepout-small-intersection-the-indexed-coordinate-ball-at-this-selected\">current ball</Ref> below the moving level. Remove this region in case A and adjoin it in case B."
     ],
     "\\eps_0": "eq-value-of-eps0",
     "\\eps": "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
@@ -1191,12 +1191,12 @@
     "W_{\\mathrm{good}}(U)\\leq\\max\\bigl\\{A_{\\widehat U}+\\tfrac32\\,\\Per(U)+\\delta,\\ \\tfrac{13}{5}\\,\\Per(U)\\bigr\\},": [
       "proofs-lem-barU-slice-outside-width-of-the-joined-path",
       "Width of the joined path",
-      "The good width is bounded by the larger of the clipped-path bound with its tolerance and the connector bound. [Equation (7.1)](@eq-width-chain) rules out the connector as the larger term."
+      "The good width is bounded by the larger of the clipped-path bound with its tolerance and the connector bound. <Ref to=\"eq-width-chain\">Equation (7.1)</Ref> rules out the connector as the larger term."
     ],
     "\\mathcal{H}^n(\\widehat\\Gamma_{t_*}\\setminus\\widehat U)\n=\\mathcal{H}^n(\\widehat\\Gamma_{t_*})-\\mathcal{H}^n(\\widehat\\Gamma_{t_*}\\cap\\widehat U)\n<\\bigl(W_{\\mathrm{good}}(U)-3\\delta\\bigr)-(A_{\\widehat U}-\\delta)\\leq\\tfrac32\\,\\Per(U)-\\delta ,": [
       "proofs-lem-barU-slice-outside-subtracting-interior-slice-area",
       "Subtracting interior slice area",
-      "At the selected regular time subtract the area inside the rounded domain from the whole slice area. The near-maximal inside area and the [height bound](@eq-nested-replacement) leave strictly less than the displayed outside-area budget."
+      "At the selected regular time subtract the area inside the rounded domain from the whole slice area. The near-maximal inside area and the <Ref to=\"eq-nested-replacement\">height bound</Ref> leave strictly less than the displayed outside-area budget."
     ],
     "U": "def-good-set",
     "A_{\\widehat U}:=\\sup_{t\\in[0,1]}\\mathcal{H}^n(\\widehat{\\Gamma}_t\\cap \\widehat U)": [
@@ -1218,7 +1218,7 @@
     "E=\\widehat U": [
       "proofs-lem-barU-slice-outside-use-the-rounded-domain-as-the-initial",
       "In the proof of Lemma 7.4",
-      "Use the rounded domain as the initial filling in the expansion part of [Lemma 7.2](@lem-nested-sweepout-small-intersection)."
+      "Use the rounded domain as the initial filling in the expansion part of <Ref to=\"lem-nested-sweepout-small-intersection\">Lemma 7.2</Ref>."
     ],
     "\\Xi_1\\supset U": [
       "proofs-lem-barU-slice-outside-the-final-smooth-filling-of-the-connector",
@@ -1269,7 +1269,7 @@
     "S := \\bigl\\{t\\in[0,1] : a_U(t) < \\tfrac32\\eps\\bigr\\}\\ni 0,1 .": [
       "proofs-prop-non-escape-times-with-small-interior-area",
       "Times with small interior area",
-      "Collect exactly the times for which the [area inside the open domain](@notes-no-escape-to-infinity-area-and-volume-inside-the-domain) is strictly below three halves of the chosen threshold. Both endpoints belong."
+      "Collect exactly the times for which the <Ref to=\"notes-no-escape-to-infinity-area-and-volume-inside-the-domain\">area inside the open domain</Ref> is strictly below three halves of the chosen threshold. Both endpoints belong."
     ],
     "S_- := \\br{t\\in S : v_U(t)<\\eps_0}\\ni 0,\n\\qquad\nS_+ := \\br{t\\in S : v_U(t)>\\mathcal{H}^{n+1}(U)-\\eps_0}\\ni 1 .": [
       "proofs-prop-non-escape-small-and-large-volume-times",
@@ -1294,7 +1294,7 @@
     "A_i:=\\inf\\bigl\\{\\mathbf{M}(\\partial_I E) : \\allowbreak E\\in\\mathcal{O}_i\\bigr\\},\\quad i=0,1.": [
       "proofs-prop-non-escape-infimum-between-obstacles",
       "Infimum between obstacles",
-      "For each of the two [obstacle classes](@proofs-prop-non-escape-initial-obstacle-class) take the infimum of interior boundary masses of its competitors. The [final class](@proofs-prop-non-escape-final-obstacle-class) uses the opposite side of the cut."
+      "For each of the two <Ref to=\"proofs-prop-non-escape-initial-obstacle-class\">obstacle classes</Ref> take the infimum of interior boundary masses of its competitors. The <Ref to=\"proofs-prop-non-escape-final-obstacle-class\">final class</Ref> uses the opposite side of the cut."
     ],
     "A_i\\ \\le\\ 2\\,\\Per(U)+\\tfrac32\\,\\Per(U)=\\tfrac72\\,\\Per(U),\\qquad i=0,1.": [
       "proofs-prop-non-escape-upper-bound-for-cap-infima",
@@ -1314,7 +1314,7 @@
     "\\tfrac72\\,\\Per(U)+2\\delta+\\Per(U)+\\eps_1<5\\,\\Per(U).": [
       "proofs-prop-non-escape-endpoint-perimeter-budget",
       "Endpoint perimeter budget",
-      "Adding the cap bound, both smoothing errors and the local-change cost gives strictly less than five times the interior face mass, as required for a [good sweepout](@def-good-sweepout)."
+      "Adding the cap bound, both smoothing errors and the local-change cost gives strictly less than five times the interior face mass, as required for a <Ref to=\"def-good-sweepout\">good sweepout</Ref>."
     ],
     "\\eps_0": "eq-value-of-eps0",
     "\\eps": "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
@@ -1421,7 +1421,7 @@
     "s": [
       "proofs-prop-non-escape-a-single-original-comparison-time-furnished-by",
       "In the proof of Proposition 7.1",
-      "A single original comparison time furnished by the [regularization lemma](@lem-regularized-sweepout)."
+      "A single original comparison time furnished by the <Ref to=\"lem-regularized-sweepout\">regularization lemma</Ref>."
     ],
     "\\mathcal{H}^n(\\Gamma_s^\\flat)\\geq W_{\\mathrm{good}}(U)-2\\delta_0": [
       "proofs-prop-non-escape-at-that-comparison-time-the-original-area",
@@ -1661,17 +1661,17 @@
     "\\overline{\\widehat\\Omega_0}\\cap\\overline{\\widehat U}=\\varnothing": [
       "proofs-prop-non-escape-the-closed-initial-replacement-filling-misses-the",
       "In the proof of Proposition 7.1",
-      "The closed initial replacement filling misses the closed [rounded domain](@proofs-prop-non-escape-rounded-interior-domain)."
+      "The closed initial replacement filling misses the closed <Ref to=\"proofs-prop-non-escape-rounded-interior-domain\">rounded domain</Ref>."
     ],
     "\\overline{\\widehat U}\\subset\\widehat\\Omega_1": [
       "proofs-prop-non-escape-the-final-replacement-filling-contains-the-entire",
       "In the proof of Proposition 7.1",
-      "The final replacement filling contains the entire closed [rounded domain](@proofs-prop-non-escape-rounded-interior-domain)."
+      "The final replacement filling contains the entire closed <Ref to=\"proofs-prop-non-escape-rounded-interior-domain\">rounded domain</Ref>."
     ],
     "\\overline{\\widehat\\Omega_0}\\subset\\overline{\\Omega_{t_0}}": [
       "proofs-prop-non-escape-the-closure-of-the-initial-replacement-lies",
       "In the proof of Proposition 7.1",
-      "The closure of the initial replacement lies in the closure of the [first endpoint filling](@proofs-prop-non-escape-transition-interval)."
+      "The closure of the initial replacement lies in the closure of the <Ref to=\"proofs-prop-non-escape-transition-interval\">first endpoint filling</Ref>."
     ],
     "\\overline{\\widehat U}\\subset D\\subset\\Omega_{t_1}\\subset\\widehat\\Omega_1": [
       "proofs-prop-non-escape-the-rounded-closure-lies-inside-the-cut",
@@ -1682,7 +1682,7 @@
     "X_0:=\\widehat\\Omega_{t_*}\\setminus\\overline{\\widehat U}": [
       "proofs-prop-non-escape-for-the-initial-obstacle-remove-the-closed",
       "In the proof of Proposition 7.1",
-      "For the initial obstacle remove the closed [rounded domain](@proofs-prop-non-escape-rounded-interior-domain) from the selected interior filling."
+      "For the initial obstacle remove the closed <Ref to=\"proofs-prop-non-escape-rounded-interior-domain\">rounded domain</Ref> from the selected interior filling."
     ],
     "\\mathcal{O}_0": "proofs-prop-non-escape-initial-obstacle-class",
     "X_1:=\\widehat\\Omega_{t_*}\\cup\\widehat U": [
@@ -1724,7 +1724,7 @@
     "\\Xi_0\\cap\\overline{\\widehat U}=\\varnothing": [
       "proofs-prop-non-escape-the-initial-cap-filling-misses-even-the",
       "In the proof of Proposition 7.1",
-      "The initial cap filling misses even the closure of the [rounded domain](@proofs-prop-non-escape-rounded-interior-domain)."
+      "The initial cap filling misses even the closure of the <Ref to=\"proofs-prop-non-escape-rounded-interior-domain\">rounded domain</Ref>."
     ],
     "\\widehat U\\subset\\Xi_1": [
       "proofs-prop-non-escape-the-final-cap-filling-contains-the-rounded",
@@ -1749,7 +1749,7 @@
     "D=\\Xi_0": [
       "proofs-prop-non-escape-use-the-initial-cap-filling-as-the",
       "In the proof of Proposition 7.1",
-      "Use the initial cap filling as the prescribed obstacle in part II of the [extension lemma](@lem-extension)."
+      "Use the initial cap filling as the prescribed obstacle in part II of the <Ref to=\"lem-extension\">extension lemma</Ref>."
     ],
     "\\widehat\\Omega_0\\subset\\Xi_0": [
       "proofs-prop-non-escape-the-original-nested-initial-filling-lies-inside",
@@ -1774,19 +1774,19 @@
     "\\overline{\\Xi_0}\\subset\\widehat\\Omega_1": [
       "proofs-prop-non-escape-the-terminal-filling-stays-fixed-because-it",
       "In the proof of Proposition 7.1",
-      "The terminal filling stays fixed because it contains the closure of the prescribed [initial cap filling](@proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the)."
+      "The terminal filling stays fixed because it contains the closure of the prescribed <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">initial cap filling</Ref>."
     ],
     "\\{\\widetilde\\Omega_t\\}_{t\\in[0,1]}": "proofs-prop-non-escape-first-extended-family",
     "\\{\\widetilde\\Omega_t\\}": "proofs-prop-non-escape-first-extended-family",
     "D=\\Xi_1": [
       "proofs-prop-non-escape-use-the-final-cap-filling-as-the",
       "In the proof of Proposition 7.1",
-      "Use the final cap filling as the terminal obstacle in part I of the [extension lemma](@lem-extension)."
+      "Use the final cap filling as the terminal obstacle in part I of the <Ref to=\"lem-extension\">extension lemma</Ref>."
     ],
     "\\Xi_1\\subset\\widehat\\Omega_1=\\widetilde\\Omega_1": [
       "proofs-prop-non-escape-this-cap-filling-lies-inside-the-common",
       "In the proof of Proposition 7.1",
-      "This [cap filling](@proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the) lies inside the common terminal filling before the second extension."
+      "This <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">cap filling</Ref> lies inside the common terminal filling before the second extension."
     ],
     "\\Xi_1\\subset E\\subset\\widehat\\Omega_1": [
       "proofs-prop-non-escape-every-competitor-between-the-final-cap-filling",
@@ -1796,7 +1796,7 @@
     "\\widetilde\\Omega_0=\\Xi_0\\subset\\Xi_1": [
       "proofs-prop-non-escape-the-first-extended-path-begins-inside-the",
       "In the proof of Proposition 7.1",
-      "The first extended path begins inside the [final cap filling](@proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the)."
+      "The first extended path begins inside the <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">final cap filling</Ref>."
     ],
     "\\{\\check\\Omega_t\\}_{t\\in[0,1]}": "proofs-prop-non-escape-second-extended-family",
     "\\{\\check\\Omega_t\\}": "proofs-prop-non-escape-second-extended-family",
@@ -1874,7 +1874,7 @@
     "W_{\\mathrm{good}}(U) = W(U) \\geq W_\\partial(U) \\geq 10\\,\\Per(U).\\tag{7.1}": [
       "eq-width-chain",
       "Good width and face area",
-      "The good width equals the ordinary width and is at least the [relative width](@def-relative-sweepout), which for a [good set](@def-good-set) is at least ten times its interior face mass."
+      "The good width equals the ordinary width and is at least the <Ref to=\"def-relative-sweepout\">relative width</Ref>, which for a <Ref to=\"def-good-set\">good set</Ref> is at least ten times its interior face mass."
     ]
   },
   "equations/eq-value-of-eps0.mdx": {
@@ -1895,7 +1895,7 @@
     "\\mathcal{H}^n(\\Gamma_t^\\flat) \\geq W_{\\mathrm{good}}(U) \\quad\\Longrightarrow\\quad \\mathcal{H}^n(\\Gamma_t^\\flat\\cap \\overline{U}) < \\eps .\\tag{7.4}": [
       "eq-contradiction-hyp",
       "Contradiction hypothesis",
-      "Assume that every original slice reaching the [good width](@def-good-sweepout) in total area has strictly less than the localization threshold of area in the closed domain. This negates the simultaneous conclusion of [Proposition 7.1](@prop-non-escape)."
+      "Assume that every original slice reaching the <Ref to=\"def-good-sweepout\">good width</Ref> in total area has strictly less than the localization threshold of area in the closed domain. This negates the simultaneous conclusion of <Ref to=\"prop-non-escape\">Proposition 7.1</Ref>."
     ]
   },
   "equations/eq-contradiction-hyp-tol.mdx": {
@@ -1909,7 +1909,7 @@
     "\\mathcal{H}^n(\\Gamma_t) \\geq W_{\\mathrm{good}}(U)-\\delta_0 \\quad\\Longrightarrow\\quad a_U(t)\\leq\\mathcal{H}^n(\\Gamma_t\\cap\\overline U) < \\eps .\\tag{7.6}": [
       "eq-large-slices-small-inside",
       "Large regularized slices",
-      "If the regularized area is at least the good width minus one height tolerance, the area in the closed domain is strictly below the localization threshold. The [open-domain area](@notes-no-escape-to-infinity-area-and-volume-inside-the-domain) is at most the closed-domain area."
+      "If the regularized area is at least the good width minus one height tolerance, the area in the closed domain is strictly below the localization threshold. The <Ref to=\"notes-no-escape-to-infinity-area-and-volume-inside-the-domain\">open-domain area</Ref> is at most the closed-domain area."
     ]
   },
   "equations/eq-end-of-gt-i.mdx": {
@@ -2017,7 +2017,7 @@
     "\\Omega'_t:=\\Omega''_{(t-\\theta)/(1-2\\theta)}": [
       "proofs-lem-regularized-sweepout-rescale-the-middle-time-affinely-to-the",
       "In the proof of Lemma 7.3",
-      "Rescale the middle time affinely to the unit interval and evaluate the [preliminary replacement](@lem-preliminary-modification) at that time."
+      "Rescale the middle time affinely to the unit interval and evaluate the <Ref to=\"lem-preliminary-modification\">preliminary replacement</Ref> at that time."
     ],
     "[\\theta,1-\\theta]": [
       "proofs-lem-regularized-sweepout-the-nonconstant-replacement-runs-only-in-the",
@@ -2039,7 +2039,7 @@
     "\\Per(\\Omega_0),\\Per(\\Omega_1)\\leq 5\\,\\Per(U)": [
       "proofs-lem-regularized-sweepout-the-good-sweepout-controls-both-original-endpoint",
       "In the proof of Lemma 7.3",
-      "The [good sweepout](@def-good-sweepout) controls both original endpoint perimeters by five times the interior face mass."
+      "The <Ref to=\"def-good-sweepout\">good sweepout</Ref> controls both original endpoint perimeters by five times the interior face mass."
     ]
   },
   "summaries/prop-non-escape.mdx": {
@@ -2059,38 +2059,38 @@
     "E_j=\\widetilde\\Omega^j_{t_j}": [
       "localized-selected-filling",
       "The selected filling",
-      "Take the filling at the time supplied by [slice non-escape](@prop-non-escape) in this tightened sweepout."
+      "Take the filling at the time supplied by <Ref to=\"prop-non-escape\">slice non-escape</Ref> in this tightened sweepout."
     ],
     "\\Gamma_j=\\partial_I E_j": [
       "localized-selected-slice",
       "The selected slice",
-      "The reduced interior boundary of this [filling](@localized-selected-filling) satisfies both estimates at the same time."
+      "The reduced interior boundary of this <Ref to=\"localized-selected-filling\">filling</Ref> satisfies both estimates at the same time."
     ],
     "\\Per(E_j)\\ge W_{\\mathrm{good}}(U),\\qquad\n\\mathcal H^n(\\Gamma_j\\cap\\overline U)\\ge\\eps(U)>0.": [
       "localized-slice-estimates",
       "Width and local mass on one slice",
-      "[Slice non-escape](@prop-non-escape) gives these simultaneous bounds with the same positive constant for every sweepout."
+      "<Ref to=\"prop-non-escape\">Slice non-escape</Ref> gives these simultaneous bounds with the same positive constant for every sweepout."
     ],
     "\\Per(E_j)\\le \\max_t\\Per(\\widetilde\\Omega_t^j)\\to W_{\\mathrm{good}}(U)": [
       "localized-slice-height-squeeze",
       "Area of the selected slices",
-      "The good width bounds the area from below and the [tightened sweepout heights](@tightening-deformed-heights) bound it from above."
+      "The good width bounds the area from below and the <Ref to=\"tightening-deformed-heights\">tightened sweepout heights</Ref> bound it from above."
     ],
     "V_j=V_{E_j}=|\\Gamma_j|": [
       "localized-slice-varifold",
       "Varifold of the localized slice",
-      "This multiplicity-one varifold records the area and tangent planes of the [selected slice](@localized-selected-slice)."
+      "This multiplicity-one varifold records the area and tangent planes of the <Ref to=\"localized-selected-slice\">selected slice</Ref>."
     ],
     "V": [
       "localized-stationary-varifold",
       "Localized stationary limit",
-      "A locally weak subsequential limit of the [selected varifolds](@localized-slice-varifold). [Tightening](@prop-pt-minimizing) gives free boundary stationarity."
+      "A locally weak subsequential limit of the <Ref to=\"localized-slice-varifold\">selected varifolds</Ref>. <Ref to=\"prop-pt-minimizing\">Tightening</Ref> gives free boundary stationarity."
     ],
     "\\overline U": "notes-abstract-closure-of-the-good-set",
     "\\|V\\|(\\overline U)\\ge\\limsup_j\\|V_j\\|(\\overline U)\\ge\\eps(U)>0.": [
       "localized-closed-set-mass",
       "Mass retained on the compact closure",
-      "For locally weak convergence, mass on a compact set is upper semicontinuous. Applying this to the [closure](@notes-abstract-closure-of-the-good-set) preserves the positive lower bound on the selected slices."
+      "For locally weak convergence, mass on a compact set is upper semicontinuous. Applying this to the <Ref to=\"notes-abstract-closure-of-the-good-set\">closure</Ref> preserves the positive lower bound on the selected slices."
     ],
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
     "U": "def-good-set"
@@ -2109,18 +2109,18 @@
     "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])>\\max\\{\\Per_{k}(E_0),\\Per_{k}(E_1)\\},": [
       "statements-thm-prescribed-realization-strict-endpoint-gap",
       "Strict endpoint gap",
-      "Measure both prescribed endpoint [perimeters](@def-relative-perimeter) in the fixed metric. The [width of the class](@eq-fixed-class-width) must strictly exceed the larger endpoint perimeter."
+      "Measure both prescribed endpoint <Ref to=\"def-relative-perimeter\">perimeters</Ref> in the fixed metric. The <Ref to=\"eq-fixed-class-width\">width of the class</Ref> must strictly exceed the larger endpoint perimeter."
     ],
     "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])=\\sum_{i=1}^{\\ell} m_i\\,\\mathcal H^n_{k}(\\Sigma_i),\n\\allowbreak\\qquad \\sum_{i=1}^{\\ell}\\operatorname{index}_{k}(\\Sigma_i)\\le1.": [
       "statements-thm-prescribed-realization-realization-with-support-index-at-most-one",
       "Realization with support index at most one",
-      "Add the component areas with their positive integer multiplicities to obtain the width. Sum the [indices](@free-boundary-morse-index) of the distinct components once each to get the [support index](@support-index), which is at most one."
+      "Add the component areas with their positive integer multiplicities to obtain the width. Sum the <Ref to=\"free-boundary-morse-index\">indices</Ref> of the distinct components once each to get the <Ref to=\"support-index\">support index</Ref>, which is at most one."
     ],
     "X": "notes-appendix-compact-ambient-manifold",
     "k": [
       "statements-thm-prescribed-realization-fixed-generic-metric",
       "Fixed metric in Claim D",
-      "Fix one [metric](@riemannian-metric) in the [generic set](@generic-metrics) chosen in [Claim D](@claim-realization-generic-candidates)."
+      "Fix one <Ref to=\"riemannian-metric\">metric</Ref> in the <Ref to=\"generic-metrics\">generic set</Ref> chosen in <Ref to=\"claim-realization-generic-candidates\">Claim D</Ref>."
     ],
     "\\mathcal S[\\Omega^{\\mathrm{ref}}]": "def-filling-path-class",
     "E_0,E_1": [
@@ -2151,7 +2151,7 @@
     "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])=\n\\inf_{\\substack{\\Omega\\ \\text{a filling path}\\\\\n\\Omega(0)=E_0,\\ \\Omega(1)=E_1}}\n\\ \\max_{t\\in[0,1]}\\Per_k(\\Omega(t)).": [
       "proofs-thm-prescribed-realization-prescribed-width",
       "Width with exact endpoints",
-      "Take the infimum of the maximum perimeter over [filling paths](@filling-path) with the two [prescribed endpoints](@statements-thm-prescribed-realization-prescribed-endpoints). Claim A identifies this value with the width of the original class."
+      "Take the infimum of the maximum perimeter over <Ref to=\"filling-path\">filling paths</Ref> with the two <Ref to=\"statements-thm-prescribed-realization-prescribed-endpoints\">prescribed endpoints</Ref>. Claim A identifies this value with the width of the original class."
     ],
     "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])>\\max\\{\\Per_k(E_0),\\Per_k(E_1)\\},": "statements-thm-prescribed-realization-strict-endpoint-gap",
     "(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "minimizing-filling-path-sequence",
@@ -2160,30 +2160,30 @@
     "\\begin{gathered}\n\\widehat\\Omega^i(0)=E_0,\\qquad \\widehat\\Omega^i(1)=E_1,\\\\\n\\max_{t\\in[0,1]}\\Per_k(\\widehat\\Omega^i(t))\\longrightarrow W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]),\\\\\n\\objref{critical-set-of-paths}{\\mathcal C(\\{\\widehat\\Omega^i\\})}\n=\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.\n\\end{gathered}": [
       "exact-endpoint-sequence-replacement",
       "Exact endpoint replacement",
-      "Each replacement starts and ends at the prescribed fillings. The maximum perimeters still tend to the class width and the [critical set](@critical-set-of-paths) is preserved."
+      "Each replacement starts and ends at the prescribed fillings. The maximum perimeters still tend to the class width and the <Ref to=\"critical-set-of-paths\">critical set</Ref> is preserved."
     ]
   },
   "proofs/claim-realization-exact-fillings.mdx": {
     "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": [
       "proofs-thm-prescribed-realization-use-equation-7-1-with-the-fixed-compact",
       "In the proof of Theorem 7.9",
-      "Use [Equation (7.14)](@eq-fixed-class-width) with the fixed compact metric and the [prescribed filling class](@def-filling-path-class)."
+      "Use <Ref to=\"eq-fixed-class-width\">Equation (7.14)</Ref> with the fixed compact metric and the <Ref to=\"def-filling-path-class\">prescribed filling class</Ref>."
     ],
     "\\mathcal S[\\Omega^{\\mathrm{ref}}]": "def-filling-path-class",
     "E": [
       "proofs-thm-prescribed-realization-a-finite-perimeter-filling-identified-up-to-volume",
       "In the proof of Theorem 7.9",
-      "The [filling](@notes-preliminaries-filling-current) to which the relative boundary map is applied."
+      "The <Ref to=\"notes-preliminaries-filling-current\">filling</Ref> to which the relative boundary map is applied."
     ],
     "E\\mapsto[\\partial\\llrr{E}]": [
       "proofs-thm-prescribed-realization-boundary-projection",
       "Relative boundary map",
-      "Send a filling to the [relative class](@def-relative-cycle) of its full mod-two boundary. A filling and its complement have the same projection."
+      "Send a filling to the <Ref to=\"def-relative-cycle\">relative class</Ref> of its full mod-two boundary. A filling and its complement have the same projection."
     ],
     "\\partial_I E": [
       "proofs-thm-prescribed-realization-send-a-filling-to-the-relative-class",
       "Relative boundary class",
-      "Send a filling to the [relative class](@def-relative-cycle) of its full mod-two boundary. A filling and its complement have the same projection."
+      "Send a filling to the <Ref to=\"def-relative-cycle\">relative class</Ref> of its full mod-two boundary. A filling and its complement have the same projection."
     ],
     "\\partial X": [
       "proofs-thm-prescribed-realization-the-physical-boundary-of-the-compact-ambient",
@@ -2193,7 +2193,7 @@
     "\\Per_k(E)": [
       "proofs-thm-prescribed-realization-perimeter-in-the-fixed-metric",
       "Perimeter in the fixed metric",
-      "The [relative perimeter](@def-relative-perimeter) of the filling in the fixed metric."
+      "The <Ref to=\"def-relative-perimeter\">relative perimeter</Ref> of the filling in the fixed metric."
     ],
     "|D|=\\operatorname{Vol}_k(D)": [
       "proofs-thm-prescribed-realization-volume-in-the-fixed-metric",
@@ -2208,7 +2208,7 @@
     "|T|": [
       "proofs-thm-prescribed-realization-canonical-boundary-varifold",
       "Canonical boundary varifold",
-      "Form the rectifiable varifold of the unique [representative](@def-canonical-rep) with no mass on the physical wall."
+      "Form the rectifiable varifold of the unique <Ref to=\"def-canonical-rep\">representative</Ref> with no mass on the physical wall."
     ],
     "\\mathbf M(\\partial_I E)=\\Per_k(E)": [
       "proofs-thm-prescribed-realization-the-mass-of-the-projected-relative-class",
@@ -2218,12 +2218,12 @@
     "E(t)": [
       "proofs-thm-prescribed-realization-one-strong-path-with-the-two-prescribed",
       "In the proof of Theorem 7.9",
-      "One [filling path](@filling-path) with the two prescribed endpoint fillings."
+      "One <Ref to=\"filling-path\">filling path</Ref> with the two prescribed endpoint fillings."
     ],
     "F(t)": [
       "proofs-thm-prescribed-realization-a-second-strong-path-with-those-same",
       "In the proof of Theorem 7.9",
-      "A second [filling path](@filling-path) with those same two individual endpoints."
+      "A second <Ref to=\"filling-path\">filling path</Ref> with those same two individual endpoints."
     ],
     "(E(t)\\setminus D_s)\\cup(F(t)\\cap D_s).": [
       "proofs-thm-prescribed-realization-endpoint-preserving-homotopy-of-fillings",
@@ -2233,7 +2233,7 @@
     "F": [
       "proofs-thm-prescribed-realization-the-second-path-of-fillings-in-the",
       "In the proof of Theorem 7.9",
-      "The second [filling path](@filling-path) in the endpoint-preserving interpolation."
+      "The second <Ref to=\"filling-path\">filling path</Ref> in the endpoint-preserving interpolation."
     ],
     "D": [
       "proofs-thm-prescribed-realization-in-the-symmetric-difference-continuity-estimate-this-denotes",
@@ -2288,7 +2288,7 @@
     "\\mathbf M": [
       "proofs-thm-prescribed-realization-the-relative-mass-norm-of-a-cycle",
       "In the proof of Theorem 7.9",
-      "The relative mass norm of a cycle class is the mass of its [canonical representative](@def-canonical-rep)."
+      "The relative mass norm of a cycle class is the mass of its <Ref to=\"def-canonical-rep\">canonical representative</Ref>."
     ],
     "\\partial\\llrr E": [
       "proofs-thm-prescribed-realization-the-entire-current-boundary-of-the-filling",
@@ -2414,28 +2414,28 @@
     "\\varphi_i:\\{0,\\ldots,N_i\\}\\longrightarrow\\mathbf Z_n(X,\\partial X;\\mathbb Z_2)": [
       "prescribed-discrete-cycle-path",
       "Discrete path of relative cycles",
-      "The vertices are indexed from zero to the number of edges. Each vertex is a [relative cycle](@def-relative-cycle)."
+      "The vertices are indexed from zero to the number of edges. Each vertex is a <Ref to=\"def-relative-cycle\">relative cycle</Ref>."
     ],
     "\\varphi_i(0)=\\partial_I E_0,\\qquad\n\\varphi_i(N_i)=\\partial_I E_1.": [
       "prescribed-discrete-end-cycles",
       "Endpoint cycles",
-      "The first and last vertices are the relative boundaries of the [prescribed fillings](@statements-thm-prescribed-realization-prescribed-endpoints)."
+      "The first and last vertices are the relative boundaries of the <Ref to=\"statements-thm-prescribed-realization-prescribed-endpoints\">prescribed fillings</Ref>."
     ],
     "\\begin{aligned}\nf_i&:=\\max_{0\\le a<N_i}\\mathbf M_k\\bigl(\\varphi_i(a+1)-\\varphi_i(a)\\bigr)\\longrightarrow0,\\\\\nH_i&:=\\max_{0\\le a\\le N_i}\\mathbf M_k(\\varphi_i(a))\\longrightarrow W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]).\n\\end{aligned}": [
       "prescribed-discretization-estimates",
       "Fineness and height",
-      "The [largest mass step](@proofs-thm-prescribed-realization-the-maximal-mass-jump-of-the-finite) tends to zero. The [largest vertex mass](@proofs-thm-prescribed-realization-discrete-height) tends to the class width."
+      "The <Ref to=\"proofs-thm-prescribed-realization-the-maximal-mass-jump-of-the-finite\">largest mass step</Ref> tends to zero. The <Ref to=\"proofs-thm-prescribed-realization-discrete-height\">largest vertex mass</Ref> tends to the class width."
     ],
     "\\widetilde\\varphi_i:[0,1]\\to\\mathbf Z_n(X,\\partial X;\\mathbb Z_2)": [
       "prescribed-interpolated-cycle-path",
       "Interpolated cycle path",
-      "The [relative cycles](@def-relative-cycle) vary continuously in the mass norm. Choosing the initial filling determines a [lift](@claim-realization-boundary-cover)."
+      "The <Ref to=\"def-relative-cycle\">relative cycles</Ref> vary continuously in the mass norm. Choosing the initial filling determines a <Ref to=\"claim-realization-boundary-cover\">lift</Ref>."
     ],
     "\\widetilde\\Omega^i": "filling-path",
     "\\begin{gathered}\n\\widetilde\\varphi_i(a/N_i)=\\varphi_i(a)\\quad(0\\le a\\le N_i),\\\\\n\\partial_I\\widetilde\\Omega^i(t)=\\widetilde\\varphi_i(t),\\qquad\n\\widetilde\\Omega^i(0)=E_0,\\quad\\widetilde\\Omega^i(1)=E_1.\n\\end{gathered}": [
       "prescribed-interpolated-end-fillings",
       "Lift with exact endpoints",
-      "Interpolation retains every vertex. At every time the cycle is the relative boundary of its [filling](@notes-preliminaries-filling-current), and both endpoint fillings are preserved."
+      "Interpolation retains every vertex. At every time the cycle is the relative boundary of its <Ref to=\"notes-preliminaries-filling-current\">filling</Ref>, and both endpoint fillings are preserved."
     ],
     "0\\le a<N_i": "prescribed-discrete-cycle-path",
     "\\sup_{s,t\\in[a/N_i,(a+1)/N_i]}\n\\mathbf M_k\\bigl(\\widetilde\\varphi_i(s)-\\widetilde\\varphi_i(t)\\bigr)\n\\le C_0 f_i,": "proofs-thm-prescribed-realization-maximum-possible-mass-oscillation-on-an-interpolated",
@@ -2443,7 +2443,7 @@
     "(X,k)": [
       "prescribed-compact-metric-model",
       "Compact Riemannian model",
-      "Here the compact manifold with boundary carries the fixed [smooth metric](@riemannian-metric) used for mass and perimeter."
+      "Here the compact manifold with boundary carries the fixed <Ref to=\"riemannian-metric\">smooth metric</Ref> used for mass and perimeter."
     ],
     "\\objref{critical-set-of-paths}{\\mathcal C(\\{\\varphi_i\\})}\n\\subset\n\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.": "critical-set-of-paths"
   },
@@ -2467,7 +2467,7 @@
     "\\eta_i\\downarrow0": [
       "proofs-thm-prescribed-realization-choose-positive-strong-tolerances-tending-down-to",
       "In the proof of Theorem 7.9",
-      "Choose positive tolerances tending down to zero for approximation of successive paths in the topology of [(sw2)](@def-sweepout#statement.continuity)."
+      "Choose positive tolerances tending down to zero for approximation of successive paths in the topology of <Ref to=\"def-sweepout#statement.continuity\">(sw2)</Ref>."
     ],
     "i": [
       "proofs-thm-prescribed-realization-index-of-the-path-in-the-minimizing",
@@ -2513,7 +2513,7 @@
     "F_j,G_j\\to E": [
       "proofs-thm-prescribed-realization-the-two-hypothetical-bad-samples-converge-to",
       "In the proof of Theorem 7.9",
-      "The two hypothetical bad samples converge to the same filling in the [distance for (sw2)](@filling-distance)."
+      "The two hypothetical bad samples converge to the same filling in the <Ref to=\"filling-distance\">distance for (sw2)</Ref>."
     ],
     "\\delta>0": [
       "proofs-thm-prescribed-realization-a-positive-step-allowance-chosen-below-the",
@@ -2676,7 +2676,7 @@
     "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])-\\gamma/2": [
       "proofs-thm-prescribed-realization-the-tightening-is-inactive-below-the-width",
       "In the proof of Theorem 7.9",
-      "The tightening is inactive below the width minus half the [endpoint gap](@proofs-thm-prescribed-realization-endpoint-gap)."
+      "The tightening is inactive below the width minus half the <Ref to=\"proofs-thm-prescribed-realization-endpoint-gap\">endpoint gap</Ref>."
     ],
     "C": [
       "proofs-thm-prescribed-realization-the-chosen-mass-ceiling-bounds-all-sufficiently",
@@ -2720,7 +2720,7 @@
     "V": [
       "proofs-thm-prescribed-realization-the-candidate-limiting-varifold-under-discussion-in",
       "In the proof of Theorem 7.9",
-      "The candidate limiting varifold under discussion. In the annular argument it is a critical vertex limit [stationary with free boundary](@def-stationary#statement.free-boundary)."
+      "The candidate limiting varifold under discussion. In the annular argument it is a critical vertex limit <Ref to=\"def-stationary#statement.free-boundary\">stationary with free boundary</Ref>."
     ],
     "W_j\\Subset O_j": [
       "proofs-thm-prescribed-realization-choose-the-smaller-concentric-annulus-compactly-contained",
@@ -2815,7 +2815,7 @@
     "\\spt A_\\ell\\subset O_j,": [
       "proofs-thm-prescribed-realization-annular-support",
       "Annular support",
-      "At each step the difference is supported in the chosen larger annulus. Support here means support of the [canonical representative](@def-canonical-rep)."
+      "At each step the difference is supported in the chosen larger annulus. Support here means support of the <Ref to=\"def-canonical-rep\">canonical representative</Ref>."
     ],
     "\\mathbf M(A_\\ell-A_{\\ell-1})\\le\\delta,": [
       "proofs-thm-prescribed-realization-mass-fineness",
@@ -2905,7 +2905,7 @@
     "p(t)+A,\\qquad U+A+b(t),\\qquad U+a(1-t)+B,\n\\qquad 0\\le t\\le1.": [
       "proofs-thm-prescribed-realization-replacing-a-discrete-edge",
       "Replacing a discrete edge",
-      "First traverse the [old edge](@proofs-thm-prescribed-realization-the-old-mass-continuous-interpolated-edge-joining-the) with the first [terminal difference](@proofs-thm-prescribed-realization-terminal-values-of-the-two-respective-difference) added. At the second vertex introduce its lowering path, then run the first difference backwards with the second terminal difference fixed. Each piece uses the whole unit interval."
+      "First traverse the <Ref to=\"proofs-thm-prescribed-realization-the-old-mass-continuous-interpolated-edge-joining-the\">old edge</Ref> with the first <Ref to=\"proofs-thm-prescribed-realization-terminal-values-of-the-two-respective-difference\">terminal difference</Ref> added. At the second vertex introduce its lowering path, then run the first difference backwards with the second terminal difference fixed. Each piece uses the whole unit interval."
     ],
     "\\Delta_U(D)=\\mathbf M(U+D)-\\mathbf M(U)": [
       "proofs-thm-prescribed-realization-mass-increment",
@@ -2925,7 +2925,7 @@
     "\\Delta_U(D+D')=\\Delta_U(D)+\\Delta_U(D')": [
       "proofs-thm-prescribed-realization-for-disjointly-supported-differences-mass-increments-at",
       "In the proof of Theorem 7.9",
-      "For [disjointly supported differences](@proofs-thm-prescribed-realization-two-difference-cycles-with-disjoint-supports-for), mass increments at a fixed vertex add exactly. The estimate is used at discrete chain values."
+      "For <Ref to=\"proofs-thm-prescribed-realization-two-difference-cycles-with-disjoint-supports-for\">disjointly supported differences</Ref>, mass increments at a fixed vertex add exactly. The estimate is used at discrete chain values."
     ],
     "C_0\\delta_i": [
       "proofs-thm-prescribed-realization-each-interpolated-difference-value-lies-within-this",
@@ -2985,7 +2985,7 @@
     "p(t)+a(s),\\qquad U+a(s)+b(st),\\qquad U+a(s(1-t))+b(s)": [
       "proofs-thm-prescribed-realization-homotopy-of-edge-replacements",
       "Homotopy of edge replacements",
-      "At fixed progress traverse the [three indicated pieces](@proofs-thm-prescribed-realization-replacing-a-discrete-edge) in order. As progress goes from zero to one, neighboring deformations agree on their [vertex tracks](@proofs-thm-prescribed-realization-the-mass-continuous-difference-paths-at-the-first) and both prescribed endpoint fillings remain fixed."
+      "At fixed progress traverse the <Ref to=\"proofs-thm-prescribed-realization-replacing-a-discrete-edge\">three indicated pieces</Ref> in order. As progress goes from zero to one, neighboring deformations agree on their <Ref to=\"proofs-thm-prescribed-realization-the-mass-continuous-difference-paths-at-the-first\">vertex tracks</Ref> and both prescribed endpoint fillings remain fixed."
     ],
     "T+a(s)": [
       "proofs-thm-prescribed-realization-the-homotopy-track-of-the-first-vertex",
@@ -3004,7 +3004,7 @@
     "\\mathcal R": [
       "realization-metric-set",
       "Metrics in Claim D",
-      "For each metric in this [generic set](@generic-metrics), Claim D gives [properness](@claim-realization-generic-candidates#statement.properness), [nondegeneracy](@claim-realization-generic-candidates#statement.nondegeneracy) and [countability up to reparametrization](@claim-realization-generic-candidates#statement.countability)."
+      "For each metric in this <Ref to=\"generic-metrics\">generic set</Ref>, Claim D gives <Ref to=\"claim-realization-generic-candidates#statement.properness\">properness</Ref>, <Ref to=\"claim-realization-generic-candidates#statement.nondegeneracy\">nondegeneracy</Ref> and <Ref to=\"claim-realization-generic-candidates#statement.countability\">countability up to reparametrization</Ref>."
     ],
     "k\\in\\mathcal R": "realization-metric-set",
     "C^\\infty": "generic-metrics"
@@ -3022,7 +3022,7 @@
     "Y": [
       "proofs-thm-prescribed-realization-smooth-closed-double-of-the-original-manifold",
       "Smooth closed double of the original manifold",
-      "The proof first obtains a [generic set of metrics](@generic-metrics) on the closed double and then descends the conditions via the [restriction map](@metric-restriction-map)."
+      "The proof first obtains a <Ref to=\"generic-metrics\">generic set of metrics</Ref> on the closed double and then descends the conditions via the <Ref to=\"metric-restriction-map\">restriction map</Ref>."
     ],
     "N": [
       "proofs-thm-prescribed-realization-the-hypersurface-in-the-closed-double-on",
@@ -3057,7 +3057,7 @@
     "G_\\delta": [
       "proofs-thm-prescribed-realization-a-countable-intersection-of-open-sets-used",
       "In the proof of Theorem 7.9",
-      "A countable intersection of open sets. Here the open sets on the double are dense, so their intersection gives a [generic set of metrics](@generic-metrics)."
+      "A countable intersection of open sets. Here the open sets on the double are dense, so their intersection gives a <Ref to=\"generic-metrics\">generic set of metrics</Ref>."
     ],
     "\\bigcap_j G_j": [
       "proofs-thm-prescribed-realization-intersect-the-countably-many-open-dense-metric",
@@ -3093,7 +3093,7 @@
     "\\bigl(\\operatorname{Met}(X)\\setminus\\overline{r(O)}\\bigr)\n\\ \\cup\\ r(O\\cap G_j).": [
       "proofs-thm-prescribed-realization-open-dense-condition-for-extensions",
       "Open dense condition for extensions",
-      "For each basic open metric neighborhood upstairs and each dense open condition, retain downstairs metrics either outside the closure of its restriction or reached by restricting a metric in their intersection. Intersect these open dense sets to obtain the required [residual condition](@generic-metrics)."
+      "For each basic open metric neighborhood upstairs and each dense open condition, retain downstairs metrics either outside the closure of its restriction or reached by restricting a metric in their intersection. Intersect these open dense sets to obtain the required <Ref to=\"generic-metrics\">residual condition</Ref>."
     ],
     "k": "statements-thm-prescribed-realization-fixed-generic-metric",
     "C^\\infty": "generic-metrics"
@@ -3157,7 +3157,7 @@
     "V_j=\\sum_\\alpha m_{j,\\alpha}|S_{j,\\alpha}|": [
       "proofs-thm-prescribed-realization-the-indexed-varifolds-carry-the-actual-positive",
       "In the proof of Theorem 7.9",
-      "The indexed varifolds carry the actual positive integer [component weights](@proofs-thm-prescribed-realization-one-distinct-connected-component-of-the-minimal)."
+      "The indexed varifolds carry the actual positive integer <Ref to=\"proofs-thm-prescribed-realization-one-distinct-connected-component-of-the-minimal\">component weights</Ref>."
     ],
     "T_j": [
       "proofs-thm-prescribed-realization-keep-the-same-components-of-the-indexed",
@@ -3207,7 +3207,7 @@
     "n\\|T\\|(\\{p\\})=0": [
       "proofs-thm-prescribed-realization-stationarity-forces-the-limiting-mass-at-the",
       "In the proof of Theorem 7.9",
-      "[Free boundary stationarity](@def-stationary#statement.free-boundary) forces the limiting mass at the single point to vanish since the hypersurface dimension is positive."
+      "<Ref to=\"def-stationary#statement.free-boundary\">Free boundary stationarity</Ref> forces the limiting mass at the single point to vanish since the hypersurface dimension is positive."
     ],
     "V_j\\to V": [
       "proofs-thm-prescribed-realization-extract-a-subsequence-of-the-integer-weighted-varifolds",
@@ -3258,17 +3258,17 @@
     "\\lim_{u\\to t}\\mathbf F\\bigl(\\Omega^i(u),\\Omega^i(t)\\bigr)=0 \\qquad(t\\in[0,1]).": [
       "filling-path-class-path-continuity",
       "Continuity of each path",
-      "At a fixed path index, nearby times give nearby fillings in the [filling distance](@filling-distance). These are the two continuity requirements of [(sw2)](@def-sweepout#statement.continuity)."
+      "At a fixed path index, nearby times give nearby fillings in the <Ref to=\"filling-distance\">filling distance</Ref>. These are the two continuity requirements of <Ref to=\"def-sweepout#statement.continuity\">(sw2)</Ref>."
     ],
     "\\lim_{i\\to\\infty}\\sup_{s\\in[0,1]}\\mathbf F\\bigl(H_i(s,e),E_e\\bigr)=0 \\qquad(e=0,1).": [
       "contexts-metric-deformation-the-entire-endpoint-homotopy-track-approaches-the",
       "Uniform endpoint convergence",
-      "At each end of the time interval, take the largest [filling distance](@filling-distance) over the entire homotopy track. This tends to zero with the path index. A finite-index competitor can have different endpoints."
+      "At each end of the time interval, take the largest <Ref to=\"filling-distance\">filling distance</Ref> over the entire homotopy track. This tends to zero with the path index. A finite-index competitor can have different endpoints."
     ],
     "(\\Omega^i)_i": [
       "contexts-metric-deformation-competing-sequence-of-paths",
       "Competing sequence of paths",
-      "A competitor in the [relative class](@def-filling-path-class) is an entire sequence. At each index, the corresponding [filling path](@filling-path) runs over the time interval."
+      "A competitor in the <Ref to=\"def-filling-path-class\">relative class</Ref> is an entire sequence. At each index, the corresponding <Ref to=\"filling-path\">filling path</Ref> runs over the time interval."
     ]
   },
   "statements/critical-set-of-paths.mdx": {
@@ -3294,7 +3294,7 @@
     "i_j\\to\\infty": [
       "critical-selection-subsequence",
       "Subsequence of paths",
-      "The path indices tend to infinity. One time is selected on each of these paths as in the [critical set](@critical-set-of-paths)."
+      "The path indices tend to infinity. One time is selected on each of these paths as in the <Ref to=\"critical-set-of-paths\">critical set</Ref>."
     ],
     "t_j\\in[0,1]": "contexts-metric-deformation-the-time-in-the-unit-parameter-interval",
     "V_{\\Omega^{i_j}(t_j)}\\rightharpoonup V,\\qquad\n\\Per_k(\\Omega^{i_j}(t_j))\\longrightarrow W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]).": "critical-set-of-paths",
@@ -3302,7 +3302,7 @@
     "1": [
       "compact-constant-test",
       "Constant mass test",
-      "The constant function on the [Grassmann bundle](@statements-def-varifold-grassmann-bundle) counts the whole mass. Its support is compact here because the base and the Grassmann fibers are compact."
+      "The constant function on the <Ref to=\"statements-def-varifold-grassmann-bundle\">Grassmann bundle</Ref> counts the whole mass. Its support is compact here because the base and the Grassmann fibers are compact."
     ],
     "\\mathrm{Gr}_n(X)": "statements-def-varifold-grassmann-bundle",
     "\\|V\\|(X)=\\lim_{j\\to\\infty}\\Per_k(\\Omega^{i_j}(t_j))\n=W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]).": "lem-critical-varifold-mass"
@@ -3341,12 +3341,12 @@
     "A": [
       "bounded-spectrum-area",
       "An area in the bounded spectrum",
-      "One admissible [weighted union](@proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by) suffices to realize this number. Its [support index](@support-index) counts each component once."
+      "One admissible <Ref to=\"proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by\">weighted union</Ref> suffices to realize this number. Its <Ref to=\"support-index\">support index</Ref> counts each component once."
     ],
     "\\begin{gathered}\nA=\\sum_\\alpha \\objref{statements-thm-prescribed-realization-each-area-has-a-positive-integer-multiplicity}{m_\\alpha}\\objref{notes-introduction-hausdorff-area}{\\mathcal H^n_k(S_\\alpha)}\\le\\objref{proofs-thm-prescribed-realization-the-fixed-positive-area-ceiling-used-in}{H},\\\\\n\\objref{support-index}{\\sum_\\alpha\\operatorname{index}_k(S_\\alpha)}\\le1.\n\\end{gathered}": [
       "proofs-thm-prescribed-realization-bounded-area-spectrum",
       "Bounded area spectrum",
-      "The [bounded spectrum](@claim-realization-bounded-spectrum#statement.bounded-spectrum) includes zero. A positive area belongs if some [weighted union](@proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by) realizes it within both bounds."
+      "The <Ref to=\"claim-realization-bounded-spectrum#statement.bounded-spectrum\">bounded spectrum</Ref> includes zero. A positive area belongs if some <Ref to=\"proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by\">weighted union</Ref> realizes it within both bounds."
     ]
   },
   "parts/claim-realization-bounded-spectrum/closedness.mdx": {

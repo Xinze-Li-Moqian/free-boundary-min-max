@@ -38,7 +38,7 @@
     "f": [
       "notes-morse-foliations-a-boundary-transverse-morse-function-on-the-ambient",
       "Notation in this chapter",
-      "A [boundary-transverse Morse function](@def-boundary-transverse) on the ambient manifold."
+      "A <Ref to=\"def-boundary-transverse\">boundary-transverse Morse function</Ref> on the ambient manifold."
     ],
     "\\mathcal H^n(\\Gamma_t)=\\mathcal H^n(f^{-1}(t))": [
       "notes-morse-foliations-removing-the-exceptional-points-and-the-wall",
@@ -80,7 +80,7 @@
     "f+h": [
       "notes-morse-foliations-the-perturbed-defining-function-is-the-sum",
       "Notation in this chapter",
-      "The perturbed defining function is the sum of the original function and the [function perturbation](@notes-morse-foliations-function-perturbation)."
+      "The perturbed defining function is the sum of the original function and the <Ref to=\"notes-morse-foliations-function-perturbation\">function perturbation</Ref>."
     ],
     "\\sup_t\\bigl|\\mathcal{H}^n((f+h)^{-1}(t)\\cap A)-\\mathcal{H}^n(f^{-1}(t)\\cap A)\\bigr|\\to0": [
       "notes-morse-foliations-within-the-fixed-bounded-open-region-the",
@@ -146,12 +146,12 @@
     "X\\in\\mathfrak{X}_{\\mathrm{tan}}(M)": [
       "notes-morse-foliations-collar-vector-field",
       "Collar vector field",
-      "A [wall-tangent field](@notes-preliminaries-wall-tangent-variations) transverse to the base face. Its flow gives the [collar](@notes-morse-foliations-collar-of-a-relative-hypersurface)."
+      "A <Ref to=\"notes-preliminaries-wall-tangent-variations\">wall-tangent field</Ref> transverse to the base face. Its flow gives the <Ref to=\"notes-morse-foliations-collar-of-a-relative-hypersurface\">collar</Ref>."
     ],
     "X": [
       "notes-morse-foliations-a-wall-tangent-field-transverse-to-the-base",
       "Notation in this chapter",
-      "A [wall-tangent field](@notes-preliminaries-wall-tangent-variations) transverse to the base face. Its flow gives the [collar](@notes-morse-foliations-collar-of-a-relative-hypersurface)."
+      "A <Ref to=\"notes-preliminaries-wall-tangent-variations\">wall-tangent field</Ref> transverse to the base face. Its flow gives the <Ref to=\"notes-morse-foliations-collar-of-a-relative-hypersurface\">collar</Ref>."
     ],
     "(\\Sigma\\cap\\partial M)\\times(-s_0,s_0)": [
       "notes-morse-foliations-flow-the-edge-throughout-the-collar-interval",
@@ -162,7 +162,7 @@
     "s": [
       "notes-morse-foliations-collar-coordinate",
       "Collar coordinate",
-      "Signed flow time along the fibers of the [collar map](@notes-morse-foliations-collar-of-a-relative-hypersurface)."
+      "Signed flow time along the fibers of the <Ref to=\"notes-morse-foliations-collar-of-a-relative-hypersurface\">collar map</Ref>."
     ],
     "s\\mapsto\\Psi_\\Sigma(y,s)": [
       "notes-morse-foliations-collar-fiber",
@@ -187,7 +187,7 @@
     "\\eps'>0": [
       "notes-morse-foliations-an-arbitrary-positive-allowance-for-collar-distortion",
       "Notation in this chapter",
-      "An arbitrary positive allowance for [collar distortion](@eq-collar-distortion)."
+      "An arbitrary positive allowance for <Ref to=\"eq-collar-distortion\">collar distortion</Ref>."
     ],
     "|s|<s_0": [
       "notes-morse-foliations-the-distortion-estimates-hold-throughout-this-open",
@@ -224,14 +224,14 @@
     "{(1+\\eps')^{-1}\\mathcal{H}^n(E)}\\leq{\\mathcal{H}^n\\bigl(\\Psi_\\Sigma(E\\times\\{s\\})\\bigr)}\\leq{(1+\\eps')\\,\\mathcal{H}^n(E)}\n\\allowbreak\\quad\\text{for all Borel sets }{E\\subset\\Sigma},\\tag{3.1}": [
       "eq-collar-distortion",
       "Area under a parallel displacement",
-      "For every Borel subset of the base face and every allowed collar coordinate, its parallel image has area between the original area divided by one plus the tolerance and the original area multiplied by that same factor. See the [collar map](@notes-morse-foliations-collar-of-a-relative-hypersurface)."
+      "For every Borel subset of the base face and every allowed collar coordinate, its parallel image has area between the original area divided by one plus the tolerance and the original area multiplied by that same factor. See the <Ref to=\"notes-morse-foliations-collar-of-a-relative-hypersurface\">collar map</Ref>."
     ]
   },
   "equations/eq-collar-projection.mdx": {
     "\\mathcal{H}^n\\bigl(\\pi_\\Sigma(E)\\bigr)\\leq{(1+\\eps')\\,\\mathcal{H}^n(E)+\\eps'}\n\\allowbreak\\quad\\text{for all }\\mathcal{H}^n\\text{-rectifiable sets }\\allowbreak\nE\\text{ in the image of }\\Psi_\\Sigma.\\tag{3.2}": [
       "eq-collar-projection",
       "Area under collar projection",
-      "Project any rectifiable set of hypersurface dimension in the collar to its base face. Its projected area is at most its area multiplied by one plus the tolerance, with an additional additive tolerance from the edge strip. The projection follows the [collar fibers](@notes-morse-foliations-collar-of-a-relative-hypersurface)."
+      "Project any rectifiable set of hypersurface dimension in the collar to its base face. Its projected area is at most its area multiplied by one plus the tolerance, with an additional additive tolerance from the edge strip. The projection follows the <Ref to=\"notes-morse-foliations-collar-of-a-relative-hypersurface\">collar fibers</Ref>."
     ]
   },
   "proofs/lem-morse-foliation-1.mdx": {
@@ -243,7 +243,7 @@
     "\\{g_0<t\\}=\\{f<t\\}\\setminus\\{s\\leq\\varphi^{-1}(t)\\},": [
       "proofs-lem-morse-foliation-1-sublevel-after-the-collar-cut",
       "Sublevel after the collar cut",
-      "From each original strict sublevel remove the closed strip up to the inverse-profile coordinate at that height. The remaining set is the strict sublevel of the [unsmoothed function](@proofs-lem-morse-foliation-1-unsmoothed-collar-function)."
+      "From each original strict sublevel remove the closed strip up to the inverse-profile coordinate at that height. The remaining set is the strict sublevel of the <Ref to=\"proofs-lem-morse-foliation-1-unsmoothed-collar-function\">unsmoothed function</Ref>."
     ],
     "g_\\kappa(y,z)=h(y,z)+\\kappa q(z/\\kappa).": [
       "proofs-lem-morse-foliation-1-smoothed-maximum",
@@ -386,7 +386,7 @@
     "\\eps": [
       "proofs-lem-morse-foliation-1-the-total-positive-tolerance-in-the-foliation",
       "In the proof of Lemma 3.2",
-      "The total positive tolerance in the [foliation lemma](@lem-morse-foliation-1)."
+      "The total positive tolerance in the <Ref to=\"lem-morse-foliation-1\">foliation lemma</Ref>."
     ],
     "f": "statements-lem-morse-foliation-1-original-morse-function",
     "u\\geq f": [
@@ -714,7 +714,7 @@
     "Y": [
       "flow-vector-field",
       "Velocity field",
-      "A smooth field assigns a tangent vector to each point, varying smoothly with the point. This is a section of the [tangent bundle](@notes-preliminaries-tangent-bundle).",
+      "A smooth field assigns a tangent vector to each point, varying smoothly with the point. This is a section of the <Ref to=\"notes-preliminaries-tangent-bundle\">tangent bundle</Ref>.",
       "vector-field-flow"
     ],
     "x": [
@@ -734,7 +734,7 @@
     "\\Phi_s(x)": [
       "flow-trajectory-position",
       "Position along a flow",
-      "Follow the [velocity field](@flow-vector-field) from the [starting point](@flow-starting-point) for the chosen [time](@flow-time). The result is a point of the manifold.",
+      "Follow the <Ref to=\"flow-vector-field\">velocity field</Ref> from the <Ref to=\"flow-starting-point\">starting point</Ref> for the chosen <Ref to=\"flow-time\">time</Ref>. The result is a point of the manifold.",
       "vector-field-flow"
     ]
   }
