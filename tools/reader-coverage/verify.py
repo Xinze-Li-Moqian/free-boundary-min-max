@@ -76,14 +76,14 @@ for file, material in by_file.items():
             ids = [Path(file).stem]
             reason = 'English definition or explanation in the verified card body'
         elif file.startswith('statements/claim-') and re.fullmatch(
-            r'<b className="note-def-title">Claim [^<]+\.</b>', row['original']
+            r'<Title>Claim [^<]+\.</Title>', row['original']
         ):
             ids = [Path(file).stem]
             assert ids[0] in anchors[row['section']]
             reason = 'Claim heading at its canonical statement anchor'
         elif file.startswith('statements/') and any(
             r['kind'] == 'definition' and re.fullmatch(
-                r'<b className="note-def-title">' + re.escape(r['original']) + r' [(][^<>]+[)]\.</b>',
+                r'<Title>' + re.escape(r['original']) + r' [(][^<>]+[)]\.</Title>',
                 row['original'],
             ) for r in material
         ):

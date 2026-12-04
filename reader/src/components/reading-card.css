@@ -15,60 +15,42 @@
   font: 1.05rem/1.53 var(--serif);
 }
 .reading-card:has(.reading-page:not([hidden])[data-part="proof"], .reading-page:not([hidden]) .reading-disclosure[data-part="proof"][open]) { --card-width: 44rem; }
-.reading-toolbar {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: .15rem;
-  min-height: 2.2rem;
-  padding: .1rem .35rem;
-  border-bottom: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: .88em;
+/* One row: ‹ when the card was opened from another card, the object's title, then its actions. */
+.reading-header {
+  display: flex; flex-shrink: 0; align-items: flex-start; gap: .1rem;
+  padding: .45rem .35rem .3rem .55rem;
 }
-.reading-toolbar :is(button, a) {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: .25rem;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
+.reading-back { margin: -.1rem -.2rem 0 -.3rem; min-width: 1.7rem; }
+.reading-back .icon { width: .95em; height: .95em; }
+.reading-title {
+  position: relative; flex: 1; min-width: 0; padding: .28rem .2rem 0 .45rem;
+  color: color-mix(in srgb, var(--card-tone) 72%, var(--paper)); font-weight: 700; line-height: 1.35;
+  overflow-wrap: anywhere; cursor: pointer; border-radius: 3px;
 }
-.reading-toolbar .reading-close { margin-inline-start: auto; }
-.reading-toolbar a + .reading-close { margin-inline-start: 0; }
-.reading-source { display: block; width: fit-content; margin-top: .85rem; color: var(--muted); font-size: .88em; }
-.reading-source:is(:hover, :focus-visible) { color: var(--link); }
+.reading-title .note-def-title { display: inline; margin: 0; color: inherit; }
+.reading-title:is(:hover, :focus-visible) { color: var(--link); }
+.reading-title:focus-visible { outline: 1px solid var(--link); outline-offset: 2px; }
+.reading-title:empty { cursor: default; }
+.reading-title[data-tip]:is(:hover, :focus-visible)::after { right: auto; left: .45rem; font-weight: 400; }
+.reading-title:empty::after { content: none !important; }
+.reading-actions { display: flex; flex: none; align-items: center; gap: .05rem; }
+.reading-actions .icon:not(.icon-lean) { width: 1.2em; height: 1.2em; }
+/* The close button stands a little apart from the object's own entries. */
+.reading-close { margin-inline-start: .55rem; }
+.reading-panel { margin: 0 0 .9rem; padding: 0 0 .75rem; border-bottom: 1px solid var(--rule); }
+@media (pointer: coarse) {
+  .reading-header .icon-button { min-width: 44px; min-height: 44px; }
+}
 .reading-lean + .reading-lean { margin-top: .9rem; }
 .reading-lean > a { color: var(--muted); font-size: .8em; }
 .reading-lean > a:is(:hover, :focus-visible) { color: var(--link); }
 .reading-lean-code pre { margin: 0 0 .3rem; padding: .55rem .7rem; overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--ground) !important; font-size: .74em; line-height: 1.5; }
-.reading-toolbar a { margin-inline-start: auto; }
-.reading-toolbar svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.65;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.reading-toolbar :is(button, a):is(:hover, :focus-visible) {
-  background: var(--rule);
-  color: var(--link);
-}
-@media (pointer: coarse) {
-  .reading-toolbar :is(button, a) { width: 44px; height: 44px; }
-}
 .reading-page {
   overflow: auto;
   overscroll-behavior: contain;
   --card-tone: var(--link);
 }
-.reading-content { display: flow-root; padding: .85rem 1rem 1rem; }
+.reading-content { display: flow-root; padding: .35rem 1rem 1rem; }
 @media (prefers-reduced-motion: no-preference) {
   .reading-card[data-resizing-proof] { transition: width 220ms ease-in-out; }
   .reading-card[data-resizing-proof] > .reading-page {
@@ -79,7 +61,7 @@
 }
 .reading-content > :last-child, .reading-disclosure > div > :last-child { margin-bottom: 0; }
 .reading-disclosure { margin-top: .65rem; border-top: 1px solid var(--rule); }
-.reading-disclosure > summary { padding: .4rem 0; color: var(--link); cursor: pointer; font-style: italic; }
+.reading-disclosure > summary { display: flex; align-items: center; gap: .35rem; padding: .4rem 0; color: var(--link); cursor: pointer; font-style: italic; }
 .reading-disclosure > div { padding-top: .4rem; }
 @media (max-width: 34rem) {
   .reading-card { top: auto !important; bottom: .5rem; left: .5rem !important; --height-limit: 70dvh; width: calc(100% - 1rem); }

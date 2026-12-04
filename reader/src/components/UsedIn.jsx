@@ -12,9 +12,11 @@ const compare = (a, b) => {
 };
 
 // Where an object is used: the chapters, statements and proofs of this paper that cite it, in
-// reading order, and a count for each other paper. Generated from the registry, never written.
-export function UsedIn({ object }) {
+// reading order, and one entry for each other paper. Generated from the registry, never written.
+// The card's title row shows the number of entries; the list shows the same entries.
+export function usedInEntries(object) {
   const { usedBy = [], elsewhere = {} } = objectInfo(object.id);
+  const seen = new Set();
   const items = usedBy.flatMap(place => {
     if (place.chapter) {
       const index = chapterIndex[place.chapter];
@@ -28,18 +30,17 @@ export function UsedIn({ object }) {
     const label = place.to.endsWith('#proof') ? 'Proof of ' + target.label : target.label;
     return [{ key: place.to, rank: [chapterIndex[target.meta.section] ?? SECTIONS.length, ...numberOf(target.meta.number)],
       node: <Ref to={place.to}>{label.replace(/\.$/, '')}</Ref> }];
-  }).sort((a, b) => compare(a.rank, b.rank));
-  const others = Object.entries(elsewhere);
-  if (!items.length && !others.length) return null;
+  }).filter(item => !seen.has(item.key) && seen.add(item.key)).sort((a, b) => compare(a.rank, b.rank));
   const inPackage = notation.packageIds.includes(object.id);
-  return <details className="reading-disclosure used-in" data-part="used-in">
-    <summary>Used in · {items.length + others.reduce((n, [, count]) => n + count, 0)}</summary>
-    <div>
-      {items.length > 0 && <ul className="notation-rules">{items.map(item => <li key={item.key}>{item.node}</li>)}</ul>}
-      {others.map(([paper, count]) => <p className="used-in-elsewhere" key={paper}>
-        Also used in {inPackage ? <a href={paperHref(paper, 'sweepout-notation', object.id)}>{PAPERS[paper] ?? paper}</a> : PAPERS[paper] ?? paper}
-        {' '}({count} {count === 1 ? 'place' : 'places'})
-      </p>)}
-    </div>
-  </details>;
+  const others = Object.entries(elsewhere).map(([paper, count]) => ({ key: paper,
+    node: <>Also used in {inPackage ? <a href={paperHref(paper, 'sweepout-notation', object.id)}>{PAPERS[paper] ?? paper}</a> : PAPERS[paper] ?? paper}
+      {' '}({count} {count === 1 ? 'place' : 'places'})</> }));
+  return { items, others, count: items.length + others.length };
+}
+
+export function UsedInList({ entries: { items, others } }) {
+  return <div className="used-in">
+    {items.length > 0 && <ul className="notation-rules">{items.map(item => <li key={item.key}>{item.node}</li>)}</ul>}
+    {others.map(other => <p className="used-in-elsewhere" key={other.key}>{other.node}</p>)}
+  </div>;
 }

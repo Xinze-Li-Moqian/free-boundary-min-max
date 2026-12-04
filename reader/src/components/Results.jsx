@@ -3,6 +3,8 @@ import { CurrentObject, useContentId } from './ContentScope.jsx';
 import { embedKind, getObject, getSetup, getStatementPart, relativeObjectId } from '../paperObjects.js';
 import { PaperObject } from './PaperObjects.jsx';
 import { CardButton } from './CardView.jsx';
+import { Icon } from './Icon.jsx';
+import { OwnTitleOnly, Title } from './Title.jsx';
 
 function Part({ of, name }) {
   const owner = useContext(CurrentObject);
@@ -28,44 +30,41 @@ function Statement({ id, outlineId, children: outline }) {
         <Body />
       </div>
       {Proof && (meta.proofSection ? <ProofLink id={id} outlineId={outlineId}>{outline}</ProofLink> : <details className="statement-proof" id={proofPlace}>
-        <summary aria-label={'Proof of ' + label}>Proof</summary>
+        <summary aria-label={'Proof of ' + label}><Icon name="disclosure" />Proof</summary>
         <div className="proof-body"><Proof /></div>
       </details>)}
     </section>
   );
 }
 
-// Preview material is mounted only when a reader opens it.
-function Disclosure({ label, children }) {
-  const [open, setOpen] = useState(false);
+// Preview material is mounted only when a reader opens it. Nothing inside is the card's own
+// title, so a statement inside a proof keeps its title in place.
+function Disclosure({ label, initiallyOpen = false, children }) {
+  const [open, setOpen] = useState(initiallyOpen);
   return <details className="reading-disclosure" data-part={label.toLowerCase()} open={open}
     onToggle={e => { if (e.target === e.currentTarget) setOpen(e.currentTarget.open); }}>
-    <summary>{label}</summary>
-    {open && <div>{children}</div>}
+    <summary><Icon name="disclosure" />{label}</summary>
+    {open && <div><OwnTitleOnly>{children}</OwnTitleOnly></div>}
   </details>;
 }
 
+// A statement card shows the whole statement and one line, ▸ Proof, below it. Opened from a link
+// to the proof, the same card arrives with the proof unfolded.
 export function ResultContents({ object }) {
   const { Body, Summary, Proof, meta, label, part, piece } = object;
-  if (part === 'proof') return <>
-    <strong className="note-def-title">Proof of {label}</strong>
-    <Disclosure label="Statement"><Body /></Disclosure>
-    {meta.setup && <Disclosure label="Setup"><Setup id={meta.setup} /></Disclosure>}
-    <Proof />
-  </>;
   return <>
     {piece ? <>
-      <strong className="note-def-title">{label} · {piece.title}</strong>
+      <Title>{label} · {piece.title}</Title>
       <piece.default />
       {piece.readingNote && <p>{piece.readingNote}</p>}
       <Disclosure label="Statement"><Body /></Disclosure>
     </> : Summary ? <>
-      <strong className="note-def-title">{label} · Summary</strong>
+      <Title>{label} · Summary</Title>
       <Summary />
       <Disclosure label="Statement"><Body /></Disclosure>
     </> : <Body />}
     {meta.setup && <Disclosure label="Setup"><Setup id={meta.setup} /></Disclosure>}
-    {Proof && <Disclosure label="Proof"><Proof /></Disclosure>}
+    {Proof && <Disclosure label="Proof" initiallyOpen={part === 'proof'}><Proof /></Disclosure>}
   </>;
 }
 
@@ -75,13 +74,13 @@ function ProofLink({ id, outlineId, children: outline }) {
   if (outline) return (
     <div className="statement-proof-actions">
       <details className="statement-proof">
-        <summary><span id={place}>Proof outline</span> <span className="outline-marker" aria-hidden="true">▸</span></summary>
+        <summary><Icon name="disclosure" /><span id={place}>Proof outline</span></summary>
         <div className="proof-body">{outline}</div>
       </details>
-      <a className="full-proof-link" href={href}>Read full proof →</a>
+      <a className="full-proof-link" href={href}>Read full proof <Icon name="arrow-right" /></a>
     </div>
   );
-  return <p><a href={href} data-link-appearance="color">Proof of {label} →</a></p>;
+  return <p><a href={href} data-link-appearance="color">Proof of {label} <Icon name="arrow-right" /></a></p>;
 }
 
 // A proof placed apart from its statement.
@@ -93,7 +92,11 @@ function PlacedProof({ id }) {
 // Every object shown in the text is written <Embed id="…">: how it is shown follows from what it is.
 // A statement with a number of its own is a framed statement; `id#statement.name` is one part of a
 // statement, `id#proof` a proof placed apart, and anything else its body.
-export function Embed({ id, outlineId, children }) {
+export function Embed(props) {
+  return <OwnTitleOnly><EmbedKind {...props} /></OwnTitleOnly>;
+}
+
+function EmbedKind({ id, outlineId, children }) {
   const kind = embedKind(id);
   if (kind === 'setup') return <Setup id={id} />;
   if (kind === 'part') return <Part of={id.split('#')[0]} name={id.split('#statement.')[1]} />;

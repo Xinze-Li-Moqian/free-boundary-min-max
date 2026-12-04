@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 18 225 77" fill="currentColor">
+  <!-- The Lean wordmark, from the official logo in the Lean 4 VS Code extension (Apache-2.0),
+       reduced to the word and to one colour. The only copy of the wordmark in this repository;
+       icons.css thickens the lines (.glyph, .line) at small sizes. -->
+  <g transform="matrix(0.30563256,0,0,0.25971391,2.2768141,14.142563)">
+    <path class="glyph" transform="translate(348.2168 301.89426)" d="m -24.9375,-135.375 -143.29687,0 0,-6.32812 143.29687,0 0,-129.04688 -146.45312,0 0,-5.9375 152.781245,0 0,276.6875 -153.578125,0 0,-5.9375 147.25,0 z"/>
+    <path class="glyph" transform="translate(529.64868 301.89426)" d="m 24.9375,0 0,-264.40625 L 207.8125,0 l 6.32812,0 0,-277.07812 -5.9375,0 0,265.999995 -184.062495,-265.999995 -5.53125,-0.39063 0,277.46875 z"/>
+    <path class="glyph" transform="translate(6.1280389 301.89426)" d="m 24.9375,-276.6875 -6.328125,0 0,276.6875 C 70.453125,0 121.92188,0 173.76562,0 l 0,-6.328125 -148.82812,0 z"/>
+    <path class="line" fill="none" stroke="currentColor" stroke-width="2" transform="matrix(3.192199,0,0,3.192199,-1250.002,-1067.559)" d="m 493.91343,343.0006 35.08676,83.49946 34.99987,-83.49946"/>
+    <path class="line" fill="none" stroke="currentColor" stroke-width="2" transform="matrix(3.192199,0,0,3.192199,-1250.002,-1067.559)" d="m 511.0585,384.99996 35.69493,0"/>
+  </g>
+</svg>

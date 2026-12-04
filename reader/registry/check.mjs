@@ -61,6 +61,19 @@ for (const { scope, tex, id, local, source } of readingKeys) {
   errors.push({ kind: 'stale-reading', reference: tex, in: source + ' › ' + scope });
 }
 
+// One place for interface icons: components/Icon.jsx draws them, icons.css styles them, and the
+// Lean wordmark is icons/lean-wordmark.svg. A component that draws its own is an error.
+const ICON_GLYPHS = /[⧉▸▾▴◂‹›✕←→↩⊢]/;
+const componentFiles = ['reader/src', ...PAPERS.map(p => `papers/${p}/mdx/src/components`)]
+  .flatMap(dir => readdirSync(join(ROOT, dir), { recursive: true }).map(file => join(ROOT, dir, file)))
+  .filter(path => /\.jsx?$/.test(path) && !path.endsWith('components/Icon.jsx'));
+for (const path of componentFiles) {
+  const code = readFileSync(path, 'utf8').replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm, '');
+  if (/<svg\b/.test(code)) errors.push({ kind: 'icon-outside-registry', reference: '<svg>', in: relative(ROOT, path) });
+  const glyph = code.match(ICON_GLYPHS);
+  if (glyph) errors.push({ kind: 'icon-outside-registry', reference: glyph[0], in: relative(ROOT, path) });
+}
+
 // One way to write each thing. A reference in prose is <Ref>, in a formula \card, an object shown in
 // place is <Embed>, and a link to a place in the text is <Link>. The forms these replaced are errors.
 const RETIRED = [
@@ -68,6 +81,7 @@ const RETIRED = [
   [/\\\\?objref\{/g, 'objref-written'],
   [/\]\(@[\w:.#-]+\)/g, 'at-link'],
   [/<a href=\\?["']#\//g, 'place-anchor'],
+  [/<b className=\\?["']note-def-title/g, 'title-markup'],
 ];
 const sourceFiles = [
   ...[PACKAGE, ...PAPERS.map(p => `papers/${p}/mdx/src`), 'papers/free-boundary-min-max/mdx/readings']

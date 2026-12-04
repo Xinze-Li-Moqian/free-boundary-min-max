@@ -1,6 +1,7 @@
 import { revealPlace } from './places.js';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ReadingProvider } from '../components/ReadingCard.jsx';
+import { Icon } from '../components/Icon.jsx';
 import { SECTIONS } from '@paper/notes/index.js';
 import fontSource from '../fonts/cm-super-source.zip?url&inline';
 
@@ -24,7 +25,7 @@ function Sidebar({ current }) {
   const onPersonalSite = window.location.pathname.startsWith('/papers/');
   return (
     <nav className="docs-side" aria-label="Paper contents">
-      {onPersonalSite && <a className="docs-home" href="/" aria-label="Home">← Home</a>}
+      {onPersonalSite && <a className="docs-home" href="/" aria-label="Home"><Icon name="arrow-left" /> Home</a>}
       <span className="nav-label">Contents</span>
       <ol>
         {contents.map(section => (
@@ -191,7 +192,7 @@ export function Docs({ section, n, place }) {
             </h1>
             {section.groupedContents && items.length > 0 && (
               <details className="chapter-menu">
-                <summary>On this page</summary>
+                <summary><Icon name="disclosure" />On this page</summary>
                 <nav className="chapter-links" aria-label="On this page">
                   <ChapterLinks items={items} section={section.id} at={at} />
                 </nav>
@@ -201,8 +202,8 @@ export function Docs({ section, n, place }) {
               <ReadingProvider><section.Body /></ReadingProvider>
             </div>
             <nav className="note-nav" aria-label="Adjacent chapters">
-              {before ? <a href={`#/s/${before.id}`}>← {before.title}</a> : <span />}
-              {after ? <a href={`#/s/${after.id}`}>{after.title} →</a> : <span />}
+              {before ? <a href={`#/s/${before.id}`}><Icon name="arrow-left" /> {before.title}</a> : <span />}
+              {after ? <a href={`#/s/${after.id}`}>{after.title} <Icon name="arrow-right" /></a> : <span />}
             </nav>
             <a className="font-source" href={fontSource} download="CM-Super-font-sources.zip">CM-Super font sources &amp; license</a>
           </article>

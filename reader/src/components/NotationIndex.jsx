@@ -3,6 +3,7 @@ import { getObject, notation, objectInfo, relativeObjectId } from '../paperObjec
 import { CurrentObject } from './ContentScope.jsx';
 import { Ref } from './ReadingCard.jsx';
 import { CardButton } from './CardView.jsx';
+import { Icon } from './Icon.jsx';
 import './notation.css';
 
 // A formalized card carries a mark; its status comes from the Lean sources, not from the card.
@@ -12,14 +13,14 @@ function LeanMark({ id }) {
   const names = lean.map(d => d.name).join(', ');
   if (stated) {
     const tip = 'The statement is formalized in Lean (' + names + '); its proof is left as sorry.';
-    return <span className="lean-mark lean-mark-assumed" tabIndex="0" role="img" aria-label={tip} data-tip={tip}>⊢</span>;
+    return <span className="lean-mark lean-mark-assumed" tabIndex="0" role="img" aria-label={tip} data-tip={tip}><Icon name="formal" /></span>;
   }
   const open = fields.filter(field => !notation.realized[field]);
   const realized = fields.filter(field => notation.realized[field]);
   const tip = 'Formalized in Lean: ' + names + '. '
     + (open.length ? 'Rests on the abstract model fields ' + open.join(', ') + '. ' : fields.length ? '' : 'Proved from the definitions alone. ')
     + (realized.length ? 'Realized in the Euclidean model through TauCeti: ' + realized.map(field => field + ' (' + notation.realized[field] + ')').join(', ') + '.' : '');
-  return <span className={'lean-mark' + (open.length ? ' lean-mark-assumed' : '')} tabIndex="0" role="img" aria-label={tip} data-tip={tip}>⊢</span>;
+  return <span className={'lean-mark' + (open.length ? ' lean-mark-assumed' : '')} tabIndex="0" role="img" aria-label={tip} data-tip={tip}><Icon name="formal" /></span>;
 }
 
 export function NotationIndex({ only, headings = true }) {
@@ -100,17 +101,15 @@ export function Remarks({ children }) {
 
 // The Lean declarations of a card, with their source. A theorem left as sorry is labelled as a
 // formalized statement.
-export function LeanSource({ id }) {
+/** The Lean declarations of an object, shown in its card when the reader asks for them. */
+export function LeanDeclarations({ id }) {
   const { lean, stated } = objectInfo(id);
-  if (!lean) return null;
-  return <details className="reading-disclosure" data-part="lean">
-    <summary>lean{stated && <span className="lean-stated"> · statement only</span>}</summary>
-    <div>
-      {stated && <p className="lean-stated-note">The statement is formalized in Lean; its proof is left as <code>sorry</code>.</p>}
-      {lean.map(({ name, html, file, line, href }) => <div className="reading-lean" key={name}>
-        <div className="reading-lean-code" dangerouslySetInnerHTML={{ __html: html }} />
-        <a href={href} target="_blank" rel="noreferrer">{file}:{line}</a>
-      </div>)}
-    </div>
-  </details>;
+  return <div className="reading-lean-panel">
+    {stated && <p className="lean-stated-note">The statement is formalized in Lean; its proof is left as <code>sorry</code>.</p>}
+    {lean.map(({ name, html, file, line, href }) => <div className="reading-lean" key={name}>
+      <div className="reading-lean-code" dangerouslySetInnerHTML={{ __html: html }} />
+      <a href={href} target="_blank" rel="noreferrer">{file}:{line}</a>
+    </div>)}
+  </div>;
 }
+export const hasLean = id => Boolean(objectInfo(id).lean);

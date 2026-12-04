@@ -43,7 +43,7 @@ async function follow(page, example, touch) {
   await open(nested);
   const inner = await page.waitForSelector(card(1), {visible: true});
   assert.ok((await inner.evaluate(el => el.innerText)).includes(phrase));
-  assert.equal(await inner.$eval('.reading-source', el => el.href), source + sourceAnchor);
+  assert.equal(await inner.$eval('.reading-title', el => el.dataset.href), source + sourceAnchor);
 
   await close(1, nested);
   await close(0, trigger);
@@ -51,7 +51,7 @@ async function follow(page, example, touch) {
 
   await open(trigger);
   await open(await page.waitForSelector(link(card(0), next), {visible: true}));
-  await open(await page.waitForSelector(card(1) + ' .reading-source', {visible: true}));
+  await open(await page.waitForSelector(card(1) + ' .reading-title', {visible: true}));
   await page.waitForFunction(url => location.href === url, {}, source + sourceAnchor);
   await page.waitForFunction(id => document.getElementById(id)?.getBoundingClientRect().height > 0, {}, sourceAnchor);
   assert.ok((await page.$eval('#' + sourceAnchor, el => el.textContent)).includes(phrase));

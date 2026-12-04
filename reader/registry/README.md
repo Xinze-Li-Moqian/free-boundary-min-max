@@ -37,6 +37,21 @@ in a statement's own title; otherwise it is a link of its own, and the innermost
 the pointer is the one that opens. `\card` becomes the build's internal `\objref` before the
 formula is typeset; formula readings are keyed by the formula as written.
 
+## Icons
+
+Every interface icon of both readers is drawn by `reader/src/components/Icon.jsx` and named by
+its use: `lean`, `used-in`, `back`, `close`, `disclosure`, `card`, `formal`, `arrow-left`,
+`arrow-right`, `github`, `hexagon`. `<IconButton icon label count>` is an icon-only button whose
+label is both its accessible name and its tip. Line width, size and states live in
+`components/icons.css`; a disclosure's arrow turns with its state. The Lean wordmark is the one
+icon kept as a file, `reader/src/icons/lean-wordmark.svg`: replace it there and every Lean entry
+changes. An MDX `<summary>` gets the disclosure arrow at build time (`markup.mjs`). The check
+refuses an `<svg>` or an icon character written in any other component.
+
+A card's title row holds, in order: ‹ when it was opened from another card, the object's
+`<Title>` (written once in its MDX; it moves into the row and leads back to the passage), then
+Lean, Used in with its number of entries, and close.
+
 ## One source per fact
 
 | Fact | Source |

@@ -6,8 +6,10 @@ import {paperHref} from '../paperHref.js';
 import { getObject, hasObject, objectInfo, relativeObjectId } from '../paperObjects.js';
 import { ManuscriptLink } from './ManuscriptLink.jsx';
 import { ObjectContents } from './PaperObjects.jsx';
-import { LeanSource } from './NotationIndex.jsx';
-import { UsedIn } from './UsedIn.jsx';
+import { LeanDeclarations, hasLean } from './NotationIndex.jsx';
+import { UsedInList, usedInEntries } from './UsedIn.jsx';
+import { IconButton } from './Icon.jsx';
+import { TitleRow } from './Title.jsx';
 import './reading-card.css';
 import './equation.css';
 
@@ -107,6 +109,20 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
   const inFreeBoundary = object.id.startsWith('free-boundary-min-max:');
   const panel = useRef(null), closeButton = useRef(null);
   const content = useRef(null), toolbar = useRef(null);
+  // The row the object's <Title> moves into, and the panel its icons open: Lean or Used in.
+  const [titleNode, setTitleNode] = useState(null);
+  const [shown, setShown] = useState(null);
+  const toggle = name => setShown(open => open === name ? null : name);
+  const lean = hasLean(object.id);
+  const usedIn = usedInEntries(object);
+  // The title leads back to the passage in the text; a card borrowed from the other paper opens there.
+  const titleTip = inFreeBoundary ? 'Open in Free Boundary' : 'Show in chapter';
+  const followTitle = event => {
+    // A link inside the title, such as a citation, keeps its own click.
+    if (event.target.closest('a, [role="link"]') !== event.currentTarget) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey) { window.open(href, '_blank', 'noopener'); return; }
+    openSource(href);
+  };
   const resizeTimer = useRef(null);
   useEffect(() => () => window.clearTimeout(resizeTimer.current), []);
 
@@ -201,24 +217,27 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
       onClickCapture={prepareResize}
       onPointerDownCapture={() => pin(depth)}
       onKeyDown={e => { if (e.key === 'Tab') pin(depth); }}>
-      <div className="reading-toolbar" ref={toolbar}>
-        {depth > 0 && <button type="button" onClick={close} aria-label="Back to previous reference" title="Back to previous reference">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7" /></svg>
-        </button>}
-        {!inFreeBoundary && <a href={href} onClick={openSource} aria-label="Show passage in chapter" title="Show passage in chapter">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M12 6.5C9.4 4.7 6.2 4.2 2.5 5v13c3.7-.8 6.9-.3 9.5 1.5 2.6-1.8 5.8-2.3 9.5-1.5V5c-3.7-.8-6.9-.3-9.5 1.5Zm0 0v13" />
-          </svg>
-        </a>}
-        <button ref={closeButton} type="button" className="reading-close" onClick={close} aria-label="Close reference" title="Close reference">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6.5 6.5 11 11m0-11-11 11" /></svg>
-        </button>
-      </div>
+      <header className="reading-header" ref={toolbar}>
+        {depth > 0 && <IconButton icon="back" label="Back to the previous card" className="reading-back" onClick={close} />}
+        <span className="reading-title" ref={setTitleNode} role="link" tabIndex="0" data-tip={titleTip} data-href={href}
+          aria-label={`${label}: ${titleTip.toLowerCase()}`}
+          onClick={followTitle} onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) followTitle(e); }} />
+        <span className="reading-actions">
+          {lean && <IconButton icon="lean" label="Lean source" expanded={shown === 'lean'}
+            aria-controls={id + '-lean'} onClick={() => toggle('lean')} />}
+          {usedIn.count > 0 && <IconButton icon="used-in" count={usedIn.count}
+            label={`Used in ${usedIn.count} ${usedIn.count === 1 ? 'place' : 'places'}`} expanded={shown === 'used-in'}
+            aria-controls={id + '-used-in'} onClick={() => toggle('used-in')} />}
+          <IconButton icon="close" label="Close card" className="reading-close" ref={closeButton} onClick={close} />
+        </span>
+      </header>
       <div className="reading-page note-body" data-part={part} tabIndex="0" aria-label={label}>
-        <div className="reading-content" ref={content}><CurrentObject.Provider value={object.id}><ObjectContents object={object} operandPreview={layer.operandPreview} /></CurrentObject.Provider>
-          {(object.part === 'body' || object.part === 'statement') && <UsedIn object={object} />}
-          {inFreeBoundary && <a className="reading-source" href={href} onClick={openSource}>Open in Free Boundary</a>}
-          {(object.part === 'body' || object.part === 'statement') && <LeanSource id={object.id} />}
+        <div className="reading-content" ref={content}>
+          {shown === 'lean' && <section className="reading-panel" id={id + '-lean'} aria-label="Lean source"><LeanDeclarations id={object.id} /></section>}
+          {shown === 'used-in' && <section className="reading-panel" id={id + '-used-in'} aria-label="Used in"><UsedInList entries={usedIn} /></section>}
+          <TitleRow.Provider value={{ node: titleNode }}><CurrentObject.Provider value={object.id}>
+            <ObjectContents object={object} operandPreview={layer.operandPreview} />
+          </CurrentObject.Provider></TitleRow.Provider>
         </div>
       </div>
     </aside>
@@ -319,14 +338,12 @@ export function ReadingProvider({ children }) {
     return () => document.removeEventListener('keydown', escape, true);
   }, [layers, trim]);
 
-  const openSource = e => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  // Close the cards and show an object's passage: in this paper by its place, else on its own page.
+  const openSource = href => {
     trim(0);
-    if (!e.currentTarget.getAttribute('href').startsWith('#')) return;
-    e.preventDefault();
-    const hash = e.currentTarget.hash;
-    if (hash !== window.location.hash) window.location.hash = hash;
-    else revealPlace(hash.split('/').at(-1));
+    if (!href.startsWith('#')) { window.location.href = href; return; }
+    if (href !== window.location.hash) window.location.hash = href;
+    else revealPlace(href.split('/').at(-1));
   };
   return <Reading.Provider value={{ layers, request, cancelHover }}>
     {children}

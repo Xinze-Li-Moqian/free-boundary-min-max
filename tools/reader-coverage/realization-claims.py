@@ -35,7 +35,7 @@ def compare(file, tex, mdx):
     tex = re.sub(r'(?:Claim|Lemma|Theorem|Proposition|Definition)?[~ ]*\\(?:eq)?ref\{([^}]+)\}', lambda m: ' '+slug(m[1])+' ', tex)
     tex = re.sub(r'\\(?:emph|textit)\{([^{}]*)\}',r'\1',tex).replace(r"\'e","é").replace(r'\S','§')
     mdx = mdx.replace('<Ref to="def-sweepout#statement.continuity">(sw2)</Ref>', ' sw-continuity ')
-    mdx = re.sub(r'^export const .*$|<b className="note-def-title">[^\n]+|<span className="qed">□</span>', '', mdx, flags=re.M)
+    mdx = re.sub(r'^export const .*$|<Title>[^\n]+|<span className="qed">□</span>', '', mdx, flags=re.M)
     mdx = re.sub(r'<Citation work="([^"]+)">[^<]+</Citation>',r' \1 ',mdx)
     mdx = re.sub(r'<Ref to="([^"]+)"\s*/>',r' \1 ',mdx)
     mdx = re.sub(r'</?(?:Ref|em|strong|div|span)\b[^>]*>', ' ', mdx)

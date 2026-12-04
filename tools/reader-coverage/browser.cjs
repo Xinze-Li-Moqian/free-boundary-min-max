@@ -200,7 +200,7 @@ async function interactions(page,browser,sections) {
   const definitionHash='#/s/preliminaries/'+goodWidth;
   async function checkGoodWidth(panel) {
     assert.equal(await panel.evaluate(p=>p.dataset.kind),'Definition');
-    assert.equal(await panel.$eval('.reading-toolbar a',a=>a.hash),definitionHash);
+    assert.equal(await panel.$eval('.reading-title',t=>t.dataset.href),definitionHash);
     assert.match(await panel.evaluate(p=>p.textContent),/Definition 2\.24 \(Good sweepout\)/);
     assert.match(await panel.evaluate(p=>p.textContent),/infimum of the heights of all good sweepouts/);
     assert.ok(await panel.$('a[data-object="def-sweepout"]'));
@@ -267,8 +267,8 @@ async function interactions(page,browser,sections) {
   await proof.click();
   const folded=await page.waitForSelector('.reading-card details[data-part="proof"] a.formula-link.display');
   await folded.focus(); await page.keyboard.press('Enter');
-  const inChapter=await page.waitForSelector('.reading-card[data-depth="1"] .reading-toolbar a');
-  const source=await inChapter.evaluate(a=>a.hash);
+  const inChapter=await page.waitForSelector('.reading-card[data-depth="1"] .reading-title');
+  const source=await inChapter.evaluate(t=>t.dataset.href);
   assert.ok(await page.evaluate(h=>document.getElementById(h.split('/').at(-1))?.closest('details:not([open])')!=null,source));
   await inChapter.focus(); await page.keyboard.press('Enter');
   await page.waitForFunction(h=>location.hash===h,{},source);
@@ -287,16 +287,17 @@ async function interactions(page,browser,sections) {
   const space=await phone.waitForSelector('.reading-card a[data-object="localization-space"]');
   await space.tap(); await phone.waitForSelector('.reading-card[data-depth="1"]');
   await phone.screenshot({path:path.join(outputDir,'mobile-pair.png')});
-  const controls=await phone.$$eval('.reading-card[data-depth="1"] .reading-toolbar > *',els=>els.map(el=>{
+  const controls=await phone.$$eval('.reading-card[data-depth="1"] .reading-header button',els=>els.map(el=>{
     const box=el.getBoundingClientRect();
-    return {name:el.getAttribute('aria-label'),iconOnly:!el.textContent.trim() && !!el.querySelector('svg[aria-hidden="true"]'),
+    return {name:el.getAttribute('aria-label'),iconOnly:!!el.querySelector('.icon[aria-hidden="true"]'),
       touchTarget:box.width>=44 && box.height>=44};
   }));
-  assert.deepEqual(controls.map(c=>c.name),['Back to previous reference','Show passage in chapter','Close reference']);
+  assert.equal(controls[0].name,'Back to the previous card');
+  assert.equal(controls.at(-1).name,'Close card');
   assert.ok(controls.every(c=>c.iconOnly && c.touchTarget));
   const rect=await phone.$eval('.reading-card[data-depth="1"]',e=>{const b=e.getBoundingClientRect();return [b.left,b.right,b.bottom,innerWidth,innerHeight]});
   assert.ok(rect[0]>=0&&rect[1]<=rect[3]+1&&rect[2]<=rect[4]+1);
-  await phone.tap('.reading-card[data-depth="1"] [aria-label="Back to previous reference"]');
+  await phone.tap('.reading-card[data-depth="1"] [aria-label="Back to the previous card"]');
   await phone.tap('.reading-close');
   await phone.waitForSelector('.reading-card',{hidden:true});
   assert.deepEqual(await state(phone),beforeTouch);
@@ -338,8 +339,7 @@ async function checkCardGraph(page, chapters) {
         await new Promise(requestAnimationFrame);
         const children=Array.from(panel.querySelectorAll('a[data-object]'));
         if(panel.querySelector('.katex-error,a a')) throw Error('Invalid card markup: '+id);
-        for(const link of [panel.querySelector('.reading-toolbar a'),...children]) {
-          const href=link.getAttribute('href');
+        for(const href of [panel.querySelector('.reading-title').dataset.href,...children.map(a=>a.getAttribute('href'))]) {
           const [s,place]=href.slice('#/s/'.length).split('/');
           if(!chapterIds[s]?.includes(place)) throw Error(id+' points to '+href);
         }

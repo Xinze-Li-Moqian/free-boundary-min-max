@@ -41,7 +41,6 @@
   line-height: 1.2;
   text-decoration: none;
 }
-.paper-links svg { width: 1em; height: 1em; flex: none; }
 .paper-links a:is(:hover, :focus-visible) {
   border-color: var(--wine);
   color: #c95060;
@@ -93,7 +92,6 @@
   font-style: italic;
   cursor: pointer;
 }
-.statement-proof > summary::marker { color: var(--card-tone); font-size: .75em; }
 .statement-proof > summary:is(:hover, :focus-visible) { color: var(--link); }
 .proof-body {
   margin-top: .85em;
@@ -115,9 +113,6 @@
   font-size: .95em;
 }
 .statement-proof-actions summary { border: 0; background: none; list-style: none; }
-.statement-proof-actions summary::-webkit-details-marker { display: none; }
-.outline-marker { display: inline-block; color: var(--card-tone); }
-.statement-proof-actions details[open] .outline-marker { transform: rotate(90deg); }
 .statement-proof-actions .proof-body { margin: 0 0 .65em; }
 .statement-proof-actions ol { margin: 0; padding-inline-start: 1.4em; }
 .statement-proof-actions li + li { margin-top: .45em; }
@@ -149,7 +144,6 @@
   font-size: .95em;
   cursor: pointer;
 }
-.definition-notes summary::marker { font-size: .75em; }
 .definition-notes summary:is(:hover, :focus-visible) { color: var(--link); }
 .definition-notes summary:focus-visible {
   outline: none;
