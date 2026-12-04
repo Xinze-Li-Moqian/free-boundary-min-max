@@ -91,7 +91,7 @@ sublevels with regular endpoints. -/
 @[tex "\\mathcal S_I^{\\mathrm{nest}}(#1)"] def nestedClass (U : F) : Set (AnyPath F) :=
   {p | p ∈ ordinaryClass U ∧ IsNested p.2.2}
 
-/-- Card: `good-sweepout-class`. `𝒮_I^good(U)`: ordinary sweepouts with the perimeter bound on
+/-- Card: `def-good-sweepout`. `𝒮_I^good(U)`: ordinary sweepouts with the perimeter bound on
 both end intervals. -/
 @[tex "\\mathcal S_I^{\\mathrm{good}}(#1)"] def goodClass (U : F) : Set (AnyPath F) :=
   {p | p ∈ ordinaryClass U ∧ IsGood p.2.2}
@@ -133,7 +133,7 @@ endpoint gap of size `δ > 0` below `W(U)`. -/
 @[tex "W_{\\mathrm{nest}}(#1)"] noncomputable def nestedWidth (U : F) : ℝ≥0∞ :=
   widthOf (⊤ : Region) (nestedClass U)
 
-/-- Card: `good-sweepout-class`. `W_good(U)`. -/
+/-- Card: `good-width`. `W_good(U)`: the width of the good sweepouts. -/
 @[tex "W_{\\mathrm{good}}(#1)"] noncomputable def goodWidth (U : F) : ℝ≥0∞ :=
   widthOf (⊤ : Region) (goodClass U)
 
@@ -147,7 +147,8 @@ card_symbol "exact-endpoint-width" => fun (U : F) => exactClass U
 card_symbol "inside-sweepout" => fun (U : F) => insideSweepouts U
 card_symbol "monotone-sweepout-class" => fun (U : F) => monotoneClass U
 card_symbol "nested-sweepout-class" => fun (U : F) => nestedClass U
-card_symbol "good-sweepout-class" => fun (U : F) => goodClass U
+card_symbol "def-good-sweepout" => fun (U : F) => goodClass U
+card_symbol "good-width" => fun (U : F) => goodWidth (Region := Region) U
 card_symbol "boundary-sweepout-class" => fun (U : F) => boundaryClass U
 card_symbol "gap-sweepout-class" => fun (U : F) (δ : ℝ≥0∞) => gapClass (Region := Region) U δ
 

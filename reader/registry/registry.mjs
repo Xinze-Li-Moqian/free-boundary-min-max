@@ -158,18 +158,28 @@ export function borrowedBy(registry, paper, source) {
     }
   };
   for (const { text, home } of roots) visit(text, home);
+  // An object that is also a row of the shared notation appendix is shown by every paper.
+  for (const [key, record] of registry.objects) {
+    if (record.home === source && record.meta?.notation) visit(`<Ref to="${key}" />`, PACKAGE);
+  }
   return { borrowed, setups };
 }
 
-/** The TeX symbol of each package object: Lean's card symbol, else the card's `meta.symbol`. */
+/** The TeX symbol of each object that has one: Lean's card symbol, else the card's `meta.symbol`.
+ *  A package object is keyed by its id; a Free Boundary object, which a bare Lean tag names, by its
+ *  id and by its qualified id. */
 export function symbolsOf(registry) {
   const exportFile = join(ROOT, 'lean/notation-tex.json');
   const lean = existsSync(exportFile) ? JSON.parse(read(exportFile)).symbols ?? {} : {};
   const symbols = {};
-  for (const record of registry.objects.values()) {
-    if (record.home !== PACKAGE) continue;
-    const symbol = lean[record.id] ?? record.meta?.symbol;
-    if (symbol) symbols[record.id] = symbol;
+  for (const [key, record] of registry.objects) {
+    if (record.home === PACKAGE) {
+      const symbol = lean[record.id] ?? record.meta?.symbol;
+      if (symbol) symbols[record.id] = symbol;
+    } else if (record.home === 'free-boundary-min-max') {
+      const id = key.slice(key.indexOf(':') + 1), symbol = lean[id];
+      if (symbol) symbols[id] = symbols[key] = symbol;
+    }
   }
   return symbols;
 }

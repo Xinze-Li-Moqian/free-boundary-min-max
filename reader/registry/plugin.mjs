@@ -106,12 +106,23 @@ export function objectsPlugin({ paper, katex }) {
         this.addWatchFile(directory);
         const cards = readdirSync(directory).filter(f => f.endsWith('.mdx'))
           .map(file => ({ id: file.slice(0, -4), ...metaOf(readFileSync(join(directory, file), 'utf8')) }));
-        category.entries = cards.filter(card => card.entry === 'notation').sort((a, b) => a.order - b.order).map(card => {
+        const rows = cards.filter(card => card.entry === 'notation').map(card => {
           const entry = info[card.id] ??= {};
           entry.symbol = tex(lean.symbols?.[card.id] ?? card.symbol);
           if (card.width) entry.width = tex(card.width);
-          return { id: card.id, name: card.label, symbol: entry.symbol, summary: inline(card.summary) };
+          return { id: card.id, order: card.order, name: card.label, symbol: entry.symbol, summary: inline(card.summary) };
         });
+        // A paper's own object can be a row too, when its meta names a place in the appendix: the
+        // row is a view of that object, not a second card for it.
+        for (const [key, record] of registry.objects) {
+          const row = record.meta?.notation;
+          if (!row || row.category !== category.id) continue;
+          const id = localKey({ home: record.home, id: key.slice(key.indexOf(':') + 1) }, paper);
+          const entry = info[id] ??= {};
+          entry.symbol = tex(lean.symbols?.[key.slice(key.indexOf(':') + 1)] ?? row.symbol);
+          rows.push({ id, order: row.order, name: row.name, symbol: entry.symbol, summary: inline(row.summary) });
+        }
+        category.entries = rows.sort((a, b) => a.order - b.order).map(({ order, ...row }) => row);
       }
       // Where each object is used: the places in this paper, and a count for each other paper.
       for (const [target, places] of usesOf(registry)) {

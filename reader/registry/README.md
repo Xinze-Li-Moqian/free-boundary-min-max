@@ -84,6 +84,11 @@ the card's symbol, or a retired form (`PaperObject`, `Statement`, `Part`, `Objec
 A paper's own object is an MDX file in its `statements/`, `objects/` or `equations/`; nothing
 else needs to list it.
 
+An object a paper defines is not copied into the package to appear in the appendix. Its `meta`
+names its row instead, `"notation": {"category", "order", "name", "summary"}`, and the row is a
+view of that object: Definition 2.24 is the row "Good sweepouts". What is built on it gets a card
+of its own that refers to it, as the good width does.
+
 ## Files
 
 - `resolve.js`: how a reference names an object.

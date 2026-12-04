@@ -466,8 +466,7 @@
       "statements-def-good-sweepout-a-positive-length-of-both-endpoint-time",
       "Notation in Definition 2.24",
       "A positive length of both endpoint time collars on which the perimeter bound must hold."
-    ],
-    "W_{\\mathrm{good}}(U)": "def-good-sweepout"
+    ]
   },
   "statements/def-nested-sweepout.mdx": {
     "\\Omega_t = f^{-1}((-\\infty, t))\\qquad\\text{for all } t\\in[a,b].": [
