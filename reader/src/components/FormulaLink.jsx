@@ -4,11 +4,13 @@ import { CurrentObject } from './ContentScope.jsx';
 
 const InsideWholeFormula = createContext(false);
 
+// A linked symbol inside a linked formula stays live: hovering or clicking it opens its own card,
+// and the rest of the formula opens the formula's.
 export function MathOperand({ to, children, symbol, appearance }) {
   const covered = useContext(InsideWholeFormula);
   const current = useContext(CurrentObject);
-  if (covered || current === to) return children;
-  return <Ref to={to} symbol={symbol} appearance={appearance}>{children}</Ref>;
+  if (current === to) return children;
+  return <Ref to={to} symbol={symbol} appearance={appearance} nested={covered}>{children}</Ref>;
 }
 
 export function FormulaLink({ to, mode, place, appearance, showOperands, children }) {

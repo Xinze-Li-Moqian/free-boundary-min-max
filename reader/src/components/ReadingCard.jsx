@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { revealPlace } from '../pages/places.js';
 import { CopyContext, CurrentObject, useContentId } from './ContentScope.jsx';
 import {paperHref} from '../paperHref.js';
-import { getObject, hasObject, relativeObjectId } from '../paperObjects.js';
+import { getObject, hasObject, objectInfo, relativeObjectId } from '../paperObjects.js';
 import { ManuscriptLink } from './ManuscriptLink.jsx';
 import { ObjectContents } from './PaperObjects.jsx';
 import { LeanSource } from './NotationIndex.jsx';
@@ -25,7 +25,28 @@ export function Ref({to, children, ...props}) {
   return <ObjectRef to={target} {...props}>{children}</ObjectRef>;
 }
 
-function ObjectRef({ to, children, place, appearance, navigate = false, diagram = false, symbol = false, equation = false, formula, operandPreview }) {
+// A reference inside another reference, such as a symbol inside a linked formula, cannot be a
+// nested link. It is a span with a link's role, and it keeps the click for itself: the innermost
+// reference under the pointer is the one that opens.
+function NestedLink({ appearance = 'plain', href, onClick, ...props }) {
+  return <span {...props} role="link" tabIndex={0} data-link-appearance={appearance}
+    onClick={e => { e.stopPropagation(); onClick(e); }}
+    onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.click(); } }} />;
+}
+
+// What a reference shows when no text is written: the object's name, or its symbol.
+function ViewOf({ to, view, label, meta }) {
+  if (view === 'symbol') {
+    const html = objectInfo(to.split('#')[0]).symbol;
+    if (!html) throw Error('No symbol view for ' + to);
+    return <span className="ref-symbol" dangerouslySetInnerHTML={{ __html: html }} />;
+  }
+  if (view === 'name') return meta.term ?? label;
+  if (view !== undefined) throw Error('Unknown reference view: ' + view);
+  return label;
+}
+
+function ObjectRef({ to, children, place, appearance, navigate = false, diagram = false, symbol = false, equation = false, formula, operandPreview, view, nested = false }) {
   const { layers, request, cancelHover } = useContext(Reading);
   const depth = useContext(NextLayer);
   const id = useId();
@@ -33,7 +54,8 @@ function ObjectRef({ to, children, place, appearance, navigate = false, diagram 
   const { href, label, meta } = getObject(to);
   const symbolLabel = typeof symbol === 'string' ? symbol + ', ' + label : label;
   const expanded = layers[depth]?.id === id;
-  return <ManuscriptLink appearance={appearance} id={sourceId} href={href} data-object={to} className={formula ? 'result-ref formula-link '+formula : equation ? 'result-ref equation-ref' : 'result-ref'}
+  const Link = nested ? NestedLink : ManuscriptLink;
+  return <Link appearance={appearance} id={sourceId} href={href} data-object={to} className={formula ? 'result-ref formula-link '+formula : equation ? 'result-ref equation-ref' : 'result-ref'}
     data-object-role={symbol ? meta.role : undefined}
     aria-label={diagram || symbol || equation ? symbolLabel : undefined} aria-haspopup="dialog" aria-expanded={expanded}
     aria-controls={expanded ? id : undefined}
@@ -50,7 +72,7 @@ function ObjectRef({ to, children, place, appearance, navigate = false, diagram 
       if (navigate || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       request({ id, to, anchor: e.currentTarget, operandPreview }, depth, true);
-    }}>{children ?? (equation ? `(${meta.number})` : label)}</ManuscriptLink>;
+    }}>{children ?? (equation ? `(${meta.number})` : <ViewOf to={to} view={view} label={label} meta={meta} />)}</Link>;
 }
 
 function restoreAnchor(anchor) {

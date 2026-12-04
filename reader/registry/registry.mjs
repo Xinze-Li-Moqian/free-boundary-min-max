@@ -118,6 +118,7 @@ export function buildRegistry() {
 const PATTERNS = [
   [/<Ref\s+to=["']([^"']+)["']/g, m => m[1]],
   [/\\objref\{([^}]+)\}/g, m => m[1]],
+  [/\\card\{([^}]+)\}/g, m => m[1]],
   [/<(?:PaperObject|Statement|Equation|EquationRef|ProofLink)\s+id=["']([^"']+)["']/g, m => m[1]],
   [/<(?:ObjectLabel|ObjectNumber)\s+to=["']([^"']+)["']/g, m => m[1]],
   [/<Part\s+of=["']([^"']+)["']\s+name=["']([^"']+)["']/g, m => m[1] + '#statement.' + m[2]],
@@ -154,6 +155,19 @@ export function borrowedBy(registry, paper, source) {
   };
   for (const { text, home } of roots) visit(text, home);
   return { borrowed, setups };
+}
+
+/** The TeX symbol of each package object: Lean's card symbol, else the card's `meta.symbol`. */
+export function symbolsOf(registry) {
+  const exportFile = join(ROOT, 'lean/notation-tex.json');
+  const lean = existsSync(exportFile) ? JSON.parse(read(exportFile)).symbols ?? {} : {};
+  const symbols = {};
+  for (const record of registry.objects.values()) {
+    if (record.home !== PACKAGE) continue;
+    const symbol = lean[record.id] ?? record.meta?.symbol;
+    if (symbol) symbols[record.id] = symbol;
+  }
+  return symbols;
 }
 
 // Where a source file sits in the documents: the object or the chapter its text belongs to.

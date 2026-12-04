@@ -12,6 +12,22 @@ of the same object.
   object of the paper it is written in. `resolve.js` holds this rule; the registry and the
   reader both use it.
 
+## Writing a reference
+
+The text names an object and how to show it; what it looks like comes from the object.
+
+| Written | Shown |
+|---|---|
+| `<Ref to="nested-sweepout-class" />` | the card's label |
+| `<Ref to="nested-sweepout-class" view="name" />` | its name inside a sentence (`meta.term`, else the label) |
+| `<Ref to="nested-sweepout-class" view="symbol" />` | its symbol |
+| `<Ref to="nested-sweepout-class">this class</Ref>` | the text written |
+| `$\Omega\in\card{nested-sweepout-class}$` | its symbol inside a formula |
+
+`\card{id}` is replaced by the linked symbol before the formula is typeset, so a formula never
+repeats a symbol and changes with it. Inside a linked formula, the innermost reference under the
+pointer is the one that opens.
+
 ## One source per fact
 
 | Fact | Source |
@@ -26,8 +42,8 @@ of the same object.
 | Numbers and chapter positions | the papers' chapter files |
 
 `npm run check` fails, and so does every build, when a reference does not resolve, an id is
-defined twice, a symbol or a rule is written both by hand and in Lean, or a notation row has no
-symbol.
+defined twice, a symbol or a rule is written both by hand and in Lean, a notation row has no
+symbol, or `\card{id}` or `view="symbol"` names an object without one.
 
 ## Adding an object
 
@@ -47,5 +63,6 @@ else needs to list it.
 - `resolve.js`: how a reference names an object.
 - `registry.mjs`: the registry, `borrowedBy` and `usesOf`.
 - `check.mjs`: the offline check.
+- `card-math.mjs`: replaces `\card{id}` in formulas by the object's linked symbol.
 - `plugin.mjs`: `virtual:objects` (what a reader knows about each object) and
   `virtual:catalog` (the package cards and the borrowed modules).

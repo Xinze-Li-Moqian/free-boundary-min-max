@@ -6,7 +6,7 @@
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { buildRegistry, referencesIn, resolve, PACKAGE, PAPERS, ROOT } from './registry.mjs';
+import { buildRegistry, referencesIn, resolve, symbolsOf, PACKAGE, PAPERS, ROOT } from './registry.mjs';
 import { termCards } from '../../papers/free-boundary-min-max/mdx/build/term-cards.js';
 
 const registry = buildRegistry();
@@ -41,6 +41,21 @@ for (const { path, home, text } of files) {
   }
 }
 for (const { to, source } of bindings) checkReference(to, 'free-boundary-min-max', source);
+
+// Views: `\card{id}` and `<Ref view="symbol">` need a card with a symbol; a view must be known.
+const symbols = symbolsOf(registry);
+const VIEWS = new Set(['name', 'symbol']);
+for (const { path, text } of files) {
+  const source = relative(ROOT, path);
+  for (const [, id] of text.matchAll(/\\card\{([^}]+)\}/g)) {
+    if (!symbols[id]) errors.push({ kind: 'no-symbol-view', reference: id, in: source });
+  }
+  for (const [tag] of text.matchAll(/<Ref\b[^>]*\bview=["'][^"']*["'][^>]*>/g)) {
+    const to = tag.match(/\bto=["']([^"']+)["']/)?.[1], view = tag.match(/\bview=["']([^"']+)["']/)[1];
+    if (!VIEWS.has(view)) errors.push({ kind: 'unknown-view', reference: to + ' view=' + view, in: source });
+    else if (view === 'symbol' && !symbols[to]) errors.push({ kind: 'no-symbol-view', reference: to, in: source });
+  }
+}
 for (const paper of PAPERS) {
   const math = JSON.parse(readFileSync(join(ROOT, 'papers', paper, 'mdx/math-macros.json'), 'utf8'));
   for (const to of referencesIn(Object.values(math).join(' '))) checkReference(to, paper, `papers/${paper}/mdx/math-macros.json`);

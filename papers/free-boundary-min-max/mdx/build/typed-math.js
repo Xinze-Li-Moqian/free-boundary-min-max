@@ -155,9 +155,10 @@ export function typedMath({ macros }) {
       const inline = node.type === 'inlineMath', display = node.type === 'math';
       const fenced = node.type === 'code' && node.lang === 'math';
       if (inline || display || fenced) {
-        const original = node.value;
-        node.value = annotateMath(original, scopeName, { macros, trust: allowMathObject, displayMode: !inline });
-        if (node.value !== original) {
+        const before = node.value;
+        const original = file.data.originalMath?.get(before) ?? before;
+        node.value = annotateMath(before, scopeName, { macros, trust: allowMathObject, displayMode: !inline });
+        if (node.value !== before) {
           file.data.originalMath ??= new Map();
           file.data.originalMath.set(node.value, original);
         }
