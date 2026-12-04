@@ -1,17 +1,17 @@
 export const meta = {kind: "Concept", label: "BV trace", section: "preliminaries"};
 
-Let $u\in BV(U)$. On a Lipschitz boundary face of $U$, the **interior trace** $\operatorname{tr}_U u(x)$ is the value approached in mean from the $U$ side. For $\mathcal H^n$-almost every $x$ on the face,
+Let $u\in BV(U)$. On a Lipschitz boundary face of $U$, the **interior trace** $\Tr{U} u(x)$ is the value approached in mean from the $U$ side. For $\mathcal H^n$-almost every $x$ on the face,
 $$
 \lim_{r\downarrow0}
-\frac{\displaystyle\int_{B_r(x)\cap U}|u-\operatorname{tr}_U u(x)|\,d\operatorname{Vol}}
+\frac{\displaystyle\int_{B_r(x)\cap U}|u-\Tr{U} u(x)|\,d\operatorname{Vol}}
      {\operatorname{Vol}(B_r(x)\cap U)}=0.
 $$
 
 For an indicator $\chi_E$, the trace is the limiting fraction of the volume on that side occupied by $E$.
 $$
-\operatorname{tr}_U\chi_E(x)
+\Tr{U}\chi_E(x)
 =\lim_{r\downarrow0}
 \frac{\operatorname{Vol}(E\cap B_r(x)\cap U)}
      {\operatorname{Vol}(B_r(x)\cap U)}.
 $$
-Across an interior face the other trace is $\operatorname{tr}_{M\setminus\overline U}\chi_E$. On the physical wall, $\operatorname{tr}_M\chi_E$ denotes the trace taken from inside $M$.
+Across an interior face the other trace is $\Tr{M\setminus\overline U}\chi_E$. On the physical wall, $\Tr{M}\chi_E$ denotes the trace taken from inside $M$.

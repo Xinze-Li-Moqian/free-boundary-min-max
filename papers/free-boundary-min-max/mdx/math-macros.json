@@ -1,4 +1,5 @@
 {
+  "\\Tr": "\\objref{bv-trace}{\\operatorname{Tr}_{#1}}",
   "\\Per": "\\operatorname{Per}",
   "\\R": "\\mathbb{R}",
   "\\Z": "\\mathbb{Z}",

@@ -1,11 +1,11 @@
 import { Derivation, Step, From, Bound, Reason } from '../components/Derivation.jsx';
 
-**Emptying $U$.** Cutting $E$ down to $E\setminus U$ sets its <Ref to="free-boundary-min-max:bv-trace">interior trace</Ref> to zero and leaves $\operatorname{tr}_{M\setminus\overline U}\chi_E$ unchanged. By the reverse triangle inequality the absolute jump can increase by at most $\operatorname{tr}_U\chi_E$. The cut also removes all the perimeter in $U$. Using <Ref to="eq-trace-estimate" equation /> with error $\varepsilon/4$ gives
+**Emptying $U$.** Cutting $E$ down to $E\setminus U$ sets its <Ref to="free-boundary-min-max:bv-trace">interior trace</Ref> to zero and leaves $\Tr{M\setminus\overline U}\chi_E$ unchanged. By the reverse triangle inequality the absolute jump can increase by at most $\Tr{U}\chi_E$. The cut also removes all the perimeter in $U$. Using <Ref to="eq-trace-estimate" equation /> with error $\varepsilon/4$ gives
 
 <Derivation>
 <Step>
 <From>$\Per(E\setminus U)$ ${}-\Per(E)$</From>
-<Bound>$\displaystyle\int_{\partial_I U}\operatorname{tr}_U\chi_E\,d\mathcal H^n$ ${}-\Per(E;U)$</Bound>
+<Bound>$\displaystyle\int_{\partial_I U}\Tr{U}\chi_E\,d\mathcal H^n$ ${}-\Per(E;U)$</Bound>
 <Reason><Ref to="perimeter-gluing">perimeter gluing</Ref></Reason>
 </Step>
 <Step>
@@ -14,12 +14,12 @@ import { Derivation, Step, From, Bound, Reason } from '../components/Derivation.
 </Step>
 </Derivation>
 
-**Filling $U$.** Filling $E$ up to $E\cup U$ sets the interior trace to one. The jump can now increase by at most $1-\operatorname{tr}_U\chi_E=\operatorname{tr}_U\chi_{U\setminus E}$. Inside $U$, the removed perimeter is $\Per(E;U)=\Per(U\setminus E;U)$. Thus
+**Filling $U$.** Filling $E$ up to $E\cup U$ sets the interior trace to one. The jump can now increase by at most $1-\Tr{U}\chi_E=\Tr{U}\chi_{U\setminus E}$. Inside $U$, the removed perimeter is $\Per(E;U)=\Per(U\setminus E;U)$. Thus
 
 <Derivation>
 <Step>
 <From>$\Per(E\cup U)$ ${}-\Per(E)$</From>
-<Bound>$\displaystyle\int_{\partial_I U}\operatorname{tr}_U\chi_{U\setminus E}\,d\mathcal H^n$ ${}-\Per(U\setminus E;U)$</Bound>
+<Bound>$\displaystyle\int_{\partial_I U}\Tr{U}\chi_{U\setminus E}\,d\mathcal H^n$ ${}-\Per(U\setminus E;U)$</Bound>
 <Reason><Ref to="perimeter-gluing">perimeter gluing</Ref></Reason>
 </Step>
 <Step>

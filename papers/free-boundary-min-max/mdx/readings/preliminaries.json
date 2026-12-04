@@ -325,7 +325,7 @@
       "Flux of the zero-extended filling",
       "Integrating divergence over the filling pairs the test field with the [outward normal measure](@outward-gauss-green-measure), including the trace on the wall."
     ],
-    "(\\operatorname{tr}_M\\chi_E)\\nu_{\\partial M}\\,\\mathcal H^n\\llcorner\\partial M": [
+    "(\\Tr{M}\\chi_E)\\nu_{\\partial M}\\,\\mathcal H^n\\llcorner\\partial M": [
       "zero-extension-wall-term",
       "Wall term of the zero extension",
       "Multiplying wall area by the [interior trace](@bv-trace) and the inward wall normal gives the wall restriction of the [distributional derivative](@indicator-distributional-derivative). The [interior boundary](@def-boundary-decomposition) omits it."
