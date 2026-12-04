@@ -14,6 +14,8 @@ export function mathObjects() {
           .find(n => n.tagName === 'annotation' && n.properties.encoding === 'application/x-tex');
         const source = annotation?.children[0];
         if (source && file.data.originalMath?.has(source.value)) source.value = file.data.originalMath.get(source.value);
+        // A copied formula is plain TeX: what each \card shows stands in its place.
+        if (source && file.data.plainMath?.has(source.value)) source.value = file.data.plainMath.get(source.value);
         return;
       }
       node.children?.forEach(visit);

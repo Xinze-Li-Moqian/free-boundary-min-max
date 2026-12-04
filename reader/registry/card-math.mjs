@@ -3,7 +3,8 @@
 //
 // The symbol comes from the registry, so a formula never repeats it. The plugin runs first, right
 // after remark-math, and turns each `\card` into the internal `\objref{id}{tex}` that the later
-// plugins and KaTeX understand. Formula readings are keyed by the formula as written.
+// plugins and KaTeX understand. Formula readings are keyed by the formula as written; a copied
+// formula is plain TeX, with what each \card shows in its place (`file.data.plainMath`).
 
 import { buildRegistry, symbolsOf } from './registry.mjs';
 
@@ -32,13 +33,13 @@ export function cardsIn(tex) {
 export function cardMath() {
   const symbols = symbolsOf(buildRegistry());
   return (tree, file) => {
-    function expand(tex) {
+    function expand(tex, plain = false) {
       let out = '', last = 0;
       for (const { id, display, start, end } of cardsIn(tex)) {
         if (start < last) continue;   // inside a display already expanded
         const shown = display ?? symbols[id];
         if (shown === undefined) file.fail(`\\card{${id}}: this object has no symbol, so the formula must say what to show`);
-        out += tex.slice(last, start) + `\\objref{${id}}{${expand(shown)}}`;
+        out += tex.slice(last, start) + (plain ? expand(shown, true) : `\\objref{${id}}{${expand(shown)}}`);
         last = end;
       }
       return out + tex.slice(last);
@@ -50,27 +51,9 @@ export function cardMath() {
         node.value = expand(node.value);
         file.data.originalMath ??= new Map();
         file.data.originalMath.set(node.value, written);
+        (file.data.plainMath ??= new Map()).set(written, expand(written, true));
         if (inline) node.data.hChildren[0].value = node.value;
         if (display) node.data.hChildren[0].children[0].value = node.value;
-      }
-      node.children?.forEach(visit);
-    }
-    visit(tree);
-  };
-}
-
-// `<Ref to="id">` inside the file of object `id` itself, such as a statement's own title, names
-// the object without linking to it.
-export function selfReferences() {
-  return (tree, file) => {
-    const own = file.path?.match(/\/([^/]+)\.mdx$/)?.[1];
-    if (!own) return;
-    function visit(node) {
-      if (node.name === 'Ref') {
-        const to = node.attributes?.find(a => a.name === 'to')?.value;
-        if (typeof to === 'string' && to.split('#')[0].replace(/^.*:/, '') === own) {
-          node.attributes.push({ type: 'mdxJsxAttribute', name: 'self', value: null });
-        }
       }
       node.children?.forEach(visit);
     }

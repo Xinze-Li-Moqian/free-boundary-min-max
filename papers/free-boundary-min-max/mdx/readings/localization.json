@@ -1261,7 +1261,7 @@
     "\\hat f|_{\\partial\\widehat U}": "statements-lem-barU-slice-outside-its-restriction-to-the-rounded-domain-s-relative"
   },
   "proofs/prop-non-escape.mdx": {
-    "\\mathcal{H}^n\\bigl(\\Gamma_t^\\flat\\cap\\overline{N_\\rho(U)}\\bigr) \\geq \\limsup_{k\\to\\infty}\\mathcal{H}^n\\bigl(\\Gamma_{t_k}^\\flat\\cap\\overline{N_\\rho(U)}\\bigr)\\geq\\eps .": [
+    "\\mathcal{H}^n\\bigl(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_t}\\cap\\overline{N_\\rho(U)}\\bigr) \\geq \\limsup_{k\\to\\infty}\\mathcal{H}^n\\bigl(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_{t_k}}\\cap\\overline{N_\\rho(U)}\\bigr)\\geq\\eps .": [
       "proofs-prop-non-escape-closed-neighborhood-in-a-slice-limit",
       "Closed neighborhood in a slice limit",
       "Fix a positive neighborhood radius. Upper semicontinuity on its closure bounds the limiting slice area there from below by the limsup along the selected times, which is at least the localization threshold."
@@ -1301,7 +1301,7 @@
       "Upper bound for cap infima",
       "For either obstacle class the outside-slice cost and the rounded-face cost sum to at most seven halves of the original interior face mass."
     ],
-    "\\widetilde\\Omega_0=\\Xi_0,\\qquad\\widetilde\\Omega_1=\\widehat\\Omega_1,\\qquad\\max_t\\mathcal{H}^n(\\widetilde\\Gamma_t)\\leq W_{\\mathrm{good}}(U)-2\\delta .": [
+    "\\mathring\\Omega_0=\\Xi_0,\\qquad\\mathring\\Omega_1=\\widehat\\Omega_1,\\qquad\\max_t\\mathcal{H}^n(\\mathring\\Gamma_t)\\leq W_{\\mathrm{good}}(U)-2\\delta .": [
       "proofs-prop-non-escape-first-extended-family",
       "First extended family",
       "The first extension starts at the smoothed initial obstacle and keeps the original nested final filling. Its largest slice area is at most the good width minus twice the tolerance."
@@ -1320,22 +1320,30 @@
     "\\eps": "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
     "U": "def-good-set",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
-    "\\br{\\Omega_t}": "def-sweepout",
-    "\\Gamma_t": "notes-preliminaries-sweepout-slice",
+    "\\Gamma_t": [
+      "proofs-prop-non-escape-regularized-slice",
+      "Regularized slice",
+      "A slice of the regularized sweepout. Where both paths appear it is written with a tilde; from <Ref to=\"eq-large-slices-small-inside\" view=\"number\" /> on, the proof writes it plainly."
+    ],
+    "\\br{\\widetilde\\Omega_t}": [
+      "proofs-prop-non-escape-regularized-sweepout",
+      "Regularized sweepout",
+      "The good sweepout that <Ref to=\"lem-regularized-sweepout\" /> gives for the original sweepout, with the height tolerance and neighborhood radius of Step 0. From <Ref to=\"eq-large-slices-small-inside\" view=\"number\" /> on, the proof writes it plainly."
+    ],
     "v_U": "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
     "a_U": "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
     "\\mathcal H^n": "notes-introduction-hausdorff-area",
     "\\eps=\\eps(U)": "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
     "\\eps_1": "statements-lem-nested-sweepout-small-intersection-cutting-allowance",
-    "\\br{\\Omega_t^\\flat}": [
+    "\\br{\\Omega_t}": [
       "proofs-prop-non-escape-original-good-sweepout",
       "Original good sweepout",
-      "The flat decoration distinguishes the path in the contradiction hypothesis from its regularization."
+      "The good sweepout of the contradiction hypothesis. <Ref to=\"lem-regularized-sweepout\" /> is applied to it; its slices are the original slices."
     ],
-    "\\Gamma_t^\\flat": [
+    "{\\Gamma_t}": [
       "proofs-prop-non-escape-a-slice-of-the-original-good-sweepout",
-      "In the proof of Proposition 7.1",
-      "A slice of the original good sweepout carrying the flat decoration."
+      "Original slice",
+      "A slice of the original good sweepout. The hypotheses <Ref to=\"eq-contradiction-hyp\" view=\"number\" /> and <Ref to=\"eq-contradiction-hyp-tol\" view=\"number\" /> are about these slices; the comparison with the regularized sweepout reads one of them at the time s."
     ],
     "W_{\\mathrm{good}}(U)-\\delta": [
       "proofs-prop-non-escape-target-height-strictly-below-the-good-width",
@@ -1362,12 +1370,12 @@
       "In the proof of Proposition 7.1",
       "Times selected if no uniform height and neighborhood tolerances existed."
     ],
-    "\\mathcal{H}^n(\\Gamma_{t_k}^\\flat)\\geq W_{\\mathrm{good}}(U)-\\frac1k": [
+    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_{t_k}})\\geq W_{\\mathrm{good}}(U)-\\frac1k": [
       "proofs-prop-non-escape-the-selected-original-slices-approach-the-good",
       "In the proof of Proposition 7.1",
       "The selected original slices approach the good width from below or exceed it."
     ],
-    "\\mathcal{H}^n(\\Gamma_{t_k}^\\flat\\cap N_{1/k}(U))\\geq\\eps-\\frac1k": [
+    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_{t_k}}\\cap N_{1/k}(U))\\geq\\eps-\\frac1k": [
       "proofs-prop-non-escape-each-selected-slice-has-area-at-least",
       "In the proof of Proposition 7.1",
       "Each selected slice has area at least the threshold minus the reciprocal index in the shrinking open neighborhood."
@@ -1377,17 +1385,17 @@
       "In the proof of Proposition 7.1",
       "Extract a subsequence of the chosen times converging to a time in the unit interval."
     ],
-    "|\\Gamma^\\flat_{t_k}|": [
+    "|\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_{t_k}}|": [
       "proofs-prop-non-escape-original-slice-varifolds-at-the-chosen-sequence",
       "In the proof of Proposition 7.1",
       "Original slice varifolds at the chosen sequence of times."
     ],
-    "|\\Gamma_t^\\flat|": [
+    "|\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_t}|": [
       "proofs-prop-non-escape-the-limiting-original-slice-varifold-obtained-by",
       "In the proof of Proposition 7.1",
       "The limiting original slice varifold, obtained by sweepout continuity."
     ],
-    "\\mathcal{H}^n(\\Gamma_t^\\flat)\\geq W_{\\mathrm{good}}(U)": [
+    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_t})\\geq W_{\\mathrm{good}}(U)": [
       "proofs-prop-non-escape-the-limit-slice-has-total-area-at",
       "In the proof of Proposition 7.1",
       "The limit slice has total area at least the good width."
@@ -1402,7 +1410,7 @@
       "In the proof of Proposition 7.1",
       "Shrink that fixed radius to zero after taking the slice limit."
     ],
-    "\\mathcal{H}^n(\\Gamma_t^\\flat\\cap\\overline U)\\geq\\eps": [
+    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_t}\\cap\\overline U)\\geq\\eps": [
       "proofs-prop-non-escape-the-limiting-original-slice-carries-at-least",
       "In the proof of Proposition 7.1",
       "The limiting original slice carries at least the threshold area in the closed domain."
@@ -1417,13 +1425,13 @@
       "In the proof of Proposition 7.1",
       "Use the radius from the strengthened contradiction hypothesis as the comparison radius."
     ],
-    "\\mathcal{H}^n(\\Gamma_t)\\geq W_{\\mathrm{good}}(U)-\\delta_0": "eq-large-slices-small-inside",
+    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-regularized-slice}{\\widetilde\\Gamma_t})\\geq W_{\\mathrm{good}}(U)-\\delta_0": "eq-large-slices-small-inside",
     "s": [
       "proofs-prop-non-escape-a-single-original-comparison-time-furnished-by",
       "In the proof of Proposition 7.1",
       "A single original comparison time furnished by the <Ref to=\"lem-regularized-sweepout\">regularization lemma</Ref>."
     ],
-    "\\mathcal{H}^n(\\Gamma_s^\\flat)\\geq W_{\\mathrm{good}}(U)-2\\delta_0": [
+    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_s})\\geq W_{\\mathrm{good}}(U)-2\\delta_0": [
       "proofs-prop-non-escape-at-that-comparison-time-the-original-area",
       "In the proof of Proposition 7.1",
       "At that comparison time the original area is at least the good width minus twice the tolerance."
@@ -1776,14 +1784,14 @@
       "In the proof of Proposition 7.1",
       "The terminal filling stays fixed because it contains the closure of the prescribed <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">initial cap filling</Ref>."
     ],
-    "\\{\\widetilde\\Omega_t\\}_{t\\in[0,1]}": "proofs-prop-non-escape-first-extended-family",
-    "\\{\\widetilde\\Omega_t\\}": "proofs-prop-non-escape-first-extended-family",
+    "\\{\\mathring\\Omega_t\\}_{t\\in[0,1]}": "proofs-prop-non-escape-first-extended-family",
+    "\\{\\mathring\\Omega_t\\}": "proofs-prop-non-escape-first-extended-family",
     "D=\\Xi_1": [
       "proofs-prop-non-escape-use-the-final-cap-filling-as-the",
       "In the proof of Proposition 7.1",
       "Use the final cap filling as the terminal obstacle in part I of the <Ref to=\"lem-extension\">extension lemma</Ref>."
     ],
-    "\\Xi_1\\subset\\widehat\\Omega_1=\\widetilde\\Omega_1": [
+    "\\Xi_1\\subset\\widehat\\Omega_1=\\mathring\\Omega_1": [
       "proofs-prop-non-escape-this-cap-filling-lies-inside-the-common",
       "In the proof of Proposition 7.1",
       "This <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">cap filling</Ref> lies inside the common terminal filling before the second extension."
@@ -1793,7 +1801,7 @@
       "In the proof of Proposition 7.1",
       "Every competitor between the final cap filling and the nested final filling belongs to the final obstacle class."
     ],
-    "\\widetilde\\Omega_0=\\Xi_0\\subset\\Xi_1": [
+    "\\mathring\\Omega_0=\\Xi_0\\subset\\Xi_1": [
       "proofs-prop-non-escape-the-first-extended-path-begins-inside-the",
       "In the proof of Proposition 7.1",
       "The first extended path begins inside the <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">final cap filling</Ref>."
@@ -1890,21 +1898,21 @@
     ]
   },
   "equations/eq-contradiction-hyp.mdx": {
-    "\\mathcal{H}^n(\\Gamma_t^\\flat) \\geq W_{\\mathrm{good}}(U) \\quad\\Longrightarrow\\quad \\mathcal{H}^n(\\Gamma_t^\\flat\\cap \\overline{U}) < \\eps .\\tag{7.4}": [
+    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_t}) \\geq W_{\\mathrm{good}}(U) \\quad\\Longrightarrow\\quad \\mathcal{H}^n(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_t}\\cap \\overline{U}) < \\eps .\\tag{7.4}": [
       "eq-contradiction-hyp",
       "Contradiction hypothesis",
       "Assume that every original slice reaching the <Ref to=\"def-good-sweepout\">good width</Ref> in total area has strictly less than the localization threshold of area in the closed domain. This negates the simultaneous conclusion of <Ref to=\"prop-non-escape\">Proposition 7.1</Ref>."
     ]
   },
   "equations/eq-contradiction-hyp-tol.mdx": {
-    "\\mathcal{H}^n(\\Gamma_t^\\flat) \\geq W_{\\mathrm{good}}(U)-2\\delta_0 \\quad\\Longrightarrow\\quad \\mathcal{H}^n\\bigl(\\Gamma_t^\\flat\\cap N_{\\sigma_0}(U)\\bigr) < \\eps-2\\delta_0 .\\tag{7.5}": [
+    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_t}) \\geq W_{\\mathrm{good}}(U)-2\\delta_0 \\quad\\Longrightarrow\\quad \\mathcal{H}^n\\bigl(\\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\\Gamma_t}\\cap N_{\\sigma_0}(U)\\bigr) < \\eps-2\\delta_0 .\\tag{7.5}": [
       "eq-contradiction-hyp-tol",
       "Neighborhood version of the hypothesis",
       "After choosing positive tolerances, every original slice within twice the height tolerance of the good width or above has strictly less than the indicated reduced area threshold even in the enlarged open neighborhood."
     ]
   },
   "equations/eq-large-slices-small-inside.mdx": {
-    "\\mathcal{H}^n(\\Gamma_t) \\geq W_{\\mathrm{good}}(U)-\\delta_0 \\quad\\Longrightarrow\\quad a_U(t)\\leq\\mathcal{H}^n(\\Gamma_t\\cap\\overline U) < \\eps .\\tag{7.6}": [
+    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-regularized-slice}{\\widetilde\\Gamma_t}) \\geq W_{\\mathrm{good}}(U)-\\delta_0 \\quad\\Longrightarrow\\quad a_U(t)\\leq\\mathcal{H}^n(\\card{proofs-prop-non-escape-regularized-slice}{\\widetilde\\Gamma_t}\\cap\\overline U) < \\eps .\\tag{7.6}": [
       "eq-large-slices-small-inside",
       "Large regularized slices",
       "If the regularized area is at least the good width minus one height tolerance, the area in the closed domain is strictly below the localization threshold. The <Ref to=\"notes-no-escape-to-infinity-area-and-volume-inside-the-domain\">open-domain area</Ref> is at most the closed-domain area."
@@ -1918,7 +1926,7 @@
     ]
   },
   "equations/eq-gap-on-I.mdx": {
-    "\\max_{t\\in[t_0,t_1]}\\mathcal{H}^n(\\Gamma_t)\\leq W_{\\mathrm{good}}(U)-\\delta_0 .\\tag{7.8}": [
+    "\\max_{t\\in[t_0,t_1]}\\mathcal{H}^n(\\card{proofs-prop-non-escape-regularized-slice}{\\Gamma_t})\\leq W_{\\mathrm{good}}(U)-\\delta_0 .\\tag{7.8}": [
       "eq-gap-on-I",
       "Height gap on the transition interval",
       "Maximize the total regularized slice area over the closed transition interval. This maximum stays at least one height tolerance below the good width."

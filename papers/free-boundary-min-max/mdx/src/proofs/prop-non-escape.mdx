@@ -2,7 +2,7 @@ import { Derivation, Step, From, Bound, Reason } from '@reader/components/Deriva
 
 import figure5 from '../figures/fig-time-axis-schematic.svg?paper-image';
 
-Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of <Ref to="lem-nested-sweepout-small-intersection" />, and suppose that <Ref to="prop-non-escape" /> fails for this $\eps$: there is a good sweepout $\br{\Omega_t^\flat}$ of $U$, with slices $\Gamma_t^\flat$, such that
+Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of <Ref to="lem-nested-sweepout-small-intersection" />, and suppose that <Ref to="prop-non-escape" /> fails for this $\eps$: there is a good sweepout $\br{\Omega_t}$ of $U$, with slices $\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_t}$, such that
 
 <Embed id="eq-contradiction-hyp" />
 
@@ -13,17 +13,27 @@ We claim that there exist $\delta_0>0$ and $\sigma_0>0$ such that
 
 <Embed id="eq-contradiction-hyp-tol" />
 
-Otherwise there are $t_k\in[0,1]$ with $\mathcal{H}^n(\Gamma_{t_k}^\flat)\geq W_{\mathrm{good}}(U)-\frac1k$ and $\mathcal{H}^n(\Gamma_{t_k}^\flat\cap N_{1/k}(U))\geq\eps-\frac1k$. Passing to a subsequence, $t_k\to t$. By <Ref to="def-sweepout#statement.continuity">(sw2)</Ref> the varifolds $|\Gamma^\flat_{t_k}|$ converge to $|\Gamma_t^\flat|$ and the masses converge, so $\mathcal{H}^n(\Gamma_t^\flat)\geq W_{\mathrm{good}}(U)$; and since mass is upper semicontinuous on compact sets under varifold convergence, for every $\rho>0$
+Otherwise there are $t_k\in[0,1]$ with $\mathcal{H}^n(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_{t_k}})\geq W_{\mathrm{good}}(U)-\frac1k$ and $\mathcal{H}^n(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_{t_k}}\cap N_{1/k}(U))\geq\eps-\frac1k$. Passing to a subsequence, $t_k\to t$. By <Ref to="def-sweepout#statement.continuity">(sw2)</Ref> the varifolds $|\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_{t_k}}|$ converge to $|\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_t}|$ and the masses converge, so $\mathcal{H}^n(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_t})\geq W_{\mathrm{good}}(U)$; and since mass is upper semicontinuous on compact sets under varifold convergence, for every $\rho>0$
 
 $$
-\mathcal{H}^n\bigl(\Gamma_t^\flat\cap\overline{N_\rho(U)}\bigr) \geq \limsup_{k\to\infty}\mathcal{H}^n\bigl(\Gamma_{t_k}^\flat\cap\overline{N_\rho(U)}\bigr)\geq\eps .
+\mathcal{H}^n\bigl(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_t}\cap\overline{N_\rho(U)}\bigr) \geq \limsup_{k\to\infty}\mathcal{H}^n\bigl(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_{t_k}}\cap\overline{N_\rho(U)}\bigr)\geq\eps .
 $$
 
-Letting $\rho\to0$ gives $\mathcal{H}^n(\Gamma_t^\flat\cap\overline U)\geq\eps$, contradicting <Ref to="eq-contradiction-hyp" view="number" />.
+Letting $\rho\to0$ gives $\mathcal{H}^n(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_t}\cap\overline U)\geq\eps$, contradicting <Ref to="eq-contradiction-hyp" view="number" />.
 
-Now apply <Ref to="lem-regularized-sweepout" /> to $\br{\Omega_t^\flat}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\br{\Omega_t}$, with slices $\Gamma_t$. If $\mathcal{H}^n(\Gamma_t)\geq W_{\mathrm{good}}(U)-\delta_0$, then the parameter $s$ of <Ref to="lem-regularized-sweepout" />(b) satisfies $\mathcal{H}^n(\Gamma_s^\flat)\geq W_{\mathrm{good}}(U)-2\delta_0$, and <Ref to="eq-contradiction-hyp-tol" view="number" /> gives
+Now apply <Ref to="lem-regularized-sweepout" /> to $\br{\Omega_t}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\card{proofs-prop-non-escape-regularized-sweepout}{\{\widetilde\Omega_t\}}$, with slices $\card{proofs-prop-non-escape-regularized-slice}{\widetilde\Gamma_t}$. Let $t$ be a time with $\mathcal{H}^n(\card{proofs-prop-non-escape-regularized-slice}{\widetilde\Gamma_t})\geq W_{\mathrm{good}}(U)-\delta_0$, and let $s$ be the time that <Ref to="lem-regularized-sweepout" />(b) assigns to $t$, so that the original slice $\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_s}$ satisfies
+
+$$
+\mathcal{H}^n(\card{proofs-prop-non-escape-regularized-slice}{\widetilde\Gamma_t})\leq\mathcal{H}^n(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_s})+\delta_0
+\qquad\text{and}\qquad
+\mathcal{H}^n(\card{proofs-prop-non-escape-regularized-slice}{\widetilde\Gamma_t}\cap\overline U)\leq\mathcal{H}^n\bigl(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_s}\cap N_{\sigma_0}(U)\bigr)+\delta_0 .
+$$
+
+The first inequality gives $\mathcal{H}^n(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_s})\geq W_{\mathrm{good}}(U)-2\delta_0$, so <Ref to="eq-contradiction-hyp-tol" view="number" /> at time $s$ gives $\mathcal{H}^n\bigl(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_s}\cap N_{\sigma_0}(U)\bigr)<\eps-2\delta_0$, and the second inequality turns this into an estimate for the regularized slices:
 
 <Embed id="eq-large-slices-small-inside" />
+
+For the rest of the proof, we write $\card{proofs-prop-non-escape-regularized-sweepout}{\Omega_t}$ and $\Gamma_t$ for the regularized sweepout and its slices.
 
 <strong>Step 1: choice of the interval $[t_0,t_1]$.</strong>
 Consider the set of times at which the slice has little area inside $U$,
@@ -143,13 +153,13 @@ Note that $\Xi_0\subset\Xi_1$, that $\Xi_0\cap\overline{\widehat U}=\varnothing$
 <strong>Step 6: a good sweepout of small height.</strong>
 We apply the extension lemma (<Ref to="lem-extension" />) twice, with $\eps=\delta$.
 
-First, part II applies to the nested family $\{\widehat\Omega_t\}$ and $D=\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $E$ with $\widehat\Omega_0\subset E\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I E)+\delta/4$ by <Ref to="eq-caps" view="number" />. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\widetilde\Omega_t\}_{t\in[0,1]}$ with
+First, part II applies to the nested family $\{\widehat\Omega_t\}$ and $D=\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $E$ with $\widehat\Omega_0\subset E\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I E)+\delta/4$ by <Ref to="eq-caps" view="number" />. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\mathring\Omega_t\}_{t\in[0,1]}$ with
 
 $$
-\widetilde\Omega_0=\Xi_0,\qquad\widetilde\Omega_1=\widehat\Omega_1,\qquad\max_t\mathcal{H}^n(\widetilde\Gamma_t)\leq W_{\mathrm{good}}(U)-2\delta .
+\mathring\Omega_0=\Xi_0,\qquad\mathring\Omega_1=\widehat\Omega_1,\qquad\max_t\mathcal{H}^n(\mathring\Gamma_t)\leq W_{\mathrm{good}}(U)-2\delta .
 $$
 
-Second, part I applies to $\{\widetilde\Omega_t\}$ and $D=\Xi_1$: indeed $\Xi_1\subset\widehat\Omega_1=\widetilde\Omega_1$, and every $E$ with $\Xi_1\subset E\subset\widehat\Omega_1$ belongs to $\mathcal{O}_1$. Since moreover $\widetilde\Omega_0=\Xi_0\subset\Xi_1$, we obtain a nested family $\{\check\Omega_t\}_{t\in[0,1]}$ with
+Second, part I applies to $\{\mathring\Omega_t\}$ and $D=\Xi_1$: indeed $\Xi_1\subset\widehat\Omega_1=\mathring\Omega_1$, and every $E$ with $\Xi_1\subset E\subset\widehat\Omega_1$ belongs to $\mathcal{O}_1$. Since moreover $\mathring\Omega_0=\Xi_0\subset\Xi_1$, we obtain a nested family $\{\check\Omega_t\}_{t\in[0,1]}$ with
 
 $$
 \check\Omega_0\subset\Xi_0,\qquad\check\Omega_1=\Xi_1,\qquad\max_t\mathcal{H}^n(\check\Gamma_t)\leq W_{\mathrm{good}}(U)-\delta,\qquad\mathcal{H}^n(\check\Gamma_0)\leq\mathcal{H}^n(\Sigma_0)+\delta .
