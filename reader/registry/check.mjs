@@ -44,7 +44,7 @@ for (const { to, source } of bindings) checkReference(to, 'free-boundary-min-max
 
 // Views: `\card{id}` and `<Ref view="symbol">` need a card with a symbol; a view must be known.
 const symbols = symbolsOf(registry);
-const VIEWS = new Set(['name', 'symbol']);
+const VIEWS = new Set(['label', 'name', 'number', 'symbol']);
 for (const { path, text } of files) {
   const source = relative(ROOT, path);
   for (const [, id] of text.matchAll(/\\card\{([^}]+)\}/g)) {

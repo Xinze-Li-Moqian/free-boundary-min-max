@@ -119,8 +119,7 @@ const PATTERNS = [
   [/<Ref\s+to=["']([^"']+)["']/g, m => m[1]],
   [/\\objref\{([^}]+)\}/g, m => m[1]],
   [/\\card\{([^}]+)\}/g, m => m[1]],
-  [/<(?:PaperObject|Statement|Equation|EquationRef|ProofLink)\s+id=["']([^"']+)["']/g, m => m[1]],
-  [/<(?:ObjectLabel|ObjectNumber)\s+to=["']([^"']+)["']/g, m => m[1]],
+  [/<(?:PaperObject|Statement|Equation)\s+id=["']([^"']+)["']/g, m => m[1]],
   [/<Part\s+of=["']([^"']+)["']\s+name=["']([^"']+)["']/g, m => m[1] + '#statement.' + m[2]],
 ];
 export const referencesIn = text => PATTERNS.flatMap(([pattern, target]) => [...text.matchAll(pattern)].map(target));
@@ -128,7 +127,8 @@ export const referencesIn = text => PATTERNS.flatMap(([pattern, target]) => [...
 // The objects a text renders in place: unlike a reference, an embedded object must be present.
 const EMBEDS = [
   [/<(?:Statement|PaperObject|Equation)\s+id=["']([^"']+)["']/g, m => m[1]],
-  [/<(?:ObjectLabel|ObjectNumber)\s+to=["']([^"']+)["']/g, m => m[1]],
+  // A reference that shows the object's label, number or symbol needs the object itself.
+  [/<Ref\s+to=["']([^"']+)["']\s+view=["'][^"']+["']/g, m => m[1]],
   [/<Part\s+of=["']([^"']+)["']\s+name=["']([^"']+)["']/g, m => m[1] + '#statement.' + m[2]],
 ];
 export const embedsIn = text => EMBEDS.flatMap(([pattern, target]) => [...text.matchAll(pattern)].map(target));

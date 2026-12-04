@@ -8,7 +8,7 @@ Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of <Ref to="lem-nested-s
 
 We shall construct a good sweepout of $U$ whose slices all have area at most $W_{\mathrm{good}}(U)-\delta$ for some $\delta>0$, contradicting the definition of $W_{\mathrm{good}}(U)$. The construction occupies Steps 0–6 below.
 
-<strong>Step 0: a tolerance version of <EquationRef id="eq-contradiction-hyp" />.</strong>
+<strong>Step 0: a tolerance version of <Ref to="eq-contradiction-hyp" view="number" />.</strong>
 We claim that there exist $\delta_0>0$ and $\sigma_0>0$ such that
 
 <Equation id="eq-contradiction-hyp-tol" />
@@ -19,9 +19,9 @@ $$
 \mathcal{H}^n\bigl(\Gamma_t^\flat\cap\overline{N_\rho(U)}\bigr) \geq \limsup_{k\to\infty}\mathcal{H}^n\bigl(\Gamma_{t_k}^\flat\cap\overline{N_\rho(U)}\bigr)\geq\eps .
 $$
 
-Letting $\rho\to0$ gives $\mathcal{H}^n(\Gamma_t^\flat\cap\overline U)\geq\eps$, contradicting <EquationRef id="eq-contradiction-hyp" />.
+Letting $\rho\to0$ gives $\mathcal{H}^n(\Gamma_t^\flat\cap\overline U)\geq\eps$, contradicting <Ref to="eq-contradiction-hyp" view="number" />.
 
-Now apply <Ref to="lem-regularized-sweepout" /> to $\br{\Omega_t^\flat}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\br{\Omega_t}$, with slices $\Gamma_t$. If $\mathcal{H}^n(\Gamma_t)\geq W_{\mathrm{good}}(U)-\delta_0$, then the parameter $s$ of <Ref to="lem-regularized-sweepout" />(b) satisfies $\mathcal{H}^n(\Gamma_s^\flat)\geq W_{\mathrm{good}}(U)-2\delta_0$, and <EquationRef id="eq-contradiction-hyp-tol" /> gives
+Now apply <Ref to="lem-regularized-sweepout" /> to $\br{\Omega_t^\flat}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\br{\Omega_t}$, with slices $\Gamma_t$. If $\mathcal{H}^n(\Gamma_t)\geq W_{\mathrm{good}}(U)-\delta_0$, then the parameter $s$ of <Ref to="lem-regularized-sweepout" />(b) satisfies $\mathcal{H}^n(\Gamma_s^\flat)\geq W_{\mathrm{good}}(U)-2\delta_0$, and <Ref to="eq-contradiction-hyp-tol" view="number" /> gives
 
 <Equation id="eq-large-slices-small-inside" />
 
@@ -50,11 +50,11 @@ Since $t_0\in\overline{S_-}$ and $t_1\in\overline{S_+}$, continuity of $v_U$ and
 
 <Equation id="eq-end-of-gt-i" />
 
-In particular $t_0<t_1$, because $\eps_0<\frac12\mathcal{H}^{n+1}(U)$. By construction the open interval $(t_0,t_1)$ contains no point of $S$, that is, $a_U\geq\frac32\eps$ on $(t_0,t_1)$; by <EquationRef id="eq-large-slices-small-inside" /> this forces $\mathcal{H}^n(\Gamma_t)<W_{\mathrm{good}}(U)-\delta_0$ for $t\in(t_0,t_1)$, and by continuity of $t\mapsto\mathcal{H}^n(\Gamma_t)$,
+In particular $t_0<t_1$, because $\eps_0<\frac12\mathcal{H}^{n+1}(U)$. By construction the open interval $(t_0,t_1)$ contains no point of $S$, that is, $a_U\geq\frac32\eps$ on $(t_0,t_1)$; by <Ref to="eq-large-slices-small-inside" view="number" /> this forces $\mathcal{H}^n(\Gamma_t)<W_{\mathrm{good}}(U)-\delta_0$ for $t\in(t_0,t_1)$, and by continuity of $t\mapsto\mathcal{H}^n(\Gamma_t)$,
 
 <Equation id="eq-gap-on-I" />
 
-See Figure <a href="#/s/localization/fig-time-axis-schematic">7.2</a>.
+See Figure <Link href="#/s/localization/fig-time-axis-schematic">7.2</Link>.
 
 <Figure id="fig-time-axis-schematic">
 <img src={figure5} alt="Figure 7.2" />
@@ -64,7 +64,7 @@ See Figure <a href="#/s/localization/fig-time-axis-schematic">7.2</a>.
 </figcaption>
 </Figure>
 
-The two endpoint cuts can be taken in transverse position. Let $\theta$ be as in <Ref to="lem-regularized-sweepout" />. If $t_0\leq\theta$, keep the initial filling, which is disjoint from $U$. Otherwise $a_U$ is continuous at $t_0$, and <EquationRef id="eq-end-of-gt-i" /> and <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(2)</Ref> imply $v_U(t_0)<\eps_0$. Move $t_0$ slightly to the right inside the interval, retaining $v_U<\eps_0$ and $a_U<2\eps$, and choose a regular level transverse to the relative face of $U$ and its edge. At the other end retain the final filling if $t_1\geq1-\theta$. Otherwise move $t_1$ slightly to the left in the same way. Sard’s theorem applied also to the restrictions of the second defining function to all strata of the first cut and the face of $U$ makes all active cuts mutually transverse, including on the physical wall. A cut from a constant endpoint is redundant inside $U$ and is omitted there. Thus <EquationRef id="eq-gap-on-I" /> still holds and
+The two endpoint cuts can be taken in transverse position. Let $\theta$ be as in <Ref to="lem-regularized-sweepout" />. If $t_0\leq\theta$, keep the initial filling, which is disjoint from $U$. Otherwise $a_U$ is continuous at $t_0$, and <Ref to="eq-end-of-gt-i" view="number" /> and <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(2)</Ref> imply $v_U(t_0)<\eps_0$. Move $t_0$ slightly to the right inside the interval, retaining $v_U<\eps_0$ and $a_U<2\eps$, and choose a regular level transverse to the relative face of $U$ and its edge. At the other end retain the final filling if $t_1\geq1-\theta$. Otherwise move $t_1$ slightly to the left in the same way. Sard’s theorem applied also to the restrictions of the second defining function to all strata of the first cut and the face of $U$ makes all active cuts mutually transverse, including on the physical wall. A cut from a constant endpoint is redundant inside $U$ and is omitted there. Thus <Ref to="eq-gap-on-I" view="number" /> still holds and
 
 <Equation id="eq-endpoints-final" />
 
@@ -73,12 +73,12 @@ Fix
 
 <Equation id="eq-choice-of-delta" />
 
-Applying <Ref to="prop-nested-sweepout" /> to the family $\br{\Omega_t}_{t\in[t_0,t_1]}$ (reparametrized by $[0,1]$), whose endpoints have smooth boundary, with error $\delta$, and using <EquationRef id="eq-gap-on-I" />, we obtain a nested family $\{\widehat{\Omega}_t\}_{t\in[0,1]}$, $\widehat\Omega_t=\{\hat f<t\}$, with slices $\widehat\Gamma_t$, such that
+Applying <Ref to="prop-nested-sweepout" /> to the family $\br{\Omega_t}_{t\in[t_0,t_1]}$ (reparametrized by $[0,1]$), whose endpoints have smooth boundary, with error $\delta$, and using <Ref to="eq-gap-on-I" view="number" />, we obtain a nested family $\{\widehat{\Omega}_t\}_{t\in[0,1]}$, $\widehat\Omega_t=\{\hat f<t\}$, with slices $\widehat\Gamma_t$, such that
 
 <Equation id="eq-nested-replacement" />
 
 <strong>Step 3: the shrunken set $\widehat U$.</strong>
-Set $D=(U\cap\Omega_{t_1})\setminus\overline{\Omega_{t_0}}$. If an endpoint cut is redundant, its omission gives the same open set inside $U$. By <EquationRef id="eq-endpoints-final" />, $|U\setminus D|<2\eps_0$. The relative faces of $D$ lie on those of $U$ or on one of the two cuts in $U$, so $\Per(D)\leq \Per(U)+a_U(t_0)+a_U(t_1)<\Per(U)+4\eps$. Round the transverse corners inward, including in half-charts at the physical wall, to obtain $\overline{\widehat U}\subset D$. Choose this approximation close in volume and perimeter, and in general position for $\hat f$ on its relative face and edge. Then
+Set $D=(U\cap\Omega_{t_1})\setminus\overline{\Omega_{t_0}}$. If an endpoint cut is redundant, its omission gives the same open set inside $U$. By <Ref to="eq-endpoints-final" view="number" />, $|U\setminus D|<2\eps_0$. The relative faces of $D$ lie on those of $U$ or on one of the two cuts in $U$, so $\Per(D)\leq \Per(U)+a_U(t_0)+a_U(t_1)<\Per(U)+4\eps$. Round the transverse corners inward, including in half-charts at the physical wall, to obtain $\overline{\widehat U}\subset D$. Choose this approximation close in volume and perimeter, and in general position for $\hat f$ on its relative face and edge. Then
 
 <div className="paper-list" role="list">
 
@@ -90,7 +90,7 @@ Set $D=(U\cap\Omega_{t_1})\setminus\overline{\Omega_{t_0}}$. If an endpoint cut 
 
 <div role="listitem">
 
-<span className="item-label">(U2)</span>  $\mathbf{M}(\partial_I\widehat U)\leq \Per(U)+4\eps+\delta\leq\frac32\,\Per(U)$, by <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(1)</Ref> and <EquationRef id="eq-choice-of-delta" />;
+<span className="item-label">(U2)</span>  $\mathbf{M}(\partial_I\widehat U)\leq \Per(U)+4\eps+\delta\leq\frac32\,\Per(U)$, by <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(1)</Ref> and <Ref to="eq-choice-of-delta" view="number" />;
 
 </div>
 
@@ -143,7 +143,7 @@ Note that $\Xi_0\subset\Xi_1$, that $\Xi_0\cap\overline{\widehat U}=\varnothing$
 <strong>Step 6: a good sweepout of small height.</strong>
 We apply the extension lemma (<Ref to="lem-extension" />) twice, with $\eps=\delta$.
 
-First, part II applies to the nested family $\{\widehat\Omega_t\}$ and $D=\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $E$ with $\widehat\Omega_0\subset E\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I E)+\delta/4$ by <EquationRef id="eq-caps" />. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\widetilde\Omega_t\}_{t\in[0,1]}$ with
+First, part II applies to the nested family $\{\widehat\Omega_t\}$ and $D=\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $E$ with $\widehat\Omega_0\subset E\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I E)+\delta/4$ by <Ref to="eq-caps" view="number" />. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\widetilde\Omega_t\}_{t\in[0,1]}$ with
 
 $$
 \widetilde\Omega_0=\Xi_0,\qquad\widetilde\Omega_1=\widehat\Omega_1,\qquad\max_t\mathcal{H}^n(\widetilde\Gamma_t)\leq W_{\mathrm{good}}(U)-2\delta .
@@ -155,9 +155,9 @@ $$
 \check\Omega_0\subset\Xi_0,\qquad\check\Omega_1=\Xi_1,\qquad\max_t\mathcal{H}^n(\check\Gamma_t)\leq W_{\mathrm{good}}(U)-\delta,\qquad\mathcal{H}^n(\check\Gamma_0)\leq\mathcal{H}^n(\Sigma_0)+\delta .
 $$
 
-In particular $\check\Omega_0\cap\widehat U=\varnothing$ and $\widehat U\subset\check\Omega_1$, and by <EquationRef id="eq-caps" /> both $\mathcal{H}^n(\check\Gamma_0)$ and $\mathcal{H}^n(\check\Gamma_1)$ are at most $\frac72\,\Per(U)+2\delta$.
+In particular $\check\Omega_0\cap\widehat U=\varnothing$ and $\widehat U\subset\check\Omega_1$, and by <Ref to="eq-caps" view="number" /> both $\mathcal{H}^n(\check\Gamma_0)$ and $\mathcal{H}^n(\check\Gamma_1)$ are at most $\frac72\,\Per(U)+2\delta$.
 
-It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(3)(A)</Ref>, applied to $E=\check\Omega_0$, gives a continuous family from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(3)(B)</Ref>, applied to $E=\check\Omega_1$, gives a continuous family from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(1)</Ref> and <EquationRef id="eq-choice-of-delta" />, all the sets in these two families have relative perimeter less than
+It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(3)(A)</Ref>, applied to $E=\check\Omega_0$, gives a continuous family from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(3)(B)</Ref>, applied to $E=\check\Omega_1$, gives a continuous family from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(1)</Ref> and <Ref to="eq-choice-of-delta" view="number" />, all the sets in these two families have relative perimeter less than
 
 $$
 \tfrac72\,\Per(U)+2\delta+\Per(U)+\eps_1<5\,\Per(U).
@@ -182,7 +182,7 @@ The union of the three compact supports is compact. The smooth outer fillings mi
 </Step>
 <Step>
 <Bound relation="=">$W_{\mathrm{good}}(U)-\delta$</Bound>
-<Reason><EquationRef id="eq-width-chain" /> and <EquationRef id="eq-choice-of-delta" /></Reason>
+<Reason><Ref to="eq-width-chain" view="number" /> and <Ref to="eq-choice-of-delta" view="number" /></Reason>
 </Step>
 </Derivation>
 

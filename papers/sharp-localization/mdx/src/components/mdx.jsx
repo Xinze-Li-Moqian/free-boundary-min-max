@@ -14,14 +14,6 @@ function ChapterRef({id}) {
   return <a href={'#/s/' + id}>Section {chapter.number}</a>;
 }
 
-function ObjectLabel({to}) {
-  return getObject(to).label;
-}
-
-function ObjectNumber({to}) {
-  return getObject(to).meta.number;
-}
-
 function CardEntry({id}) {
   const {Body, Proof} = getObject(id);
   const place = useContentId(id), proofPlace = useContentId('proof-' + id);
@@ -39,4 +31,4 @@ function PlacedProof({id}) {
   return <div id={useContentId('proof-' + id)}><Proof /></div>;
 }
 
-export const components = {...shared, Subsection, ChapterRef, ObjectLabel, ObjectNumber, CardEntry, PlacedProof};
+export const components = {...shared, Subsection, ChapterRef, CardEntry, PlacedProof};

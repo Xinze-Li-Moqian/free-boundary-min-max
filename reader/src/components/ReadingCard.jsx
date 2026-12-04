@@ -12,6 +12,9 @@ import './reading-card.css';
 import './equation.css';
 
 const Reading = createContext(null);
+// The object a surrounding link opens, or '' for a link to a place. A reference inside a link
+// to the same object is its text; inside any other link it is a nested link.
+export const EnclosingLink = createContext(null);
 const NextLayer = createContext(0);
 
 export function Ref({to, children, ...props}) {
@@ -34,19 +37,34 @@ function NestedLink({ appearance = 'plain', href, onClick, ...props }) {
     onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.click(); } }} />;
 }
 
-// What a reference shows when no text is written: the object's name, or its symbol.
-function ViewOf({ to, view, label, meta }) {
+// What a reference shows when no text is written: its label (the default), its name inside a
+// sentence, its number, or its symbol.
+function ViewOf({ to, view = 'label', label, meta }) {
   if (view === 'symbol') {
     const html = objectInfo(to.split('#')[0]).symbol;
     if (!html) throw Error('No symbol view for ' + to);
     return <span className="ref-symbol" dangerouslySetInnerHTML={{ __html: html }} />;
   }
   if (view === 'name') return meta.term ?? label;
-  if (view !== undefined) throw Error('Unknown reference view: ' + view);
-  return label;
+  if (view === 'number') return meta.kind === 'Equation' ? `(${meta.number})` : meta.number;
+  if (view === 'label') return label;
+  throw Error('Unknown reference view: ' + view);
 }
 
-function ObjectRef({ to, children, place, appearance, navigate = false, diagram = false, symbol = false, equation = false, formula, operandPreview, view, nested = false }) {
+function ObjectRef({ to, children, place, appearance, navigate = false, diagram = false, symbol = false, formula, operandPreview, view, self = false }) {
+  const enclosing = useContext(EnclosingLink);
+  const { label, meta } = getObject(to);
+  const content = children ?? <ViewOf to={to} view={view} label={label} meta={meta} />;
+  // A part or the proof of an object is the same object for this purpose.
+  if (self || (enclosing !== null && enclosing.split('#')[0] === to.split('#')[0])) return content;
+  return <LiveRef to={to} place={place} appearance={appearance} navigate={navigate} diagram={diagram} symbol={symbol}
+    formula={formula} operandPreview={operandPreview} nested={enclosing !== null}
+    equation={meta.kind === 'Equation' && view === 'number'}>
+    <EnclosingLink.Provider value={to}>{content}</EnclosingLink.Provider>
+  </LiveRef>;
+}
+
+function LiveRef({ to, children, place, appearance, navigate, diagram, symbol, equation, formula, operandPreview, nested }) {
   const { layers, request, cancelHover } = useContext(Reading);
   const depth = useContext(NextLayer);
   const id = useId();
@@ -72,7 +90,7 @@ function ObjectRef({ to, children, place, appearance, navigate = false, diagram 
       if (navigate || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       request({ id, to, anchor: e.currentTarget, operandPreview }, depth, true);
-    }}>{children ?? (equation ? `(${meta.number})` : <ViewOf to={to} view={view} label={label} meta={meta} />)}</Link>;
+    }}>{children}</Link>;
 }
 
 function restoreAnchor(anchor) {

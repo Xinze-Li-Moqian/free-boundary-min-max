@@ -8,7 +8,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import {viteSingleFile} from 'vite-plugin-singlefile';
 import {catalogPlugin, objectsPlugin} from './registry/plugin.mjs';
-import {cardMath} from './registry/card-math.mjs';
+import {cardMath, selfReferences} from './registry/card-math.mjs';
 
 // Every build first checks the object graph: an unresolved reference or a duplicate id stops it.
 function objectCheck(script) {
@@ -38,7 +38,7 @@ export function paperReader(paperUrl, {katex, plugins = [], remark = [], rehype 
       catalogPlugin({paper: slug}),
       {enforce: 'pre', ...mdx({
         providerImportSource: '@mdx-js/react',
-        remarkPlugins: [remarkGfm, remarkMath, cardMath, ...remark],
+        remarkPlugins: [remarkGfm, remarkMath, cardMath, selfReferences, ...remark],
         rehypePlugins: [[rehypeKatex, katex], ...rehype],
       })},
       react(), viteSingleFile(),

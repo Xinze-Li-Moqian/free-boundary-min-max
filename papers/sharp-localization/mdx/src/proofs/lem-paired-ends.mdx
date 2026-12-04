@@ -1,4 +1,4 @@
-The <Ref to="def-paths#statement.raw">raw paths</Ref> $\{\Omega_t\cap D\}$ and $\{D\setminus\Omega_{1-t}\}$ run from $\varnothing$ to $D$ inside $D$, because $\Omega_0\cap D=\varnothing$ and $D\subset\Omega_1$. By <Ref to="lem-nonconcentration"><ObjectLabel to="lem-nonconcentration" /></Ref> and <Ref to="lem-repair"><ObjectLabel to="lem-repair" /></Ref>, for every $\epsilon>0$ there are parameters $t,t'$ with
+The <Ref to="def-paths#statement.raw">raw paths</Ref> $\{\Omega_t\cap D\}$ and $\{D\setminus\Omega_{1-t}\}$ run from $\varnothing$ to $D$ inside $D$, because $\Omega_0\cap D=\varnothing$ and $D\subset\Omega_1$. By <Ref to="lem-nonconcentration" view="label" /> and <Ref to="lem-repair" view="label" />, for every $\epsilon>0$ there are parameters $t,t'$ with
 
 $$
 \Per(\Omega_t\cap D)\ge\Win(D)-\epsilon,\qquad \Per(D\setminus\Omega_{t'})\ge\Win(D)-\epsilon .
@@ -11,12 +11,12 @@ $$
 \mathcal A_+=[\Omega_0\cup D,\Omega_1],
 $$
 
-as permitted by <Ref to="lem-order-interval">perimeter minimization under inclusion constraints</Ref>. Since the path is monotone, $\Omega_{t'}\setminus D\in\mathcal A_-$ and $\Omega_t\cup D\in\mathcal A_+$. By <Ref to="lem-lattice">(<ObjectNumber to="eq-submodular-diff" />)</Ref> and <Ref to="lem-lattice">(<ObjectNumber to="eq-submodular" />)</Ref>,
+as permitted by <Ref to="lem-order-interval">perimeter minimization under inclusion constraints</Ref>. Since the path is monotone, $\Omega_{t'}\setminus D\in\mathcal A_-$ and $\Omega_t\cup D\in\mathcal A_+$. By <Ref to="eq-submodular-diff" view="number" /> and <Ref to="eq-submodular" view="number" />,
 
 $$
 \Per(E)\le\Per(\Omega_{t'})+\Per(D)-\Per(D\setminus\Omega_{t'}),\qquad \Per(F)\le\Per(\Omega_t)+\Per(D)-\Per(\Omega_t\cap D),
 $$
 
-so $\max\{\Per(E),\Per(F)\}\le \max_s\Per(\Omega_s)+\Per(D)-\Win(D)+\epsilon$ for every $\epsilon>0$. Now $E\cap F\in\mathcal A_-$ and $E\cup F\in\mathcal A_+$, and <Ref to="lem-lattice">(<ObjectNumber to="eq-submodular" />)</Ref> forces $\Per(E\cap F)=\Per(E)$ and $\Per(E\cup F)=\Per(F)$. Put $E_-=E\cap F\subset E_+=E\cup F$.
+so $\max\{\Per(E),\Per(F)\}\le \max_s\Per(\Omega_s)+\Per(D)-\Win(D)+\epsilon$ for every $\epsilon>0$. Now $E\cap F\in\mathcal A_-$ and $E\cup F\in\mathcal A_+$, and <Ref to="eq-submodular" view="number" /> forces $\Per(E\cap F)=\Per(E)$ and $\Per(E\cup F)=\Per(F)$. Put $E_-=E\cap F\subset E_+=E\cup F$.
 
-Since $\Omega_t\cup E_+\in\mathcal A_+$, <Ref to="lem-lattice">(<ObjectNumber to="eq-submodular" />)</Ref> gives $\Per(\Omega_t\cap E_+)\le\Per(\Omega_t)$. Since $(\Omega_t\cap E_+)\cap E_-\in\mathcal A_-$, it also gives $\Per((\Omega_t\cap E_+)\cup E_-)\le\Per(\Omega_t\cap E_+)$. The raw path $\{(\Omega_t\cap E_+)\cup E_-\}$ is monotone, runs from $E_-$ to $E_+$, has height at most $\max_s\Per(\Omega_s)$ and uniformly nonconcentrating perimeters. <Ref to="lem-repair" /> restores <Ref to="free-boundary-min-max:def-sweepout#statement.continuity">(sw2)</Ref> with height cost at most $q$, preserving both endpoints and monotonicity. This gives the claimed path $\Omega_{E_-}^{E_+}$.
+Since $\Omega_t\cup E_+\in\mathcal A_+$, <Ref to="eq-submodular" view="number" /> gives $\Per(\Omega_t\cap E_+)\le\Per(\Omega_t)$. Since $(\Omega_t\cap E_+)\cap E_-\in\mathcal A_-$, it also gives $\Per((\Omega_t\cap E_+)\cup E_-)\le\Per(\Omega_t\cap E_+)$. The raw path $\{(\Omega_t\cap E_+)\cup E_-\}$ is monotone, runs from $E_-$ to $E_+$, has height at most $\max_s\Per(\Omega_s)$ and uniformly nonconcentrating perimeters. <Ref to="lem-repair" /> restores <Ref to="free-boundary-min-max:def-sweepout#statement.continuity">(sw2)</Ref> with height cost at most $q$, preserving both endpoints and monotonicity. This gives the claimed path $\Omega_{E_-}^{E_+}$.
