@@ -51,5 +51,4 @@
 .card-view-button a:is(:hover, :focus-visible) { color: var(--link); opacity: 1; }
 .card-view-button .icon { width: 17px; height: 17px; }
 .card-view-button.card-view-inline { position: static; align-self: start; padding-top: .15rem; }
-.used-in .notation-rules { margin-top: 0; }
-.used-in-elsewhere { margin: .45rem 0 0; color: var(--muted); font-size: .85em; }
+.note-body .used-in-elsewhere { margin: .7rem 0 0; color: var(--muted); font-size: .85em; }

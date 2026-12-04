@@ -1,7 +1,7 @@
 import { SECTIONS } from '@paper/notes/index.js';
 import { getObject, hasObject, notation, objectInfo } from '../paperObjects.js';
 import { paperHref } from '../paperHref.js';
-import { Ref } from './ReadingCard.jsx';
+import { PreviewLink } from './ReadingCard.jsx';
 
 const PAPERS = { 'free-boundary-min-max': 'Free Boundary', 'sharp-localization': 'Sharp' };
 const chapterIndex = Object.fromEntries(SECTIONS.map((section, i) => [section.id, i]));
@@ -22,14 +22,14 @@ export function usedInEntries(object) {
       const index = chapterIndex[place.chapter];
       if (index === undefined) return [];
       const { number, title } = SECTIONS[index];
-      return [{ key: place.chapter, rank: [index, -1],
-        node: <a href={'#/s/' + place.chapter}>{(number ? '§' + number + ' ' : '') + (title ?? place.chapter)}</a> }];
+      return [{ key: place.chapter, rank: [index, -1], href: '#/s/' + place.chapter, preview: { chapter: place.chapter },
+        label: <><span className="used-in-number">{number ? '§' + number : ''}</span>{title ?? place.chapter}</> }];
     }
     if (!hasObject(place.to)) return [];
     const target = getObject(place.to);
     const label = place.to.endsWith('#proof') ? 'Proof of ' + target.label : target.label;
     return [{ key: place.to, rank: [chapterIndex[target.meta.section] ?? SECTIONS.length, ...numberOf(target.meta.number)],
-      node: <Ref to={place.to}>{label.replace(/\.$/, '')}</Ref> }];
+      href: target.href, preview: { chapter: target.href.split('/')[2], place: place.to }, label: label.replace(/\.$/, '') }];
   }).filter(item => !seen.has(item.key) && seen.add(item.key)).sort((a, b) => compare(a.rank, b.rank));
   const inPackage = notation.packageIds.includes(object.id);
   const others = Object.entries(elsewhere).map(([paper, count]) => ({ key: paper,
@@ -38,9 +38,12 @@ export function usedInEntries(object) {
   return { items, others, count: items.length + others.length };
 }
 
-export function UsedInList({ entries: { items, others } }) {
+// Hovering or focusing an entry previews the passage beside the card, at the first place it cites
+// the object; following the entry goes to that place in the text. A long list scrolls by itself.
+export function UsedInList({ object, entries: { items, others } }) {
   return <div className="used-in">
-    {items.length > 0 && <ul className="notation-rules">{items.map(item => <li key={item.key}>{item.node}</li>)}</ul>}
+    {items.length > 0 && <ul className="used-in-list">{items.map(item =>
+      <li key={item.key}><PreviewLink entry={item} target={object.id} /></li>)}</ul>}
     {others.map(other => <p className="used-in-elsewhere" key={other.key}>{other.node}</p>)}
   </div>;
 }

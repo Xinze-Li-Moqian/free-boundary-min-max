@@ -5,8 +5,6 @@ import leanWordmark from '../icons/lean-wordmark.svg?raw';
 import './icons.css';
 
 const STROKES = {
-  // A card opened from a link inside another card returns to it.
-  back: <path d="m14 6-6 6 6 6" />,
   close: <path d="m6.5 6.5 11 11m0-11-11 11" />,
   // A page, and an arrow leaving it backwards: the places that point here.
   'used-in': <>
@@ -23,6 +21,8 @@ const STROKES = {
   </>,
   // The Lean status of a notation row: a turnstile.
   formal: <path d="M7 5v14m0-7h11" />,
+  // A preview opens into its page.
+  expand: <path d="M14 4h6v6m0-6-6.5 6.5M10 20H4v-6m0 6 6.5-6.5" />,
   'arrow-left': <path d="M19 12H5m6-6-6 6 6 6" />,
   'arrow-right': <path d="M5 12h14m-6-6 6 6-6 6" />,
 };

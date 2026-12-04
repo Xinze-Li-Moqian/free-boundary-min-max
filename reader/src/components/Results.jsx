@@ -92,8 +92,10 @@ function PlacedProof({ id }) {
 // Every object shown in the text is written <Embed id="…">: how it is shown follows from what it is.
 // A statement with a number of its own is a framed statement; `id#statement.name` is one part of a
 // statement, `id#proof` a proof placed apart, and anything else its body.
+// The wrapper marks where an embedded object's own text is, so a search for the references of the
+// surrounding text can skip it.
 export function Embed(props) {
-  return <OwnTitleOnly><EmbedKind {...props} /></OwnTitleOnly>;
+  return <div className="embed" data-embed={props.id}><OwnTitleOnly><EmbedKind {...props} /></OwnTitleOnly></div>;
 }
 
 function EmbedKind({ id, outlineId, children }) {

@@ -15,13 +15,11 @@
   font: 1.05rem/1.53 var(--serif);
 }
 .reading-card:has(.reading-page:not([hidden])[data-part="proof"], .reading-page:not([hidden]) .reading-disclosure[data-part="proof"][open]) { --card-width: 44rem; }
-/* One row: ‹ when the card was opened from another card, the object's title, then its actions. */
+/* One row: the object's title, then its actions. */
 .reading-header {
   display: flex; flex-shrink: 0; align-items: flex-start; gap: .1rem;
   padding: .45rem .35rem .3rem .55rem;
 }
-.reading-back { margin: -.1rem -.2rem 0 -.3rem; min-width: 1.7rem; }
-.reading-back .icon { width: .95em; height: .95em; }
 .reading-title {
   position: relative; flex: 1; min-width: 0; padding: .28rem .2rem 0 .45rem;
   color: color-mix(in srgb, var(--card-tone) 72%, var(--paper)); font-weight: 700; line-height: 1.35;
@@ -31,7 +29,11 @@
 .reading-title:is(:hover, :focus-visible) { color: var(--link); }
 .reading-title:focus-visible { outline: 1px solid var(--link); outline-offset: 2px; }
 .reading-title:empty { cursor: default; }
-.reading-title[data-tip]:is(:hover, :focus-visible)::after { right: auto; left: .45rem; font-weight: 400; }
+/* The title's tip stands above it, so it never covers the card's first lines, and on hover it waits
+   a moment: passing over the title says nothing. Keyboard focus shows it at once. */
+.reading-title[data-tip]:is(:hover, :focus-visible)::after { top: auto; bottom: calc(100% + 6px); right: auto; left: .45rem; font-weight: 400; }
+.reading-title[data-tip]:hover:not(:focus-visible)::after { animation: tip-after-a-moment .15s .6s both; }
+@keyframes tip-after-a-moment { from { opacity: 0; } to { opacity: 1; } }
 .reading-title:empty::after { content: none !important; }
 .reading-actions { display: flex; flex: none; align-items: center; gap: .05rem; }
 .reading-actions .icon:not(.icon-lean) { width: 1.2em; height: 1.2em; }
@@ -67,4 +69,43 @@
   .reading-card { top: auto !important; bottom: .5rem; left: .5rem !important; --height-limit: 70dvh; width: calc(100% - 1rem); }
   .reading-card[data-covered] { visibility: hidden; }
   .reading-content { padding-inline: .7rem; }
+}
+
+/* Used in: plain lines in the card's own type, a size smaller and a little dimmer. About five
+   show at once; a longer list scrolls inside itself and never moves the page. */
+.note-body .used-in-list {
+  --row: 1.95rem;
+  max-height: min(calc(5 * var(--row) + .2rem), 32dvh);
+  margin: 0; padding: 0; list-style: none; overflow-y: auto; overscroll-behavior: contain;
+  font-size: .92em;
+}
+.used-in-list li { margin: 0; }
+.used-in-entry {
+  display: flex; gap: .45em; align-items: baseline; min-height: var(--row); padding: .2rem 0;
+  color: color-mix(in srgb, var(--ink) 78%, var(--ground)); text-decoration: none; line-height: 1.35;
+}
+.used-in-entry:is(:hover, :focus-visible) { color: var(--paper); }
+.used-in-entry:focus-visible { outline: 1px solid var(--link); outline-offset: -1px; border-radius: 3px; }
+.used-in-number { flex: none; font-variant-numeric: lining-nums; }
+.reading-panel:has(.used-in) { padding-bottom: .45rem; }
+
+/* A preview shows its passage wide enough to read, at the place that cites the object. */
+.reading-card[data-preview] { --card-width: 34rem; }
+.reference-mark { border-radius: 3px; background: color-mix(in srgb, var(--link) 22%, transparent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--link) 22%, transparent); transition: background-color .6s, box-shadow .6s; }
+
+/* An embedded object's wrapper is invisible to layout. */
+.embed { display: contents; }
+:is(.reading-content, .statement-body, .proof-body, .reading-disclosure > div) > .embed:last-child > :last-child { margin-bottom: 0; }
+
+/* A preview becoming its page: the whole screen, the page's ground, its text in the paper's own
+   column and type, so the page that replaces it is already where the reader looks. */
+.reading-card[data-becoming] {
+  inset: 0; width: auto; max-height: none; height: 100dvh; border-color: transparent; border-radius: 0;
+  background: var(--ground); box-shadow: none; --height-limit: 100dvh;
+}
+.reading-card[data-becoming] > .reading-header { visibility: hidden; }
+.reading-card[data-becoming] > .reading-page { flex: 1; overflow: hidden; }
+.reading-card[data-becoming] .reading-content {
+  box-sizing: border-box; width: var(--column-width, min(46rem, 100%)); margin-left: var(--column-left, auto);
+  padding-inline: 0; font-size: var(--column-font, inherit); line-height: var(--column-line, inherit);
 }

@@ -29,7 +29,7 @@ export function NotationIndex({ only, headings = true }) {
       {headings && <h2 id={'notation-' + category.id}>{category.title}</h2>}
       <div className="notation-rows">
         {category.entries.map(({ id, name, symbol, summary }) =>
-          <div className="notation-row" key={id} id={headings ? id : undefined}>
+          <div className="notation-row" key={id} id={headings ? id : undefined} data-embed={id}>
             <Ref to={id}><span className="notation-symbol" dangerouslySetInnerHTML={{ __html: symbol }} /></Ref>
             <div className="notation-text">
               <span className="notation-name">{name}</span>

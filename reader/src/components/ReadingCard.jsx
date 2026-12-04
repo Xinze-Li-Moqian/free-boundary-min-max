@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { revealPlace } from '../pages/places.js';
+import { firstReference, markReference, revealPlace, revealReference } from '../pages/places.js';
+import { SECTIONS } from '@paper/notes/index.js';
 import { CopyContext, CurrentObject, useContentId } from './ContentScope.jsx';
 import {paperHref} from '../paperHref.js';
 import { getObject, hasObject, objectInfo, relativeObjectId } from '../paperObjects.js';
@@ -9,7 +10,7 @@ import { ObjectContents } from './PaperObjects.jsx';
 import { LeanDeclarations, hasLean } from './NotationIndex.jsx';
 import { UsedInList, usedInEntries } from './UsedIn.jsx';
 import { IconButton } from './Icon.jsx';
-import { TitleRow } from './Title.jsx';
+import { OwnTitleOnly, TitleRow } from './Title.jsx';
 import './reading-card.css';
 import './equation.css';
 
@@ -102,9 +103,41 @@ function restoreAnchor(anchor) {
   anchor.removeAttribute('data-restoring');
 }
 
-function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
-  const { id, to, anchor, pinned, focusOnOpen } = layer;
-  const object = getObject(to);
+// A chapter shown in a preview card: its text, under its number and title.
+function chapterObject(chapter) {
+  const { number, title, Body } = SECTIONS.find(section => section.id === chapter);
+  return { id: 'chapter:' + chapter, label: (number ? '§' + number + ' ' : '') + title, href: '#/s/' + chapter,
+    part: 'chapter', meta: { kind: 'Chapter' }, Body };
+}
+
+/** An entry of a Used in list. Hovering or focusing it previews the passage that cites the object
+ *  in a card beside the list; following it goes to that place in the text. On a touch screen the
+ *  first tap previews, and the preview offers the way to the text. */
+export function PreviewLink({ entry, target }) {
+  const { request, cancelHover, showReference } = useContext(Reading);
+  const depth = useContext(NextLayer);
+  const id = useId();
+  const touched = useRef(false);
+  const preview = { key: entry.key, chapter: entry.preview.chapter, place: entry.preview.place, href: entry.href, target };
+  const open = (anchor, activate, focus = false) =>
+    request({ id, to: 'preview:' + entry.key, anchor, preview }, depth, activate, focus);
+  return <a className="used-in-entry" href={entry.href} aria-haspopup="dialog"
+    onPointerDown={e => { touched.current = e.pointerType !== 'mouse'; }}
+    onPointerEnter={e => { if (e.pointerType === 'mouse') open(e.currentTarget, false); }}
+    onPointerLeave={cancelHover}
+    onFocus={e => { if (e.currentTarget.matches(':focus-visible')) open(e.currentTarget, false, true); }}
+    onClick={e => {
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      if (touched.current) { touched.current = false; open(e.currentTarget, true); return; }
+      showReference(preview);
+    }}>{entry.label}</a>;
+}
+
+function ReadingLayer({ layer, depth, covered, trim, pin, openSource, showReference }) {
+  const { id, to, anchor, pinned, focusOnOpen, preview } = layer;
+  // A preview is a window on the page itself, at a place in it: its object is that chapter.
+  const object = preview ? chapterObject(preview.chapter) : getObject(to);
   const { label, href, part, meta } = object;
   const inFreeBoundary = object.id.startsWith('free-boundary-min-max:');
   const panel = useRef(null), closeButton = useRef(null);
@@ -113,16 +146,42 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
   const [titleNode, setTitleNode] = useState(null);
   const [shown, setShown] = useState(null);
   const toggle = name => setShown(open => open === name ? null : name);
-  const lean = hasLean(object.id);
-  const usedIn = usedInEntries(object);
+  const lean = !preview && hasLean(object.id);
+  const usedIn = preview ? { count: 0 } : usedInEntries(object);
   // The title leads back to the passage in the text; a card borrowed from the other paper opens there.
-  const titleTip = inFreeBoundary ? 'Open in Free Boundary' : 'Show in chapter';
+  const titleTip = preview ? 'Open its page' : inFreeBoundary ? 'Open in Free Boundary' : 'Show in chapter';
   const followTitle = event => {
     // A link inside the title, such as a citation, keeps its own click.
     if (event.target.closest('a, [role="link"]') !== event.currentTarget) return;
     if (event.ctrlKey || event.metaKey || event.shiftKey) { window.open(href, '_blank', 'noopener'); return; }
-    openSource(href);
+    if (preview) becomePage(); else openSource(href);
   };
+
+  // A preview shows the page at its place: inside the object the entry names, or in the chapter's
+  // own text, the first reference to the object, a third of the way down, marked. The page
+  // underneath never moves: only the window's own text scrolls.
+  useLayoutEffect(() => {
+    if (!preview) return;
+    const page = content.current.parentElement;
+    let root = content.current;
+    if (preview.place) {
+      const [id, part] = preview.place.split('#');
+      const embed = root.querySelector(`[data-embed="${CSS.escape(preview.place)}"]`) ?? root.querySelector(`[data-embed="${CSS.escape(id)}"]`);
+      if (embed) root = part === 'proof' && embed.dataset.embed === id ? embed.querySelector('.statement-proof') ?? embed : embed;
+    }
+    content.current.querySelectorAll('.reference-mark').forEach(el => el.classList.remove('reference-mark'));
+    const frame = requestAnimationFrame(() => {
+      // Where the page shows no reference, as for a card whose text is not on its page, the window
+      // still opens at the place, unmarked.
+      const found = firstReference(root, preview.target);
+      const el = found ?? (root !== content.current ? (root.firstElementChild ?? root) : null);
+      if (!el) return;
+      if (found) markReference(found);
+      const top = el.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop;
+      page.scrollTop = Math.max(0, top - page.clientHeight * 0.3);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [preview?.key]);
   const resizeTimer = useRef(null);
   useEffect(() => () => window.clearTimeout(resizeTimer.current), []);
 
@@ -154,9 +213,54 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
     return () => observer.disconnect();
   }, []);
 
+  // Expanding a preview turns it into the page it comes from. The card grows over the screen with
+  // its text in the paper's own column and type, the chapter opens underneath with the reference at
+  // the very height where the reader sees it, and the card fades away.
+  const [becoming, setBecoming] = useState(null);
+  const becomePage = () => {
+    const box = content.current.parentElement.getBoundingClientRect();
+    // Keep the reader's place: the marked reference while it is in view, else the block at the top.
+    const mark = content.current.querySelector('.reference-mark');
+    const shown = mark && mark.getBoundingClientRect().top >= box.top && mark.getBoundingClientRect().bottom <= box.bottom;
+    const at = shown ? mark : document.elementFromPoint(box.left + box.width / 2, box.top + 24)
+      ?.closest('p, .katex-display, li, h2, h3, .note-def, figure');
+    const body = document.querySelector('main .note-body');
+    const column = body && { box: body.getBoundingClientRect(), style: getComputedStyle(body) };
+    setBecoming({ from: panel.current.getBoundingClientRect(), at, column,
+      share: at ? (at.getBoundingClientRect().top - box.top) / box.height : 0 });
+  };
+  useLayoutEffect(() => {
+    if (!becoming) return;
+    const node = panel.current, page = content.current.parentElement;
+    const { from, at, share } = becoming;
+    if (at?.isConnected) {
+      const box = page.getBoundingClientRect();
+      page.scrollTop += at.getBoundingClientRect().top - box.top - share * box.height;
+    }
+    // The cards belong to the chapter being left and go with it; a still copy of the grown window
+    // stays on top until the new page stands beneath it in the same place, then fades.
+    const arrive = () => {
+      const mark = content.current?.querySelector('.reference-mark');
+      const still = node.cloneNode(true);
+      still.removeAttribute('id');
+      still.setAttribute('aria-hidden', 'true');
+      still.style.pointerEvents = 'none';
+      document.body.append(still);
+      still.querySelector('.reading-page').scrollTop = page.scrollTop;
+      showReference(preview, mark ? mark.getBoundingClientRect().top : undefined, still);
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { arrive(); return; }
+    const to = node.getBoundingClientRect();
+    node.animate([
+      { transformOrigin: 'top left', transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` },
+      { transformOrigin: 'top left', transform: 'none' },
+    ], { duration: 260, easing: 'cubic-bezier(.2, .7, .2, 1)' }).finished.then(arrive, arrive);
+  }, [becoming]);
+
   useLayoutEffect(() => {
     const node = panel.current;
     const parentPage = anchor.closest('.reading-page');
+    if (becoming) { node.style.left = ''; node.style.top = ''; return; }
     const position = () => {
       const r = anchor.getBoundingClientRect();
       const vw = document.documentElement.clientWidth, vh = window.innerHeight;
@@ -170,18 +274,21 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
       const anchorTop = Math.max(parent?.top ?? 0, Math.min(r.top, parent?.bottom ?? vh));
       const anchorBottom = Math.min(parent?.bottom ?? vh, Math.max(r.bottom, parent?.top ?? 0));
       const margin = 8, below = vh - anchorBottom;
-      // Choose the side from the available space, so unfolding a proof cannot flip the card.
-      const leftRoom = r.left - margin, rightRoom = vw - r.right - margin;
+      // Choose the side from the available space, so unfolding a proof cannot flip the card. A
+      // preview stands beside the whole card its entry is in, never over it.
+      const side = (preview && anchor.closest('.reading-card')?.getBoundingClientRect()) || r;
+      const leftRoom = side.left - margin, rightRoom = vw - side.right - margin;
       const sideRoom = Math.max(leftRoom, rightRoom);
       const compactWidth = 30 * parseFloat(getComputedStyle(document.documentElement).fontSize);
       const beside = depth > 0 && sideRoom >= compactWidth;
       const above = !beside && anchorTop > below;
       node.style.setProperty('--anchor-width', (beside ? sideRoom : vw - 2 * margin) + 'px');
       node.style.setProperty('--anchor-room', Math.max(120, (beside ? vh : Math.max(below, anchorTop)) - 2 * margin) + 'px');
-      const { width, height } = node.getBoundingClientRect();
+      // The layout size: a running grow or shrink animation must not count.
+      const width = node.offsetWidth, height = node.offsetHeight;
       let left = r.left, top = anchorBottom;
       if (beside) {
-        left = rightRoom >= leftRoom ? r.right : r.left - width;
+        left = rightRoom >= leftRoom ? side.right : side.left - width;
         top = anchorTop - margin;
       } else if (above) {
         top = anchorTop - height;
@@ -201,7 +308,7 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
       window.removeEventListener('resize', position);
       window.removeEventListener('scroll', position, true);
     };
-  }, [anchor, depth, pinned, trim]);
+  }, [anchor, depth, pinned, trim, preview, becoming]);
 
   useLayoutEffect(() => {
     if (focusOnOpen) closeButton.current?.focus({ preventScroll: true });
@@ -212,32 +319,38 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
     requestAnimationFrame(() => { restoreAnchor(anchor); });
   };
   return <NextLayer.Provider value={depth + 1}>
-    <aside ref={panel} id={id} role="dialog" aria-label={label} className="reading-card"
-      data-kind={meta.kind} data-depth={depth} data-covered={covered || undefined}
+    <aside ref={panel} id={id} role="dialog" aria-label={preview ? 'Preview of ' + label : label} className="reading-card"
+      data-kind={meta.kind} data-depth={depth} data-covered={covered || undefined} data-preview={preview ? '' : undefined} data-becoming={becoming ? '' : undefined}
+      style={becoming?.column ? { '--column-left': becoming.column.box.left + 'px', '--column-width': becoming.column.box.width + 'px',
+        '--column-font': becoming.column.style.fontSize, '--column-line': becoming.column.style.lineHeight } : undefined}
       onClickCapture={prepareResize}
       onPointerDownCapture={() => pin(depth)}
       onKeyDown={e => { if (e.key === 'Tab') pin(depth); }}>
       <header className="reading-header" ref={toolbar}>
-        {depth > 0 && <IconButton icon="back" label="Back to the previous card" className="reading-back" onClick={close} />}
         <span className="reading-title" ref={setTitleNode} role="link" tabIndex="0" data-tip={titleTip} data-href={href}
           aria-label={`${label}: ${titleTip.toLowerCase()}`}
-          onClick={followTitle} onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) followTitle(e); }} />
+          onClick={followTitle} onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) followTitle(e); }}>
+          {preview && <span className="note-def-title">{label}</span>}
+        </span>
         <span className="reading-actions">
           {lean && <IconButton icon="lean" label="Lean source" expanded={shown === 'lean'}
             aria-controls={id + '-lean'} onClick={() => toggle('lean')} />}
           {usedIn.count > 0 && <IconButton icon="used-in" count={usedIn.count}
             label={`Used in ${usedIn.count} ${usedIn.count === 1 ? 'place' : 'places'}`} expanded={shown === 'used-in'}
             aria-controls={id + '-used-in'} onClick={() => toggle('used-in')} />}
-          <IconButton icon="close" label="Close card" className="reading-close" ref={closeButton} onClick={close} />
+          {preview && <IconButton icon="expand" label="Open its page" onClick={becomePage} />}
+          <IconButton icon="close" label={preview ? 'Close preview' : 'Close card'} className="reading-close" ref={closeButton} onClick={close} />
         </span>
       </header>
       <div className="reading-page note-body" data-part={part} tabIndex="0" aria-label={label}>
         <div className="reading-content" ref={content}>
           {shown === 'lean' && <section className="reading-panel" id={id + '-lean'} aria-label="Lean source"><LeanDeclarations id={object.id} /></section>}
-          {shown === 'used-in' && <section className="reading-panel" id={id + '-used-in'} aria-label="Used in"><UsedInList entries={usedIn} /></section>}
-          <TitleRow.Provider value={{ node: titleNode }}><CurrentObject.Provider value={object.id}>
-            <ObjectContents object={object} operandPreview={layer.operandPreview} />
-          </CurrentObject.Provider></TitleRow.Provider>
+          {shown === 'used-in' && <section className="reading-panel" id={id + '-used-in'} aria-label="Used in"><UsedInList object={object} entries={usedIn} /></section>}
+          {/* A preview window is reused from entry to entry; it renders a chapter once and moves within it. */}
+          {preview ? <OwnTitleOnly key={preview.chapter}><object.Body /></OwnTitleOnly>
+            : <TitleRow.Provider key={preview?.key ?? 'own'} value={{ node: titleNode }}><CurrentObject.Provider value={object.id}>
+              <ObjectContents object={object} operandPreview={layer.operandPreview} />
+            </CurrentObject.Provider></TitleRow.Provider>}
         </div>
       </div>
     </aside>
@@ -247,6 +360,37 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
 export function ReadingProvider({ children }) {
   const [layers, setLayers] = useState([]);
   const hoverTimer = useRef(), leaveTimer = useRef();
+  // Where the pointer is and was, and when the page or a card last scrolled: hovering follows the
+  // reader's intent, not every crossing.
+  const pointer = useRef({ x: 0, y: 0, px: 0, py: 0 });
+  const scrolled = useRef(0);
+  useEffect(() => {
+    const move = e => {
+      if (e.pointerType !== 'mouse') return;
+      const p = pointer.current;
+      if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 2) return;
+      Object.assign(p, { px: p.x, py: p.y, x: e.clientX, y: e.clientY });
+    };
+    const scroll = () => { scrolled.current = performance.now(); };
+    document.addEventListener('pointermove', move, true);
+    window.addEventListener('wheel', scroll, { capture: true, passive: true });
+    return () => {
+      document.removeEventListener('pointermove', move, true);
+      window.removeEventListener('wheel', scroll, { capture: true });
+    };
+  }, []);
+  // The pointer is on its way into the open card `id`: its last movement, carried on, enters the
+  // card's near side. What it crosses on the way does not ask for anything.
+  const headingInto = id => {
+    const r = document.getElementById(id)?.getBoundingClientRect();
+    const { x, y, px, py } = pointer.current;
+    const dx = x - px, dy = y - py;
+    if (!r || (r.left <= x && x <= r.right)) return false;
+    const edge = r.left > x ? r.left : r.right;
+    if (Math.sign(edge - x) !== Math.sign(dx)) return false;
+    const reach = y + dy * (edge - x) / dx;
+    return reach > r.top - 24 && reach < r.bottom + 24;
+  };
   const cancelHover = useCallback(() => window.clearTimeout(hoverTimer.current), []);
   const trim = useCallback(depth => {
     cancelHover();
@@ -272,8 +416,19 @@ export function ReadingProvider({ children }) {
         return [...previous.slice(0, depth), { ...next, pinned: activate, focusOnOpen: activate, focus }];
       });
     };
-    if (activate || focus) open();
-    else hoverTimer.current = window.setTimeout(open, 200);
+    if (activate || focus) { open(); return; }
+    // Scrolling moves links under a still pointer: that is not a request.
+    if (performance.now() - scrolled.current < 180) return;
+    const current = layers[depth];
+    if (current && current.anchor !== next.anchor && headingInto(current.id)) {
+      // Look again once the pointer has had time to arrive, or to settle here.
+      hoverTimer.current = window.setTimeout(() => {
+        if (next.anchor.matches(':hover') && !headingInto(current.id)) open();
+      }, 280);
+      return;
+    }
+    // The first card waits for a moment of attention; once one is open, the next follows at once.
+    hoverTimer.current = window.setTimeout(open, current ? 0 : 200);
   };
   const pin = depth => setLayers(previous => previous[depth]?.pinned ? previous :
     previous.map((item, i) => i === depth ? { ...item, pinned: true } : item));
@@ -297,10 +452,15 @@ export function ReadingProvider({ children }) {
           }
           return previous.length ? [] : previous;
         });
-      }, 220);
+      }, 300);
     };
+    // A press outside every card closes them all; a press on a card's own text, not on one of its
+    // links or controls, closes the cards above it and so returns to it.
     const outside = e => {
-      if (!e.target.closest('.reading-card, .result-ref')) trim(0);
+      const card = e.target.closest('.reading-card');
+      if (!card) { if (!e.target.closest('.result-ref')) trim(0); return; }
+      if (e.target.closest('a, button, summary, input, [role="link"], [role="button"]')) return;
+      trim(Number(card.dataset.depth) + 1);
     };
     const focusChanged = () => {
       setLayers(previous => {
@@ -345,11 +505,24 @@ export function ReadingProvider({ children }) {
     if (href !== window.location.hash) window.location.hash = href;
     else revealPlace(href.split('/').at(-1));
   };
-  return <Reading.Provider value={{ layers, request, cancelHover }}>
+  // Go to the first place a passage cites an object. Given `at`, the height on the screen where the
+  // reader already sees that place, the page opens with the place there, under `still`, the copy of
+  // the grown window, which then fades; otherwise the place is centred.
+  const showReference = ({ href, place, target }, at, still) => {
+    trim(0);
+    if (!href.startsWith('#')) { still?.remove(); window.location.href = href; return; }
+    if (href !== window.location.hash) window.location.hash = href;
+    revealReference(href.split('/')[2], place ? href.split('/').at(-1) : null, target, at, () => {
+      if (!still) return;
+      const gone = () => still.remove();
+      still.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' }).finished.then(gone, gone);
+    });
+  };
+  return <Reading.Provider value={{ layers, request, cancelHover, showReference }}>
     {children}
     {visible && createPortal(<CopyContext.Provider value={true}>
-      {layers.map((layer, depth) => <ReadingLayer key={layer.id} layer={layer} depth={depth}
-        covered={depth < layers.length - 1} trim={trim} pin={pin} openSource={openSource} />)}
+      {layers.map((layer, depth) => <ReadingLayer key={layer.preview ? 'preview-' + depth : layer.id} layer={layer} depth={depth}
+        covered={depth < layers.length - 1} trim={trim} pin={pin} openSource={openSource} showReference={showReference} />)}
     </CopyContext.Provider>, document.body)}
   </Reading.Provider>;
 }
