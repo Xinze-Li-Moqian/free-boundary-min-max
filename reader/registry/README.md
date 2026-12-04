@@ -12,21 +12,30 @@ of the same object.
   object of the paper it is written in. `resolve.js` holds this rule; the registry and the
   reader both use it.
 
-## Writing a reference
+## Writing an object into the text
 
-The text names an object and how to show it; what it looks like comes from the object.
+There is one way to write each thing. The text names an object and how to show it; what it looks
+like comes from the object.
 
 | Written | Shown |
 |---|---|
-| `<Ref to="nested-sweepout-class" />` | the card's label |
+| `<Ref to="lem-lattice" />` | its label, linked to its card |
 | `<Ref to="nested-sweepout-class" view="name" />` | its name inside a sentence (`meta.term`, else the label) |
+| `<Ref to="eq-submodular" view="number" />` | its number; an equation's in parentheses |
 | `<Ref to="nested-sweepout-class" view="symbol" />` | its symbol |
 | `<Ref to="nested-sweepout-class">this class</Ref>` | the text written |
 | `$\Omega\in\card{nested-sweepout-class}$` | its symbol inside a formula |
+| `$\card{def-sweepout}{\mathcal S_I(U)}$` | the TeX written, linked; for an object without a symbol |
+| `<Embed id="lem-lattice" />` | the object itself, in place |
+| `<Link href="#/s/chapter/place">…</Link>` | a link to a place in the text |
 
-`\card{id}` is replaced by the linked symbol before the formula is typeset, so a formula never
-repeats a symbol and changes with it. Inside a linked formula, the innermost reference under the
-pointer is the one that opens.
+`<Embed>` shows what its id names: a statement (numbered unless its `meta` gives a `label`), an
+object or equation, a setup, a part `id#statement.name`, or a proof placed apart `id#proof`.
+
+A `<Ref>` may sit inside another link. When both name the same object it is that link's text, as
+in a statement's own title; otherwise it is a link of its own, and the innermost reference under
+the pointer is the one that opens. `\card` becomes the build's internal `\objref` before the
+formula is typeset; formula readings are keyed by the formula as written.
 
 ## One source per fact
 
@@ -43,7 +52,9 @@ pointer is the one that opens.
 
 `npm run check` fails, and so does every build, when a reference does not resolve, an id is
 defined twice, a symbol or a rule is written both by hand and in Lean, a notation row has no
-symbol, or `\card{id}` or `view="symbol"` names an object without one.
+symbol, `\card{id}` or `view="symbol"` names an object without one, `\card{id}{tex}` writes out
+the card's symbol, or a retired form (`PaperObject`, `Statement`, `Part`, `ObjectLabel`,
+`EquationRef`, a written `\objref`, `[text](@id)`, `<a href="#/…">`, …) appears.
 
 ## Adding an object
 

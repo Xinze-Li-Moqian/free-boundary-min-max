@@ -6,7 +6,7 @@ import { CardButton } from './CardView.jsx';
 import './notation.css';
 
 // A formalized card carries a mark; its status comes from the Lean sources, not from the card.
-export function LeanMark({ id }) {
+function LeanMark({ id }) {
   const { lean, stated, fields = [] } = objectInfo(relativeObjectId(useContext(CurrentObject), id).split('#')[0]);
   if (!lean) return null;
   const names = lean.map(d => d.name).join(', ');

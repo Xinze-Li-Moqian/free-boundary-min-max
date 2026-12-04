@@ -1,21 +1,22 @@
 import { useContext, useState } from 'react';
 import { CurrentObject, useContentId } from './ContentScope.jsx';
-import { getObject, getSetup, getStatementPart, relativeObjectId } from '../paperObjects.js';
+import { embedKind, getObject, getSetup, getStatementPart, relativeObjectId } from '../paperObjects.js';
+import { PaperObject } from './PaperObjects.jsx';
 import { CardButton } from './CardView.jsx';
 
-export function Part({ of, name }) {
+function Part({ of, name }) {
   const owner = useContext(CurrentObject);
   const { default: Body } = getStatementPart(relativeObjectId(owner, of), name);
   const id = useContentId(`part-${of}-${name}`);
   return <div id={id}><Body /></div>;
 }
 
-export function Setup({ id }) {
+function Setup({ id }) {
   const Body = getSetup(id);
   return <Body />;
 }
 
-export function Statement({ id, outlineId, children: outline }) {
+function Statement({ id, outlineId, children: outline }) {
   const owner = useContext(CurrentObject);
   const { Body, meta, Proof, label, part } = getObject(id);
   if (part === 'body') throw Error('Expected a statement: ' + id);
@@ -68,7 +69,7 @@ export function ResultContents({ object }) {
   </>;
 }
 
-export function ProofLink({ id, outlineId, children: outline }) {
+function ProofLink({ id, outlineId, children: outline }) {
   const { href, label } = getObject(id + '#proof');
   const place = useContentId(outlineId);
   if (outline) return (
@@ -81,4 +82,22 @@ export function ProofLink({ id, outlineId, children: outline }) {
     </div>
   );
   return <p><a href={href} data-link-appearance="color">Proof of {label} →</a></p>;
+}
+
+// A proof placed apart from its statement.
+function PlacedProof({ id }) {
+  const { Proof } = getObject(id + '#proof');
+  return <div id={useContentId('proof-' + id)}><Proof /></div>;
+}
+
+// Every object shown in the text is written <Embed id="…">: how it is shown follows from what it is.
+// A statement with a number of its own is a framed statement; `id#statement.name` is one part of a
+// statement, `id#proof` a proof placed apart, and anything else its body.
+export function Embed({ id, outlineId, children }) {
+  const kind = embedKind(id);
+  if (kind === 'setup') return <Setup id={id} />;
+  if (kind === 'part') return <Part of={id.split('#')[0]} name={id.split('#statement.')[1]} />;
+  if (kind === 'proof') return <PlacedProof id={id.split('#')[0]} />;
+  if (kind === 'statements') return <Statement id={id} outlineId={outlineId}>{children}</Statement>;
+  return <PaperObject id={id} />;
 }

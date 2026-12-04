@@ -35,12 +35,13 @@ def display_content(tex):
 def linearize(file):
     source = (src/file).read_text()
     items = [(r['offset'], [r]) for r in by_file[file]]
-    for m in re.finditer(r'<(Equation|Setup|Statement|PaperObject)\s+id="([^"]+)"|<Part\s+of="([^"]+)"\s+name="([^"]+)"',source):
-        kind, name, parent, part = m.groups()
-        if parent:
-            included = 'parts/'+parent+'/'+part+'.mdx'
+    for m in re.finditer(r'<Embed\s+id="([^"#]+)(?:#statement\.([^"]+))?"',source):
+        name, part = m.groups()
+        if part:
+            included, kind = 'parts/'+name+'/'+part+'.mdx', 'Part'
         else:
-            included = {'Equation':'equations','Setup':'contexts','Statement':'statements','PaperObject':'objects'}[kind]+'/'+name+'.mdx'
+            directory = next((d for d in ('statements','equations','contexts') if (src/d/(name+'.mdx')).exists()), 'objects')
+            included, kind = directory+'/'+name+'.mdx', {'statements':'Statement'}.get(directory, directory)
         contents = linearize(included)
         if included=='contexts/localized-stationary-limit.mdx':
             contents=linearize('proofs/prop-non-escape.mdx')+contents

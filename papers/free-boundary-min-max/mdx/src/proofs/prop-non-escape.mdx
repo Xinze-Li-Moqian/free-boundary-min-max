@@ -4,14 +4,14 @@ import figure5 from '../figures/fig-time-axis-schematic.svg?paper-image';
 
 Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of <Ref to="lem-nested-sweepout-small-intersection" />, and suppose that <Ref to="prop-non-escape" /> fails for this $\eps$: there is a good sweepout $\br{\Omega_t^\flat}$ of $U$, with slices $\Gamma_t^\flat$, such that
 
-<Equation id="eq-contradiction-hyp" />
+<Embed id="eq-contradiction-hyp" />
 
 We shall construct a good sweepout of $U$ whose slices all have area at most $W_{\mathrm{good}}(U)-\delta$ for some $\delta>0$, contradicting the definition of $W_{\mathrm{good}}(U)$. The construction occupies Steps 0–6 below.
 
 <strong>Step 0: a tolerance version of <Ref to="eq-contradiction-hyp" view="number" />.</strong>
 We claim that there exist $\delta_0>0$ and $\sigma_0>0$ such that
 
-<Equation id="eq-contradiction-hyp-tol" />
+<Embed id="eq-contradiction-hyp-tol" />
 
 Otherwise there are $t_k\in[0,1]$ with $\mathcal{H}^n(\Gamma_{t_k}^\flat)\geq W_{\mathrm{good}}(U)-\frac1k$ and $\mathcal{H}^n(\Gamma_{t_k}^\flat\cap N_{1/k}(U))\geq\eps-\frac1k$. Passing to a subsequence, $t_k\to t$. By <Ref to="def-sweepout#statement.continuity">(sw2)</Ref> the varifolds $|\Gamma^\flat_{t_k}|$ converge to $|\Gamma_t^\flat|$ and the masses converge, so $\mathcal{H}^n(\Gamma_t^\flat)\geq W_{\mathrm{good}}(U)$; and since mass is upper semicontinuous on compact sets under varifold convergence, for every $\rho>0$
 
@@ -23,7 +23,7 @@ Letting $\rho\to0$ gives $\mathcal{H}^n(\Gamma_t^\flat\cap\overline U)\geq\eps$,
 
 Now apply <Ref to="lem-regularized-sweepout" /> to $\br{\Omega_t^\flat}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\br{\Omega_t}$, with slices $\Gamma_t$. If $\mathcal{H}^n(\Gamma_t)\geq W_{\mathrm{good}}(U)-\delta_0$, then the parameter $s$ of <Ref to="lem-regularized-sweepout" />(b) satisfies $\mathcal{H}^n(\Gamma_s^\flat)\geq W_{\mathrm{good}}(U)-2\delta_0$, and <Ref to="eq-contradiction-hyp-tol" view="number" /> gives
 
-<Equation id="eq-large-slices-small-inside" />
+<Embed id="eq-large-slices-small-inside" />
 
 <strong>Step 1: choice of the interval $[t_0,t_1]$.</strong>
 Consider the set of times at which the slice has little area inside $U$,
@@ -48,11 +48,11 @@ $$
 
 Since $t_0\in\overline{S_-}$ and $t_1\in\overline{S_+}$, continuity of $v_U$ and lower semicontinuity of $a_U$ give
 
-<Equation id="eq-end-of-gt-i" />
+<Embed id="eq-end-of-gt-i" />
 
 In particular $t_0<t_1$, because $\eps_0<\frac12\mathcal{H}^{n+1}(U)$. By construction the open interval $(t_0,t_1)$ contains no point of $S$, that is, $a_U\geq\frac32\eps$ on $(t_0,t_1)$; by <Ref to="eq-large-slices-small-inside" view="number" /> this forces $\mathcal{H}^n(\Gamma_t)<W_{\mathrm{good}}(U)-\delta_0$ for $t\in(t_0,t_1)$, and by continuity of $t\mapsto\mathcal{H}^n(\Gamma_t)$,
 
-<Equation id="eq-gap-on-I" />
+<Embed id="eq-gap-on-I" />
 
 See Figure <Link href="#/s/localization/fig-time-axis-schematic">7.2</Link>.
 
@@ -66,16 +66,16 @@ See Figure <Link href="#/s/localization/fig-time-axis-schematic">7.2</Link>.
 
 The two endpoint cuts can be taken in transverse position. Let $\theta$ be as in <Ref to="lem-regularized-sweepout" />. If $t_0\leq\theta$, keep the initial filling, which is disjoint from $U$. Otherwise $a_U$ is continuous at $t_0$, and <Ref to="eq-end-of-gt-i" view="number" /> and <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(2)</Ref> imply $v_U(t_0)<\eps_0$. Move $t_0$ slightly to the right inside the interval, retaining $v_U<\eps_0$ and $a_U<2\eps$, and choose a regular level transverse to the relative face of $U$ and its edge. At the other end retain the final filling if $t_1\geq1-\theta$. Otherwise move $t_1$ slightly to the left in the same way. Sard’s theorem applied also to the restrictions of the second defining function to all strata of the first cut and the face of $U$ makes all active cuts mutually transverse, including on the physical wall. A cut from a constant endpoint is redundant inside $U$ and is omitted there. Thus <Ref to="eq-gap-on-I" view="number" /> still holds and
 
-<Equation id="eq-endpoints-final" />
+<Embed id="eq-endpoints-final" />
 
 <strong>Step 2: nested replacement.</strong>
 Fix
 
-<Equation id="eq-choice-of-delta" />
+<Embed id="eq-choice-of-delta" />
 
 Applying <Ref to="prop-nested-sweepout" /> to the family $\br{\Omega_t}_{t\in[t_0,t_1]}$ (reparametrized by $[0,1]$), whose endpoints have smooth boundary, with error $\delta$, and using <Ref to="eq-gap-on-I" view="number" />, we obtain a nested family $\{\widehat{\Omega}_t\}_{t\in[0,1]}$, $\widehat\Omega_t=\{\hat f<t\}$, with slices $\widehat\Gamma_t$, such that
 
-<Equation id="eq-nested-replacement" />
+<Embed id="eq-nested-replacement" />
 
 <strong>Step 3: the shrunken set $\widehat U$.</strong>
 Set $D=(U\cap\Omega_{t_1})\setminus\overline{\Omega_{t_0}}$. If an endpoint cut is redundant, its omission gives the same open set inside $U$. By <Ref to="eq-endpoints-final" view="number" />, $|U\setminus D|<2\eps_0$. The relative faces of $D$ lie on those of $U$ or on one of the two cuts in $U$, so $\Per(D)\leq \Per(U)+a_U(t_0)+a_U(t_1)<\Per(U)+4\eps$. Round the transverse corners inward, including in half-charts at the physical wall, to obtain $\overline{\widehat U}\subset D$. Choose this approximation close in volume and perimeter, and in general position for $\hat f$ on its relative face and edge. Then
@@ -105,7 +105,7 @@ Indeed $\overline{\widehat\Omega_0}\subset\overline{\Omega_{t_0}}$ and $\overlin
 
 <strong>Step 4: a slice with little area outside $\widehat U$.</strong>
 
-<Statement id="lem-barU-slice-outside" />
+<Embed id="lem-barU-slice-outside" />
 
 
 
@@ -136,7 +136,7 @@ $$
 
 The lower obstacle in each class has closure in the upper obstacle, by (U3) and the strict ordering of the regular levels $0,t_*,1$. The obstacles have transverse corner faces also on the wall. <Ref to="lem-smooth-obstacles" /> therefore supplies $\Xi_i$ strictly between the corresponding obstacles with smooth boundary $\Sigma_i=\partial\Xi_i$ such that
 
-<Equation id="eq-caps" />
+<Embed id="eq-caps" />
 
 Note that $\Xi_0\subset\Xi_1$, that $\Xi_0\cap\overline{\widehat U}=\varnothing$ and $\widehat U\subset\Xi_1$, and that $\overline{\Xi_0}\subset\{\hat f\leq t_*\}\subset\widehat\Omega_1$ because $t_*<1$.
 

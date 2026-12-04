@@ -13,11 +13,11 @@ test('moving a formal proof subtree renumbers its descendants, while previews ne
   const chapters = [{id: 'first', number: '1'}, {id: 'second', number: '2'}];
   put('statements/bridge', 'export const meta = {kind: "Proposition"};');
   put('statements/helper', 'export const meta = {kind: "Lemma"};');
-  put('proofs/bridge', '<Statement id="helper" />');
-  put('proofs/helper', '<PaperObject id="estimate" />');
+  put('proofs/bridge', '<Embed id="helper" />');
+  put('proofs/helper', '<Embed id="estimate" />');
   put('equations/estimate', '$$\nx=y\n$$');
   const preview = '<Ref to="bridge" />';
-  const formal = '<Statement id="bridge" />';
+  const formal = '<Embed id="bridge" />';
   put('notes/first', preview + '\n\n' + formal);
   put('notes/second', preview);
   const original = indexDocument(src, chapters);

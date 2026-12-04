@@ -118,17 +118,15 @@ export function buildRegistry() {
 const PATTERNS = [
   [/<Ref\s+to=["']([^"']+)["']/g, m => m[1]],
   [/\\card\{([^}]+)\}/g, m => m[1]],
-  [/<(?:PaperObject|Statement|Equation)\s+id=["']([^"']+)["']/g, m => m[1]],
-  [/<Part\s+of=["']([^"']+)["']\s+name=["']([^"']+)["']/g, m => m[1] + '#statement.' + m[2]],
+  [/<Embed\s+id=["']([^"']+)["']/g, m => m[1]],
 ];
 export const referencesIn = text => PATTERNS.flatMap(([pattern, target]) => [...text.matchAll(pattern)].map(target));
 
 // The objects a text renders in place: unlike a reference, an embedded object must be present.
 const EMBEDS = [
-  [/<(?:Statement|PaperObject|Equation)\s+id=["']([^"']+)["']/g, m => m[1]],
+  [/<Embed\s+id=["']([^"']+)["']/g, m => m[1]],
   // A reference that shows the object's label, number or symbol needs the object itself.
   [/<Ref\s+to=["']([^"']+)["']\s+view=["'][^"']+["']/g, m => m[1]],
-  [/<Part\s+of=["']([^"']+)["']\s+name=["']([^"']+)["']/g, m => m[1] + '#statement.' + m[2]],
 ];
 export const embedsIn = text => EMBEDS.flatMap(([pattern, target]) => [...text.matchAll(pattern)].map(target));
 
@@ -208,8 +206,9 @@ export function resolve(registry, to, home, paper) {
   const ref = resolveReference(to, { owner: null, paper: home === PACKAGE ? paper : home,
     packageIds: registry.packageIds, aliases: registry.aliases });
   if (ref.home !== PACKAGE && !PAPERS.includes(ref.home)) return { status: 'unknown-paper', target: ref.home };
-  const record = registry.objects.get(globalId(ref));
+  const record = registry.objects.get(globalId(ref)) ?? registry.objects.get(ref.home + ':setup:' + ref.id);
   if (!record) return { status: 'missing', id: globalId(ref) };
+  if (record.kind === 'setup') return { status: 'setup' };
   return check(registry, record, ref.part, paper);
 }
 

@@ -4,19 +4,19 @@ export const notation = "ambient";
 
 Let $(M^{n+1}, g)$ be a smooth, connected, complete Riemannian manifold with nonempty smooth boundary $\partial M$. We assume $2\le n\le6$ throughout. The main theorem concerns noncompact $M$. The sweepout arguments through Section <Link href="#/s/localization/ch-no-escape-to-infinity">7.1</Link> also apply on a compact ambient manifold for a nonempty proper smooth domain $U$. We fix once and for all a smooth $(n+1)$-dimensional Riemannian manifold $(M_{\mathrm{ext}},g_{\mathrm{ext}})$ without boundary which contains $M$ as a closed subset and satisfies $g_{\mathrm{ext}}|_M=g$ (for instance, $M$ with an open collar attached along $\partial M$). We write $\nu_{\partial M}$ for the inward unit normal to $\partial M$. For details on <Ref to="fermi-half-ball">Fermi coordinates</Ref> near $\partial M$, see [<Citation work="LZ17">LZ21</Citation>, Appendix A, Definition A.1 and Lemma A.2].
 
-<PaperObject id="generic-metrics" />
+<Embed id="generic-metrics" />
 
 We denote by $\mathcal{H}^k$ the $k$-dimensional Hausdorff measure and by $\mathbf{M}(T)$ the mass of a current $T$. We assume that $M_{\mathrm{ext}}$, and hence $M$, is isometrically embedded in some $\mathbb{R}^L$. For first variations, $\mathfrak X_c(M)$ denotes smooth sections of $TM$ with compact support in $M$. They admit smooth extensions to an ambient neighborhood on which the tangential divergence may equivalently be computed.
 
-<PaperObject id="notes-preliminaries-wall-tangent-variations" />
+<Embed id="notes-preliminaries-wall-tangent-variations" />
 
-<PaperObject id="fig-boundary-tangent-fields" />
+<Embed id="fig-boundary-tangent-fields" />
 
-<Statement id="rem-isometric-embedding" />
+<Embed id="rem-isometric-embedding" />
 
 We use $A \Subset B$ to denote that $\overline{A}$ is compact and contained in $B$, and we write $N_\varepsilon(A) := \{x \in M : \dist(x, A) < \varepsilon\}$ for the open $\varepsilon$-neighborhood of a subset $A \subset M$; $B_r(x)\subset M$ denotes the open metric ball of $(M,g)$.
 
-<PaperObject id="fermi-half-ball" />
+<Embed id="fermi-half-ball" />
 
 <strong>Conventions on sets and boundaries.</strong>
 Subsets of $M$ are also regarded as subsets of $M_{\mathrm{ext}}$. A measurable set $E\subset M$ of finite volume is a <Ref to="notes-preliminaries-caccioppoli-set"><em>Caccioppoli set</em></Ref> if it has finite perimeter in $M_{\mathrm{ext}}$, and $\partial^*E$ denotes its reduced boundary in $M_{\mathrm{ext}}$. On $\partial M$, its reduced boundary agrees $\mathcal H^n$-almost everywhere with the set where $\mathbf1_E$ has <Ref to="bv-trace">interior trace</Ref> one. <Ref to="relatively-open-convention" place="relatively-open-convention">“Open”</Ref> always means relatively open in $M$. For an open set $D\subset M$ we write
@@ -27,7 +27,7 @@ $$
 
 for its topological boundary relative to $M$; in particular $D\cap\partial M$ is <em>not</em> part of $\partial D$. A bounded open set $D$ has <Ref to="smooth-relative-domain" place="smooth-relative-domain"><em>smooth boundary</em></Ref> if $\partial D$ is a smooth, compact, embedded hypersurface with boundary $\partial(\partial D)=\partial D\cap\partial M$ which meets $\partial M$ transversally, with $D$ locally on one side of its relative boundary (the empty set and sets with $\partial D\cap\partial M=\varnothing$ are allowed). It has <Ref to="piecewise-smooth-relative-boundary" place="piecewise-smooth-relative-boundary"><em>piecewise smooth boundary</em></Ref> if $\partial D$ is a finite union of compact smooth hypersurfaces with boundary, meeting each other and $\partial M$ transversally along their boundaries (corners), with $D$ occupying exactly one local side of each open face.
 
-<PaperObject id="bv-trace" />
+<Embed id="bv-trace" />
 
 ## 2.1. Currents and Varifolds.
 
@@ -35,9 +35,9 @@ for its topological boundary relative to $M$; in particular $D\cap\partial M$ is
 
 For relative cycles with coefficients in $\mathbb Z_2$ we use Guang–Li–Wang–Zhou [<Citation work="GLWZ20">GLWZ21</Citation>, §3.1, Proposition 3.2]. We write $\mathcal{R}_k(M;\mathbb{Z}_2)$ for the space of rectifiable mod $2$ chains of finite mass supported in $M$, with mass norm $\mathbf{M}$ and flat topology.
 
-<Statement id="rmk-Z2" />
+<Embed id="rmk-Z2" />
 
-<Statement id="def-relative-cycle" />
+<Embed id="def-relative-cycle" />
 
 For a set $E$ of finite perimeter, take $D\chi_E$ in $M_{\mathrm{ext}}$ after extension by zero. The outward Gauss–Green measure is $-D\chi_E$: for every smooth compactly supported field $Y$ on $M_{\mathrm{ext}}$,
 $$
@@ -46,19 +46,19 @@ $$
 $$
 The <Ref to="zero-extension-wall-term" place="zero-extension-wall-term">wall term</Ref> of $D\chi_E$ is $(\Tr{M}\chi_E)\card{zero-extension-wall-term}{\nu_{\partial M}\,\mathcal H^n\llcorner\partial M}$, with $\nu_{\partial M}$ pointing into $M$. Restricting to $\operatorname{int}(M)$ removes this term.
 
-<Statement id="prop-cacc-cycle" />
+<Embed id="prop-cacc-cycle" />
 
 We use <Ref to="def-mass-equivalence-class">the mass of a relative class</Ref> when measuring the boundary of a filling.
 
-<Statement id="def-canonical-rep" />
+<Embed id="def-canonical-rep" />
 
-<Statement id="def-mass-equivalence-class" />
+<Embed id="def-mass-equivalence-class" />
 
 Given a Caccioppoli set $E$, we refer to the $(n{+}1)$-current $\llrr{E}$ as the <Ref to="notes-preliminaries-filling-current"><em>filling</em></Ref> of the relative cycle $\partial\llrr{E}$. We identify Caccioppoli sets by $E\sim F\ \Longleftrightarrow\ \operatorname{Vol}(E\triangle F)=0$ and also write $E$ for its filling current $\llrr{E}$.
 
 For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$ with canonical representative <Ref symbol to="def-canonical-rep">$T$</Ref>, the mass restricted to an open set $A$ is $\|\tau\|(A) := \mathbf{M}(T \llcorner A)$.
 
-<Statement id="def-boundary-decomposition" />
+<Embed id="def-boundary-decomposition" />
 
 By a slight abuse of notation, when $D$ is an open set with piecewise smooth boundary we use the same symbols for the underlying sets: $\partial_I D=\partial D\cap\operatorname{int}(M)$ also denotes the part of the boundary of $D$ lying in $\operatorname{int}(M)$, and $\partial_F D = \overline{D} \cap \partial M$ the part lying on $\partial M$, as in the Introduction. With this convention
 
@@ -68,61 +68,61 @@ $$
 
 because $\partial D\cap\partial M$ is $\mathcal{H}^n$-null.
 
-<Statement id="def-relative-perimeter" />
+<Embed id="def-relative-perimeter" />
 
-<Statement id="rem-free-boundary-cost" />
+<Embed id="rem-free-boundary-cost" />
 
 When cutting a filling by coordinate balls, <Ref to="lem-coarea">we use coarea</Ref> to choose radii for which the new faces have small area.
 
-<Statement id="lem-coarea" />
+<Embed id="lem-coarea" />
 
 The relative isoperimetric inequality below counts only perimeter in the open interior of the ambient manifold. It will be used in Section <Link href="#/s/localization/ch-no-escape-to-infinity">7.1</Link>.
 
-<Statement id="lem-relative-isoperimetric" />
+<Embed id="lem-relative-isoperimetric" />
 
 <Ref to="def-varifold">A varifold</Ref> records area and unoriented tangent planes and has a weak topology suited to limits of sweepout slices. Section <Link href="#/s/tightening/sec-pull-tight">6</Link> tightens minimizing sequences, and Section <Link href="#/s/localization/sec-compact-detection">7.2</Link> uses compact realizations to obtain a smooth hypersurface. We use the conventions of Pitts [<Citation work="Pit81">Pit81</Citation>], Simon [<Citation work="Sim84">Sim84</Citation>], Colding–De Lellis [<Citation work="CL03">CDL03</Citation>], and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>].
 
-<PaperObject id="radon-measure" />
+<Embed id="radon-measure" />
 
-<Statement id="def-varifold" />
+<Embed id="def-varifold" />
 
-<Statement id="def-first-variation" />
+<Embed id="def-first-variation" />
 
-<Statement id="def-stationary" />
+<Embed id="def-stationary" />
 
 On each sweepout the fillings have a common compact support. We use <Ref to="def-F-metric">the following distance</Ref> on the corresponding boundary varifolds.
 
-<Statement id="def-F-metric" />
+<Embed id="def-F-metric" />
 
-<PaperObject id="filling-distance" />
+<Embed id="filling-distance" />
 
 Finally, we recall the class of hypersurfaces produced by the min-max theorem, introduced by Li–Zhou [<Citation work="LZ17">LZ21</Citation>].
 
-<Statement id="def-almost-proper" />
+<Embed id="def-almost-proper" />
 
 For compact $\Sigma$ the inclusion is automatically proper. Almost properness imposes no angle condition along the true boundary.
 
-<PaperObject id="free-boundary-minimal-hypersurface" />
+<Embed id="free-boundary-minimal-hypersurface" />
 
-<PaperObject id="fig-boundary-behavior" />
+<Embed id="fig-boundary-behavior" />
 
-<Setup id="morse-index-setup" />
+<Embed id="morse-index-setup" />
 
-<Statement id="def-morse-index" />
+<Embed id="def-morse-index" />
 
 <Ref to="morse-index-test-section">Test sections</Ref> may meet the <Ref to="statements-def-almost-proper-every-point-of-the-hypersurface-s-true-boundary">true boundary</Ref>, where variations slide the boundary along the wall. The <Ref to="morse-index-robin-condition" place="morse-index-robin-condition">Robin condition</Ref> is imposed only in the Jacobi eigenvalue problem. Using normal sections also covers <Ref to="free-boundary-morse-index">one-sided hypersurfaces</Ref>. On a noncompact hypersurface the index may be infinite.
 
 We use the <Ref to="morse-index-proper-subset">proper-subset convention</Ref> of <Citation work="GWZ21">Guang–Wang–Zhou, §2.1</Citation>. Allowing variations at <Ref to="morse-index-touching-set" place="morse-index-touching-set">interior touching points</Ref> gives a larger test space in general. The two conventions agree for proper hypersurfaces.
 
-<PaperObject id="free-boundary-jacobi-field" />
+<Embed id="free-boundary-jacobi-field" />
 
-<PaperObject id="nondegenerate-free-boundary-hypersurface" />
+<Embed id="nondegenerate-free-boundary-hypersurface" />
 
-<Statement id="support-index" />
+<Embed id="support-index" />
 
-<PaperObject id="annulus" />
+<Embed id="annulus" />
 
-<Statement id="def-annular-almost-minimizing" />
+<Embed id="def-annular-almost-minimizing" />
 
 ## 2.2. Sweepouts and widths
 
@@ -130,9 +130,9 @@ We use the <Ref to="morse-index-proper-subset">proper-subset convention</Ref> of
 
 We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers–Liokumovich [<Citation work="CL20">CL20</Citation>] and De Lellis–Tasnady [<Citation work="DLT13">DLT13</Citation>]. Their interior boundaries give relative cycles as in <Ref to="prop-sweepout-cycle" />. The same topology on fillings and their interior boundary varifolds is used in <Ref to="thm-prescribed-realization" />.
 
-<PaperObject id="filling-path" />
+<Embed id="filling-path" />
 
-<Statement id="def-sweepout" />
+<Embed id="def-sweepout" />
 
 <strong>Notation for slices.</strong>
 We denote by $\mathcal S(U)$ the collection of sweepouts of $U$ with smooth endpoints. For any family of Caccioppoli sets $\{\Omega_t\}$, we write
@@ -143,38 +143,38 @@ $$
 
 for its <Ref to="notes-preliminaries-sweepout-slice"><em>slices</em></Ref>, so that $|\Gamma_t|=V_{\Omega_t}$ and $\mathcal{H}^n(\Gamma_t) = \mathbf{M}(\partial_I \Omega_t) = \Per(\Omega_t)$ by <Ref to="prop-cacc-cycle" />; when $\Omega_t$ is open with smooth boundary, $\Gamma_t$ agrees with $\partial\Omega_t$ up to an $\mathcal{H}^n$-null set. For a <Ref to="def-sweepout">sweepout</Ref> $\Omega=\{\Omega_t\}$, its height can be read from its slices $\{\Gamma_t\}$: $\mathcal H(\Omega)=\max_t\mathcal H^n(\Gamma_t)$. Families of sets decorated with an accent or an index carry slices decorated in the same way ($\widehat\Omega_t$ has slices $\widehat\Gamma_t$, and so on).
 
-<PaperObject id="path-interval" />
+<Embed id="path-interval" />
 
-<PaperObject id="inside-sweepout" />
+<Embed id="inside-sweepout" />
 
-<PaperObject id="endpoint-gap" />
+<Embed id="endpoint-gap" />
 
-<Statement id="lem-sweepout-consequences" />
+<Embed id="lem-sweepout-consequences" />
 
 ### Widths
 
-<Statement id="def-width" />
+<Embed id="def-width" />
 
-<PaperObject id="exact-endpoint-width" />
+<Embed id="exact-endpoint-width" />
 
 <details>
 <summary>Finite-perimeter inclusion endpoints</summary>
 
-<PaperObject id="inclusion-width" />
+<Embed id="inclusion-width" />
 
 </details>
 
-<PaperObject id="inside-width" />
+<Embed id="inside-width" />
 
 The following proposition provides the bridge between the Caccioppoli sweepout framework and the mod-two cycle-valued maps of Guang–Li–Wang–Zhou [<Citation work="GLWZ20">GLWZ21</Citation>, §3.1].
 
-<Statement id="prop-sweepout-cycle" />
+<Embed id="prop-sweepout-cycle" />
 
-<Statement id="def-good-sweepout" />
+<Embed id="def-good-sweepout" />
 
-<Statement id="def-nested-sweepout" />
+<Embed id="def-nested-sweepout" />
 
-<Statement id="def-relative-sweepout" />
+<Embed id="def-relative-sweepout" />
 
 The height defining $W_\partial(U)$ counts $\Per(\Omega_t;U)$ inside $U$. The heights defining $W(U)$, $W_{\mathrm{nest}}(U)$ and $W_{\mathrm{good}}(U)$ count $\Per(\Omega_t)$ in all of $M$. When the metric varies, we write it as a second argument, for example $W_\partial(U;b)$ and $W_{\mathrm{good}}(U;b)$.
 
@@ -182,15 +182,15 @@ The height defining $W_\partial(U)$ counts $\Per(\Omega_t;U)$ inside $U$. The he
 
 The [notation appendix](#/s/sweepout-notation) collects this <Ref to="sweepout-classes">class table</Ref> and the conventions used in both papers.
 
-<PaperObject id="sweepout-classes" />
+<Embed id="sweepout-classes" />
 
 ### Path operations
 
-<PaperObject id="path-operations" />
+<Embed id="path-operations" />
 
-<Statement id="prop-width-inequalities" />
+<Embed id="prop-width-inequalities" />
 
-<Statement id="def-good-set" />
+<Embed id="def-good-set" />
 
 Here connectedness is required so that the relative isoperimetric inequality (<Ref to="lem-relative-isoperimetric" />) applies to $U$. Since $M$ is connected and noncompact, a bounded open set $U\neq\varnothing$ with smooth boundary has $\partial U\neq\varnothing$, hence $\mathbf{M}(\partial_IU)=\mathcal{H}^n(\partial U)>0$. By <Ref to="prop-width-inequalities" />, every good set satisfies
 
@@ -198,4 +198,4 @@ $$
 0<10\,\mathbf{M}(\partial_IU)\leq W_\partial(U)\leq W(U)=W_{\mathrm{good}}(U)\leq W_\partial(U)+\mathbf{M}(\partial_IU)<\infty.
 $$
 
-<Statement id="lem-good-set-existence" />
+<Embed id="lem-good-set-existence" />

@@ -28,6 +28,7 @@ function checkReference(to, home, source) {
   // A package file is shown in both papers, so it must resolve in both.
   for (const paper of home === PACKAGE ? PAPERS : [home]) {
     const result = resolve(registry, to, home, paper);
+    if (result.status === 'setup') continue;   // a setup shown in place
     if (result.status === 'card' || result.status === 'link') counts[result.status]++;
     else errors.push({ kind: result.status, reference: to, in: source, paper, ...result });
   }
@@ -36,12 +37,29 @@ function checkReference(to, home, source) {
 for (const { path, home, text } of files) {
   const source = relative(ROOT, path);
   for (const to of referencesIn(text)) checkReference(to, home, source);
-  for (const [, setup] of text.matchAll(/<Setup\s+id=["']([^"']+)["']/g)) {
-    const [paper, id] = setup.includes(':') ? setup.split(':') : [home, setup];
-    if (!objects.has(paper + ':setup:' + id)) errors.push({ kind: 'missing-setup', reference: setup, in: source });
-  }
 }
 for (const { to, source } of bindings) checkReference(to, 'free-boundary-min-max', source);
+
+// One way to write each thing. A reference in prose is <Ref>, in a formula \card, an object shown in
+// place is <Embed>, and a link to a place in the text is <Link>. The forms these replaced are errors.
+const RETIRED = [
+  [/<(?:PaperObject|Statement|Equation|Part|Setup|CardEntry|PlacedProof|ObjectLabel|ObjectNumber|EquationRef|ProofLink)\b/g, 'retired-component'],
+  [/\\\\?objref\{/g, 'objref-written'],
+  [/\]\(@[\w:.#-]+\)/g, 'at-link'],
+  [/<a href=\\?["']#\//g, 'place-anchor'],
+];
+const sourceFiles = [
+  ...[PACKAGE, ...PAPERS.map(p => `papers/${p}/mdx/src`), 'papers/free-boundary-min-max/mdx/readings']
+    .flatMap(dir => readdirSync(join(ROOT, dir), { recursive: true }).map(file => join(ROOT, dir, file)))
+    .filter(path => /\.(mdx|json)$/.test(path)),
+  ...PAPERS.map(p => join(ROOT, `papers/${p}/mdx/math-macros.json`)),
+];
+for (const path of sourceFiles) {
+  const text = readFileSync(path, 'utf8');
+  for (const [pattern, kind] of RETIRED) {
+    for (const match of text.matchAll(pattern)) errors.push({ kind, reference: match[0], in: relative(ROOT, path) });
+  }
+}
 
 // Views: `\card{id}` and `<Ref view="symbol">` need a card with a symbol, `\card{id}{tex}` must
 // show something other than the symbol, and a view must be known.

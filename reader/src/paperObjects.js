@@ -55,6 +55,18 @@ export function getSetup(id) {
   return Body;
 }
 
+/** How an embedded object is shown: a setup, a statement part, a proof, or an object's directory. */
+export function embedKind(to) {
+  const [id, part] = to.split('#');
+  if (part?.startsWith('statement.')) return 'part';
+  if (part === 'proof') return 'proof';
+  if (part !== undefined) throw Error('Unknown embedded part: ' + to);
+  if (setups[`./contexts/${id}.mdx`]) return 'setup';
+  const object = objects.get(keyOf(id));
+  if (!object) throw Error('Unknown embedded object: ' + to);
+  return object.directory;
+}
+
 export function getStatementPart(id, name) {
   const piece = parts[`./parts/${id}/${name}.mdx`];
   if (!piece) throw Error('Unknown statement part: ' + id + '/' + name);

@@ -15,6 +15,14 @@ import { formulaReadings, readingComponents } from '../../papers/free-boundary-m
 const mathMacros = {...macros, '\\objref':'\\href{paper-object:#1}{#2}'};
 const read = path => readFileSync(path, 'utf8');
 const root = paths.paperFile('mdx/src') + '/';
+// The file an <Embed id="…"> shows.
+const embedFile = id => {
+  const [base, part] = id.split('#');
+  if (part?.startsWith('statement.')) return 'parts/' + base + '/' + part.slice('statement.'.length) + '.mdx';
+  if (part === 'proof') return 'proofs/' + base + '.mdx';
+  const directory = ['statements', 'equations', 'contexts'].find(d => existsSync(root + d + '/' + base + '.mdx')) ?? 'objects';
+  return directory + '/' + base + '.mdx';
+};
 const hash = s => createHash('sha256').update(s).digest('hex').slice(0,16);
 const processor = createProcessor({remarkPlugins:[remarkMath, remarkGfm]});
 const sections = [...read(root+'notes/index.js').matchAll(/"id": "([^"]+)"/g)].map(m=>m[1]);
@@ -94,13 +102,9 @@ for(const [file,source] of sources) {
       if(node.name==='figcaption'||/\b(?:let|fix|write|denote|call|define|choose|set|denotes|defined|means|consists of|we use|we take|throughout|we say|we refer to|we identify|we consider|denoted|called|is said to|are understood|is understood|stands for|by convention)\b/i.test(paragraph))
         add(node.name==='figcaption'?'caption':'convention',paragraph,node);
     }
-    if(['Equation','PaperObject','Statement','Setup'].includes(node.name)) {
-      const directory={Equation:'equations',PaperObject:'objects',Statement:'statements',Setup:'contexts'}[node.name];
-      edgesHere.push(directory+'/'+attr.id+'.mdx');
-    }
-    if(node.name==='Part') edgesHere.push('parts/'+attr.of+'/'+attr.name+'.mdx');
+    if(node.name==='Embed') edgesHere.push(embedFile(attr.id));
     if(node.name==='Citation') add(dir==='notes' && id==='references'?'bibliography':'citation',attr.work,node,['bib-'+attr.work]);
-    if(['Ref','FigureKey','EquationRef'].includes(node.name)) add('reference',attr.to??attr.id,node,[attr.to??attr.id]);
+    if(['Ref','FigureKey'].includes(node.name)) add('reference',attr.to??attr.id,node,[attr.to??attr.id]);
     node.children?.forEach(child=>walk(child,explicit));
   }
   if(dir==='statements'){

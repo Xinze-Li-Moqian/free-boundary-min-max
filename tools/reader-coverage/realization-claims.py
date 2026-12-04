@@ -20,9 +20,13 @@ def compare(file, tex, mdx):
         ordinals = ('i', 'ii', 'iii', 'iv')
         assert not items[0].strip() and 1 <= len(items)-1 <= len(ordinals)
         return ' '.join(f"({label}) {item}" for label, item in zip(ordinals, items[1:]))
-    mdx = re.sub(r'<PaperObject id="([^"]+)"\s*/>', lambda m: source('objects',m[1]), mdx)
+    def embed(m):
+        if (src/'statements'/(m[1]+'.mdx')).exists(): return ' INCLUDED '+m[1]+' '
+        if (src/'objects'/(m[1]+'.mdx')).exists(): return source('objects',m[1])
+        return m[0]
+    mdx = re.sub(r'<Embed id="([^"#]+)"\s*/>', embed, mdx)
     tex = re.sub(r'\\hypertarget\{[\w-]+\}\{\}', '', tex)
-    mdx = re.sub(r'<Part of="([^"]+)" name="([^"]+)"\s*/>', lambda m: source('parts/'+m[1],m[2]), mdx)
+    mdx = re.sub(r'<Embed id="([^"#]+)#statement\.([^"]+)"\s*/>', lambda m: source('parts/'+m[1],m[2]), mdx)
     tex = re.sub(r'\\hyperref\[[^\]]+\](?=\{)|\\label\{[^}]+\}', '', tex)
     tex = re.sub(r'\\hyperlink\{[\w-]+\}\{([^{}]+)\}', r'\1', tex)
     tex = re.sub(r'\\begin\{enumerate\}\[label=\(\\roman\*\),leftmargin=\*\]([\s\S]*?)\\end\{enumerate\}', numbered_list, tex)
@@ -34,7 +38,6 @@ def compare(file, tex, mdx):
     mdx = re.sub(r'^export const .*$|<b className="note-def-title">[^\n]+|<span className="qed">□</span>', '', mdx, flags=re.M)
     mdx = re.sub(r'<Citation work="([^"]+)">[^<]+</Citation>',r' \1 ',mdx)
     mdx = re.sub(r'<Ref to="([^"]+)"\s*/>',r' \1 ',mdx)
-    mdx = re.sub(r'<Statement id="([^"]+)"\s*/>',r' INCLUDED \1 ',mdx)
     mdx = re.sub(r'</?(?:Ref|em|strong|div|span)\b[^>]*>', ' ', mdx)
     # The independent occurrence ledger checks every math expression, including
     # the five separately rendered conditions in the annular proof.

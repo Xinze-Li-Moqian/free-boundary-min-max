@@ -36,10 +36,21 @@ export function indexDocument(src, chapterList = chapters) {
     if (!trees.has(file)) trees.set(file, processor.parse(readFileSync(file, 'utf8')));
     return trees.get(file);
   }
-  function kind(tree) {
+  function metaField(tree, field) {
     const meta = tree.children.flatMap(node => node.data?.estree?.body ?? [])
       .flatMap(node => node.declaration?.declarations ?? []).find(node => node.id.name === 'meta');
-    return meta?.init.properties.find(p => (p.key.name ?? p.key.value) === 'kind')?.value.value;
+    return meta?.init.properties.find(p => (p.key.name ?? p.key.value) === field)?.value.value;
+  }
+  const kind = tree => metaField(tree, 'kind');
+  // What an <Embed id="…"> shows, from the id and the directory that holds it.
+  function embedded(node) {
+    if (node.name !== 'Embed') return null;
+    const id = attribute(node, 'id');
+    const [base, part] = id.split('#');
+    if (part === 'proof') return {kind: 'proof', id: base};
+    if (part?.startsWith('statement.')) return {kind: 'part', id: base, name: part.slice('statement.'.length)};
+    for (const dir of ['statements', 'equations', 'contexts']) if (existsSync(join(src, dir, id + '.mdx'))) return {kind: dir, id};
+    return {kind: 'objects', id};
   }
   function place(id, section, number) {
     if (Object.hasOwn(placements, id)) throw Error('Multiple formal placements of ' + id);
@@ -48,8 +59,8 @@ export function indexDocument(src, chapterList = chapters) {
 
   // An explicitly placed proof is read at that location, even if its statement is earlier.
   for (const chapter of chapterList) visit(read('notes', chapter.id), node => {
-    if (node.name !== 'PlacedProof') return;
-    const id = attribute(node, 'id');
+    if (embedded(node)?.kind !== 'proof') return;
+    const {id} = embedded(node);
     if (proofChapters.has(id)) throw Error('Multiple formal proofs of ' + id);
     proofChapters.set(id, chapter.id);
   });
@@ -59,27 +70,28 @@ export function indexDocument(src, chapterList = chapters) {
     const next = series => chapter.number + '.' + ++counts[series];
     function walk(tree, parent) {
       visit(tree, node => {
-        if (node.name === 'Statement' || node.name === 'CardEntry') {
-          const id = attribute(node, 'id'), body = read('statements', id);
+        const embed = embedded(node);
+        if (embed?.kind === 'statements') {
+          // A statement with a name of its own, such as a tool lemma, takes no number.
+          const {id} = embed, body = read('statements', id);
           let number;
           if (kind(body) === 'Claim') {
             if (!placements[parent]?.number) throw Error('Claim outside a numbered statement: ' + id);
             const ordinal = (claims.get(parent) ?? 0) + 1;
             claims.set(parent, ordinal);
             number = placements[parent].number + '.' + letters(ordinal);
-          } else if (node.name === 'Statement') {
+          } else if (!metaField(body, 'label')) {
             number = next('statement');
           }
           place(id, chapter.id, number);
           walk(body, id);
           if (proofChapters.has(id)) placements[id].proofSection = proofChapters.get(id);
           else if (existsSync(pathFor('proofs', id))) walk(read('proofs', id), id);
-        } else if (node.name === 'PlacedProof') {
-          const id = attribute(node, 'id');
-          walk(read('proofs', id), id);
-        } else if (node.name === 'PaperObject' || node.name === 'Equation') {
-          const id = attribute(node, 'id');
-          if (existsSync(pathFor('equations', id))) {
+        } else if (embed?.kind === 'proof') {
+          walk(read('proofs', embed.id), embed.id);
+        } else if (embed?.kind === 'equations' || embed?.kind === 'objects') {
+          const {id} = embed;
+          if (embed.kind === 'equations') {
             place(id, chapter.id, next('equation'));
           } else {
             const body = read('objects', id);
@@ -88,8 +100,8 @@ export function indexDocument(src, chapterList = chapters) {
           }
         } else if (node.name === 'Subsection') {
           place(attribute(node, 'id'), chapter.id, next('subsection'));
-        } else if (node.name === 'Part') {
-          const id = attribute(node, 'of'), name = attribute(node, 'name');
+        } else if (embed?.kind === 'part') {
+          const {id, name} = embed;
           place('part-' + id + '-' + name, chapter.id);
           walk(read('parts/' + id, name), parent);
         }
