@@ -21,7 +21,7 @@ For a bounded open set $U$ with smooth boundary, write $\partial_I U=\partial U\
 
 Write $U_0$ for the original target in <Ref to="thm-main" />. The theorem allows disconnected targets. By <Ref to="rmk-cracks" />, filling in any boundary slits preserves the endpoint filling and the closure. The <Ref to="lem-width-comparison">width comparison</Ref> gives the strict gap needed below:
 $$
-\Win(U_0)\ge\objref{exact-endpoint-width}{\Wex(U_0)}
+\Win(U_0)\ge\card{exact-endpoint-width}{\Wex(U_0)}
 >\mathcal H^n(\partial_I U_0)\ge\Per(U_0).
 $$
 
@@ -29,7 +29,7 @@ Fix $h$ with $\Per(U_0)\le h<W_{\mathrm{in}}(U_0)$. Both $\varnothing$ and $U_0$
 
 <Statement id="prop-target" />
 
-In <Ref to="eq-target" equation />, both ordinary widths use smooth inclusion endpoints and measure the whole slice. The exact-endpoint sweepouts of $U_0$ are also ordinary competitors: their endpoint fillings have the smooth representatives $\varnothing$ and $\operatorname{int}_M\overline{U_0}$, the latter containing $U_0$. Thus $W(C)\le W(U_0)\le\objref{exact-endpoint-width}{\Wex(U_0)}$, and $\overline C\subseteq\overline{U_0}$.
+In <Ref to="eq-target" equation />, both ordinary widths use smooth inclusion endpoints and measure the whole slice. The exact-endpoint sweepouts of $U_0$ are also ordinary competitors: their endpoint fillings have the smooth representatives $\varnothing$ and $\operatorname{int}_M\overline{U_0}$, the latter containing $U_0$. Thus $W(C)\le W(U_0)\le\card{exact-endpoint-width}{\Wex(U_0)}$, and $\overline C\subseteq\overline{U_0}$.
 
 From now on, we denote the selected connected component by $U$.
 
@@ -44,7 +44,7 @@ The strict inequality in <Ref to="eq-main-hypothesis" equation /> cannot be rela
 The <a href={paperHref('free-boundary-min-max', 'introduction', 'thm-main')}>earlier result [Li26, Theorem 1.1]</a> assumes the <Ref to="free-boundary-min-max:def-good-set">good-set inequality</Ref> $10\Per(U)\le W_\partial(U)$ for a connected target with $\overline U\cap\partial M\ne\varnothing$. The <Ref to="free-boundary-min-max:def-relative-sweepout">relative width $W_\partial(U)$</Ref> counts the area of sweepout slices only inside $U$. On the common class of smooth domains,
 
 $$
-W_\partial(U)\le \objref{exact-endpoint-width}{\Wex(U)}\le W_\partial(U)+\Per(U).
+W_\partial(U)\le \card{exact-endpoint-width}{\Wex(U)}\le W_\partial(U)+\Per(U).
 $$
 
 For the first inequality, each exact-endpoint sweepout from $\varnothing$ to $U$ is an <Ref to="free-boundary-min-max:def-sweepout">ordinary sweepout in the earlier sense</Ref>, whose width is bounded below by $W_\partial(U)$. For the second, intersect a nested sweepout in general position with $U$. Its moving face costs at most the relative height of that sweepout, and its fixed face costs at most $\Per(U)$. The clipped <Ref to="free-boundary-min-max:filling-path">filling path</Ref> has the exact endpoints $\varnothing$ and $U$, with continuity given by the general-position condition. Taking infima gives the stated bound. Thus the earlier width hypothesis implies <Ref to="eq-main-hypothesis" equation />, and the new area bound is at least as strong.

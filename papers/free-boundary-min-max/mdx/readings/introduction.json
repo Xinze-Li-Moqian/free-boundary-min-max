@@ -5,14 +5,14 @@
       "Sweepout domain",
       "Here the domain is bounded, connected and relatively open with smooth boundary. It qualifies as a <Ref to=\"def-good-set\">good set</Ref> when its relative width is at least ten times its interior face area."
     ],
-    "\\objref{good-set-interior-face}{\\partial_I U}=\\partial U\\cap\\operatorname{int}(M)": "good-set-interior-face",
+    "\\card{good-set-interior-face}{\\partial_I U}=\\partial U\\cap\\operatorname{int}(M)": "good-set-interior-face",
     "\\partial U": [
       "notes-introduction-relative-topological-boundary",
       "Relative topological boundary",
       "Take the boundary of the domain in the topology of the ambient manifold. Its part in the ambient interior is the <Ref to=\"good-set-interior-face\">interior face</Ref>."
     ],
     "M": "notes-abstract-ambient-manifold",
-    "\\objref{good-set-wall-face}{\\partial_F U}=\\overline U\\cap\\partial M": "good-set-wall-face",
+    "\\card{good-set-wall-face}{\\partial_F U}=\\overline U\\cap\\partial M": "good-set-wall-face",
     "\\mathcal H^n": [
       "notes-introduction-hausdorff-area",
       "Hausdorff area",

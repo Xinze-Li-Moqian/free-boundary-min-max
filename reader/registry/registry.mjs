@@ -101,7 +101,7 @@ export function buildRegistry() {
           : prose?.template ? read(join(readings, prose.template)) : '';
         if (!scope.startsWith('equations/')) add(SOURCE + ':' + id, { home: SOURCE, kind: 'reading', label: title, source: rel(path), text: tex + '\n' + text });
         if (typeof prose === 'string') files.push({ path, home: SOURCE, text });
-        for (const [, target] of tex.matchAll(/\\objref\{([^}]+)\}/g)) bindings.push({ scope, tex, to: target, source: rel(path) });
+        for (const [, target] of tex.matchAll(/\\card\{([^}]+)\}/g)) bindings.push({ scope, tex, to: target, source: rel(path) });
       }
     }
   }
@@ -117,7 +117,6 @@ export function buildRegistry() {
 // The references written in a source text.
 const PATTERNS = [
   [/<Ref\s+to=["']([^"']+)["']/g, m => m[1]],
-  [/\\objref\{([^}]+)\}/g, m => m[1]],
   [/\\card\{([^}]+)\}/g, m => m[1]],
   [/<(?:PaperObject|Statement|Equation)\s+id=["']([^"']+)["']/g, m => m[1]],
   [/<Part\s+of=["']([^"']+)["']\s+name=["']([^"']+)["']/g, m => m[1] + '#statement.' + m[2]],

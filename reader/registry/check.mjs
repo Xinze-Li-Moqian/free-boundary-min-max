@@ -7,6 +7,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { buildRegistry, referencesIn, resolve, symbolsOf, PACKAGE, PAPERS, ROOT } from './registry.mjs';
+import { cardsIn } from './card-math.mjs';
 import { termCards } from '../../papers/free-boundary-min-max/mdx/build/term-cards.js';
 
 const registry = buildRegistry();
@@ -42,14 +43,23 @@ for (const { path, home, text } of files) {
 }
 for (const { to, source } of bindings) checkReference(to, 'free-boundary-min-max', source);
 
-// Views: `\card{id}` and `<Ref view="symbol">` need a card with a symbol; a view must be known.
+// Views: `\card{id}` and `<Ref view="symbol">` need a card with a symbol, `\card{id}{tex}` must
+// show something other than the symbol, and a view must be known.
 const symbols = symbolsOf(registry);
 const VIEWS = new Set(['label', 'name', 'number', 'symbol']);
+const checkCards = (tex, source) => {
+  for (const { id, display } of cardsIn(tex)) {
+    const symbol = symbols[id.replace(/^.*:/, '')];
+    if (display === undefined && !symbol) errors.push({ kind: 'no-symbol-view', reference: id, in: source });
+    if (display !== undefined && symbol && display.replace(/\s/g, '') === symbol.replace(/\s/g, '')) {
+      errors.push({ kind: 'symbol-written-out', reference: id, in: source });
+    }
+  }
+};
+for (const { tex, source } of bindings) checkCards(tex, source);
 for (const { path, text } of files) {
   const source = relative(ROOT, path);
-  for (const [, id] of text.matchAll(/\\card\{([^}]+)\}/g)) {
-    if (!symbols[id]) errors.push({ kind: 'no-symbol-view', reference: id, in: source });
-  }
+  checkCards(text, source);
   for (const [tag] of text.matchAll(/<Ref\b[^>]*\bview=["'][^"']*["'][^>]*>/g)) {
     const to = tag.match(/\bto=["']([^"']+)["']/)?.[1], view = tag.match(/\bview=["']([^"']+)["']/)[1];
     if (!VIEWS.has(view)) errors.push({ kind: 'unknown-view', reference: to + ' view=' + view, in: source });

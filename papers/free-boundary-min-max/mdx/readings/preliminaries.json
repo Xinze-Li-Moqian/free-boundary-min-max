@@ -664,7 +664,7 @@
     "\\Per(E;A)=\\mathbf M(\\partial_I E\\llcorner A)": "statements-def-relative-perimeter-relative-perimeter-and-restriction"
   },
   "statements/def-relative-sweepout.mdx": {
-    "W_\\partial(U) := \\inf\\Bigl\\{\\max_{t\\in I}\\Per(\\Omega_t;U) : \\Omega\\in\\mathcal S_I^{\\mathrm{nest}}(U) \\text{ in general position}\\Bigr\\}.": [
+    "W_\\partial(U) := \\inf\\Bigl\\{\\max_{t\\in I}\\Per(\\Omega_t;U) : \\Omega\\in\\card{nested-sweepout-class} \\text{ in general position}\\Bigr\\}.": [
       "statements-def-relative-sweepout-relative-width",
       "Relative width",
       "For each nested sweepout in general position maximize the slice area measured inside the open domain over time. Take the infimum of those maxima over all such <Ref to=\"def-nested-sweepout\">nested sweepouts</Ref>."
@@ -1886,10 +1886,10 @@
     ]
   },
   "objects/wall-field-boundary-point.mdx": {
-    "x\\in\\objref{notes-introduction-physical-boundary}{\\partial M}": "wall-field-boundary-point"
+    "x\\in\\card{notes-introduction-physical-boundary}{\\partial M}": "wall-field-boundary-point"
   },
   "objects/wall-field-interior-point.mdx": {
-    "y\\in\\objref{notes-preliminaries-ambient-interior}{\\operatorname{int}(M)}": "wall-field-interior-point"
+    "y\\in\\card{notes-preliminaries-ambient-interior}{\\operatorname{int}(M)}": "wall-field-interior-point"
   },
   "objects/wall-field-boundary-value.mdx": {
     "X(x)\\in T_x(\\partial M)": "wall-field-boundary-value"
@@ -1988,7 +1988,7 @@
     "\\partial\\Sigma": "statements-def-almost-proper-every-point-of-the-hypersurface-s-true-boundary"
   },
   "objects/free-boundary-orthogonality.mdx": {
-    "\\objref{statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have}{\\Sigma}": "statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have"
+    "\\card{statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have}{\\Sigma}": "statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have"
   },
   "objects/fig-boundary-behavior.mdx": {
     "p\\in\\partial\\Sigma": [
@@ -2017,7 +2017,7 @@
   },
   "../../../../notation/fillings/filling-distance.mdx": {
     "E,F": "notes-preliminaries-caccioppoli-set",
-    "\\mathbf F(E,F):=\\objref{filling}{\\operatorname{Vol}(E\\triangle F)}+\\objref{free-boundary-min-max:def-F-metric}{\\mathbf F\\bigl(V_E,V_F\\bigr)}.": "filling-distance",
+    "\\mathbf F(E,F):=\\card{filling}{\\operatorname{Vol}(E\\triangle F)}+\\card{free-boundary-min-max:def-F-metric}{\\mathbf F\\bigl(V_E,V_F\\bigr)}.": "filling-distance",
     "\\mathcal F": "proofs-thm-prescribed-realization-relative-flat-distance"
   },
   "parts/def-annular-almost-minimizing/open-set.mdx": {

@@ -72,7 +72,7 @@
     "\\Gamma_j": "localization-escaping-slices"
   },
   "objects/localization-limit-surface.mdx": {
-    "\\objref{localization-limit-surface}{\\Sigma}\\cap\\objref{notes-abstract-closure-of-the-good-set}{\\overline U}\\ne\\varnothing": "statements-thm-main-intersection-with-the-good-set-closure"
+    "\\card{localization-limit-surface}{\\Sigma}\\cap\\card{notes-abstract-closure-of-the-good-set}{\\overline U}\\ne\\varnothing": "statements-thm-main-intersection-with-the-good-set-closure"
   },
   "notes/tightening.mdx": {
     "\\partial M": "notes-introduction-physical-boundary",

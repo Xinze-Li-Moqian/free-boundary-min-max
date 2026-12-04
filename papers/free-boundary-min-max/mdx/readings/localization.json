@@ -2157,7 +2157,7 @@
     "(\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "minimizing-filling-path-sequence",
     "(\\widehat\\Omega^i)_i\\in\\mathcal S[\\Omega^{\\mathrm{ref}}]": "minimizing-filling-path-sequence",
     "i": "proofs-thm-prescribed-realization-index-of-the-path-in-the-minimizing",
-    "\\begin{gathered}\n\\widehat\\Omega^i(0)=E_0,\\qquad \\widehat\\Omega^i(1)=E_1,\\\\\n\\max_{t\\in[0,1]}\\Per_k(\\widehat\\Omega^i(t))\\longrightarrow W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]),\\\\\n\\objref{critical-set-of-paths}{\\mathcal C(\\{\\widehat\\Omega^i\\})}\n=\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.\n\\end{gathered}": [
+    "\\begin{gathered}\n\\widehat\\Omega^i(0)=E_0,\\qquad \\widehat\\Omega^i(1)=E_1,\\\\\n\\max_{t\\in[0,1]}\\Per_k(\\widehat\\Omega^i(t))\\longrightarrow W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}]),\\\\\n\\card{critical-set-of-paths}{\\mathcal C(\\{\\widehat\\Omega^i\\})}\n=\\card{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.\n\\end{gathered}": [
       "exact-endpoint-sequence-replacement",
       "Exact endpoint replacement",
       "Each replacement starts and ends at the prescribed fillings. The maximum perimeters still tend to the class width and the <Ref to=\"critical-set-of-paths\">critical set</Ref> is preserved."
@@ -2445,7 +2445,7 @@
       "Compact Riemannian model",
       "Here the compact manifold with boundary carries the fixed <Ref to=\"riemannian-metric\">smooth metric</Ref> used for mass and perimeter."
     ],
-    "\\objref{critical-set-of-paths}{\\mathcal C(\\{\\varphi_i\\})}\n\\subset\n\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.": "critical-set-of-paths"
+    "\\card{critical-set-of-paths}{\\mathcal C(\\{\\varphi_i\\})}\n\\subset\n\\card{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.": "critical-set-of-paths"
   },
   "proofs/claim-realization-discretization.mdx": {
     "W_{k}(\\mathcal S[\\Omega^{\\mathrm{ref}}])": "proofs-thm-prescribed-realization-prescribed-width",
@@ -3329,12 +3329,12 @@
     "S_\\alpha": "proofs-thm-prescribed-realization-one-distinct-connected-component-of-the-minimal"
   },
   "parts/claim-realization-index-avoidance/exact-endpoints.mdx": {
-    "\\Omega^i(0)=\\objref{statements-thm-prescribed-realization-prescribed-endpoints}{E_0},\\qquad \\Omega^i(1)=\\objref{statements-thm-prescribed-realization-prescribed-endpoints}{E_1}.": "claim-realization-index-avoidance#statement.exact-endpoints"
+    "\\Omega^i(0)=\\card{statements-thm-prescribed-realization-prescribed-endpoints}{E_0},\\qquad \\Omega^i(1)=\\card{statements-thm-prescribed-realization-prescribed-endpoints}{E_1}.": "claim-realization-index-avoidance#statement.exact-endpoints"
   },
   "parts/claim-realization-index-avoidance/index-avoidance.mdx": {
     "V": "proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by",
     "S_\\alpha": "proofs-thm-prescribed-realization-one-distinct-connected-component-of-the-minimal",
-    "\\objref{support-index}{\\sum_\\alpha\\operatorname{index}_k(S_\\alpha)}\\ge2\n\\quad\\Longrightarrow\\quad V\\notin\\objref{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.": "claim-realization-index-avoidance#statement.index-avoidance"
+    "\\card{support-index}{\\sum_\\alpha\\operatorname{index}_k(S_\\alpha)}\\ge2\n\\quad\\Longrightarrow\\quad V\\notin\\card{critical-set-of-paths}{\\mathcal C(\\{\\Omega^i\\})}.": "claim-realization-index-avoidance#statement.index-avoidance"
   },
   "parts/claim-realization-bounded-spectrum/bounded-spectrum.mdx": {
     "S_H": "proofs-thm-prescribed-realization-bounded-area-spectrum",
@@ -3343,7 +3343,7 @@
       "An area in the bounded spectrum",
       "One admissible <Ref to=\"proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by\">weighted union</Ref> suffices to realize this number. Its <Ref to=\"support-index\">support index</Ref> counts each component once."
     ],
-    "\\begin{gathered}\nA=\\sum_\\alpha \\objref{statements-thm-prescribed-realization-each-area-has-a-positive-integer-multiplicity}{m_\\alpha}\\objref{notes-introduction-hausdorff-area}{\\mathcal H^n_k(S_\\alpha)}\\le\\objref{proofs-thm-prescribed-realization-the-fixed-positive-area-ceiling-used-in}{H},\\\\\n\\objref{support-index}{\\sum_\\alpha\\operatorname{index}_k(S_\\alpha)}\\le1.\n\\end{gathered}": [
+    "\\begin{gathered}\nA=\\sum_\\alpha \\card{statements-thm-prescribed-realization-each-area-has-a-positive-integer-multiplicity}{m_\\alpha}\\card{notes-introduction-hausdorff-area}{\\mathcal H^n_k(S_\\alpha)}\\le\\card{proofs-thm-prescribed-realization-the-fixed-positive-area-ceiling-used-in}{H},\\\\\n\\card{support-index}{\\sum_\\alpha\\operatorname{index}_k(S_\\alpha)}\\le1.\n\\end{gathered}": [
       "proofs-thm-prescribed-realization-bounded-area-spectrum",
       "Bounded area spectrum",
       "The <Ref to=\"claim-realization-bounded-spectrum#statement.bounded-spectrum\">bounded spectrum</Ref> includes zero. A positive area belongs if some <Ref to=\"proofs-thm-prescribed-realization-a-disjoint-union-defines-a-varifold-by\">weighted union</Ref> realizes it within both bounds."

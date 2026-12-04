@@ -14,7 +14,7 @@ const numbering = sharpNumbering(fileURLToPath(new URL('./src', import.meta.url)
 const citedReadings = borrowedReadings('sharp-localization');
 
 export default paperReader(import.meta.url, {
-  katex: {macros: {...sourceMacros, ...macros, '\\objref': '\\href{paper-object:#1}{#2}'}, strict: 'ignore', trust: allowMathObject},
+  katex: {macros: {...sourceMacros, ...macros, '\\objref': '\\href{paper-object:#1}{#2}', '\\card': '\\objref{#1}{#2}'}, strict: 'ignore', trust: allowMathObject},
   plugins: [numbering, paperFigures(), formulaReadings({include: citedReadings})],
   rehype: [mathObjects],
 });

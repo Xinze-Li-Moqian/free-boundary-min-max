@@ -1,5 +1,5 @@
 {
-  "\\Tr": "\\objref{bv-trace}{\\operatorname{Tr}_{#1}}",
+  "\\Tr": "\\card{bv-trace}{\\operatorname{Tr}_{#1}}",
   "\\Per": "\\operatorname{Per}",
   "\\R": "\\mathbb{R}",
   "\\Z": "\\mathbb{Z}",
@@ -10,6 +10,6 @@
   "\\llrr": "\\llbracket #1 \\rrbracket",
   "\\mass": "\\mathbf{M}",
   "\\spt": "\\mathbf{spt}",
-  "\\metric": "\\objref{riemannian-metric}{#1}",
-  "\\metricconv": "\\metric{#1}\\mathrel{\\objref{smooth-convergence-of-metrics}{#2}}\\metric{#3}"
+  "\\metric": "\\card{riemannian-metric}{#1}",
+  "\\metricconv": "\\metric{#1}\\mathrel{\\card{smooth-convergence-of-metrics}{#2}}\\metric{#3}"
 }

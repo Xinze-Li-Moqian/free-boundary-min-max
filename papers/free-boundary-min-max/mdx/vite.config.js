@@ -6,7 +6,7 @@ import { typedMath } from './build/typed-math.js';
 import macros from './math-macros.json' with { type: 'json' };
 import {paperReader} from '../../../reader/vite.js';
 
-const mathMacros = { ...macros, '\\objref': '\\href{paper-object:#1}{#2}' };
+const mathMacros = { ...macros, '\\objref': '\\href{paper-object:#1}{#2}', '\\card': '\\objref{#1}{#2}' };
 
 export default paperReader(import.meta.url, {
   katex: {macros: mathMacros, trust: allowMathObject},

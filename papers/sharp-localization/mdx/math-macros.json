@@ -6,7 +6,7 @@
   "\\diam": "\\operatorname{\\textbf{diam}}",
   "\\llrr": "\\llbracket #1 \\rrbracket",
   "\\fcy": "\\mathcal{Z}",
-  "\\Tr": "\\objref{free-boundary-min-max:bv-trace}{\\operatorname{Tr}_{#1}}",
+  "\\Tr": "\\card{free-boundary-min-max:bv-trace}{\\operatorname{Tr}_{#1}}",
   "\\Per": "\\operatorname{Per}",
   "\\Wex": "W_{\\mathrm{ex}}",
   "\\Win": "W_{\\mathrm{in}}",

@@ -1,27 +1,53 @@
-// `\card{id}` in a formula: the object's own symbol, linked to its card.
+// `\card{id}` in a formula: the object's own symbol, linked to its card. `\card{id}{tex}` shows
+// `tex` instead, for an object without a symbol or a use that is not its symbol.
 //
 // The symbol comes from the registry, so a formula never repeats it. The plugin runs first, right
-// after remark-math. It records the formula as an author would have written it by hand, with the
-// symbol in place of `\card{id}`, so that formula readings still match their TeX and a copied
-// formula is plain TeX.
+// after remark-math, and turns each `\card` into the internal `\objref{id}{tex}` that the later
+// plugins and KaTeX understand. Formula readings are keyed by the formula as written.
 
 import { buildRegistry, symbolsOf } from './registry.mjs';
 
-const CARD = /\\card\{([^}]+)\}/g;
+/** Each `\card` of a formula: its id, its written display if any, and where it stands. */
+export function cardsIn(tex) {
+  const cards = [];
+  for (let at = tex.indexOf('\\card{'); at >= 0; at = tex.indexOf('\\card{', at + 1)) {
+    const close = tex.indexOf('}', at + 6);
+    const id = tex.slice(at + 6, close);
+    let end = close + 1, display;
+    if (tex[end] === '{') {
+      let depth = 0, i = end;
+      for (; i < tex.length; i++) {
+        if (tex[i] === '\\') { i++; continue; }
+        if (tex[i] === '{') depth++;
+        else if (tex[i] === '}' && --depth === 0) break;
+      }
+      display = tex.slice(end + 1, i);
+      end = i + 1;
+    }
+    cards.push({ id, display, start: at, end });
+  }
+  return cards;
+}
 
 export function cardMath() {
   const symbols = symbolsOf(buildRegistry());
-  const symbolOf = (id, file) => {
-    const symbol = symbols[id];
-    if (!symbol) file.fail(`\\card{${id}}: no card with a symbol has this id`);
-    return symbol;
-  };
   return (tree, file) => {
+    function expand(tex) {
+      let out = '', last = 0;
+      for (const { id, display, start, end } of cardsIn(tex)) {
+        if (start < last) continue;   // inside a display already expanded
+        const shown = display ?? symbols[id];
+        if (shown === undefined) file.fail(`\\card{${id}}: this object has no symbol, so the formula must say what to show`);
+        out += tex.slice(last, start) + `\\objref{${id}}{${expand(shown)}}`;
+        last = end;
+      }
+      return out + tex.slice(last);
+    }
     function visit(node) {
       const inline = node.type === 'inlineMath', display = node.type === 'math';
       if ((inline || display) && node.value.includes('\\card{')) {
-        const written = node.value.replace(CARD, (_, id) => symbolOf(id, file));
-        node.value = node.value.replace(CARD, (_, id) => `\\objref{${id}}{${symbolOf(id, file)}}`);
+        const written = node.value;
+        node.value = expand(node.value);
         file.data.originalMath ??= new Map();
         file.data.originalMath.set(node.value, written);
         if (inline) node.data.hChildren[0].value = node.value;

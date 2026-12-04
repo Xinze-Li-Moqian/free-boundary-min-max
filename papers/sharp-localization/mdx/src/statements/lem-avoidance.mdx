@@ -2,10 +2,10 @@ export const meta = {"kind": "Lemma"};
 
 <b className="note-def-title"><Ref to="lem-avoidance" view="label" /> (Deformation away from $K$).</b>
 
-Fix $d_*>0$ and a compact set $K\subset\objref{augmented-state}{\mathcal K}$ of <Ref to="free-boundary-min-max:def-stationary#statement.free-boundary">stationary</Ref> states at the ordinary width $\objref{free-boundary-min-max:def-width}{W(U)}$, each of <Ref to="ambient-morse-index">ambient index</Ref> at least two. There exist $c,\rho>0$ with the following property. Set
+Fix $d_*>0$ and a compact set $K\subset\card{augmented-state}{\mathcal K}$ of <Ref to="free-boundary-min-max:def-stationary#statement.free-boundary">stationary</Ref> states at the ordinary width $\card{free-boundary-min-max:def-width}{W(U)}$, each of <Ref to="ambient-morse-index">ambient index</Ref> at least two. There exist $c,\rho>0$ with the following property. Set
 
 $$
-\theta=\min\left\{\frac{c}{16},\,\frac{\objref{inside-width}{\Win(U)}-\Per(U)}{32},\,\frac1{16}\right\}.
+\theta=\min\left\{\frac{c}{16},\,\frac{\card{inside-width}{\Win(U)}-\Per(U)}{32},\,\frac1{16}\right\}.
 $$
 
 Let $\{\Omega_t\}_{t\in[0,1]}$ be a <Ref to="free-boundary-min-max:def-sweepout">sweepout</Ref> of $U$ satisfying the <Ref to="def-good-class">endpoint bound of <Ref to="def-good-class" view="label" /></Ref>, with state path $s(t)=(V_{\Omega_t},\Per(\Omega_t))$. Assume
@@ -18,19 +18,19 @@ $$
 **(i) Avoidance.** There is a <Ref to="def-paths#statement.homotopy">homotopy</Ref> through sweepouts satisfying the same endpoint bound, with both endpoint fillings fixed and every height at most $W(U)+x+2e$. The final sweepout $\{\widetilde\Omega_t\}$ has state path $s'$ with
 
 $$
-\objref{free-boundary-min-max:proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs}{\mathfrak d}(s'([0,1]),K)\ge\rho.
+\card{free-boundary-min-max:proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs}{\mathfrak d}(s'([0,1]),K)\ge\rho.
 $$
 
 
 **(ii) Comparison with the original path.** For each $t\in[0,1]$ one can choose $\sigma\in[0,1]$ on the original sweepout so that
 
 $$
-\objref{free-boundary-min-max:proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs}{\mathfrak d}(s'(t),s(\sigma))<d_*,\qquad \Per(\Omega_\sigma)\ge \Per(\widetilde\Omega_t)-2e.
+\card{free-boundary-min-max:proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs}{\mathfrak d}(s'(t),s(\sigma))<d_*,\qquad \Per(\Omega_\sigma)\ge \Per(\widetilde\Omega_t)-2e.
 $$
 
 
 **(iii) Near-width convergence.** Consider sequences of the original and deformed sweepouts, with fillings $\Omega^j_t,\widetilde\Omega^j_t$ and state paths $s_j,s'_j$. If $x_j,e_j\to0$, take any $t_j\in[0,1]$ such that $\Per(\widetilde\Omega^j_{t_j})\to W(U)$. The comparison parameters $\sigma_j$ chosen in (ii) by tracing the deformation satisfy
 
 $$
-\Per(\Omega^j_{\sigma_j})\to W(U),\qquad \objref{free-boundary-min-max:proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs}{\mathfrak d}(s'_j(t_j),s_j(\sigma_j))\to0.
+\Per(\Omega^j_{\sigma_j})\to W(U),\qquad \card{free-boundary-min-max:proofs-prop-pt-minimizing-a-distance-on-the-space-of-pairs}{\mathfrak d}(s'_j(t_j),s_j(\sigma_j))\to0.
 $$
