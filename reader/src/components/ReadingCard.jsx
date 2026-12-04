@@ -157,6 +157,17 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource, showRefere
     if (preview) becomePage(); else openSource(href);
   };
 
+  // The title's text is portalled in from the card's contents, so React would route its clicks
+  // there; the row listens in the document instead, where the text is inside it.
+  const follow = useRef(followTitle);
+  follow.current = followTitle;
+  useEffect(() => {
+    if (!titleNode) return;
+    const click = event => follow.current(event);
+    titleNode.addEventListener('click', click);
+    return () => titleNode.removeEventListener('click', click);
+  }, [titleNode]);
+
   // A preview shows the page at its place: inside the object the entry names, or in the chapter's
   // own text, the first reference to the object, a third of the way down, marked. The page
   // underneath never moves: only the window's own text scrolls.
@@ -329,7 +340,7 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource, showRefere
       <header className="reading-header" ref={toolbar}>
         <span className="reading-title" ref={setTitleNode} role="link" tabIndex="0" data-tip={titleTip} data-href={href}
           aria-label={`${label}: ${titleTip.toLowerCase()}`}
-          onClick={followTitle} onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) followTitle(e); }}>
+          onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) followTitle(e); }}>
           {preview && <span className="note-def-title">{label}</span>}
         </span>
         <span className="reading-actions">
