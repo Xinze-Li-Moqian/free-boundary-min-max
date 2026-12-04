@@ -9,6 +9,8 @@
   border-bottom: 1px solid var(--rule);
 }
 .notation-symbol { white-space: nowrap; }
+/* A row without a symbol is named in the symbol column instead. */
+.notation-symbol-name { white-space: normal; font-weight: 600; }
 .notation-text { display: flex; flex-direction: column; gap: .1rem; }
 .notation-name { color: var(--paper); font-weight: 600; }
 /* The website's revision marker, reused for formalized cards. */

@@ -23,7 +23,7 @@
     "V_k\\rightharpoonup V": "local-varifold-convergence",
     "V": "def-varifold",
     "\\{\\Omega_t^j\\}_{t\\in[0,1]},\\qquad j=1,2,\\ldots,": "tightening-original-heights",
-    "\\max_t\\Per(\\Omega_t^j)": "statements-def-sweepout-sweepout-height",
+    "\\max_t\\Per(\\Omega_t^j)": "path-height",
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
     "5\\Per(U)<W_{\\mathrm{good}}(U)<\\infty": [
       "statements-prop-pt-minimizing-the-finite-good-width-strictly-exceeds-the",
@@ -266,12 +266,12 @@
     "C^1": [
       "proofs-prop-pt-minimizing-continuity-of-diffeomorphisms-and-their-first-derivatives",
       "Continuity of the deformed family",
-      "For fixed $j$, the <Ref to=\"proofs-prop-pt-minimizing-this-compact-region-away-from-the-inactive\">common compact support</Ref> gives one region on which to compare the flow maps. The times and fields vary continuously on the moving region. At the inner threshold the time tends to zero, and near the fixed set the maps are the identity. Thus the maps and their inverses vary continuously with their first derivatives. For indicators in $L^1$, change of variables bounds the error from a varying filling by a uniform Jacobian bound. For a fixed indicator, first approximate it in $L^1$ by continuous functions and then compose with the inverse maps. For varifolds, the pullback of each test, including its plane Jacobian, varies uniformly on the common compact support. These give the <Ref to=\"def-sweepout#statement.continuity\">two sweepout continuities</Ref>."
+      "For fixed $j$, the <Ref to=\"proofs-prop-pt-minimizing-this-compact-region-away-from-the-inactive\">common compact support</Ref> gives one region on which to compare the flow maps. The times and fields vary continuously on the moving region. At the inner threshold the time tends to zero, and near the fixed set the maps are the identity. Thus the maps and their inverses vary continuously with their first derivatives. For indicators in $L^1$, change of variables bounds the error from a varying filling by a uniform Jacobian bound. For a fixed indicator, first approximate it in $L^1$ by continuous functions and then compose with the inverse maps. For varifolds, the pullback of each test, including its plane Jacobian, varies uniformly on the common compact support. These give the <Ref to=\"filling-path\">two sweepout continuities</Ref>."
     ],
     "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
     "m_t^j\\leq5\\Per(U)": "statements-def-good-sweepout-endpoint-perimeter-condition",
-    "\\widetilde\\Omega_0^j\\cap U=\\varnothing": "def-sweepout#statement.boundary",
-    "U\\subset\\widetilde\\Omega_1^j": "def-sweepout#statement.boundary",
+    "\\widetilde\\Omega_0^j\\cap U=\\varnothing": "def-sweepout",
+    "U\\subset\\widetilde\\Omega_1^j": "def-sweepout",
     "T(V,m)": "proofs-prop-pt-minimizing-a-continuously-chosen-positive-flow-duration-at",
     "\\Per(\\widetilde\\Omega_t^j)\\leq m_t^j": [
       "tightening-slice-perimeter-bound",

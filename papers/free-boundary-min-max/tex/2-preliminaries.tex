@@ -25,7 +25,7 @@ At an interior point the field may point in any direction (Figure~\ref{fig:bound
 The embedding furnished by Nash's theorem~\cite{Nash56} lets us use the Euclidean notation for currents of Simon~\cite[\S26--27]{Sim84} and Li--Zhou~\cite[\S3]{LZ17}. We take supports and closures of currents intrinsically in $M_{\mathrm{ext}}$, including for unbounded sets of finite volume.
 \end{remark}
 
-We use $A \Subset B$ to denote that $\overline{A}$ is compact and contained in $B$, and we write $N_\varepsilon(A) := \{x \in M : \dist(x, A) < \varepsilon\}$ for the open $\varepsilon$-neighborhood of a subset $A \subset M$; $B_r(x)\subset M$ denotes the open metric ball of $(M,g)$.
+We use $A \Subset B$ to denote that $\overline{A}$ is compact and contained in $B$, and we write $N_\varepsilon(A) := \{x \in M : \dist(x, A) < \varepsilon\}$ for the open $\varepsilon$-neighborhood of a subset $A \subset M$; $B_r(x)\subset M$ denotes the open metric ball of $(M,g)$. Near $\partial M$ we work in Fermi half-balls (Appendix~\ref{app:free-boundary}).
 
 \medskip
 \noindent\textbf{Conventions on sets and boundaries.}
@@ -35,99 +35,17 @@ Subsets of $M$ are also regarded as subsets of $M_{\mathrm{ext}}$. A measurable 
 \]
 for its topological boundary relative to $M$; in particular $\Omega\cap\partial M$ is \emph{not} part of $\partial\Omega$. A bounded open set $\Omega$ has \emph{smooth boundary} if $\partial\Omega$ is a smooth, compact, embedded hypersurface with boundary $\partial(\partial\Omega)=\partial\Omega\cap\partial M$ which meets $\partial M$ transversally, with $\Omega$ locally on one side of its relative boundary (the empty set and sets with $\partial\Omega\cap\partial M=\varnothing$ are allowed). It has \emph{piecewise smooth boundary} if $\partial\Omega$ is a finite union of compact smooth hypersurfaces with boundary, meeting each other and $\partial M$ transversally along their boundaries (corners), with $\Omega$ occupying exactly one local side of each open face.
 
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Currents and Varifolds}\label{sec:currents-varifolds}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-For relative cycles with coefficients in $\mathbb Z_2$ we use Guang--Li--Wang--Zhou~\cite[\S3.1, Proposition~3.2]{GLWZ20}. We write $\mathcal{R}_k(M;\mathbb{Z}_2)$ for the space of rectifiable mod~$2$ chains of finite mass supported in $M$, with mass norm $\mathbf{M}$ and flat topology.
-
-\begin{remark}[Coefficient group]\label{rmk:Z2}
-We use mod~$2$ chains, so a set and its boundary determine currents independently of ambient orientability. The compact realization for these coefficients and prescribed endpoint fillings is proved in Theorem~\ref{thm:prescribed-realization}.
-\end{remark}
-
-\begin{definition}[Relative cycles and equivalence classes]\label{def:relative-cycle}
-For subsets $A \supset B$ of $M$, the space of \emph{relative cycles} is
-\[
-\mathcal{Z}_n(A, B;\mathbb{Z}_2) := \{T \in \mathcal{R}_n(M;\mathbb{Z}_2) : \operatorname{spt}(T) \subset A, \ \operatorname{spt}(\partial T) \subset B\},
-\]
-equipped with the flat topology. The \emph{space of equivalence classes of relative cycles} is the quotient
-\[
-\mathbf{Z}_n(A, B;\mathbb{Z}_2) := \mathcal{Z}_n(A, B;\mathbb{Z}_2) / \mathcal{Z}_n(B, B;\mathbb{Z}_2).
-\]
-Two cycles $T_1, T_2 \in \mathcal{Z}_n(A, B;\mathbb{Z}_2)$ represent the same class $\tau \in \mathbf{Z}_n(A, B;\mathbb{Z}_2)$ if and only if $T_1 - T_2 \in \mathcal{Z}_n(B, B;\mathbb{Z}_2)$, i.e., $T_1 - T_2$ is supported in $B$.
-\end{definition}
-
-For a set $E$ of finite perimeter, take $D\chi_E$ in $M_{\mathrm{ext}}$ after extension by zero. The outward Gauss--Green measure is $-D\chi_E$: for every smooth compactly supported field $Y$ on $M_{\mathrm{ext}}$,
-\[
-\int_E\operatorname{div}Y\,d\operatorname{Vol}
-=-\int\langle Y,dD\chi_E\rangle .
-\]
-The perimeter measure of a finite-perimeter set $E$ is $|D\chi_E|$, the total variation of its distributional derivative. Its restriction to the interior is the mass measure $\|V_E\|$ of the interior boundary varifold (Definition~\ref{def:boundary-decomposition}). This varifold mass measure gives zero mass to the physical boundary.
-The wall term of $D\chi_E$ is $(\operatorname{Tr}\chi_E)\nu_{\partial M}\,\mathcal H^n\llcorner\partial M$, with $\nu_{\partial M}$ pointing into $M$. Restricting to $\operatorname{int}(M)$ removes this term.
-
-\begin{proposition}[Caccioppoli sets and mod~$2$ cycles]\label{prop:cacc-cycle}
-Let $\Omega \subset M$ be a measurable subset of finite volume. Then $\Omega$ is a Caccioppoli set (i.e.\ the total variation $\abs{D\chi_\Omega}(M_{\mathrm{ext}})$ of the distributional derivative of $\mathbf{1}_\Omega$ on $M_{\mathrm{ext}}$ is finite) if and only if the integration current $\llrr{\Omega} \in \mathcal{R}_{n + 1}(M; \Z_2)$ satisfies $\mass{(\partial\llrr{\Omega})} < \infty$. In this case,
-\begin{equation*}
-    \partial\llrr{\Omega} \in \mathcal{Z}_n(M, \partial M;\Z_2)
-\end{equation*}
-is a mod~$2$ relative cycle with
-\begin{equation*}
-    \abs{D\chi_\Omega}(M_{\mathrm{ext}}) = \mass{(\partial\llrr{\Omega})}.
-\end{equation*}
-The current $\partial\llrr{\Omega}$ is supported on the reduced boundary: $\partial^*\Omega \subset \operatorname{spt}(\partial\llrr{\Omega})\subset\overline{\partial^*\Omega}$, and the varifold $\abs{\partial^*\Omega}$ induced by the reduced boundary agrees with the varifold $\abs{\partial\llrr{\Omega}}$ induced by the mod~$2$ current. Moreover, $\Omega$ and its complement have the same reduced boundary in the interior of $M$: $\partial^*\Omega\cap\operatorname{int}(M)=\partial^*(M\setminus\Omega)\cap\operatorname{int}(M)$.
-\end{proposition}
-\begin{proof}
-In an oriented coordinate chart the multiplicity-one top-dimensional mod~$2$ chain of $\Omega$ is represented by its characteristic function. On overlaps a change of orientation has no effect modulo~$2$. The finite-perimeter characterization of top-dimensional sets identifies finite boundary mass with bounded variation of this function. For example, in a Euclidean chart the converse follows by slicing in each coordinate direction: the number of jumps of the one-dimensional characteristic functions is bounded in integral by the mass of the corresponding slices of the boundary chain. The BV slicing characterization then gives locally finite perimeter. The forward implication and the mass identity follow from the structure theorem below, which gives multiplicity one almost everywhere and hence the same mass after reduction modulo~$2$. These local identities give the assertion globally by exhaustion.
-
-The chain complex axiom gives $\partial(\partial\llrr{\Omega}) = \partial^2\llrr{\Omega} = 0$, so $\operatorname{spt}(\partial(\partial\llrr{\Omega})) = \varnothing \subset \partial M$ and $\partial\llrr{\Omega} \in \mathcal{Z}_n(M, \partial M; \Z_2)$.
-
-By De~Giorgi's structure theorem (Maggi~\cite[Theorem~15.9]{Mag12}, applied in coordinate charts of $M_{\mathrm{ext}}$), the total variation satisfies $\abs{D\chi_\Omega} = \mathcal{H}^n \llcorner \partial^*\Omega$, and the density $\Theta^n(\partial^*\Omega, x) = 1$ for every $x \in \partial^*\Omega$ (Maggi~\cite[Corollary~15.8]{Mag12}). Therefore
-\[
-\mass{(\partial\llrr{\Omega})} = \abs{D\chi_\Omega}(M_{\mathrm{ext}}) = \mathcal{H}^n(\partial^*\Omega),
-\]
-and $\partial^*\Omega \subset \operatorname{spt}(\partial\llrr{\Omega}) \subset \overline{\partial^*\Omega}$. Note that the current $\partial\llrr{\Omega}$ is defined by first forming the integration current and then applying $\partial$, requiring no a priori knowledge of the reduced boundary. One could alternatively define an $n$-current $\llrr{\partial^*\Omega}$ by integrating directly over $\partial^*\Omega$; De~Giorgi's structure theorem identifies the two: $\partial\llrr{\Omega} = \llrr{\partial^*\Omega}$. Throughout this paper we write $\llbracket\partial\Omega\rrbracket := \partial\llrr{\Omega}$, with the understanding that $\partial\Omega$ refers to the reduced boundary $\partial^*\Omega$ in the context of currents.
-
-Since $\partial\llrr{\Omega}$ is carried by $\partial^*\Omega$ with multiplicity one, the associated varifold $\abs{\partial\llrr{\Omega}}$ acts on $f \in C_c(\mathrm{Gr}_n(M))$ by
-\[
-\abs{\partial\llrr{\Omega}}(f) = \int_{\partial^*\Omega} f(x, T_x(\partial^*\Omega)) \, d\mathcal{H}^n(x) = \abs{\partial^*\Omega}(f),
-\]
-where $\mathrm{Gr}_n(M)$ is the Grassmannian bundle of (unoriented) $n$-planes over $M$ and $T_x(\partial^*\Omega)$ is the approximate tangent plane, which exists $\mathcal{H}^n$-a.e.\ by rectifiability.
-
-Finally, $\mathbf{1}_{M\setminus\Omega}=1-\mathbf{1}_\Omega$ on $\operatorname{int}(M)$, so the distributional derivatives of the two indicator functions agree up to sign there, and the two sets have the same reduced boundary in $\operatorname{int}(M)$.
-\end{proof}
-
-We use the mass of a relative class when measuring the boundary of a filling.
-
-\begin{definition}[Canonical representative]\label{def:canonical-rep}
-For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$, there exists a unique representative $T \in \tau$ satisfying $T \llcorner \partial M = 0$. For any representative $S$ it is $S\llcorner\operatorname{int}(M)$: the difference is carried by the wall, and the difference of two representatives vanishing there must be zero. See Li--Zhou~\cite[Definition~3.2]{LZ17} for the integral convention and Guang--Li--Wang--Zhou~\cite[\S3.1]{GLWZ20} for the mod-two convention. This $T$ is called the \emph{canonical representative} of $\tau$. When no confusion arises, we identify $\tau$ with its canonical representative.
-\end{definition}
-
-\begin{definition}[Mass of an equivalence class]\label{def:mass-equivalence-class}
-For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$, the \emph{mass} of $\tau$ is defined as $\mathbf{M}(\tau) := \mathbf{M}(T)$, where $T$ is the canonical representative of $\tau$. Every $S\in\tau$ is the sum of $T$ and its wall restriction, whose mass measures are mutually singular. Thus $\mathbf M(\tau)=\inf_{S\in\tau}\mathbf M(S)$, as in Li--Zhou~\cite[Lemma~3.3]{LZ17} and Guang--Li--Wang--Zhou~\cite[\S3.1]{GLWZ20}.
-\end{definition}
+Standard geometric measure theory is collected in Appendix~\ref{app:gmt} and the conventions at the physical boundary in Appendix~\ref{app:free-boundary}; here we only say how they enter. For relative cycles with coefficients in $\mathbb Z_2$ we use Guang--Li--Wang--Zhou~\cite[\S3.1, Proposition~3.2]{GLWZ20}. We write $\mathcal{R}_k(M;\mathbb{Z}_2)$ for the space of rectifiable mod~$2$ chains of finite mass supported in $M$, with mass norm $\mathbf{M}$ and flat topology. A Caccioppoli set $\Omega$ bounds the relative cycle $\partial\llrr{\Omega}$ (Definition~\ref{def:relative-cycle}), whose mass is the perimeter of $\Omega$ (Proposition~\ref{prop:cacc-cycle}). We measure a relative class by the mass of its canonical representative (Definitions~\ref{def:canonical-rep} and~\ref{def:mass-equivalence-class}).
 
 Given a Caccioppoli set $\Omega$, we refer to the $(n{+}1)$-current $\llrr{\Omega}$ as the \emph{filling} of the relative cycle $\partial\llrr{\Omega}$. We identify Caccioppoli sets by $E\sim F\ \Longleftrightarrow\ \operatorname{Vol}(E\triangle F)=0$ and also write $E$ for its filling current $\llrr{E}$.
 
 For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$ with canonical representative $T$, the mass restricted to an open set $A$ is $\|\tau\|(A) := \mathbf{M}(T \llcorner A)$.
 
-\begin{definition}[Interior boundary and free boundary part]\label{def:boundary-decomposition}
-For a measurable set $\Omega \subset M$ with $\mass{(\partial\llrr{\Omega})} < \infty$, the boundary current decomposes as
-\[
-\partial \llrr{\Omega} = \partial_I \Omega + \partial_F \Omega,
-\]
-where:
-\begin{itemize}
-    \item $\partial_I \Omega := \partial \llrr{\Omega} \llcorner \operatorname{int}(M)$ is the \emph{interior boundary}, carried by $\partial^*\Omega\cap\operatorname{int}(M)$ (its support may meet $\partial M$);
-    \item $\partial_F \Omega := \partial \llrr{\Omega} \llcorner \partial M$ is the \emph{free boundary part}, supported on $\overline{\partial^*\Omega} \cap \partial M$.
-\end{itemize}
-For a filling $E$, the interior boundary current $\partial_I E$ is carried with multiplicity one by $\partial^*E\cap\operatorname{int}(M)$. Its associated unoriented varifold is
-\[
-V_E:=|\partial_I E|.
-\]
-\end{definition}
-
-By a slight abuse of notation, when $\Omega$ is an open set with piecewise smooth boundary we use the same symbols for the underlying sets: $\partial_I \Omega=\partial\Omega\cap\operatorname{int}(M)$ also denotes the part of the boundary of $\Omega$ lying in $\operatorname{int}(M)$, and $\partial_F \Omega = \overline{\Omega} \cap \partial M$ the part lying on $\partial M$, as in the Introduction. With this convention
+The interior boundary $\partial_I$ and the free boundary part $\partial_F$ of a filling are defined in Definition~\ref{def:boundary-decomposition}. By a slight abuse of notation, when $\Omega$ is an open set with piecewise smooth boundary we use the same symbols for the underlying sets: $\partial_I \Omega=\partial\Omega\cap\operatorname{int}(M)$ also denotes the part of the boundary of $\Omega$ lying in $\operatorname{int}(M)$, and $\partial_F \Omega = \overline{\Omega} \cap \partial M$ the part lying on $\partial M$, as in the Introduction. With this convention
 \[
 \mathcal{H}^n(\partial\Omega)=\mathcal{H}^n(\partial_I \Omega) = \mathbf{M}(\partial_I \Omega),
 \]
@@ -154,54 +72,9 @@ Passing to the relative class discards the trace on $\partial M$ by Definition~\
 for open $A$ \cite[Proposition~12.15 and Lemma~12.22]{Mag12}.
 \end{remark}
 
-When cutting a filling by coordinate balls, we use coarea to choose radii for which the new faces have small area.
+Two standard tools are used repeatedly. When cutting a filling by coordinate balls, the coarea inequality (Lemma~\ref{lem:coarea}) chooses radii for which the new faces have small area. The relative isoperimetric inequality (Lemma~\ref{lem:relative-isoperimetric}) counts only perimeter in the open interior of the ambient manifold; it is used in Section~\ref{ch:no-escape-to-infinity}.
 
-\begin{lemma}[Coarea inequality]\label{lem:coarea}
-Let $\Omega \subset M$ be a bounded measurable set and $f\colon M \to \mathbb{R}$ a Lipschitz function. Then for almost every $t \in \mathbb{R}$, the level set $f^{-1}(t) \cap \Omega$ has finite $\mathcal{H}^n$-measure, and
-\[
-\int_{\mathbb{R}} \mathcal{H}^n(f^{-1}(t) \cap \Omega)\, dt \leq \int_\Omega |\nabla f|\, d\mathcal{H}^{n+1}.
-\]
-\end{lemma}
-
-The relative isoperimetric inequality below counts only perimeter in the open interior of the ambient manifold. It will be used in Section~\ref{ch:no-escape-to-infinity}.
-
-\begin{lemma}[Relative isoperimetric inequality]\label{lem:relative-isoperimetric}
-Let $U \subset M$ be a bounded, connected, nonempty open set with smooth boundary. Then there exists $c(U) > 0$ such that for every set of finite perimeter $\Omega \subset M$,
-\begin{equation}\label{eq:rel-isoperimetric}
-\min\bigl\{\mathcal{H}^{n+1}(\Omega \cap U),\ \mathcal{H}^{n+1}(U \setminus \Omega)\bigr\}^{\frac{n}{n+1}}
-\;\leq\; c(U)\, \mass{\bigl(\partial_I \Omega \llcorner U\bigr)}.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Cover $U\cap\operatorname{int}(M)$ by finitely many connected coordinate patches $U_i$, each bi-Lipschitz to an open Euclidean ball. Such a cover is obtained by taking interior balls and boundary charts of $\overline U$: a smooth face gives a half-ball, and its transverse intersection with the physical boundary gives a quarter-ball. Their interiors are bi-Lipschitz to balls. The connected interior has a connected overlap graph. Indeed paths in $U$ can be moved off the physical wall in local collars. Maggi's Euclidean ball inequality~\cite[Proposition~12.37]{Mag12}, transported by the charts, gives
-\[
- \min\{|U_i\cap\Omega|,|U_i\setminus\Omega|\}^{n/(n+1)}
-       \le C_i\,\Per(\Omega;U_i).
-\]
-All patches here are open in the interior, so this estimate charges neither a wall face nor a chart face.
-
-Choose $\delta>0$ less than half the volume of every nonempty overlap and every patch. If $\Per(\Omega;U)$ is sufficiently small, the minority phase in each patch has volume less than $\delta$. Adjacent patches then have the same majority phase, since their overlap cannot be covered by two minorities. Summing the minority volumes and using $(\sum_i v_i)^{n/(n+1)}\le\sum_i v_i^{n/(n+1)}$ gives~\eqref{eq:rel-isoperimetric}. For perimeters above this fixed threshold the bound follows by increasing $c(U)$, since the left side is at most $(|U|/2)^{n/(n+1)}$.
-\end{proof}
-
-A varifold records area and unoriented tangent planes and has a weak topology suited to limits of sweepout slices. Section~\ref{sec:pull-tight} tightens minimizing sequences, and Section~\ref{sec:compact-detection} uses compact realizations to obtain a smooth hypersurface. We use the conventions of Pitts~\cite{Pit81}, Simon~\cite{Sim84}, Colding--De Lellis~\cite{CL03}, and De Lellis--Tasnady~\cite{DLT13}.
-
-\phantomsection\label{def:radon-measure}
-A Radon measure $\mu$ here is a nonnegative regular Borel measure, finite on compact sets. It is atomless if $\mu(\{x\})=0$ at each point $x$.
-
-\begin{definition}[Varifolds]\label{def:varifold}
-Let $\mathrm{Gr}_n(M)$ denote the Grassmannian bundle of (unoriented) $n$-planes over $M$. An \emph{$n$-varifold} on $M$ is a \hyperref[def:radon-measure]{Radon measure} on $\mathrm{Gr}_n(M)$. The space of all $n$-varifolds is denoted $\mathcal{V}_n(M)$, equipped with the weak-$*$ topology.
-
-For $V \in \mathcal{V}_n(M)$, the \emph{mass measure} $\|V\|$ is the pushforward of $V$ under the projection $\mathrm{Gr}_n(M) \to M$. The \emph{total mass} is $\|V\|(M)$, and the \emph{support} is $\operatorname{spt}\|V\|$. For an open set $A \subset M$, the \emph{restriction} $V \llcorner A$ is the varifold defined by $V \llcorner A(E) := V(E \cap \mathrm{Gr}_n(A))$.
-\end{definition}
-
-\begin{definition}[First variation]\label{def:first-variation}
-The \emph{first variation} of $V \in \mathcal{V}_n(M)$ is the linear functional on smooth vector fields defined by
-\[
-\delta V(X) := \int_{\mathrm{Gr}_n(M)} \operatorname{div}_S X(x) \, dV(x, S),
-\]
-where $\operatorname{div}_S X(x) := \sum_{i=1}^n \langle \nabla_{e_i} X, e_i \rangle$ for any orthonormal basis $\{e_i\}$ of $S$.
-\end{definition}
+A varifold records area and unoriented tangent planes and has a weak topology suited to limits of sweepout slices. Section~\ref{sec:pull-tight} tightens minimizing sequences, and Section~\ref{sec:compact-detection} uses compact realizations to obtain a smooth hypersurface. We use the conventions of Pitts~\cite{Pit81}, Simon~\cite{Sim84}, Colding--De Lellis~\cite{CL03}, and De Lellis--Tasnady~\cite{DLT13}. Stationarity with free boundary is defined through the first variation (Definition~\ref{def:first-variation}) along fields tangent to $\partial M$.
 
 \begin{definition}[Stationarity]\label{def:stationary}
 A varifold $V \in \mathcal{V}_n(M)$ is:
@@ -211,21 +84,7 @@ A varifold $V \in \mathcal{V}_n(M)$ is:
 \end{enumerate}
 \end{definition}
 
-On each sweepout the fillings have a common compact support. We use the following distance on the corresponding boundary varifolds.
-
-\begin{definition}[Bounded Lipschitz distance on compact supports]\label{def:F-metric}
-For $V,V'\in\mathcal V_n(M)$ set
-\[
-\mathbf{F}(V, V') := \sup\biggl\{\int f \, dV - \int f \, dV' : f \in C_c(\mathrm{Gr}_n(M)),\ |f| \leq 1,\ \operatorname{Lip}(f) \leq 1\biggr\}.
-\]
-This quantity can be infinite on $\mathcal V_n(M)$. On sets of varifolds of uniformly bounded mass supported in a fixed compact set, $\mathbf{F}$ metrizes the weak-$*$ topology \cite[2.1(19)]{Pit81}. For an open set $A \subset M$, the \emph{localized quantity} $\mathbf{F}_A(V, V')$ is defined by the same formula, with the supremum restricted to functions $f\in C_c(\mathrm{Gr}_n(A))$; it depends only on $V\llcorner A$ and $V'\llcorner A$, and $\mathbf{F}_A\leq\mathbf{F}$. For a set $\mathcal{K}\subset\mathcal{V}_n(M)$ we write $\mathbf{F}_A(V,\mathcal{K}):=\inf_{V'\in\mathcal{K}}\mathbf{F}_A(V,V')$. See \cite[Section~2]{LZ17}.
-\end{definition}
-
-\hypertarget{filling-distance}{}For fillings $E,F$ in the background metric, set
-\[
-\mathbf F(E,F):=\operatorname{Vol}(E\triangle F)+\mathbf F\bigl(V_E,V_F\bigr).
-\]
-The first term measures the symmetric difference in volume. The second compares the interior boundary varifolds. On finite-volume fillings of finite perimeter, convergence in this distance is precisely the convergence in~\ref{sw:continuity}. Zhou~\cite[\S1, Notations]{Zho20} uses the flat norm of the difference of the top-dimensional filling currents and the varifold distance of their boundaries on a closed manifold. Here the boundary varifolds are relative to the physical wall. A filling and its complement have the same mod-two relative boundary, so the flat distance $\mathcal F$ between the boundary cycles alone cannot distinguish them.
+On each sweepout the fillings have a common compact support, and on such a support we compare boundary varifolds in the $\mathbf F$-metric (Definition~\ref{def:F-metric}).
 
 Finally, we recall the class of hypersurfaces produced by the min-max theorem, introduced by Li--Zhou~\cite{LZ17}.
 
@@ -299,29 +158,25 @@ obeys $\mathbf M(S_q)\ge\mathbf M(T_i)-\epsilon_i$. We use \hyperref[def:canonic
 
 We describe the cut-and-paste operations by families of Caccioppoli sets, following Chambers--Liokumovich~\cite{CL20} and De Lellis--Tasnady~\cite{DLT13}. Their interior boundaries give relative cycles as in Proposition~\ref{prop:sweepout-cycle}. The same topology on fillings and their interior boundary varifolds is used in Theorem~\ref{thm:prescribed-realization}.
 
-\begin{definition}[Sweepout]\label{def:sweepout}
-A sweepout of a target $U$ is a family $S=\{\Omega_t\}_{0\le t\le1}$ of Caccioppoli fillings with common compact support, satisfying the continuity condition below and the \hypertarget{sweepout-inclusion}{inclusions} $\Omega_0\cap U=\varnothing$, $U\subseteq\Omega_1$. Its slice at $t$ is $\Gamma_t=\partial^*\Omega_t\cap\operatorname{int}M$. For the bounded open targets in this paper (the pair $(U,\partial_F U)$), we use smooth endpoints as specified in (sw1) unless another endpoint class is stated.
-
-\begin{enumerate}[label=\textup{(sw\arabic*)}]
-    \item\label{sw:boundary} \textbf{Boundary condition}: $\Omega_0$ and $\Omega_1$ are open sets with smooth boundary (possibly empty), $\Omega_0 \cap U = \varnothing$ and $U \subseteq \Omega_1$;
+A \hypertarget{filling-path}{\emph{filling path}} $\Omega_A^B$ on $I=[a,b]$ is a family $\{\Omega_t\}_{t\in I}$ of Caccioppoli sets with $\Omega_a=A$ and $\Omega_b=B$ satisfying
+\begin{enumerate}[label=\textup{(sw\arabic*)},start=2]
     \item\label{sw:continuity} \textbf{Continuity}: the map $t \mapsto \mathbf{1}_{\Omega_t}$ is continuous in $L^1(M)$, and the map $t\mapsto V_{\Omega_t}\in\mathcal{V}_n(M)$ is continuous with respect to the $\mathbf{F}$-metric.
 \end{enumerate}
-By Lemma~\ref{lem:sweepout-consequences} below, every sweepout also has the following two properties:
-\begin{enumerate}[label=\textup{(sw\arabic*)},resume]
-    \item\label{sw:finite-mass} \textbf{Continuity of mass}: $t\mapsto\Per(\Omega_t)$ is continuous; in particular $\max_{t \in [0,1]} \Per(\Omega_t) < \infty$;
-    \item\label{sw:no-concentration} \textbf{No mass concentration}: for every $x \in M$,
-    \[
-    \lim_{r \to 0} \sup_{t \in [0,1]} \Per(\Omega_t;B_r(x)) = 0.
-    \]
-\end{enumerate}
-The \emph{height} of the sweepout is $\mathcal H(S) := \max_{t \in [0,1]} \Per(\Omega_t)$.
+It is \emph{compactly supported} if there is a compact set $K\subset M$ such that $\Omega_t\subseteq K$ for every $t\in I$. Its \emph{height} is $\mathcal H(\Omega_A^B):=\max_{t\in I}\Per(\Omega_t)$; the maximum exists by Lemma~\ref{lem:sweepout-consequences} below. After affine reparametrization we may take $I=[0,1]$.
+
+\begin{definition}[Sweepouts]\label{def:sweepout}
+A compactly supported filling path $\Omega_A^B$ on $I$ \hypertarget{sweepout-inclusion}{\emph{sweeps out}} $U$ if
+\begin{equation}
+U\subseteq B\setminus A. \tag*{\textup{(sw1)}}\label{sw:boundary}
+\end{equation}
+If, in addition, $A$ and $B$ are open sets with smooth boundary, we call $\Omega_A^B$ an \emph{ordinary sweepout} of $U$. We write $\mathcal S_I(U)$ for the class of ordinary sweepouts of $U$ on $I$.
 \end{definition}
 
-A \hypertarget{filling-path}{\emph{filling path}} is a family $\Phi(t)=E_t$, $t\in[0,1]$, of Caccioppoli sets satisfying~\ref{sw:continuity}. Endpoint and support conditions are imposed separately. The target inclusions and common compact support turn a filling path into a sweepout.
+For the bounded open targets in this paper (the pair $(U,\partial_F U)$), sweepouts are ordinary unless another endpoint class is stated; we refer to the inclusion together with the smooth endpoints as~\ref{sw:boundary}.
 
 \medskip
 \noindent\textbf{Notation for slices.}
-We denote by $\mathcal{S}(U)$ the collection of sweepouts of $U$ with smooth endpoints. For a sweepout $\{\Omega_t\}$, or more generally for any family of Caccioppoli sets, we write
+We write $\mathcal{S}(U):=\mathcal S_{[0,1]}(U)$. For a sweepout $\{\Omega_t\}$, or more generally for any family of Caccioppoli sets, we write
 \[
 \Gamma_t := \partial^*\Omega_t \cap \operatorname{int}(M)
 \]
@@ -335,10 +190,17 @@ A sweepout has an \emph{endpoint gap} of size $\delta>0$ below a reference width
 For a sequence of sweepouts the gap is \emph{uniform} if the same $\delta$ works for every member.
 
 \begin{lemma}\label{lem:sweepout-consequences}
-Let $\{\Omega_t\}_{t\in[0,1]}$ be a family of Caccioppoli sets contained in a fixed compact set $K\subset M$ and satisfying~\ref{sw:continuity}. Then~\ref{sw:finite-mass} and~\ref{sw:no-concentration} hold.
+Let $\Omega$ be a compactly supported filling path on $I$. Then it has the following two properties.
+\begin{enumerate}[label=\textup{(sw\arabic*)},start=3]
+    \item\label{sw:finite-mass} \textbf{Continuity of mass}: $t\mapsto\Per(\Omega_t)$ is continuous; in particular $\max_{t \in I} \Per(\Omega_t) < \infty$;
+    \item\label{sw:no-concentration} \textbf{No mass concentration}: for every $x \in M$,
+    \[
+    \lim_{r \to 0} \sup_{t \in I} \Per(\Omega_t;B_r(x)) = 0.
+    \]
+\end{enumerate}
 \end{lemma}
 \begin{proof}
-Write $V_t:=V_{\Omega_t}$, so that $\|V_t\|=\mathcal{H}^n\llcorner(\partial^*\Omega_t\cap\operatorname{int}(M))$ and $\|V_t\|(M)=\Per(\Omega_t)$. Testing~\ref{sw:continuity} against a Lipschitz function $f\in C_c(\mathrm{Gr}_n(M))$ with $0\leq f\leq1$ which equals $1$ over $K$ shows that $t\mapsto\|V_t\|(M)$ is continuous, which is~\ref{sw:finite-mass}. Suppose~\ref{sw:no-concentration} fails at some $x$: there are $\eta>0$, $r_j\to0$ and $t_j\in[0,1]$ with $\|V_{t_j}\|(B_{r_j}(x))\geq\eta$. Passing to a subsequence, $t_j\to t$. Since mass is upper semicontinuous on compact sets under varifold convergence, $\|V_t\|(\overline{B_r(x)})\geq\limsup_j\|V_{t_j}\|(\overline{B_r(x)})\geq\eta$ for every $r>0$, hence $\|V_t\|(\{x\})\geq\eta$. This is impossible, because $\mathcal{H}^n\llcorner\partial^*\Omega_t$ has no atoms.
+Write $V_t:=V_{\Omega_t}$, so that $\|V_t\|=\mathcal{H}^n\llcorner(\partial^*\Omega_t\cap\operatorname{int}(M))$ and $\|V_t\|(M)=\Per(\Omega_t)$. Testing~\ref{sw:continuity} against a Lipschitz function $f\in C_c(\mathrm{Gr}_n(M))$ with $0\leq f\leq1$ which equals $1$ over $K$ shows that $t\mapsto\|V_t\|(M)$ is continuous, which is~\ref{sw:finite-mass}. Suppose~\ref{sw:no-concentration} fails at some $x$: there are $\eta>0$, $r_j\to0$ and $t_j\in I$ with $\|V_{t_j}\|(B_{r_j}(x))\geq\eta$. Passing to a subsequence, $t_j\to t$. Since mass is upper semicontinuous on compact sets under varifold convergence, $\|V_t\|(\overline{B_r(x)})\geq\limsup_j\|V_{t_j}\|(\overline{B_r(x)})\geq\eta$ for every $r>0$, hence $\|V_t\|(\{x\})\geq\eta$. This is impossible, because $\mathcal{H}^n\llcorner\partial^*\Omega_t$ has no atoms.
 \end{proof}
 
 \subsubsection*{Widths}

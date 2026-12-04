@@ -1,43 +1,7 @@
-export const meta = {"kind": "Definition", "number": "2.20", "section": "preliminaries"};
+export const meta = {"kind": "Definition", "number": "2.9", "section": "preliminaries"};
 
-<Title>Definition 2.20 (Fillings and sweepouts).</Title>
-
-Let $I=[a,b]$ and let $\Omega=\{\Omega_t\}_{t\in I}$ be a <Ref to="filling-path">filling path</Ref> with <Ref to="statements-lem-sweepout-consequences-common-compact-support">common compact support</Ref>. It <em>sweeps out</em> $U$ precisely when its endpoints satisfy the following condition.
+<Title>Definition 2.9 (Sweepouts).</Title>
 
 <Embed id="def-sweepout#statement.inclusion" />
 
-Its slice at $t$ is $\Gamma_t=\partial^*\Omega_t\cap\operatorname{int}M$. After affine reparametrization take $I=[0,1]$. For the bounded open targets in this paper (the pair $(U, \partial_F U)$), we use smooth endpoints as specified in (sw1) unless another endpoint class is stated.
-
-<div className="paper-list" role="list">
-
-<div role="listitem">
-
-<Embed id="def-sweepout#statement.boundary" />
-
-</div>
-
-<div role="listitem">
-
-<Embed id="def-sweepout#statement.continuity" />
-
-</div>
-</div>
-
-By <Ref to="lem-sweepout-consequences" /> below, every sweepout also has the following two properties:
-
-<div className="paper-list" role="list">
-
-<div role="listitem">
-
-<Embed id="def-sweepout#statement.finite-mass" />
-
-</div>
-
-<div role="listitem">
-
-<Embed id="def-sweepout#statement.no-concentration" />
-
-</div>
-</div>
-
-The <em>height</em> of the sweepout is $\mathcal H(\Omega) := \max_{t \in [0,1]} \Per(\Omega_t)$.
+If, in addition, $A$ and $B$ are open sets with smooth boundary, we call $\card{filling-path}{\Omega_A^B}$ an <em>ordinary sweepout</em> of $U$. We write $\card{sweeps-out}$ for the class of ordinary sweepouts of $U$ on $I$.

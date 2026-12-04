@@ -2,13 +2,13 @@ export const meta = {"kind": "Definition"};
 
 <Title><Ref to="def-paths" view="label" />.</Title>
 
-Write $\Omega=\{\Omega_t\}_{t\in[0,1]}$ for a <Ref to="filling-path">filling path</Ref>. At time $t$, the filling is the <Ref to="free-boundary-min-max:notes-preliminaries-caccioppoli-set">Caccioppoli set</Ref> $\Omega_t$ and its slice is $\Gamma_t=\partial^*\Omega_t\cap\intM$. We use <Ref to="free-boundary-min-max:def-sweepout#statement.continuity">(sw2)</Ref> for the $L^1$ continuity of the fillings and the <Ref to="free-boundary-min-max:def-F-metric">$\mathbf F$ continuity</Ref> of their varifolds $V_{\Omega_t}=|\Gamma_t|$.
+Write $\Omega=\{\Omega_t\}_{t\in[0,1]}$ for a <Ref to="filling-path">filling path</Ref>. At time $t$, the filling is the <Ref to="free-boundary-min-max:notes-preliminaries-caccioppoli-set">Caccioppoli set</Ref> $\Omega_t$ and its slice is $\Gamma_t=\partial^*\Omega_t\cap\intM$. We use <Ref to="filling-path">(sw2)</Ref> for the $L^1$ continuity of the fillings and the <Ref to="free-boundary-min-max:def-F-metric">$\mathbf F$ continuity</Ref> of their varifolds $V_{\Omega_t}=|\Gamma_t|$.
 
 For a <Ref to="free-boundary-min-max:def-sweepout">sweepout</Ref> of $D$, require <Ref to="free-boundary-min-max:statements-lem-sweepout-consequences-common-compact-support">common compact support</Ref> (one compact $K\subset M$ contains every $\Omega_t$) and <Ref to="free-boundary-min-max:def-sweepout#statement.inclusion">inclusion endpoints</Ref>
 $$
 D\subseteq\Omega_1\setminus\Omega_0.
 $$
-The <Ref to="free-boundary-min-max:statements-def-sweepout-sweepout-height">height</Ref> is
+The <Ref to="path-height">height</Ref> is
 $$
 \mathcal H(\Omega)=\max_{t\in[0,1]}\Per(\Omega_t).
 $$
@@ -19,7 +19,7 @@ An <Ref to="inside-sweepout">inside sweepout</Ref> of $D$ runs from $\varnothing
 <details>
 <summary>Continuity, mass and concentration</summary>
 
-Testing the boundary varifolds with a function equal to one over the common compact support gives <Ref to="free-boundary-min-max:def-sweepout#statement.finite-mass">continuity of total perimeter (sw3)</Ref>, so the maximum exists. <Ref to="free-boundary-min-max:lem-sweepout-consequences">Lemma 2.21</Ref> also gives <Ref to="free-boundary-min-max:def-sweepout#statement.no-concentration">no concentration (sw4)</Ref> at each point.
+Testing the boundary varifolds with a function equal to one over the common compact support gives <Ref to="free-boundary-min-max:lem-sweepout-consequences#statement.finite-mass">continuity of total perimeter (sw3)</Ref>, so the maximum exists. <Ref to="free-boundary-min-max:lem-sweepout-consequences">Lemma 2.10</Ref> also gives <Ref to="free-boundary-min-max:lem-sweepout-consequences#statement.no-concentration">no concentration (sw4)</Ref> at each point.
 
 </details>
 

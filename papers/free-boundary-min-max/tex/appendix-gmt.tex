@@ -1,0 +1,163 @@
+\section{Geometric measure theory}\label{app:gmt}
+
+We collect the standard notions of geometric measure theory used in the paper. None of them refers to $\partial M$; the conventions at $\partial M$ are in Appendix~\ref{app:free-boundary}.
+
+\subsection{Measures and varifolds}
+
+\phantomsection\label{def:radon-measure}
+A Radon measure $\mu$ here is a nonnegative regular Borel measure, finite on compact sets. It is atomless if $\mu(\{x\})=0$ at each point $x$.
+
+\begin{definition}[Varifolds]\label{def:varifold}
+Let $\mathrm{Gr}_n(M)$ denote the Grassmannian bundle of (unoriented) $n$-planes over $M$. An \emph{$n$-varifold} on $M$ is a \hyperref[def:radon-measure]{Radon measure} on $\mathrm{Gr}_n(M)$. The space of all $n$-varifolds is denoted $\mathcal{V}_n(M)$, equipped with the weak-$*$ topology.
+
+For $V \in \mathcal{V}_n(M)$, the \emph{mass measure} $\|V\|$ is the pushforward of $V$ under the projection $\mathrm{Gr}_n(M) \to M$. The \emph{total mass} is $\|V\|(M)$, and the \emph{support} is $\operatorname{spt}\|V\|$. For an open set $A \subset M$, the \emph{restriction} $V \llcorner A$ is the varifold defined by $V \llcorner A(E) := V(E \cap \mathrm{Gr}_n(A))$.
+\end{definition}
+
+\begin{definition}[First variation]\label{def:first-variation}
+The \emph{first variation} of $V \in \mathcal{V}_n(M)$ is the linear functional on smooth vector fields defined by
+\[
+\delta V(X) := \int_{\mathrm{Gr}_n(M)} \operatorname{div}_S X(x) \, dV(x, S),
+\]
+where $\operatorname{div}_S X(x) := \sum_{i=1}^n \langle \nabla_{e_i} X, e_i \rangle$ for any orthonormal basis $\{e_i\}$ of $S$.
+\end{definition}
+
+\begin{definition}[Bounded Lipschitz distance on compact supports]\label{def:F-metric}
+For $V,V'\in\mathcal V_n(M)$ set
+\[
+\mathbf{F}(V, V') := \sup\biggl\{\int f \, dV - \int f \, dV' : f \in C_c(\mathrm{Gr}_n(M)),\ |f| \leq 1,\ \operatorname{Lip}(f) \leq 1\biggr\}.
+\]
+This quantity can be infinite on $\mathcal V_n(M)$. On sets of varifolds of uniformly bounded mass supported in a fixed compact set, $\mathbf{F}$ metrizes the weak-$*$ topology \cite[2.1(19)]{Pit81}. For an open set $A \subset M$, the \emph{localized quantity} $\mathbf{F}_A(V, V')$ is defined by the same formula, with the supremum restricted to functions $f\in C_c(\mathrm{Gr}_n(A))$; it depends only on $V\llcorner A$ and $V'\llcorner A$, and $\mathbf{F}_A\leq\mathbf{F}$. For a set $\mathcal{K}\subset\mathcal{V}_n(M)$ we write $\mathbf{F}_A(V,\mathcal{K}):=\inf_{V'\in\mathcal{K}}\mathbf{F}_A(V,V')$. See \cite[Section~2]{LZ17}.
+\end{definition}
+
+\hypertarget{filling-distance}{}For fillings $E,F$ in the background metric, set
+\[
+\mathbf F(E,F):=\operatorname{Vol}(E\triangle F)+\mathbf F\bigl(V_E,V_F\bigr).
+\]
+The first term measures the symmetric difference in volume. The second compares the interior boundary varifolds. On finite-volume fillings of finite perimeter, convergence in this distance is precisely the convergence in~\ref{sw:continuity}. Zhou~\cite[\S1, Notations]{Zho20} uses the flat norm of the difference of the top-dimensional filling currents and the varifold distance of their boundaries on a closed manifold. Here the boundary varifolds are relative to the physical wall. A filling and its complement have the same mod-two relative boundary, so the flat distance $\mathcal F$ between the boundary cycles alone cannot distinguish them.
+
+\subsection{Slicing}
+
+\begin{lemma}[Coarea inequality]\label{lem:coarea}
+Let $\Omega \subset M$ be a bounded measurable set and $f\colon M \to \mathbb{R}$ a Lipschitz function. Then for almost every $t \in \mathbb{R}$, the level set $f^{-1}(t) \cap \Omega$ has finite $\mathcal{H}^n$-measure, and
+\[
+\int_{\mathbb{R}} \mathcal{H}^n(f^{-1}(t) \cap \Omega)\, dt \leq \int_\Omega |\nabla f|\, d\mathcal{H}^{n+1}.
+\]
+\end{lemma}
+
+\section{Free boundary conventions}\label{app:free-boundary}
+
+We collect the conventions at the physical boundary $\partial M$: relative cycles, the interior and free parts of the boundary of a set, traces on $\partial M$, and Fermi coordinates near $\partial M$. Throughout, perimeter is counted only in the interior of $M$.
+
+\subsection{Relative cycles}
+
+\begin{remark}[Coefficient group]\label{rmk:Z2}
+We use mod~$2$ chains, so a set and its boundary determine currents independently of ambient orientability. The compact realization for these coefficients and prescribed endpoint fillings is proved in Theorem~\ref{thm:prescribed-realization}.
+\end{remark}
+
+\begin{definition}[Relative cycles and equivalence classes]\label{def:relative-cycle}
+For subsets $A \supset B$ of $M$, the space of \emph{relative cycles} is
+\[
+\mathcal{Z}_n(A, B;\mathbb{Z}_2) := \{T \in \mathcal{R}_n(M;\mathbb{Z}_2) : \operatorname{spt}(T) \subset A, \ \operatorname{spt}(\partial T) \subset B\},
+\]
+equipped with the flat topology. The \emph{space of equivalence classes of relative cycles} is the quotient
+\[
+\mathbf{Z}_n(A, B;\mathbb{Z}_2) := \mathcal{Z}_n(A, B;\mathbb{Z}_2) / \mathcal{Z}_n(B, B;\mathbb{Z}_2).
+\]
+Two cycles $T_1, T_2 \in \mathcal{Z}_n(A, B;\mathbb{Z}_2)$ represent the same class $\tau \in \mathbf{Z}_n(A, B;\mathbb{Z}_2)$ if and only if $T_1 - T_2 \in \mathcal{Z}_n(B, B;\mathbb{Z}_2)$, i.e., $T_1 - T_2$ is supported in $B$.
+\end{definition}
+
+\begin{proposition}[Caccioppoli sets and mod~$2$ cycles]\label{prop:cacc-cycle}
+Let $\Omega \subset M$ be a measurable subset of finite volume. Then $\Omega$ is a Caccioppoli set (i.e.\ the total variation $\abs{D\chi_\Omega}(M_{\mathrm{ext}})$ of the distributional derivative of $\mathbf{1}_\Omega$ on $M_{\mathrm{ext}}$ is finite) if and only if the integration current $\llrr{\Omega} \in \mathcal{R}_{n + 1}(M; \Z_2)$ satisfies $\mass{(\partial\llrr{\Omega})} < \infty$. In this case,
+\begin{equation*}
+    \partial\llrr{\Omega} \in \mathcal{Z}_n(M, \partial M;\Z_2)
+\end{equation*}
+is a mod~$2$ relative cycle with
+\begin{equation*}
+    \abs{D\chi_\Omega}(M_{\mathrm{ext}}) = \mass{(\partial\llrr{\Omega})}.
+\end{equation*}
+The current $\partial\llrr{\Omega}$ is supported on the reduced boundary: $\partial^*\Omega \subset \operatorname{spt}(\partial\llrr{\Omega})\subset\overline{\partial^*\Omega}$, and the varifold $\abs{\partial^*\Omega}$ induced by the reduced boundary agrees with the varifold $\abs{\partial\llrr{\Omega}}$ induced by the mod~$2$ current. Moreover, $\Omega$ and its complement have the same reduced boundary in the interior of $M$: $\partial^*\Omega\cap\operatorname{int}(M)=\partial^*(M\setminus\Omega)\cap\operatorname{int}(M)$.
+\end{proposition}
+\begin{proof}
+In an oriented coordinate chart the multiplicity-one top-dimensional mod~$2$ chain of $\Omega$ is represented by its characteristic function. On overlaps a change of orientation has no effect modulo~$2$. The finite-perimeter characterization of top-dimensional sets identifies finite boundary mass with bounded variation of this function. For example, in a Euclidean chart the converse follows by slicing in each coordinate direction: the number of jumps of the one-dimensional characteristic functions is bounded in integral by the mass of the corresponding slices of the boundary chain. The BV slicing characterization then gives locally finite perimeter. The forward implication and the mass identity follow from the structure theorem below, which gives multiplicity one almost everywhere and hence the same mass after reduction modulo~$2$. These local identities give the assertion globally by exhaustion.
+
+The chain complex axiom gives $\partial(\partial\llrr{\Omega}) = \partial^2\llrr{\Omega} = 0$, so $\operatorname{spt}(\partial(\partial\llrr{\Omega})) = \varnothing \subset \partial M$ and $\partial\llrr{\Omega} \in \mathcal{Z}_n(M, \partial M; \Z_2)$.
+
+By De~Giorgi's structure theorem (Maggi~\cite[Theorem~15.9]{Mag12}, applied in coordinate charts of $M_{\mathrm{ext}}$), the total variation satisfies $\abs{D\chi_\Omega} = \mathcal{H}^n \llcorner \partial^*\Omega$, and the density $\Theta^n(\partial^*\Omega, x) = 1$ for every $x \in \partial^*\Omega$ (Maggi~\cite[Corollary~15.8]{Mag12}). Therefore
+\[
+\mass{(\partial\llrr{\Omega})} = \abs{D\chi_\Omega}(M_{\mathrm{ext}}) = \mathcal{H}^n(\partial^*\Omega),
+\]
+and $\partial^*\Omega \subset \operatorname{spt}(\partial\llrr{\Omega}) \subset \overline{\partial^*\Omega}$. Note that the current $\partial\llrr{\Omega}$ is defined by first forming the integration current and then applying $\partial$, requiring no a priori knowledge of the reduced boundary. One could alternatively define an $n$-current $\llrr{\partial^*\Omega}$ by integrating directly over $\partial^*\Omega$; De~Giorgi's structure theorem identifies the two: $\partial\llrr{\Omega} = \llrr{\partial^*\Omega}$. Throughout this paper we write $\llbracket\partial\Omega\rrbracket := \partial\llrr{\Omega}$, with the understanding that $\partial\Omega$ refers to the reduced boundary $\partial^*\Omega$ in the context of currents.
+
+Since $\partial\llrr{\Omega}$ is carried by $\partial^*\Omega$ with multiplicity one, the associated varifold $\abs{\partial\llrr{\Omega}}$ acts on $f \in C_c(\mathrm{Gr}_n(M))$ by
+\[
+\abs{\partial\llrr{\Omega}}(f) = \int_{\partial^*\Omega} f(x, T_x(\partial^*\Omega)) \, d\mathcal{H}^n(x) = \abs{\partial^*\Omega}(f),
+\]
+where $\mathrm{Gr}_n(M)$ is the Grassmannian bundle of (unoriented) $n$-planes over $M$ and $T_x(\partial^*\Omega)$ is the approximate tangent plane, which exists $\mathcal{H}^n$-a.e.\ by rectifiability.
+
+Finally, $\mathbf{1}_{M\setminus\Omega}=1-\mathbf{1}_\Omega$ on $\operatorname{int}(M)$, so the distributional derivatives of the two indicator functions agree up to sign there, and the two sets have the same reduced boundary in $\operatorname{int}(M)$.
+\end{proof}
+
+\begin{definition}[Canonical representative]\label{def:canonical-rep}
+For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$, there exists a unique representative $T \in \tau$ satisfying $T \llcorner \partial M = 0$. For any representative $S$ it is $S\llcorner\operatorname{int}(M)$: the difference is carried by the wall, and the difference of two representatives vanishing there must be zero. See Li--Zhou~\cite[Definition~3.2]{LZ17} for the integral convention and Guang--Li--Wang--Zhou~\cite[\S3.1]{GLWZ20} for the mod-two convention. This $T$ is called the \emph{canonical representative} of $\tau$. When no confusion arises, we identify $\tau$ with its canonical representative.
+\end{definition}
+
+\begin{definition}[Mass of an equivalence class]\label{def:mass-equivalence-class}
+For $\tau \in \mathbf{Z}_n(M, \partial M;\mathbb{Z}_2)$, the \emph{mass} of $\tau$ is defined as $\mathbf{M}(\tau) := \mathbf{M}(T)$, where $T$ is the canonical representative of $\tau$. Every $S\in\tau$ is the sum of $T$ and its wall restriction, whose mass measures are mutually singular. Thus $\mathbf M(\tau)=\inf_{S\in\tau}\mathbf M(S)$, as in Li--Zhou~\cite[Lemma~3.3]{LZ17} and Guang--Li--Wang--Zhou~\cite[\S3.1]{GLWZ20}.
+\end{definition}
+
+\begin{definition}[Interior boundary and free boundary part]\label{def:boundary-decomposition}
+For a measurable set $\Omega \subset M$ with $\mass{(\partial\llrr{\Omega})} < \infty$, the boundary current decomposes as
+\[
+\partial \llrr{\Omega} = \partial_I \Omega + \partial_F \Omega,
+\]
+where:
+\begin{itemize}
+    \item $\partial_I \Omega := \partial \llrr{\Omega} \llcorner \operatorname{int}(M)$ is the \emph{interior boundary}, carried by $\partial^*\Omega\cap\operatorname{int}(M)$ (its support may meet $\partial M$);
+    \item $\partial_F \Omega := \partial \llrr{\Omega} \llcorner \partial M$ is the \emph{free boundary part}, supported on $\overline{\partial^*\Omega} \cap \partial M$.
+\end{itemize}
+For a filling $E$, the interior boundary current $\partial_I E$ is carried with multiplicity one by $\partial^*E\cap\operatorname{int}(M)$. Its associated unoriented varifold is
+\[
+V_E:=|\partial_I E|.
+\]
+\end{definition}
+
+\subsection{Traces and perimeter on the boundary}
+
+\phantomsection\label{bv-trace}
+Let $u\in BV(U)$. On a Lipschitz boundary face of $U$, the \emph{interior trace} $\operatorname{Tr}_U u(x)$ is the value approached in mean from the $U$ side: for $\mathcal H^n$-almost every $x$ on the face,
+\[
+\lim_{r\downarrow0}\frac{\int_{B_r(x)\cap U}|u-\operatorname{Tr}_U u(x)|\,d\operatorname{Vol}}{\operatorname{Vol}(B_r(x)\cap U)}=0.
+\]
+For an indicator $\chi_E$, the trace is the limiting fraction of the volume on that side occupied by $E$. Across an interior face the other trace is $\operatorname{Tr}_{M\setminus\overline U}\chi_E$. On the physical wall, $\operatorname{Tr}_M\chi_E$ denotes the trace taken from inside $M$.
+
+For a set $E$ of finite perimeter, take $D\chi_E$ in $M_{\mathrm{ext}}$ after extension by zero. The outward Gauss--Green measure is $-D\chi_E$: for every smooth compactly supported field $Y$ on $M_{\mathrm{ext}}$,
+\[
+\int_E\operatorname{div}Y\,d\operatorname{Vol}
+=-\int\langle Y,dD\chi_E\rangle .
+\]
+The perimeter measure of a finite-perimeter set $E$ is $|D\chi_E|$, the total variation of its distributional derivative. Its restriction to the interior is the mass measure $\|V_E\|$ of the interior boundary varifold (Definition~\ref{def:boundary-decomposition}). This varifold mass measure gives zero mass to the physical boundary.
+The wall term of $D\chi_E$ is $(\operatorname{Tr}\chi_E)\nu_{\partial M}\,\mathcal H^n\llcorner\partial M$, with $\nu_{\partial M}$ pointing into $M$. Restricting to $\operatorname{int}(M)$ removes this term.
+
+\begin{lemma}[Relative isoperimetric inequality]\label{lem:relative-isoperimetric}
+Let $U \subset M$ be a bounded, connected, nonempty open set with smooth boundary. Then there exists $c(U) > 0$ such that for every set of finite perimeter $\Omega \subset M$,
+\begin{equation}\label{eq:rel-isoperimetric}
+\min\bigl\{\mathcal{H}^{n+1}(\Omega \cap U),\ \mathcal{H}^{n+1}(U \setminus \Omega)\bigr\}^{\frac{n}{n+1}}
+\;\leq\; c(U)\, \mass{\bigl(\partial_I \Omega \llcorner U\bigr)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Cover $U\cap\operatorname{int}(M)$ by finitely many connected coordinate patches $U_i$, each bi-Lipschitz to an open Euclidean ball. Such a cover is obtained by taking interior balls and boundary charts of $\overline U$: a smooth face gives a half-ball, and its transverse intersection with the physical boundary gives a quarter-ball. Their interiors are bi-Lipschitz to balls. The connected interior has a connected overlap graph. Indeed paths in $U$ can be moved off the physical wall in local collars. Maggi's Euclidean ball inequality~\cite[Proposition~12.37]{Mag12}, transported by the charts, gives
+\[
+ \min\{|U_i\cap\Omega|,|U_i\setminus\Omega|\}^{n/(n+1)}
+       \le C_i\,\Per(\Omega;U_i).
+\]
+All patches here are open in the interior, so this estimate charges neither a wall face nor a chart face.
+
+Choose $\delta>0$ less than half the volume of every nonempty overlap and every patch. If $\Per(\Omega;U)$ is sufficiently small, the minority phase in each patch has volume less than $\delta$. Adjacent patches then have the same majority phase, since their overlap cannot be covered by two minorities. Summing the minority volumes and using $(\sum_i v_i)^{n/(n+1)}\le\sum_i v_i^{n/(n+1)}$ gives~\eqref{eq:rel-isoperimetric}. For perimeters above this fixed threshold the bound follows by increasing $c(U)$, since the left side is at most $(|U|/2)^{n/(n+1)}$.
+\end{proof}
+
+\subsection{Boundary charts}
+
+\phantomsection\label{fermi-half-ball}
+At $p\in\partial M$, take geodesic normal coordinates $y$ on the physical boundary, centered at $p$. From the boundary point with coordinates $y$, follow the inward unit normal geodesic for distance $t\ge0$. In a sufficiently small collar, $t$ is the distance to $\partial M$. For $r>0$ within this chart, the \emph{Fermi half-ball} of radius $r$ is the image in $M$ of $\{(y,t): |y|^2+t^2<r^2,\ t\ge0\}$. Its flat face $t=0$ lies on $\partial M$.

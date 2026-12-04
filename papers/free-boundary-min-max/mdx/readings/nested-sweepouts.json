@@ -344,41 +344,26 @@
     ]
   },
   "statements/prop-nested-sweepout.mdx": {
-    "W_{\\mathrm{nest}}(U)=W(U)": "prop-width-inequalities",
-    "\\{\\Omega_t\\}_{0\\leq t\\leq1}": [
-      "statements-prop-nested-sweepout-the-original-continuous-path-of-fillings-on",
-      "Notation in Proposition 5.1",
-      "The original continuous path of fillings on the unit interval with the endpoint and support assumptions of the proposition."
-    ],
-    "A": [
-      "statements-prop-nested-sweepout-the-height-bound-for-the-original-path",
-      "Notation in Proposition 5.1",
-      "The height bound for the original path of fillings."
-    ],
+    "\\card{def-nested-sweepout}{W_{\\mathrm{nest}}(U)}=\\card{def-width}{W(U)}": "prop-width-inequalities",
     "\\eps>0": [
       "statements-prop-nested-sweepout-any-positive-excess-allowed-for-the-nested",
       "Notation in Proposition 5.1",
       "Any positive excess allowed for the nested replacement."
     ],
-    "\\{\\widetilde\\Omega_t\\}_{0\\leq t\\leq1}": [
-      "statements-prop-nested-sweepout-a-new-increasing-family-given-by-sublevels",
-      "Notation in Proposition 5.1",
-      "A new <Ref to=\"def-nested-sweepout\">increasing family</Ref> given by sublevels of one Morse function."
-    ],
-    "A+\\eps": [
-      "statements-prop-nested-sweepout-its-largest-perimeter-is-at-most-the",
-      "Notation in Proposition 5.1",
-      "Its largest perimeter is at most the original height bound plus the specified excess."
-    ],
-    "\\widetilde\\Omega_0\\subset\\Omega_0": [
+    "\\widetilde A\\subseteq A": [
       "statements-prop-nested-sweepout-the-new-initial-filling-is-contained-in",
       "Notation in Proposition 5.1",
       "The new initial filling is contained in the old initial filling."
     ],
-    "\\Omega_1\\subset\\widetilde\\Omega_1": [
+    "B\\subseteq\\widetilde B": [
       "statements-prop-nested-sweepout-the-new-terminal-filling-contains-the-old",
       "Notation in Proposition 5.1",
       "The new terminal filling contains the old terminal filling."
+    ],
+    "\\card{statements-prop-nested-sweepout-the-new-initial-filling-is-contained-in}{\\widetilde A\\subseteq A},\\qquad\n\\card{statements-prop-nested-sweepout-the-new-terminal-filling-contains-the-old}{B\\subseteq\\widetilde B},\\qquad\n\\card{path-height}{\\mathcal H}\\bigl(\\card{filling-path}{\\Omega_{\\widetilde A}^{\\widetilde B}}\\bigr)\n\\leq \\card{path-height}{\\mathcal H}\\bigl(\\card{filling-path}{\\Omega_A^B}\\bigr)+\\eps.": [
+      "statements-prop-nested-sweepout-its-largest-perimeter-is-at-most-the",
+      "Notation in Proposition 5.1",
+      "The replacement starts inside $A$ and ends around $B$, and its <Ref to=\"path-height\">height</Ref> exceeds that of the input path by at most $\\eps$."
     ]
   },
   "statements/lem-endpoint-connector.mdx": {

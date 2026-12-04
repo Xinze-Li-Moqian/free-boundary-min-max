@@ -39,7 +39,6 @@
     "\\mathcal H^n": "notes-introduction-hausdorff-area",
     "\\mathbb Z_2": "rmk-Z2",
     "\\mathcal{H}^n": "notes-introduction-hausdorff-area",
-    "\\Omega=\\{\\Omega_t\\}": "def-sweepout",
     "\\Gamma_t": "notes-preliminaries-sweepout-slice",
     "W_\\partial(U)": "def-relative-sweepout",
     "\\Per(\\Omega_t;U)": "def-relative-perimeter",
@@ -65,7 +64,7 @@
     "U": [
       "notes-preliminaries-sweepout-domain",
       "Sweepout domain",
-      "The bounded open region to be swept out. Definition 2.20 uses bounded openness. The compact-manifold arguments through Section 6 take a nonempty proper domain with smooth boundary."
+      "The bounded open region to be swept out. <Ref to=\"def-sweepout\" /> uses bounded openness. The compact-manifold arguments through Section 6 take a nonempty proper domain with smooth boundary."
     ],
     "(n+1)": [
       "notes-preliminaries-ambient-dimension",
@@ -259,16 +258,6 @@
       "Topological boundary of a time filling",
       "For a smooth open time filling this agrees up to zero hypersurface area with the <Ref to=\"notes-preliminaries-sweepout-slice\">slice</Ref>."
     ],
-    "\\{\\Gamma_t\\}": [
-      "notes-preliminaries-slice-family",
-      "Slice family",
-      "The time-indexed family of <Ref to=\"notes-preliminaries-sweepout-slice\">reduced interior boundaries</Ref> of the fillings."
-    ],
-    "\\mathcal H(\\Omega)=\\max_t\\mathcal H^n(\\Gamma_t)": [
-      "notes-preliminaries-height-of-a-slice-family",
-      "Height from the boundary slices",
-      "Use the height of the associated filling family, the maximum <Ref to=\"def-relative-perimeter\">relative perimeter</Ref> over time."
-    ],
     "\\widehat\\Omega_t": [
       "notes-preliminaries-decorated-filling",
       "Decorated filling",
@@ -305,30 +294,15 @@
       "The mass of the interior face equals the area of the relative boundary and is strictly positive for the smooth domain under consideration."
     ],
     "\\Sigma": "statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have",
-    "D\\chi_E": [
-      "indicator-distributional-derivative",
-      "Distributional derivative",
-      "Take the vector-valued derivative of the indicator extended by zero. Its total variation on the ambient interior gives the <Ref to=\"def-relative-perimeter\">relative perimeter</Ref>."
-    ],
-    "-D\\chi_E": [
-      "outward-gauss-green-measure",
-      "Outward Gauss–Green measure",
-      "Orient the normal out of the filling. The resulting vector measure is the negative of the <Ref to=\"indicator-distributional-derivative\">distributional derivative</Ref>."
-    ],
-    "Y": [
-      "gauss-green-test-field",
-      "Gauss–Green test field",
-      "A smooth field with compact support in the boundaryless extension. Its normal component on the physical wall may be nonzero."
-    ],
-    "\\int_E\\operatorname{div}Y\\,d\\operatorname{Vol}\n=-\\int\\langle Y,dD\\chi_E\\rangle .": [
-      "gauss-green-flux",
-      "Flux of the zero-extended filling",
-      "Integrating divergence over the filling pairs the test field with the <Ref to=\"outward-gauss-green-measure\">outward normal measure</Ref>, including the trace on the wall."
-    ],
     "(\\Tr{M}\\chi_E)\\nu_{\\partial M}\\,\\mathcal H^n\\llcorner\\partial M": [
       "zero-extension-wall-term",
       "Wall term of the zero extension",
       "Multiplying wall area by the <Ref to=\"bv-trace\">interior trace</Ref> and the inward wall normal gives the wall restriction of the <Ref to=\"indicator-distributional-derivative\">distributional derivative</Ref>. The <Ref to=\"def-boundary-decomposition\">interior boundary</Ref> omits it."
+    ],
+    "(U, \\partial_F U)": [
+      "statements-def-sweepout-the-domain-together-with-its-closed-wall",
+      "Notation in Definition 2.9",
+      "The domain together with its closed wall face is the pair being swept."
     ]
   },
   "statements/def-F-metric.mdx": {
@@ -339,7 +313,7 @@
     ],
     "V,V'\\in\\mathcal V_n(M)": [
       "statements-def-F-metric-two-radon-measures-on-the-bundle-of",
-      "Notation in Definition 2.15",
+      "Notation in Definition A.3",
       "Two Radon measures on the bundle of unoriented hypersurface planes, compared using the same family of test functions."
     ],
     "\\mathcal V_n(M)": "def-varifold",
@@ -351,7 +325,7 @@
     ],
     "A \\subset M": [
       "statements-def-F-metric-an-open-region-on-which-to-localize",
-      "Notation in Definition 2.15",
+      "Notation in Definition A.3",
       "An open region on which to localize the varifold comparison."
     ],
     "\\mathbf{F}_A(V, V')": [
@@ -361,28 +335,28 @@
     ],
     "f\\in C_c(\\mathrm{Gr}_n(A))": [
       "statements-def-F-metric-compactly-supported-continuous-test-functions-on-planes",
-      "Notation in Definition 2.15",
+      "Notation in Definition A.3",
       "Compactly supported continuous test functions on planes based in the open region."
     ],
     "V\\llcorner A": [
       "statements-def-F-metric-restrict-the-varifold-to-planes-whose-base",
-      "Notation in Definition 2.15",
+      "Notation in Definition A.3",
       "Restrict the varifold to planes whose base point lies in the open region."
     ],
     "V'\\llcorner A": "statements-def-F-metric-restrict-the-varifold-to-planes-whose-base",
     "\\mathbf{F}_A\\leq\\mathbf{F}": [
       "statements-def-F-metric-restricting-the-supremum-to-local-tests-makes",
-      "Notation in Definition 2.15",
+      "Notation in Definition A.3",
       "Restricting the supremum to local tests makes the localized quantity at most the global one."
     ],
     "\\mathcal{K}\\subset\\mathcal{V}_n(M)": [
       "statements-def-F-metric-a-set-of-varifolds-to-which-distance",
-      "Notation in Definition 2.15",
+      "Notation in Definition A.3",
       "A set of varifolds to which distance is measured in the chosen region."
     ],
     "\\mathbf{F}_A(V,\\mathcal{K}):=\\inf_{V'\\in\\mathcal{K}}\\mathbf{F}_A(V,V')": [
       "statements-def-F-metric-take-the-infimum-of-the-localized-distances",
-      "Notation in Definition 2.15",
+      "Notation in Definition A.3",
       "Take the infimum of the localized distances from the given varifold to every member of the set."
     ]
   },
@@ -401,7 +375,7 @@
     ],
     "\\partial^*E\\cap\\operatorname{int}(M)": [
       "statements-def-boundary-decomposition-this-rectifiable-set-carries-the-interior-boundary",
-      "Notation in Definition 2.7",
+      "Notation in Definition B.6",
       "This rectifiable set carries the <Ref to=\"statements-def-boundary-decomposition-interior-boundary-current\">interior boundary current</Ref> with multiplicity one."
     ],
     "\\partial M": "notes-introduction-physical-boundary",
@@ -412,7 +386,7 @@
     ],
     "\\overline{\\partial^*E} \\cap \\partial M": [
       "statements-def-boundary-decomposition-this-intersection-contains-the-support-of-the",
-      "Notation in Definition 2.7",
+      "Notation in Definition B.6",
       "This intersection contains the support of the wall part. It may include edge points of zero hypersurface area."
     ],
     "E": "notes-preliminaries-caccioppoli-set",
@@ -437,12 +411,12 @@
     ],
     "\\{e_i\\}": [
       "statements-def-first-variation-an-orthonormal-basis-of-the-tangent-plane",
-      "Notation in Definition 2.13",
+      "Notation in Definition A.2",
       "An orthonormal basis of the tangent plane used to compute its divergence."
     ],
     "S": [
       "statements-def-first-variation-the-unoriented-plane-along-which-the-differential",
-      "Notation in Definition 2.13",
+      "Notation in Definition A.2",
       "The unoriented plane along which the differential of the vector field is traced."
     ]
   },
@@ -464,7 +438,7 @@
     "U": "notes-preliminaries-sweepout-domain",
     "\\theta > 0": [
       "statements-def-good-sweepout-a-positive-length-of-both-endpoint-time",
-      "Notation in Definition 2.24",
+      "Notation in Definition 2.13",
       "A positive length of both endpoint time collars on which the perimeter bound must hold."
     ]
   },
@@ -476,12 +450,12 @@
     ],
     "\\{\\Omega_t\\}_{t\\in[a,b]}": [
       "statements-def-nested-sweepout-a-family-of-open-fillings-indexed-by",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "A family of open fillings indexed by the indicated closed time interval."
     ],
     "a \\leq s \\leq t \\leq b": [
       "statements-def-nested-sweepout-the-monotonicity-condition-is-imposed-on-every",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "The monotonicity condition is imposed on every ordered pair of times, including the endpoints."
     ],
     "\\partial": "def-boundary-transverse",
@@ -492,45 +466,45 @@
     ],
     "a": [
       "statements-def-nested-sweepout-the-initial-height-must-be-regular-for",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "The initial height must be regular for the function and its restriction to the wall."
     ],
     "b": [
       "statements-def-nested-sweepout-the-final-height-must-be-regular-for",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "The final height must be regular for the function and its restriction to the wall."
     ],
     "f": [
       "statements-def-nested-sweepout-one-proper-real-valued-boundary-transverse-morse-function-bounded",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "One proper real-valued <Ref to=\"def-boundary-transverse\">boundary-transverse Morse function</Ref>, bounded below, generates the entire family."
     ],
     "f|_{\\partial M}": [
       "statements-def-nested-sweepout-restrict-the-defining-morse-function-to-the",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "Restrict the defining Morse function to the physical boundary to test endpoint regularity there."
     ],
     "\\Gamma_t": "notes-preliminaries-sweepout-slice",
     "f^{-1}(t)\\cap\\operatorname{int}(M)": [
       "statements-def-nested-sweepout-the-interior-portion-of-the-morse-level",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "The interior portion of the Morse level agrees with the reduced slice up to zero hypersurface area."
     ],
     "\\mathcal H^n": "notes-introduction-hausdorff-area",
     "\\Omega_a": [
       "statements-def-nested-sweepout-the-initial-strict-sublevel-has-smooth-boundary",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "The initial strict sublevel has smooth boundary."
     ],
     "\\Omega_b": [
       "statements-def-nested-sweepout-the-final-strict-sublevel-has-smooth-boundary",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "The final strict sublevel has smooth boundary."
     ],
     "U": "notes-preliminaries-sweepout-domain",
     "\\mathcal S_I^{\\mathrm{nest}}(U)": [
       "statements-def-nested-sweepout-the-collection-of-all-nested-sweepouts-of",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "The collection of all <Ref to=\"def-nested-sweepout\">nested sweepouts</Ref> of the given domain."
     ],
     "W_{\\mathrm{nest}}(U) := \\inf_{\\Omega\\in\\mathcal S_I^{\\mathrm{nest}}(U)}\\mathcal H(\\Omega)": [
@@ -540,52 +514,52 @@
     ],
     "s a_-(y,s)": [
       "statements-def-nested-sweepout-the-first-defining-function-is-collar-distance",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "The first defining function is collar distance times its smooth positive slope factor after shifting the common level to zero."
     ],
     "s a_+(y,s)": [
       "statements-def-nested-sweepout-the-second-defining-function-has-its-own",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "The second defining function has its own positive slope factor on the other side of the same junction."
     ],
     "a_\\pm>0": [
       "statements-def-nested-sweepout-both-collar-slope-factors-are-strictly-positive",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "Both collar slope factors are strictly positive."
     ],
     "cs": [
       "statements-def-nested-sweepout-match-each-defining-function-to-the-same",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "Match each defining function to the same positive linear profile close to the junction."
     ],
     "\\log|s|": [
       "statements-def-nested-sweepout-use-logarithmic-collar-distance-as-the-cutoff",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "Use logarithmic collar distance as the cutoff variable to keep the scale-weighted cutoff derivative small."
     ],
     "|s\\chi'(s)|": [
       "statements-def-nested-sweepout-multiplying-the-cutoff-derivative-by-the-absolute",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "Multiplying the cutoff derivative by the absolute collar distance gives a quantity that can be made arbitrarily small."
     ],
     "O(|s|)": [
       "statements-def-nested-sweepout-tangential-derivatives-are-bounded-by-a-constant",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "Tangential derivatives are bounded by a constant times absolute collar distance, so the level graphs approach the common face."
     ],
     "C^1": [
       "statements-def-nested-sweepout-the-nearby-level-graphs-converge-with-their",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "The nearby level graphs converge with their first derivatives to the common face."
     ],
     "\\Omega_s \\subseteq \\Omega_t": [
       "statements-def-nested-sweepout-earlier-fillings-are-contained-in-later-fillings",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "Earlier fillings are contained in later fillings throughout this interval."
     ],
     "I=[0,1]": [
       "statements-def-nested-sweepout-normalize-a-nested-sweepout-to-the-closed",
-      "Notation in Definition 2.25",
+      "Notation in Definition 2.14",
       "Normalize a nested sweepout to the closed unit interval."
     ]
   },
@@ -602,33 +576,33 @@
     ],
     "A \\supset B": [
       "statements-def-relative-cycle-the-first-set-supports-the-current-and",
-      "Notation in Definition 2.3",
+      "Notation in Definition B.2",
       "The first set supports the current and contains the second set on which its boundary is allowed."
     ],
     "M": "notes-preliminaries-ambient-space",
     "T_1, T_2 \\in \\mathcal{Z}_n(A, B;\\mathbb{Z}_2)": [
       "statements-def-relative-cycle-two-rectifiable-relative-cycle-representatives-with-the",
-      "Notation in Definition 2.3",
+      "Notation in Definition B.2",
       "Two rectifiable relative cycle representatives with the specified support and boundary constraints."
     ],
     "\\tau \\in \\mathbf{Z}_n(A, B;\\mathbb{Z}_2)": [
       "statements-def-relative-cycle-a-class-in-the-relative-quotient",
-      "Notation in Definition 2.3",
+      "Notation in Definition B.2",
       "A class in the <Ref to=\"statements-def-relative-cycle-relative-cycle-quotient\">relative quotient</Ref>."
     ],
     "T_1 - T_2 \\in \\mathcal{Z}_n(B, B;\\mathbb{Z}_2)": [
       "statements-def-relative-cycle-two-representatives-define-the-same-class-precisely",
-      "Notation in Definition 2.3",
+      "Notation in Definition B.2",
       "Two representatives define the same class precisely when their difference is carried by the second set."
     ],
     "T_1 - T_2": [
       "statements-def-relative-cycle-the-mod-two-difference-whose-support-tests-equivalence",
-      "Notation in Definition 2.3",
+      "Notation in Definition B.2",
       "The mod-two difference whose support tests equivalence of the two representatives."
     ],
     "B": [
       "statements-def-relative-cycle-the-subset-on-which-supported-chains-become",
-      "Notation in Definition 2.3",
+      "Notation in Definition B.2",
       "The subset on which supported chains become zero after taking the quotient."
     ]
   },
@@ -641,12 +615,12 @@
     "\\partial_I E": "statements-def-boundary-decomposition-interior-boundary-current",
     "\\partial_I E \\llcorner \\partial M = 0": [
       "statements-def-relative-perimeter-the-interior-boundary-current-has-zero-restriction",
-      "Notation in Definition 2.8",
+      "Notation in Definition 2.2",
       "The interior boundary current has zero restriction to the physical wall, as required of the canonical representative."
     ],
     "\\partial_F E \\in \\mathcal{Z}_n(\\partial M, \\partial M; \\Z_2)": [
       "statements-def-relative-perimeter-the-wall-part-is-a-relative-cycle",
-      "Notation in Definition 2.8",
+      "Notation in Definition 2.2",
       "The wall part is a relative cycle carried by the wall and disappears in the relative quotient."
     ],
     "\\begin{aligned}\n\\Per(E)&:=\\mathbf M(\\partial_I E)=\\|V_E\\|(M),\\\\\n\\Per(E;B)&:=\\|V_E\\|(B)=|D\\chi_E|(B\\cap\\operatorname{int}(M)).\n\\end{aligned}": [
@@ -674,27 +648,27 @@
     "\\partial U": "notes-introduction-relative-topological-boundary",
     "f|_{\\partial U}": [
       "statements-def-relative-sweepout-restrict-the-defining-function-to-the-relative",
-      "Notation in Definition 2.26",
+      "Notation in Definition 2.15",
       "Restrict the defining function to the relative boundary for the general-position condition, including its edge."
     ],
     "\\mathcal{H}^n(\\Gamma_t\\cap\\partial U)=0": [
       "statements-def-relative-sweepout-every-slice-gives-the-relative-boundary-of",
-      "Notation in Definition 2.26",
+      "Notation in Definition 2.15",
       "Every slice gives the relative boundary of the domain zero hypersurface area."
     ],
     "t": [
       "statements-def-relative-sweepout-the-zero-area-condition-and-continuity-of-the",
-      "Notation in Definition 2.26",
+      "Notation in Definition 2.15",
       "The zero-area condition and continuity of the inside area apply at every sweepout time."
     ],
     "t\\mapsto\\mathcal{H}^n(\\Gamma_t\\cap U)": [
       "statements-def-relative-sweepout-the-slice-area-restricted-to-the-open",
-      "Notation in Definition 2.26",
+      "Notation in Definition 2.15",
       "The slice area restricted to the open domain varies continuously under the stated general-position condition."
     ],
     "\\{\\Gamma_t\\cap U\\}": [
       "statements-def-relative-sweepout-the-relative-slices-are-the-intersections-of",
-      "Notation in Definition 2.26",
+      "Notation in Definition 2.15",
       "The relative slices are the intersections of the full reduced interior slices with the open domain."
     ]
   },
@@ -715,22 +689,22 @@
     "\\mathcal{H}^n": "notes-introduction-hausdorff-area",
     "E \\subset M": [
       "statements-lem-coarea-a-bounded-measurable-region-on-which-the",
-      "Notation in Lemma 2.10",
+      "Notation in Lemma A.4",
       "A bounded measurable region on which the gradient is integrated."
     ],
     "f\\colon M \\to \\mathbb{R}": [
       "statements-lem-coarea-a-real-valued-lipschitz-function-whose-level-areas",
-      "Notation in Lemma 2.10",
+      "Notation in Lemma A.4",
       "A real-valued Lipschitz function whose level areas enter the <Ref to=\"statements-lem-coarea-coarea-bound\">coarea bound</Ref>."
     ],
     "t \\in \\mathbb{R}": [
       "statements-lem-coarea-the-real-level-parameter-finiteness-of-the",
-      "Notation in Lemma 2.10",
+      "Notation in Lemma A.4",
       "The real level parameter. Finiteness of the section area holds for almost every such value."
     ],
     "f^{-1}(t) \\cap E": [
       "statements-lem-coarea-the-part-of-the-chosen-level-lying",
-      "Notation in Lemma 2.10",
+      "Notation in Lemma A.4",
       "The part of the chosen level lying in the measurable region."
     ]
   },
@@ -765,13 +739,13 @@
     "\\llrr{E} \\in \\mathcal{R}_{n + 1}(M; \\Z_2)": "notes-preliminaries-filling-current",
     "\\mass{(\\partial\\llrr{E})} < \\infty": [
       "statements-prop-cacc-cycle-the-full-boundary-current-of-the-filling",
-      "Notation in Proposition 2.4",
+      "Notation in Proposition B.3",
       "The full boundary current of the filling has finite mass in the extension."
     ],
     "\\partial\\llrr{E}": "notes-preliminaries-full-boundary-current",
     "\\partial^*E \\subset \\operatorname{spt}(\\partial\\llrr{E})\\subset\\overline{\\partial^*E}": [
       "statements-prop-cacc-cycle-the-support-of-the-boundary-current-contains",
-      "Notation in Proposition 2.4",
+      "Notation in Proposition B.3",
       "The support of the boundary current contains the reduced boundary and lies in its closure."
     ],
     "\\abs{\\partial^*E}": [
@@ -783,7 +757,7 @@
     "M": "notes-preliminaries-ambient-space",
     "\\partial^*E\\cap\\operatorname{int}(M)=\\partial^*(M\\setminus E)\\cap\\operatorname{int}(M)": [
       "statements-prop-cacc-cycle-taking-the-complement-preserves-the-reduced-boundary",
-      "Notation in Proposition 2.4",
+      "Notation in Proposition B.3",
       "Taking the complement preserves the reduced boundary in the ambient interior."
     ]
   },
@@ -809,17 +783,17 @@
     "\\mathbf{M}([T_t]) = \\Per(\\Omega_t)": "notes-preliminaries-slice-area-and-perimeter",
     "t": [
       "statements-prop-sweepout-cycle-the-time-at-which-the-boundary-cycle",
-      "Notation in Proposition 2.23",
+      "Notation in Proposition 2.12",
       "The time at which the boundary cycle is evaluated."
     ],
     "[T_t]": [
       "statements-prop-sweepout-cycle-the-relative-class-of-the-full-boundary",
-      "Notation in Proposition 2.23",
+      "Notation in Proposition 2.12",
       "The relative class of the full boundary at the indicated time."
     ],
     "t\\mapsto\\mathbf{M}([T_t])": [
       "statements-prop-sweepout-cycle-the-time-dependent-mass-of-the-relative-cycle",
-      "Notation in Proposition 2.23",
+      "Notation in Proposition 2.12",
       "The time-dependent mass of the relative cycle is the continuous perimeter of the time filling."
     ],
     "\\Phi": "statements-prop-sweepout-cycle-boundary-map-of-a-sweepout"
@@ -834,14 +808,14 @@
     "E": "notes-preliminaries-filling-domain",
     "\\mathcal H^n(\\partial M\\cap\\overline E)<\\infty": [
       "statements-rem-free-boundary-cost-the-part-of-the-wall-in-the",
-      "Notation in Remark 2.9",
+      "Notation in Remark 2.3",
       "The part of the wall in the closure of this bounded filling has finite hypersurface area."
     ],
     "M_{\\mathrm{ext}}": "notes-preliminaries-boundaryless-extension",
     "\\Per(E)": "def-relative-perimeter",
     "\\Per_{b}(E)": [
       "statements-rem-free-boundary-cost-compute-the-relative-perimeter-with-the-metric",
-      "Notation in Remark 2.9",
+      "Notation in Remark 2.3",
       "Compute the <Ref to=\"def-relative-perimeter\">relative perimeter</Ref> with the metric in the subscript."
     ],
     "b": "riemannian-metric",
@@ -852,7 +826,7 @@
     ],
     "A": [
       "statements-rem-free-boundary-cost-restrict-both-sides-of-the-perimeter-inequality",
-      "Notation in Remark 2.9",
+      "Notation in Remark 2.3",
       "Restrict both sides of the perimeter inequality to the same open measurement region."
     ]
   },
@@ -875,7 +849,7 @@
     "\\{\\Omega_t\\}": "def-sweepout",
     "x\\in\\operatorname{int}(M)": [
       "proofs-lem-good-set-existence-the-fixed-center-of-the-ball-lies",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The fixed center of the ball lies in the ambient interior."
     ],
     "x": "proofs-lem-good-set-existence-the-fixed-center-of-the-ball-lies",
@@ -886,12 +860,12 @@
     ],
     "D": [
       "proofs-lem-good-set-existence-choose-a-ball-with-compact-closure-in",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "Choose a ball with compact closure in the ambient interior. Every sweepout of the constructed domain must bisect it."
     ],
     "d_x": [
       "proofs-lem-good-set-existence-the-ambient-distance-from-the-center-of",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The ambient distance from the center of the fixed interior ball."
     ],
     "\\varrho\\colon M\\to\\mathbb{R}": [
@@ -901,120 +875,120 @@
     ],
     "\\varrho": [
       "proofs-lem-good-set-existence-a-smooth-proper-approximation-to-the-distance",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "A smooth proper approximation to the distance from the center, with the stated uniform error and gradient bounds."
     ],
     "|\\varrho-d_x|\\leq1": [
       "proofs-lem-good-set-existence-the-smoothed-distance-differs-pointwise-from-the",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The smoothed distance differs pointwise from the distance function by at most one."
     ],
     "|\\nabla\\varrho|\\leq2": [
       "proofs-lem-good-set-existence-the-gradient-of-the-smoothed-distance-has",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The gradient of the smoothed distance has length at most two."
     ],
     "\\{\\varrho<S\\}\\subset B_{S+1}(x)": [
       "proofs-lem-good-set-existence-every-point-of-this-sublevel-lies-in",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "Every point of this sublevel lies in the concentric ball of radius one greater than the sublevel height."
     ],
     "S > 0": [
       "proofs-lem-good-set-existence-a-large-upper-level-chosen-using-the",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "A large upper level chosen using the <Ref to=\"statements-lem-good-set-existence-sublinear-volume-growth\">sublinear growth hypothesis</Ref>."
     ],
     "S": "proofs-lem-good-set-existence-a-large-upper-level-chosen-using-the",
     "\\mathcal{H}^{n+1}(B_{S+1}(x))\\leq\\frac{C_I}{40}S": [
       "proofs-lem-good-set-existence-the-selected-ball-volume-is-at-most",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The selected ball volume is at most one fortieth of the bisecting cost times the upper level."
     ],
     "(S/2,S)": [
       "proofs-lem-good-set-existence-the-interval-in-which-coarea-supplies-a",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The interval in which coarea supplies a small-area regular level."
     ],
     "C_I/10": [
       "proofs-lem-good-set-existence-one-tenth-of-the-positive-cost-of",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "One tenth of the positive <Ref to=\"proofs-lem-good-set-existence-cost-of-bisecting-the-interior-ball\">cost of bisecting the test ball</Ref>."
     ],
     "R\\in(S/2,S)": [
       "proofs-lem-good-set-existence-choose-the-regular-radius-strictly-between-half",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "Choose the regular radius strictly between half the upper level and the upper level."
     ],
     "\\varrho|_{\\partial M}": [
       "proofs-lem-good-set-existence-restrict-the-smoothed-distance-to-the-physical",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "Restrict the smoothed distance to the physical wall to impose regularity there as well."
     ],
     "R-1>\\rho_0+\\dist(x,\\partial M)": [
       "proofs-lem-good-set-existence-the-chosen-radius-is-large-enough-to",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The chosen radius is large enough to include the test ball and reach the physical wall."
     ],
     "U": [
       "proofs-lem-good-set-existence-the-component-of-the-selected-strict-sublevel",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The component of the selected strict sublevel containing the interior test ball."
     ],
     "\\{\\varrho<R\\}": [
       "proofs-lem-good-set-existence-the-strict-sublevel-of-the-smoothed-distance",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The strict sublevel of the smoothed distance at the chosen regular radius."
     ],
     "\\varrho^{-1}(R)": [
       "proofs-lem-good-set-existence-the-regular-level-containing-the-interior-face",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The regular level containing the interior face of the selected component."
     ],
     "\\mathbf{M}(\\partial_I U) \\leq C_I/10": [
       "proofs-lem-good-set-existence-its-interior-face-mass-is-at-most",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "Its interior face mass is at most one tenth of the cost of bisecting the test ball."
     ],
     "B_{R-1}(x)": [
       "proofs-lem-good-set-existence-the-concentric-ball-of-radius-one-less",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The concentric ball of radius one less than the chosen level is contained in the sublevel."
     ],
     "D\\subset U": [
       "proofs-lem-good-set-existence-the-component-defining-the-domain-contains-the",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The component defining the domain contains the entire test ball."
     ],
     "\\overline U\\cap\\partial M\\neq\\varnothing": "notes-abstract-wall-contact",
     "W_\\partial(U)\\geq C_I": [
       "proofs-lem-good-set-existence-every-relative-sweepout-must-pay-at-least",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "Every relative sweepout must pay at least the positive cost of bisecting the test ball."
     ],
     "t\\mapsto\\mathcal{H}^{n+1}(\\Omega_t\\cap D)": [
       "proofs-lem-good-set-existence-the-volume-of-the-test-ball-occupied",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "The volume of the test ball occupied by the time filling varies continuously."
     ],
     "0": [
       "proofs-lem-good-set-existence-initial-occupied-volume-in-the-test-ball",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "Initial occupied volume in the test ball."
     ],
     "\\mathcal{H}^{n+1}(D)": [
       "proofs-lem-good-set-existence-final-occupied-volume-equals-the-entire-test-ball",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "Final occupied volume equals the entire test-ball volume."
     ],
     "t": [
       "proofs-lem-good-set-existence-a-time-at-which-the-filling-occupies",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "A time at which the filling occupies exactly half the test ball."
     ],
     "\\Omega_t": "notes-preliminaries-time-filling",
     "\\mathcal{H}^n(\\Gamma_t\\cap U)\\geq\\Per(\\Omega_t;D)\\geq C_I": [
       "proofs-lem-good-set-existence-at-the-bisecting-time-the-slice-area",
-      "In the proof of Lemma 2.29",
+      "In the proof of Lemma 2.18",
       "At the bisecting time the slice area in the domain dominates the perimeter inside the test ball, which is at least the bisecting cost."
     ],
     "\\mathbf{M}(\\partial_I U) \\leq \\frac{1}{10} W_\\partial(U)": "def-good-set"
@@ -1027,40 +1001,40 @@
     ],
     "U\\cap\\operatorname{int}(M)": [
       "proofs-lem-relative-isoperimetric-the-part-of-the-domain-off-the",
-      "In the proof of Lemma 2.11",
+      "In the proof of Lemma B.7",
       "The part of the domain off the ambient wall, covered by interior and boundary patches."
     ],
     "U_i": [
       "proofs-lem-relative-isoperimetric-a-member-of-the-finite-patch-cover",
-      "In the proof of Lemma 2.11",
+      "In the proof of Lemma B.7",
       "A member of the finite patch cover, with its own local isoperimetric constant."
     ],
     "\\overline U": [
       "proofs-lem-relative-isoperimetric-the-closure-covered-by-the-finite-system",
-      "In the proof of Lemma 2.11",
+      "In the proof of Lemma B.7",
       "The closure covered by the finite system of local charts."
     ],
     "U": [
       "proofs-lem-relative-isoperimetric-the-connected-domain-in-the-relative-isoperimetric",
-      "In the proof of Lemma 2.11",
+      "In the proof of Lemma B.7",
       "The connected domain in the <Ref to=\"eq-rel-isoperimetric\">relative isoperimetric inequality</Ref>."
     ],
     "\\delta>0": [
       "proofs-lem-relative-isoperimetric-choose-a-positive-minority-volume-threshold-below-half",
-      "In the proof of Lemma 2.11",
+      "In the proof of Lemma B.7",
       "Choose a positive minority-volume threshold below half the volume of every patch and every nonempty overlap."
     ],
     "\\delta": "proofs-lem-relative-isoperimetric-choose-a-positive-minority-volume-threshold-below-half",
     "\\Per(E;U)": "def-relative-perimeter",
     "(\\sum_i v_i)^{n/(n+1)}\\le\\sum_i v_i^{n/(n+1)}": [
       "proofs-lem-relative-isoperimetric-the-exponent-lies-between-zero-and-one",
-      "In the proof of Lemma 2.11",
+      "In the proof of Lemma B.7",
       "The exponent lies between zero and one, so raising the sum of <Ref to=\"lem-relative-isoperimetric\">minority volumes</Ref> to this power costs at most the sum of the separate powers."
     ],
     "c(U)": "statements-lem-relative-isoperimetric-isoperimetric-constant",
     "(|U|/2)^{n/(n+1)}": [
       "proofs-lem-relative-isoperimetric-half-the-total-domain-volume-raised-to",
-      "In the proof of Lemma 2.11",
+      "In the proof of Lemma B.7",
       "Half the total domain volume raised to the displayed power bounds the minority term for any filling."
     ]
   },
@@ -1081,62 +1055,62 @@
     "E": "notes-preliminaries-caccioppoli-set",
     "\\partial(\\partial\\llrr{E}) = \\partial^2\\llrr{E} = 0": [
       "proofs-prop-cacc-cycle-the-boundary-of-a-boundary-current-vanishes",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "The boundary of a boundary current vanishes."
     ],
     "\\operatorname{spt}(\\partial(\\partial\\llrr{E})) = \\varnothing \\subset \\partial M": [
       "proofs-prop-cacc-cycle-the-zero-current-has-empty-support-so",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "The zero current has empty support, so its support lies on the wall as required."
     ],
     "\\partial\\llrr{E} \\in \\mathcal{Z}_n(M, \\partial M; \\Z_2)": "statements-prop-cacc-cycle-cycle-of-a-filling",
     "M_{\\mathrm{ext}}": "notes-preliminaries-boundaryless-extension",
     "\\abs{D\\chi_E} = \\mathcal{H}^n \\llcorner \\partial^*E": [
       "proofs-prop-cacc-cycle-the-total-variation-measure-of-the-indicator",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "The total variation measure of the indicator is hypersurface area restricted to the reduced boundary."
     ],
     "\\Theta^n(\\partial^*E, x) = 1": [
       "proofs-prop-cacc-cycle-the-reduced-boundary-has-density-one-at",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "The reduced boundary has density one at its reduced-boundary points."
     ],
     "x \\in \\partial^*E": [
       "proofs-prop-cacc-cycle-a-point-of-the-reduced-boundary-used",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "A point of the reduced boundary used in the density argument."
     ],
     "\\partial^*E \\subset \\operatorname{spt}(\\partial\\llrr{E}) \\subset \\overline{\\partial^*E}": "statements-prop-cacc-cycle-the-support-of-the-boundary-current-contains",
     "\\partial\\llrr{E}": "notes-preliminaries-full-boundary-current",
     "\\partial": [
       "proofs-prop-cacc-cycle-the-current-boundary-operator-used-on-the",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "The current boundary operator used on the top-dimensional filling."
     ],
     "n": [
       "proofs-prop-cacc-cycle-dimension-of-the-rectifiable-boundary-current",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "Dimension of the rectifiable boundary current."
     ],
     "\\llrr{\\partial^*E}": [
       "proofs-prop-cacc-cycle-mod-two-current-carried-with-multiplicity-one-by",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "Mod-two current carried with multiplicity one by the reduced boundary."
     ],
     "\\partial^*E": "notes-preliminaries-reduced-boundary",
     "\\partial\\llrr{E} = \\llrr{\\partial^*E}": [
       "proofs-prop-cacc-cycle-the-full-boundary-current-is-the-mod-two",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "The full boundary current is the mod-two multiplicity-one current of the reduced boundary."
     ],
     "\\llbracket\\partial E\\rrbracket := \\partial\\llrr{E}": [
       "proofs-prop-cacc-cycle-this-bracket-notation-denotes-the-boundary-of",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "This bracket notation denotes the boundary of the filling current, even for a nonsmooth filling."
     ],
     "\\partial E": [
       "proofs-prop-cacc-cycle-the-boundary-symbol-in-the-current-convention",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "The boundary symbol in the current convention is interpreted through the filling current."
     ],
     "\\abs{\\partial\\llrr{E}}": "proofs-prop-cacc-cycle-varifold-of-the-reduced-boundary",
@@ -1144,12 +1118,12 @@
     "M": "notes-preliminaries-ambient-space",
     "T_x(\\partial^*E)": [
       "proofs-prop-cacc-cycle-the-approximate-tangent-plane-to-the-reduced",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "The approximate tangent plane to the reduced boundary at this point."
     ],
     "\\mathbf{1}_{M\\setminus E}=1-\\mathbf{1}_E": [
       "proofs-prop-cacc-cycle-the-indicator-of-the-complement-equals-one",
-      "In the proof of Proposition 2.4",
+      "In the proof of Proposition B.3",
       "The indicator of the complement equals one minus the <Ref to=\"notes-preliminaries-indicator-function\">original indicator</Ref> in the manifold."
     ],
     "\\operatorname{int}(M)": "notes-preliminaries-ambient-interior"
@@ -1176,253 +1150,241 @@
     ],
     "\\Per(U)": [
       "proofs-prop-width-inequalities-the-mass-of-the-domain-s-interior-face",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The mass of the domain's <Ref to=\"good-set-interior-face\">interior face</Ref> is the extra cost allowed when clipping a near-optimal sweepout."
     ],
     "f": [
       "proofs-prop-width-inequalities-the-morse-function-defining-the-nested-sweepout",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The Morse function defining the nested sweepout in the relevant comparison."
     ],
     "W_\\partial(U)+\\eta": [
       "proofs-prop-width-inequalities-the-chosen-relative-sweepout-s-greatest-area-inside",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The chosen relative sweepout's greatest area inside the domain is within this tolerance of its relative width."
     ],
     "E_t=U\\cap\\{f<t\\}": [
       "proofs-prop-width-inequalities-intersect-the-domain-with-the-strict-morse",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Intersect the domain with the strict Morse sublevel to obtain the clipped filling."
     ],
     "\\varnothing": [
       "proofs-prop-width-inequalities-the-clipped-path-starts-at-the-empty",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The clipped path starts at the empty filling."
     ],
     "U": [
       "proofs-prop-width-inequalities-the-bounded-smooth-domain-swept-out-by",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The bounded smooth domain swept out by the clipped path."
     ],
     "U\\cap\\{f=t\\}\\cap\\operatorname{int}(M)": [
       "proofs-prop-width-inequalities-the-moving-level-contributes-the-portion-inside",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The moving level contributes the portion inside the domain and off the ambient wall."
     ],
     "\\partial_I U\\cap\\{f<t\\}": [
       "proofs-prop-width-inequalities-the-fixed-face-contributes-the-portion-below",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The fixed face contributes the portion below the level."
     ],
     "n": [
       "proofs-prop-width-inequalities-dimension-in-which-the-overlapping-face-and",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Dimension in which the overlapping face and slice parts have zero measure."
     ],
     "L^1": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
     "f|_{\\partial U}": [
       "proofs-prop-width-inequalities-restrict-the-morse-function-to-the-domain",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Restrict the Morse function to the domain boundary to control overlaps of the two faces."
     ],
     "0": [
       "proofs-prop-width-inequalities-the-empty-starting-filling-has-zero-relative",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The empty starting filling has zero relative perimeter."
     ],
     "\\eta\\downarrow0": [
       "proofs-prop-width-inequalities-let-the-positive-height-tolerance-decrease-to",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Let the positive height tolerance decrease to zero to recover the inequality of widths."
     ],
     "W_\\partial(U)\\le W_{\\mathrm{nest}}(U)": [
       "proofs-prop-width-inequalities-restricting-slice-area-to-the-domain-can",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Restricting slice area to the domain can only lower the height after putting the nested families in general position."
     ],
     "W(U)+\\eta": [
       "proofs-prop-width-inequalities-height-budget-for-a-near-optimal-nested-sweepout",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Height budget for a near-optimal nested sweepout of the ordinary width."
     ],
     "\\overline{\\Omega_0}\\cap\\overline U=\\varnothing": [
       "proofs-prop-width-inequalities-the-closed-initial-filling-is-disjoint-from",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The closed initial filling is disjoint from the closed domain after a slight endpoint extension."
     ],
     "\\overline U\\subset\\Omega_1": [
       "proofs-prop-width-inequalities-the-final-open-filling-contains-the-closed",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The final open filling contains the closed domain after extension."
     ],
     "\\eta": [
       "proofs-prop-width-inequalities-a-positive-tolerance-for-near-optimal-heights-smoothing",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "A positive tolerance for near-optimal heights, smoothing and endpoint extensions."
     ],
     "t_*": [
       "proofs-prop-width-inequalities-a-regular-interior-comparison-time-with-nearly",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "A regular interior comparison time with nearly maximal area inside the domain."
     ],
     "\\partial U": "notes-introduction-relative-topological-boundary",
     "\\mathcal H^n(\\Gamma_{t_*}\\cap U)>W_\\partial(U)-\\eta": [
       "proofs-prop-width-inequalities-at-the-comparison-time-the-area-inside",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "At the comparison time the area inside the domain strictly exceeds relative width minus the tolerance."
     ],
     "\\mathcal H^n(\\Gamma_{t_*}\\setminus U)\\le \\Per(U)+2\\eta": [
       "proofs-prop-width-inequalities-at-that-same-time-at-most-the",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "At that same time at most the face mass plus twice the tolerance lies outside the domain."
     ],
     "2\\Per(U)+2\\eta": [
       "proofs-prop-width-inequalities-both-endpoint-cuts-have-perimeter-at-most",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Both endpoint cuts have perimeter at most twice the face mass plus twice the tolerance."
     ],
     "\\eta/4": [
       "proofs-prop-width-inequalities-accuracy-used-when-choosing-smooth-near-minimizers-between",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Accuracy used when choosing smooth near-minimizers between each pair of obstacles."
     ],
     "G_0": [
       "proofs-prop-width-inequalities-initial-smooth-near-minimizer-between-the-original-initial",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Initial smooth near-minimizer between the original initial filling and the outside cut."
     ],
     "\\Omega_0,B_0": [
       "proofs-prop-width-inequalities-lower-and-upper-obstacles-for-the-initial",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Lower and upper obstacles for the initial smooth near-minimizer."
     ],
     "G_1": [
       "proofs-prop-width-inequalities-final-smooth-near-minimizer-between-the-union-cut",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Final smooth near-minimizer between the union cut and the original final filling."
     ],
     "B_1,\\Omega_1": [
       "proofs-prop-width-inequalities-lower-and-upper-obstacles-for-the-final",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Lower and upper obstacles for the final smooth near-minimizer."
     ],
     "\\Per(G_i)\\le 2\\Per(U)+3\\eta": [
       "proofs-prop-width-inequalities-each-smoothed-obstacle-has-perimeter-at-most",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Each smoothed obstacle has perimeter at most twice the face mass plus three tolerances."
     ],
     "\\overline{G_0}\\subset\\Omega_1": [
       "proofs-prop-width-inequalities-compact-containment-allows-the-first-extension-to",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Compact containment allows the first extension to preserve the final filling."
     ],
     "W(U)+3\\eta": [
       "proofs-prop-width-inequalities-the-two-extensions-leave-height-at-most",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The two extensions leave height at most the ordinary width plus three tolerances."
     ],
     "\\Per(G_0)+\\eta": [
       "proofs-prop-width-inequalities-initial-perimeter-is-controlled-by-the-initial",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Initial perimeter is controlled by the initial smooth obstacle perimeter plus one tolerance."
     ],
     "4\\eta<\\Per(U)": [
       "proofs-prop-width-inequalities-taking-four-tolerances-below-the-positive-face",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Taking four tolerances below the positive face mass ensures the strict endpoint budget."
     ],
     "5\\Per(U)": [
       "proofs-prop-width-inequalities-five-times-the-face-mass-is-the",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Five times the face mass is the endpoint height ceiling for a <Ref to=\"def-good-sweepout\">good sweepout</Ref>."
     ],
     "W_{\\mathrm{good}}(U)\\le W(U)": [
       "proofs-prop-width-inequalities-sending-the-tolerance-to-zero-gives-the",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Sending the tolerance to zero gives the upper comparison for the good width."
     ],
     "t\\mapsto\\mathcal{H}^{n+1}(\\Omega_t\\cap U)": [
       "proofs-prop-width-inequalities-occupied-volume-in-the-domain-varies-continuously",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Occupied volume in the domain varies continuously with sweepout time."
     ],
     "\\mathcal{H}^{n+1}(U)": [
       "proofs-prop-width-inequalities-at-the-final-time-the-entire-volume",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "At the final time the entire volume of the domain is occupied."
     ],
     "t": [
       "proofs-prop-width-inequalities-a-time-when-the-filling-occupies-half",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "A time when the filling occupies half of the domain volume in the positivity argument."
     ],
     "\\frac12\\mathcal{H}^{n+1}(U)": [
       "proofs-prop-width-inequalities-the-occupied-volume-at-a-bisecting-time",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The occupied volume at a bisecting time."
     ],
     "\\mathcal{H}^n(\\Gamma_t\\cap U)\\geq c(U)^{-1}(\\frac12\\mathcal{H}^{n+1}(U))^{\\frac{n}{n+1}}>0": [
       "proofs-prop-width-inequalities-at-a-bisecting-time-relative-isoperimetry-gives",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "At a bisecting time <Ref to=\"eq-rel-isoperimetric\">relative isoperimetry</Ref> gives the positive domain-dependent lower bound shown for the area inside the domain."
     ],
     "W_\\partial(U)>0": [
       "proofs-prop-width-inequalities-every-such-relative-sweepout-has-a-uniform",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Every such relative sweepout has a uniform positive height lower bound."
     ],
     "\\partial": "def-boundary-transverse",
     "M": "notes-preliminaries-ambient-space",
     "c_0<\\inf f": [
       "proofs-prop-width-inequalities-choose-the-initial-level-strictly-below-the",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Choose the initial level strictly below the infimum of the proper Morse function."
     ],
     "c_1": [
       "proofs-prop-width-inequalities-the-final-regular-level-is-chosen-high",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The final regular level is chosen high enough to contain the closed domain in its strict sublevel."
     ],
     "\\overline U\\subset\\{f<c_1\\}": [
       "proofs-prop-width-inequalities-the-final-strict-sublevel-contains-the-entire",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The final strict sublevel contains the entire domain closure."
     ],
     "\\{f<c_0+t(c_1-c_0)\\}": [
       "proofs-prop-width-inequalities-interpolate-linearly-between-the-two-chosen-levels",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "Interpolate linearly between the two chosen levels and take strict sublevels to obtain a nested sweepout."
     ],
     "t\\in[0,1]": [
       "proofs-prop-width-inequalities-the-normalized-sweepout-time-runs-through-the",
-      "In the proof of Proposition 2.27",
+      "In the proof of Proposition 2.16",
       "The normalized sweepout time runs through the closed unit interval."
     ]
   },
   "equations/eq-direct-good-upper.mdx": {
-    "W(U)\\le W_{\\mathrm{good}}(U)\\le W_\\partial(U)+\\Per(U) .\\tag{2.4}": [
+    "W(U)\\le W_{\\mathrm{good}}(U)\\le W_\\partial(U)+\\Per(U) .\\tag{2.3}": [
       "eq-direct-good-upper",
       "Comparison with the good width",
       "The ordinary width is at most the good width. Clipping near-optimal relative sweepouts gives the upper bound of the <Ref to=\"def-relative-sweepout\">relative width</Ref> plus the mass of the <Ref to=\"good-set-interior-face\">interior face</Ref>."
     ]
   },
   "equations/eq-rel-isoperimetric.mdx": {
-    "\\min\\bigl\\{\\mathcal{H}^{n+1}(E \\cap U),\\ \\mathcal{H}^{n+1}(U \\setminus E)\\bigr\\}^{\\frac{n}{n+1}}\n\\;\\leq\\; c(U)\\, \\mass{\\bigl(\\partial_I E \\llcorner U\\bigr)}.\\tag{2.2}": [
+    "\\min\\bigl\\{\\mathcal{H}^{n+1}(E \\cap U),\\ \\mathcal{H}^{n+1}(U \\setminus E)\\bigr\\}^{\\frac{n}{n+1}}\n\\;\\leq\\; c(U)\\, \\mass{\\bigl(\\partial_I E \\llcorner U\\bigr)}.\\tag{B.1}": [
       "eq-rel-isoperimetric",
       "Relative isoperimetric inequality",
       "Take the smaller of the occupied and unoccupied volumes in the connected domain, then raise it to the displayed exponent. It is at most the domain-dependent constant times the <Ref to=\"def-relative-perimeter\">relative perimeter</Ref> inside that domain."
-    ]
-  },
-  "parts/def-sweepout/no-concentration.mdx": {
-    "\\lim_{r \\to 0} \\sup_{t \\in [0,1]} \\Per(\\Omega_t;B_r(x)) = 0.": [
-      "parts-def-sweepout-no-concentration-uniform-small-ball-perimeter",
-      "Uniform small-ball perimeter",
-      "Fix a center. The greatest perimeter in its ball over all sweepout times tends to zero as the radius tends to zero. This follows from <Ref to=\"def-sweepout#statement.continuity\">sweepout continuity</Ref> and rectifiability."
-    ],
-    "x \\in M": [
-      "parts-def-sweepout-no-concentration-fix-any-center-in-the-ambient-manifold",
-      "Sweepout notation",
-      "Fix any center in the ambient manifold before taking the small-ball limit."
     ]
   },
   "statements/def-almost-proper.mdx": {
@@ -1430,12 +1392,12 @@
     "M": "notes-preliminaries-ambient-space",
     "\\partial\\Sigma \\subset \\partial M": [
       "statements-def-almost-proper-every-point-of-the-hypersurface-s-true-boundary",
-      "Notation in Definition 2.16",
+      "Notation in Definition 2.5",
       "Every point of the hypersurface's true boundary belongs to the ambient physical boundary."
     ],
     "\\Sigma": [
       "statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have",
-      "Notation in Definition 2.16",
+      "Notation in Definition 2.5",
       "The embedded hypersurface whose interior may have tangential contact with the physical boundary."
     ],
     "p \\in (\\Sigma \\setminus \\partial\\Sigma) \\cap \\partial M": [
@@ -1464,22 +1426,22 @@
     "\\tau \\in \\mathbf{Z}_n(M, \\partial M;\\mathbb{Z}_2)": "def-relative-cycle",
     "T \\in \\tau": [
       "statements-def-canonical-rep-the-unique-member-of-the-relative-class",
-      "Notation in Definition 2.5",
+      "Notation in Definition B.4",
       "The unique member of the relative class having zero mass on the physical wall."
     ],
     "T \\llcorner \\partial M = 0": [
       "statements-def-canonical-rep-restricting-the-canonical-current-to-the-wall",
-      "Notation in Definition 2.5",
+      "Notation in Definition B.4",
       "Restricting the canonical current to the wall gives the zero current."
     ],
     "S": [
       "statements-def-canonical-rep-any-representative-of-this-same-relative-class",
-      "Notation in Definition 2.5",
+      "Notation in Definition B.4",
       "Any representative of this same relative class."
     ],
     "S\\llcorner\\operatorname{int}(M)": [
       "statements-def-canonical-rep-restrict-any-representative-to-the-ambient-interior",
-      "Notation in Definition 2.5",
+      "Notation in Definition B.4",
       "Restrict any representative to the ambient interior to recover the canonical one."
     ],
     "T": "statements-def-canonical-rep-the-unique-member-of-the-relative-class",
@@ -1490,18 +1452,18 @@
     "\\tau": "def-relative-cycle",
     "\\mathbf{M}(\\tau) := \\mathbf{M}(T)": [
       "statements-def-mass-equivalence-class-the-mass-of-the-relative-class-is",
-      "Notation in Definition 2.6",
+      "Notation in Definition B.5",
       "The mass of the relative class is the mass of its <Ref to=\"def-canonical-rep\">canonical representative</Ref>."
     ],
     "T": "def-canonical-rep",
     "S\\in\\tau": [
       "statements-def-mass-equivalence-class-an-arbitrary-representative-of-the-relative-class",
-      "Notation in Definition 2.6",
+      "Notation in Definition B.5",
       "An arbitrary representative of the relative class may include additional mass carried on the wall."
     ],
     "\\mathbf M(\\tau)=\\inf_{S\\in\\tau}\\mathbf M(S)": [
       "statements-def-mass-equivalence-class-the-infimum-of-all-representative-masses-equals",
-      "Notation in Definition 2.6",
+      "Notation in Definition B.5",
       "The infimum of all representative masses equals the canonical mass because the interior and wall mass measures are mutually singular."
     ]
   },
@@ -1513,23 +1475,7 @@
     "X \\in \\mathfrak{X}_{\\mathrm{tan}}(M)": "notes-preliminaries-wall-tangent-variations"
   },
   "statements/def-sweepout.mdx": {
-    "U": "notes-preliminaries-sweepout-domain",
-    "(U, \\partial_F U)": [
-      "statements-def-sweepout-the-domain-together-with-its-closed-wall",
-      "Notation in Definition 2.20",
-      "The domain together with its closed wall face is the pair being swept."
-    ],
-    "M": "notes-preliminaries-ambient-space",
-    "\\mathcal H(\\Omega) := \\max_{t \\in [0,1]} \\Per(\\Omega_t)": [
-      "statements-def-sweepout-sweepout-height",
-      "Sweepout height",
-      "Maximize the full <Ref to=\"def-relative-perimeter\">relative perimeter</Ref> of the time fillings over the closed unit interval."
-    ],
-    "\\Omega=\\{\\Omega_t\\}_{t\\in I}": [
-      "statements-def-sweepout-a-time-indexed-family-of-finite-perimeter-fillings-with",
-      "Notation in Definition 2.20",
-      "A time-indexed family of finite-perimeter fillings with one common compact support and the specified endpoint and continuity conditions."
-    ]
+    "U": "notes-preliminaries-sweepout-domain"
   },
   "statements/def-varifold.mdx": {
     "\\mathrm{Gr}_n(M)": [
@@ -1539,7 +1485,7 @@
     ],
     "n": [
       "statements-def-varifold-dimension-of-the-unoriented-planes-recorded-by",
-      "Notation in Definition 2.12",
+      "Notation in Definition A.1",
       "Dimension of the unoriented planes recorded by a varifold."
     ],
     "M": "notes-preliminaries-ambient-space",
@@ -1551,7 +1497,7 @@
     "*": "statements-def-F-metric-weak-star-topology",
     "V \\in \\mathcal{V}_n(M)": [
       "statements-def-varifold-a-radon-measure-recording-mass-and-unoriented",
-      "Notation in Definition 2.12",
+      "Notation in Definition A.1",
       "A Radon measure recording mass and unoriented tangent planes."
     ],
     "\\|V\\|": [
@@ -1562,32 +1508,32 @@
     "V": "statements-def-varifold-a-radon-measure-recording-mass-and-unoriented",
     "\\mathrm{Gr}_n(M) \\to M": [
       "statements-def-varifold-the-projection-forgets-the-tangent-plane-and",
-      "Notation in Definition 2.12",
+      "Notation in Definition A.1",
       "The projection forgets the tangent plane and retains its base point."
     ],
     "\\|V\\|(M)": [
       "statements-def-varifold-the-total-mass-of-the-varifold-is",
-      "Notation in Definition 2.12",
+      "Notation in Definition A.1",
       "The total mass of the varifold is its weight measure on the entire manifold."
     ],
     "\\operatorname{spt}\\|V\\|": [
       "statements-def-varifold-the-support-of-the-varifold-is-the",
-      "Notation in Definition 2.12",
+      "Notation in Definition A.1",
       "The support of the varifold is the support of its weight measure in the base manifold."
     ],
     "A \\subset M": [
       "statements-def-varifold-the-base-region-defining-the-restriction-of",
-      "Notation in Definition 2.12",
+      "Notation in Definition A.1",
       "The base region defining the restriction of the varifold."
     ],
     "V \\llcorner A": [
       "statements-def-varifold-restrict-the-varifold-to-the-planes-whose",
-      "Notation in Definition 2.12",
+      "Notation in Definition A.1",
       "Restrict the varifold to the planes whose base points belong to the chosen region."
     ],
     "V \\llcorner A(E) := V(E \\cap \\mathrm{Gr}_n(A))": [
       "statements-def-varifold-evaluate-the-restriction-on-a-test-set",
-      "Notation in Definition 2.12",
+      "Notation in Definition A.1",
       "Evaluate the restriction on a test set by intersecting that set with the planes based in the region before measuring."
     ]
   },
@@ -1598,38 +1544,24 @@
     "U": "notes-preliminaries-sweepout-domain",
     "W_\\partial(U) \\leq W(U) \\leq W_\\partial(U) + \\mathbf{M}(\\partial_I U)": [
       "statements-prop-width-inequalities-the-relative-width-bounds-the-ordinary-width",
-      "Notation in Proposition 2.27",
+      "Notation in Proposition 2.16",
       "The <Ref to=\"def-relative-sweepout\">relative width</Ref> bounds the ordinary width below. Adding the interior face mass to the relative width bounds it above."
     ],
     "0<W_\\partial(U)": [
       "statements-prop-width-inequalities-the-relative-width-of-the-nonempty-connected",
-      "Notation in Proposition 2.27",
+      "Notation in Proposition 2.16",
       "The relative width of the nonempty connected domain is strictly positive."
     ],
     "W(U)<\\infty": [
       "statements-prop-width-inequalities-the-ordinary-width-of-the-bounded-smooth",
-      "Notation in Proposition 2.27",
+      "Notation in Proposition 2.16",
       "The ordinary width of the bounded smooth domain is finite."
-    ]
-  },
-  "parts/def-sweepout/continuity.mdx": {
-    "\\mathbf{F}": "def-F-metric",
-    "t \\mapsto \\mathbf{1}_{\\Omega_t}": [
-      "parts-def-sweepout-continuity-take-the-indicator-of-each-filling-this",
-      "Sweepout notation",
-      "Take the indicator of each filling. This map is continuous in the integral norm."
-    ],
-    "L^1(M)": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
-    "t\\mapsto V_{\\Omega_t}\\in\\mathcal{V}_n(M)": [
-      "parts-def-sweepout-continuity-take-the-varifold-of-each-interior-boundary",
-      "Sweepout notation",
-      "Take the varifold of each interior boundary. This second map is continuous in the <Ref to=\"def-F-metric\">bounded Lipschitz distance</Ref>."
     ]
   },
   "statements/lem-relative-isoperimetric.mdx": {
     "U \\subset M": [
       "statements-lem-relative-isoperimetric-the-nonempty-bounded-connected-smooth-open-domain",
-      "Notation in Lemma 2.11",
+      "Notation in Lemma B.7",
       "The nonempty bounded connected smooth open domain on which the <Ref to=\"eq-rel-isoperimetric\">relative inequality</Ref> is applied."
     ],
     "c(U) > 0": [
@@ -1638,14 +1570,6 @@
       "This positive constant depends on the domain and works for every finite-perimeter competitor."
     ],
     "E \\subset M": "notes-preliminaries-caccioppoli-set"
-  },
-  "statements/lem-sweepout-consequences.mdx": {
-    "\\{\\Omega_t\\}_{t\\in[0,1]}": "def-sweepout",
-    "K\\subset M": [
-      "statements-lem-sweepout-consequences-common-compact-support",
-      "Common compact support",
-      "One compact set contains every filling along this sweepout."
-    ]
   },
   "statements/rem-isometric-embedding.mdx": {
     "M_{\\mathrm{ext}}": "notes-preliminaries-boundaryless-extension"
@@ -1661,83 +1585,87 @@
     ],
     "\\|V_t\\|=\\mathcal{H}^n\\llcorner(\\partial^*\\Omega_t\\cap\\operatorname{int}(M))": [
       "proofs-lem-sweepout-consequences-the-weight-measure-records-hypersurface-area-on",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "The weight measure records hypersurface area on the reduced boundary in the ambient interior."
     ],
     "\\|V_t\\|(M)=\\Per(\\Omega_t)": [
       "proofs-lem-sweepout-consequences-the-total-mass-of-the-slice-varifold",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "The total mass of the slice varifold equals the time filling's <Ref to=\"def-relative-perimeter\">relative perimeter</Ref>."
     ],
     "f\\in C_c(\\mathrm{Gr}_n(M))": [
       "proofs-lem-sweepout-consequences-a-continuous-compactly-supported-test-function-on",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "A continuous compactly supported test function on the bundle of unoriented tangent planes."
     ],
     "0\\leq f\\leq1": [
       "proofs-lem-sweepout-consequences-choose-the-test-to-take-values-between",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "Choose the test to take values between zero and one."
     ],
     "1": [
       "proofs-lem-sweepout-consequences-the-test-equals-one-on-the-common",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "The test equals one on the common compact support, so it measures total mass."
     ],
-    "K": "statements-lem-sweepout-consequences-common-compact-support",
+    "K": [
+      "statements-lem-sweepout-consequences-common-compact-support",
+      "Compactly supported filling path",
+      "A filling path $\\Omega_A^B$ is compactly supported if there is a compact set $K\\subset M$ such that $\\Omega_t\\subseteq K$ for every $t\\in I$."
+    ],
     "t\\mapsto\\|V_t\\|(M)": [
       "proofs-lem-sweepout-consequences-total-varifold-mass-along-the-path-varies",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "Total varifold mass along the path varies continuously by testing against a common cutoff."
     ],
     "x": [
       "proofs-lem-sweepout-consequences-the-fixed-center-where-possible-concentration-is",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "The fixed center where possible concentration is tested."
     ],
     "\\eta>0": [
       "proofs-lem-sweepout-consequences-hypothetical-positive-mass-persisting-in-shrinking-balls",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "Hypothetical positive mass persisting in shrinking balls."
     ],
     "r_j\\to0": [
       "proofs-lem-sweepout-consequences-the-test-ball-radii-tend-to-zero",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "The test-ball radii tend to zero."
     ],
-    "t_j\\in[0,1]": [
+    "t_j\\in I": [
       "proofs-lem-sweepout-consequences-choose-a-time-for-each-shrinking-ball",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "Choose a time for each shrinking ball where the assumed mass concentration occurs."
     ],
     "\\|V_{t_j}\\|(B_{r_j}(x))\\geq\\eta": [
       "proofs-lem-sweepout-consequences-the-mass-in-every-chosen-shrinking-ball",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "The mass in every chosen shrinking ball is at least the fixed positive threshold."
     ],
     "t_j\\to t": [
       "proofs-lem-sweepout-consequences-pass-to-a-subsequence-whose-times-converge",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "Pass to a subsequence whose times converge in the compact parameter interval."
     ],
     "\\|V_t\\|(\\overline{B_r(x)})\\geq\\limsup_j\\|V_{t_j}\\|(\\overline{B_r(x)})\\geq\\eta": [
       "proofs-lem-sweepout-consequences-on-each-fixed-closed-ball-the-limiting",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "On each fixed closed ball the limiting measure dominates the upper limit of the sampled masses, hence the positive threshold."
     ],
     "r>0": [
       "proofs-lem-sweepout-consequences-any-fixed-positive-radius-can-be-used",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "Any fixed positive radius can be used before shrinking to the center."
     ],
     "\\|V_t\\|(\\{x\\})\\geq\\eta": [
       "proofs-lem-sweepout-consequences-the-limiting-measure-would-have-an-atom",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "The limiting measure would have an atom of at least the fixed threshold at the center."
     ],
     "\\mathcal{H}^n\\llcorner\\partial^*\\Omega_t": [
       "proofs-lem-sweepout-consequences-hypersurface-area-on-a-rectifiable-reduced-boundary",
-      "In the proof of Lemma 2.21",
+      "In the proof of Lemma 2.10",
       "Hypersurface area on a rectifiable reduced boundary has no point masses in this dimension."
     ]
   },
@@ -1745,52 +1673,18 @@
     "\\mathcal{F}": "statements-prop-sweepout-cycle-flat-distance",
     "\\llrr{\\Omega_t} - \\llrr{\\Omega_s}": [
       "proofs-prop-sweepout-cycle-the-mod-two-difference-of-the-filling-currents",
-      "In the proof of Proposition 2.23",
+      "In the proof of Proposition 2.12",
       "The mod-two difference of the filling currents is carried by their symmetric difference."
     ],
     "T_t - T_s": [
       "proofs-prop-sweepout-cycle-the-difference-of-the-boundary-cycles-is",
-      "In the proof of Proposition 2.23",
+      "In the proof of Proposition 2.12",
       "The difference of the boundary cycles is the boundary of that filling difference."
     ],
     "\\mathcal{F}(T_t - T_s) \\leq \\mathcal{H}^{n+1}(\\Omega_t \\triangle \\Omega_s) \\to 0": [
       "proofs-prop-sweepout-cycle-the-flat-distance-is-at-most-the",
-      "In the proof of Proposition 2.23",
+      "In the proof of Proposition 2.12",
       "The flat distance is at most the symmetric-difference volume, which tends to zero by continuity of the fillings."
-    ]
-  },
-  "parts/def-sweepout/boundary.mdx": {
-    "\\Omega_0": [
-      "parts-def-sweepout-boundary-the-initial-open-filling-has-smooth-boundary",
-      "Sweepout notation",
-      "The initial open filling has smooth boundary and is disjoint from the sweepout domain."
-    ],
-    "\\Omega_1": [
-      "parts-def-sweepout-boundary-the-terminal-open-filling-has-smooth-boundary",
-      "Sweepout notation",
-      "The terminal open filling has smooth boundary and contains the sweepout domain."
-    ],
-    "\\Omega_0 \\cap U = \\varnothing": [
-      "parts-def-sweepout-boundary-initially-no-point-of-the-open-domain",
-      "Sweepout notation",
-      "Initially no point of the open domain lies in the filling."
-    ],
-    "U \\subseteq \\Omega_1": [
-      "parts-def-sweepout-boundary-at-the-final-time-every-point-of",
-      "Sweepout notation",
-      "At the final time every point of the domain lies in the filling."
-    ]
-  },
-  "parts/def-sweepout/finite-mass.mdx": {
-    "t\\mapsto\\Per(\\Omega_t)": [
-      "parts-def-sweepout-finite-mass-the-relative-perimeter-of-the-time-filling",
-      "Sweepout notation",
-      "The relative perimeter of the time filling is a continuous function of time."
-    ],
-    "\\max_{t \\in [0,1]} \\Per(\\Omega_t) < \\infty": [
-      "parts-def-sweepout-finite-mass-its-maximum-on-the-compact-time-interval",
-      "Sweepout notation",
-      "Its maximum on the compact time interval is finite."
     ]
   },
   "objects/riemannian-manifold.mdx": {
@@ -1864,11 +1758,11 @@
     "\\delta V(X) = 0": [
       "statements-def-stationary-the-first-variation-must-vanish-on-every",
       "Vanishing first variation",
-      "The <Ref to=\"def-first-variation\">first variation</Ref> vanishes for every field in the test class specified in <Ref to=\"def-stationary\">Definition 2.14</Ref>."
+      "The <Ref to=\"def-first-variation\">first variation</Ref> vanishes for every field in the test class specified in <Ref to=\"def-stationary\">Definition 2.4</Ref>."
     ],
     "X \\in \\mathfrak{X}_c(\\operatorname{int}(M))": [
       "statements-def-stationary-interior-stationarity-uses-compactly-supported-smooth-fields",
-      "Notation in Definition 2.14",
+      "Notation in Definition 2.4",
       "Interior stationarity uses <Ref to=\"notes-preliminaries-compactly-supported-vector-fields\">compactly supported smooth fields</Ref> supported away from the physical boundary."
     ]
   },
@@ -1974,10 +1868,10 @@
     "\\operatorname{int}(\\Sigma)\\cap\\partial M": "morse-index-touching-set"
   },
   "equations/morse-index-second-variation.mdx": {
-    "\\begin{aligned}\nQ_g(v,v)={}&\\int_\\Sigma\n  \\bigl(|\\nabla^\\perp v|^2-\\operatorname{Ric}_g(v,v)-|A_\\Sigma|^2|v|^2\\bigr)\\,d\\mu_g\\\\\n &-\\int_{\\partial\\Sigma}\\mathrm{II}_{\\partial M}(v,v)\\,d\\sigma_g .\n\\end{aligned}\\tag{2.3}": [
+    "\\begin{aligned}\nQ_g(v,v)={}&\\int_\\Sigma\n  \\bigl(|\\nabla^\\perp v|^2-\\operatorname{Ric}_g(v,v)-|A_\\Sigma|^2|v|^2\\bigr)\\,d\\mu_g\\\\\n &-\\int_{\\partial\\Sigma}\\mathrm{II}_{\\partial M}(v,v)\\,d\\sigma_g .\n\\end{aligned}\\tag{2.2}": [
       "morse-index-second-variation",
       "Second variation of area",
-      "The bulk integral compares the normal derivative with the <Ref to=\"morse-index-ricci\">ambient Ricci curvature</Ref> and the <Ref to=\"morse-index-surface-form\">curvature of the hypersurface</Ref>. The <Ref to=\"morse-index-wall-form\">wall form</Ref>, computed with the <Ref to=\"morse-index-outward-normal\">outward normal</Ref>, accounts for the sliding boundary. <Ref to=\"def-morse-index\">Definition 2.17</Ref> tests the sign of this form on spaces of admissible sections."
+      "The bulk integral compares the normal derivative with the <Ref to=\"morse-index-ricci\">ambient Ricci curvature</Ref> and the <Ref to=\"morse-index-surface-form\">curvature of the hypersurface</Ref>. The <Ref to=\"morse-index-wall-form\">wall form</Ref>, computed with the <Ref to=\"morse-index-outward-normal\">outward normal</Ref>, accounts for the sliding boundary. <Ref to=\"def-morse-index\">Definition 2.6</Ref> tests the sign of this form on spaces of admissible sections."
     ]
   },
   "objects/free-boundary-minimal-hypersurface.mdx": {
@@ -1998,17 +1892,17 @@
     "(\\Sigma, \\partial\\Sigma)": "statements-def-almost-proper-a-smooth-hypersurface-together-with-its-own",
     "n": [
       "statements-def-almost-proper-the-dimension-of-the-smoothly-embedded-hypersurface",
-      "Notation in Definition 2.16",
+      "Notation in Definition 2.5",
       "The dimension of the smoothly embedded hypersurface."
     ],
     "(M, \\partial M)": [
       "statements-def-almost-proper-the-ambient-space-together-with-its-physical",
-      "Notation in Definition 2.16",
+      "Notation in Definition 2.5",
       "The ambient space together with its physical boundary."
     ],
     "(\\Sigma, \\partial\\Sigma) \\subset (M, \\partial M)": [
       "statements-def-almost-proper-embed-the-hypersurface-pair-in-the-ambient",
-      "Notation in Definition 2.16",
+      "Notation in Definition 2.5",
       "Embed the hypersurface pair in the ambient pair, with interior wall contact permitted under the stated tangency condition."
     ]
   },
@@ -2058,5 +1952,65 @@
   },
   "objects/generic-metrics.mdx": {
     "C^\\infty": "smooth-convergence-of-metrics"
+  },
+  "parts/lem-sweepout-consequences/finite-mass.mdx": {
+    "t\\mapsto\\Per(\\Omega_t)": [
+      "parts-def-sweepout-finite-mass-the-relative-perimeter-of-the-time-filling",
+      "Sweepout notation",
+      "The relative perimeter of the time filling is a continuous function of time."
+    ],
+    "\\max_{t \\in I} \\Per(\\Omega_t) < \\infty": [
+      "parts-def-sweepout-finite-mass-its-maximum-on-the-compact-time-interval",
+      "Sweepout notation",
+      "Its maximum on the compact time interval is finite."
+    ]
+  },
+  "parts/lem-sweepout-consequences/no-concentration.mdx": {
+    "\\lim_{r \\to 0} \\sup_{t \\in I} \\Per(\\Omega_t;B_r(x)) = 0.": [
+      "parts-def-sweepout-no-concentration-uniform-small-ball-perimeter",
+      "Uniform small-ball perimeter",
+      "Fix a center. The greatest perimeter in its ball over all sweepout times tends to zero as the radius tends to zero. This follows from <Ref to=\"def-sweepout#statement.continuity\">sweepout continuity</Ref> and rectifiability."
+    ],
+    "x \\in M": [
+      "parts-def-sweepout-no-concentration-fix-any-center-in-the-ambient-manifold",
+      "Sweepout notation",
+      "Fix any center in the ambient manifold before taking the small-ball limit."
+    ]
+  },
+  "parts/def-sweepout/continuity.mdx": {
+    "\\mathbf{F}": "def-F-metric",
+    "t \\mapsto \\mathbf{1}_{\\Omega_t}": [
+      "parts-def-sweepout-continuity-take-the-indicator-of-each-filling-this",
+      "Sweepout notation",
+      "Take the indicator of each filling. This map is continuous in the integral norm."
+    ],
+    "L^1(M)": "statements-rem-free-boundary-cost-convergence-of-fillings-in-volume",
+    "t\\mapsto V_{\\Omega_t}\\in\\mathcal{V}_n(M)": [
+      "parts-def-sweepout-continuity-take-the-varifold-of-each-interior-boundary",
+      "Sweepout notation",
+      "Take the varifold of each interior boundary. This second map is continuous in the <Ref to=\"def-F-metric\">bounded Lipschitz distance</Ref>."
+    ]
+  },
+  "objects/bv-trace.mdx": {
+    "D\\chi_E": [
+      "indicator-distributional-derivative",
+      "Distributional derivative",
+      "Take the vector-valued derivative of the indicator extended by zero. Its total variation on the ambient interior gives the <Ref to=\"def-relative-perimeter\">relative perimeter</Ref>."
+    ],
+    "-D\\chi_E": [
+      "outward-gauss-green-measure",
+      "Outward Gauss–Green measure",
+      "Orient the normal out of the filling. The resulting vector measure is the negative of the <Ref to=\"indicator-distributional-derivative\">distributional derivative</Ref>."
+    ],
+    "Y": [
+      "gauss-green-test-field",
+      "Gauss–Green test field",
+      "A smooth field with compact support in the boundaryless extension. Its normal component on the physical wall may be nonzero."
+    ],
+    "\\int_E\\operatorname{div}Y\\,d\\operatorname{Vol}\n=-\\int\\langle Y,dD\\chi_E\\rangle .": [
+      "gauss-green-flux",
+      "Flux of the zero-extended filling",
+      "Integrating divergence over the filling pairs the test field with the <Ref to=\"outward-gauss-green-measure\">outward normal measure</Ref>, including the trace on the wall."
+    ]
   }
 }

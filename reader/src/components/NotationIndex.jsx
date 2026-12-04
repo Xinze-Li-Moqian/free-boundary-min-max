@@ -23,16 +23,16 @@ function LeanMark({ id }) {
   return <span className={'lean-mark' + (open.length ? ' lean-mark-assumed' : '')} tabIndex="0" role="img" aria-label={tip} data-tip={tip}><Icon name="formal" /></span>;
 }
 
-export function NotationIndex({ only, headings = true }) {
-  return notation.categories.filter(c => !only || only.includes(c.id)).map(category =>
+export function NotationIndex({ appendix = 'notation', only, headings = true }) {
+  return notation.categories.filter(c => only ? only.includes(c.id) : c.appendix === appendix).map(category =>
     <section key={category.id} className="notation-category">
       {headings && <h2 id={'notation-' + category.id}>{category.title}</h2>}
       <div className="notation-rows">
         {category.entries.map(({ id, name, symbol, summary }) =>
           <div className="notation-row" key={id} id={headings ? id : undefined} data-embed={id}>
-            <Ref to={id}><span className="notation-symbol" dangerouslySetInnerHTML={{ __html: symbol }} /></Ref>
+            <Ref to={id}>{symbol ? <span className="notation-symbol" dangerouslySetInnerHTML={{ __html: symbol }} /> : <span className="notation-symbol notation-symbol-name">{name}</span>}</Ref>
             <div className="notation-text">
-              <span className="notation-name">{name}</span>
+              {symbol && <span className="notation-name">{name}</span>}
               <span dangerouslySetInnerHTML={{ __html: summary }} />
             </div>
             <CardButton id={id} inline />

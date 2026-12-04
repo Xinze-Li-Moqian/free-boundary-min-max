@@ -1,5 +1,14 @@
 export const meta = {"kind": "Proposition", "number": "5.1", "section": "nested-sweepouts"};
 
-<Title>Proposition 5.1.</Title>
+<Title>Proposition 5.1 (Nested replacement).</Title>
 
-Let $\{\Omega_t\}_{0\leq t\leq1}$ be a family of fillings supported in a common compact set and continuous in the sense of <Ref to="def-sweepout#statement.continuity">(sw2)</Ref>. Suppose its endpoints are open sets with smooth boundary and its height is $A$. For each $\eps>0$ there is a <Ref to="def-nested-sweepout">nested family</Ref> $\{\widetilde\Omega_t\}_{0\leq t\leq1}$ of height at most $A+\eps$ with $\widetilde\Omega_0\subset\Omega_0$ and $\Omega_1\subset\widetilde\Omega_1$. In particular $W_{\mathrm{nest}}(U)=W(U)$.
+Let $A$ and $B$ be open sets with smooth boundary, and let $\card{filling-path}{\Omega_A^B}$ be a <Ref to="statements-lem-sweepout-consequences-common-compact-support">compactly supported</Ref> <Ref to="filling-path">filling path</Ref>. For every $\card{statements-prop-nested-sweepout-any-positive-excess-allowed-for-the-nested}{\eps>0}$, there exists a <Ref to="def-nested-sweepout">nested family</Ref> $\card{filling-path}{\Omega_{\widetilde A}^{\widetilde B}}$ such that
+
+$$
+\card{statements-prop-nested-sweepout-the-new-initial-filling-is-contained-in}{\widetilde A\subseteq A},\qquad
+\card{statements-prop-nested-sweepout-the-new-terminal-filling-contains-the-old}{B\subseteq\widetilde B},\qquad
+\card{path-height}{\mathcal H}\bigl(\card{filling-path}{\Omega_{\widetilde A}^{\widetilde B}}\bigr)
+\leq \card{path-height}{\mathcal H}\bigl(\card{filling-path}{\Omega_A^B}\bigr)+\eps.
+$$
+
+In particular, $\card{def-nested-sweepout}{W_{\mathrm{nest}}(U)}=\card{def-width}{W(U)}$.

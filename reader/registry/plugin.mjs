@@ -88,11 +88,13 @@ export function objectsPlugin({ paper, katex }) {
         }
       };
 
+      // A category holding only rows owned by a paper has no directory of its own.
+      const filesOf = directory => existsSync(directory) ? readdirSync(directory).filter(f => f.endsWith('.mdx')) : [];
       // The notation package: its categories, rows, symbols, rules and inclusion chains.
       const categories = JSON.parse(readFileSync(join(ROOT, PACKAGE, 'categories.json'), 'utf8'));
       const metas = new Map();
       for (const category of categories) {
-        for (const file of readdirSync(join(ROOT, PACKAGE, category.id)).filter(f => f.endsWith('.mdx'))) {
+        for (const file of filesOf(join(ROOT, PACKAGE, category.id))) {
           metas.set(file.slice(0, -4), metaOf(readFileSync(join(ROOT, PACKAGE, category.id, file), 'utf8')));
         }
       }
@@ -104,7 +106,7 @@ export function objectsPlugin({ paper, katex }) {
       for (const category of categories) {
         const directory = join(ROOT, PACKAGE, category.id);
         this.addWatchFile(directory);
-        const cards = readdirSync(directory).filter(f => f.endsWith('.mdx'))
+        const cards = filesOf(directory)
           .map(file => ({ id: file.slice(0, -4), ...metaOf(readFileSync(join(directory, file), 'utf8')) }));
         const rows = cards.filter(card => card.entry === 'notation').map(card => {
           const entry = info[card.id] ??= {};
@@ -119,7 +121,8 @@ export function objectsPlugin({ paper, katex }) {
           if (!row || row.category !== category.id) continue;
           const id = localKey({ home: record.home, id: key.slice(key.indexOf(':') + 1) }, paper);
           const entry = info[id] ??= {};
-          entry.symbol = tex(lean.symbols?.[key.slice(key.indexOf(':') + 1)] ?? row.symbol);
+          const symbol = lean.symbols?.[key.slice(key.indexOf(':') + 1)] ?? row.symbol;
+          if (symbol) entry.symbol = tex(symbol);
           rows.push({ id, order: row.order, name: row.name, symbol: entry.symbol, summary: inline(row.summary) });
         }
         category.entries = rows.sort((a, b) => a.order - b.order).map(({ order, ...row }) => row);

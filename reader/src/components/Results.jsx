@@ -98,7 +98,10 @@ export function Embed(props) {
   return <div className="embed" data-embed={props.id}><OwnTitleOnly><EmbedKind {...props} /></OwnTitleOnly></div>;
 }
 
-function EmbedKind({ id, outlineId, children }) {
+// The id is read where the text was written: a statement borrowed from the other paper embeds that
+// paper's objects by their bare ids.
+function EmbedKind({ id: written, outlineId, children }) {
+  const id = relativeObjectId(useContext(CurrentObject), written);
   const kind = embedKind(id);
   if (kind === 'setup') return <Setup id={id} />;
   if (kind === 'part') return <Part of={id.split('#')[0]} name={id.split('#statement.')[1]} />;

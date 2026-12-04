@@ -43,8 +43,22 @@ export const SECTIONS = [
     "number": "7"
   },
   {
+    "id": "gmt-appendix",
+    "title": "Appendix A. Geometric measure theory",
+    "nav": "Appendix A. Geometric measure theory",
+    "number": "",
+    "groupedContents": true
+  },
+  {
+    "id": "free-boundary-appendix",
+    "title": "Appendix B. Free boundary conventions",
+    "nav": "Appendix B. Free boundary conventions",
+    "number": "",
+    "groupedContents": true
+  },
+  {
     "id": "sweepout-notation",
-    "title": "Appendix. Sweepout notation",
+    "title": "Appendix C. Sweepout notation",
     "number": "",
     "groupedContents": true
   },

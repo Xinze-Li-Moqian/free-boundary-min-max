@@ -528,10 +528,10 @@
       "Notation in this chapter",
       "Both endpoint slices have zero area in the open domain."
     ],
-    "\\Omega_0": "parts-def-sweepout-boundary-the-initial-open-filling-has-smooth-boundary",
-    "\\Omega_0\\cap U=\\varnothing": "parts-def-sweepout-boundary-the-initial-open-filling-has-smooth-boundary",
-    "\\Omega_1": "parts-def-sweepout-boundary-the-terminal-open-filling-has-smooth-boundary",
-    "U\\subset\\Omega_1": "parts-def-sweepout-boundary-the-terminal-open-filling-has-smooth-boundary",
+    "\\Omega_0": "def-sweepout",
+    "\\Omega_0\\cap U=\\varnothing": "def-sweepout",
+    "\\Omega_1": "def-sweepout",
+    "U\\subset\\Omega_1": "def-sweepout",
     "\\Omega_t": "notes-preliminaries-time-filling",
     "\\eta": [
       "notes-no-escape-to-infinity-the-additive-area-error-allowed-in-the",

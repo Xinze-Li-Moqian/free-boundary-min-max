@@ -153,7 +153,8 @@ export function borrowedBy(registry, paper, source) {
       if (!record) continue;
       borrowed.add(ref.id);
       if (typeof record.meta?.setup === 'string') setups.add(record.meta.setup);
-      visit(record.text ?? '', source);
+      // A borrowed card shows what it embeds, so an embedded equation comes with it.
+      visit(record.text ?? '', source, text => [...referencesIn(text), ...embedsIn(text)]);
       if (record.proofText) visit(record.proofText, source, embedsIn);
     }
   };

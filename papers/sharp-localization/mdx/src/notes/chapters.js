@@ -32,6 +32,16 @@ export const chapters = [
     "title": "Regularity and proof of the main theorem"
   },
   {
+    "id": "gmt-appendix",
+    "title": "Appendix. Geometric measure theory",
+    "unnumbered": true
+  },
+  {
+    "id": "free-boundary-appendix",
+    "title": "Appendix. Free boundary conventions",
+    "unnumbered": true
+  },
+  {
     "id": "sweepout-notation",
     "title": "Appendix. Sweepout notation",
     "unnumbered": true

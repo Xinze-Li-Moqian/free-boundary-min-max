@@ -63,6 +63,22 @@ for (const { scope, tex, id, local, source } of readingKeys) {
   errors.push({ kind: 'stale-reading', reference: tex, in: source + ' › ' + scope });
 }
 
+// A number is the object's place in the article, as LaTeX counts it: the reader's meta and title
+// must carry the number of the matching label (`lem-x` ↔ `lem:x`). Claims number inside their theorem.
+const aux = join(ROOT, 'papers/free-boundary-min-max/build/latex/main.aux');
+if (existsSync(aux)) {
+  const counted = new Map([...readFileSync(aux, 'utf8').matchAll(/\\newlabel\{([^}]*)\}\{\{([^}]*)\}/g)].map(m => [m[1], m[2]]));
+  for (const record of registry.objects.values()) {
+    const number = record.meta?.number;
+    if (record.home !== 'free-boundary-min-max' || !number || record.meta.kind === 'Claim') continue;
+    const placed = counted.get(record.id.replace('-', ':')) ?? counted.get(record.id);
+    if (placed === undefined) continue;
+    if (placed !== number) errors.push({ kind: 'number-out-of-place', reference: `${record.id} ${number} (LaTeX: ${placed})`, in: record.source });
+    const title = record.text.match(/<Title>[A-Za-z]+ ([\dA-Z.]+)/)?.[1];
+    if (title && title !== placed) errors.push({ kind: 'title-number', reference: `${record.id} ${title} (LaTeX: ${placed})`, in: record.source });
+  }
+}
+
 // One place for interface icons: components/Icon.jsx draws them, icons.css styles them, and the
 // Lean wordmark is icons/lean-wordmark.svg. A component that draws its own is an error.
 const ICON_GLYPHS = /[⧉▸▾▴◂‹›✕←→↩⊢]/;

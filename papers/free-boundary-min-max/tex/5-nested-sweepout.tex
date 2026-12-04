@@ -3,8 +3,16 @@
 
 We first replace the continuous path of fillings by finitely many monotone pieces, controlling both total area and area near a prescribed compact set. The extension lemma then permits us to join increasing pieces at common smooth fillings. This gives the following relative version of the nested replacement of Chambers--Liokumovich~\cite[\S6]{CL20}.
 
-\begin{proposition}\label{prop:nested-sweepout}
-Let $\{\Omega_t\}_{0\leq t\leq1}$ be a family of fillings supported in a common compact set and continuous in the sense of~\ref{sw:continuity}. Suppose its endpoints are open sets with smooth boundary and its height is $A$. For each $\eps>0$ there is a nested family $\{\widetilde\Omega_t\}_{0\leq t\leq1}$ of height at most $A+\eps$ with $\widetilde\Omega_0\subset\Omega_0$ and $\Omega_1\subset\widetilde\Omega_1$. In particular $W_{\mathrm{nest}}(U)=W(U)$.
+\begin{proposition}[Nested replacement]\label{prop:nested-sweepout}
+Let $A$ and $B$ be open sets with smooth boundary, and let $\Omega_A^B$ be a compactly supported filling path. For every $\eps>0$, there exists a nested family $\Omega_{\widetilde A}^{\widetilde B}$ such that
+\[
+\widetilde A\subseteq A,\qquad
+B\subseteq\widetilde B,\qquad
+\mathcal H\bigl(\Omega_{\widetilde A}^{\widetilde B}\bigr)
+\leq
+\mathcal H\bigl(\Omega_A^B\bigr)+\eps.
+\]
+In particular, $W_{\mathrm{nest}}(U)=W(U)$.
 \end{proposition}
 
 \subsection{Preliminary modification}
@@ -286,4 +294,8 @@ If two nested families $a,b$ have heights at most $A$ and $\overline{\Omega_0^b}
 By Lemma~\ref{lem:smooth-obstacles}, choose a smooth $G$ between these obstacles with perimeter within $\eta/8$ of their finite-perimeter infimum. Every competitor between $G$ and $\Omega_1^a$, and every competitor between $\Omega_0^b$ and $G$, belongs to this same obstacle class. Apply Lemma~\ref{lem:extension} I to $a$ and II to $b$, each with tolerance $\eta/2$. Their new filling at the common endpoint is exactly $G$. If $G$ is empty or full, the piece on the empty or full side is constant and can be dropped. Glue the defining functions at this regular face with the remaining $\eta/2$ of height error as in Definition~\ref{def:nested-sweepout}.
 \end{proof}
 
-For Proposition~\ref{prop:nested-sweepout} first use height error less than $\eps/2$ in the preliminary modification, collars and interval extensions together. If there are $N$ pieces, use $\eta=\eps/(2N)$ at each gluing. The final filling of each glued family contains the preceding final filling, so the compact containment required at the next junction persists. At most $N-1$ gluings give the stated height and the two exterior endpoint inclusions. Taking infima over sweepouts gives the width identity.
+For Proposition~\ref{prop:nested-sweepout} first use height error less than $\eps/2$ in the preliminary modification, collars and interval extensions together. If there are $N$ pieces, use $\eta=\eps/(2N)$ at each gluing. The final filling of each glued family contains the preceding final filling, so the compact containment required at the next junction persists. At most $N-1$ gluings give a nested family $\Omega_{\widetilde A}^{\widetilde B}$ with $\mathcal H\bigl(\Omega_{\widetilde A}^{\widetilde B}\bigr)\leq\mathcal H\bigl(\Omega_A^B\bigr)+\eps$. Its first piece starts inside the initial filling of the first piece, and its last piece ends around the final filling of the last piece, so $\widetilde A\subseteq A$ and $B\subseteq\widetilde B$. If $\Omega_A^B$ sweeps out $U$, then the replacement sweeps out the same $U$, since
+\[
+U\subseteq B\setminus A\subseteq\widetilde B\setminus\widetilde A.
+\]
+ Taking infima over sweepouts gives the width identity.

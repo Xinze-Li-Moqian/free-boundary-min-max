@@ -1,23 +1,28 @@
 [
   {
     "id": "fillings",
-    "title": "Fillings"
+    "title": "Fillings",
+    "appendix": "notation"
   },
   {
     "id": "paths",
-    "title": "Paths"
+    "title": "Paths",
+    "appendix": "notation"
   },
   {
     "id": "slices",
-    "title": "From a filling to its slice"
+    "title": "From a filling to its slice",
+    "appendix": "notation"
   },
   {
     "id": "operations",
-    "title": "Path operations"
+    "title": "Path operations",
+    "appendix": "notation"
   },
   {
     "id": "functionals",
-    "title": "Height and width"
+    "title": "Height and width",
+    "appendix": "notation"
   },
   {
     "id": "classes",
@@ -33,6 +38,32 @@
         "exact-endpoint-width"
       ]
     ],
-    "chainRule": "sweepout-class-inclusions"
+    "chainRule": "sweepout-class-inclusions",
+    "appendix": "notation"
+  },
+  {
+    "id": "gmt-varifolds",
+    "title": "Measures and varifolds",
+    "appendix": "gmt"
+  },
+  {
+    "id": "gmt-slicing",
+    "title": "Slicing",
+    "appendix": "gmt"
+  },
+  {
+    "id": "fb-cycles",
+    "title": "Relative cycles",
+    "appendix": "free-boundary"
+  },
+  {
+    "id": "fb-traces",
+    "title": "Traces and perimeter on the boundary",
+    "appendix": "free-boundary"
+  },
+  {
+    "id": "fb-charts",
+    "title": "Boundary charts",
+    "appendix": "free-boundary"
   }
 ]
