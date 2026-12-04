@@ -156,6 +156,40 @@ export function borrowedBy(registry, paper, source) {
   return { borrowed, setups };
 }
 
+// Where a source file sits in the documents: the object or the chapter its text belongs to.
+function placeOf(path, home) {
+  const parts = relative(ROOT, path).split('/');
+  if (home === PACKAGE) return parts.length === 3 ? { object: parts[2].slice(0, -4) } : null;
+  const [dir, ...rest] = parts.slice(4);
+  const name = rest.at(-1)?.slice(0, -4);
+  if (dir === 'notes') return { chapter: name };
+  if (dir === 'statements' || dir === 'objects' || dir === 'equations') return { object: home + ':' + name };
+  if (dir === 'proofs') return { object: home + ':' + name, part: 'proof' };
+  if (dir === 'parts') return { object: home + ':' + rest[0] };
+  return null;
+}
+
+/** Every place that refers to an object, keyed by the object's global id: the citing object
+ *  (with `part: 'proof'` inside a proof) or the chapter whose text cites it, and its paper. */
+export function usesOf(registry) {
+  const uses = new Map();
+  for (const { path, home, text } of registry.files) {
+    const place = placeOf(path, home);
+    if (!place) continue;
+    for (const to of new Set(referencesIn(text))) {
+      const ref = resolveReference(to, { owner: null, paper: home === PACKAGE ? PAPERS[0] : home,
+        packageIds: registry.packageIds, aliases: registry.aliases });
+      const target = globalId(ref);
+      if (!registry.objects.has(target) || target === place.object) continue;
+      const list = uses.get(target) ?? uses.set(target, []).get(target);
+      if (!list.some(u => u.object === place.object && u.chapter === place.chapter && u.part === place.part)) {
+        list.push({ ...place, paper: home });
+      }
+    }
+  }
+  return uses;
+}
+
 // Resolve a reference written in a file of `home`, as seen by a reader of `paper`.
 export function resolve(registry, to, home, paper) {
   const ref = resolveReference(to, { owner: null, paper: home === PACKAGE ? paper : home,

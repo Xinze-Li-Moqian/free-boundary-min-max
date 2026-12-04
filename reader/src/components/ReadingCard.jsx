@@ -7,6 +7,7 @@ import { getObject, hasObject, relativeObjectId } from '../paperObjects.js';
 import { ManuscriptLink } from './ManuscriptLink.jsx';
 import { ObjectContents } from './PaperObjects.jsx';
 import { LeanSource } from './NotationIndex.jsx';
+import { UsedIn } from './UsedIn.jsx';
 import './reading-card.css';
 import './equation.css';
 
@@ -175,6 +176,7 @@ function ReadingLayer({ layer, depth, covered, trim, pin, openSource }) {
       </div>
       <div className="reading-page note-body" data-part={part} tabIndex="0" aria-label={label}>
         <div className="reading-content" ref={content}><CurrentObject.Provider value={object.id}><ObjectContents object={object} operandPreview={layer.operandPreview} /></CurrentObject.Provider>
+          {(object.part === 'body' || object.part === 'statement') && <UsedIn object={object} />}
           {inFreeBoundary && <a className="reading-source" href={href} onClick={openSource}>Open in Free Boundary</a>}
           {(object.part === 'body' || object.part === 'statement') && <LeanSource id={object.id} />}
         </div>

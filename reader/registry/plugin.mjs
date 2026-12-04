@@ -5,7 +5,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import katexRender from 'katex';
-import { buildRegistry, metaOf, PAPERS, ROOT } from './registry.mjs';
+import { buildRegistry, metaOf, PAPERS, ROOT, usesOf } from './registry.mjs';
 import { localKey, resolveReference, PACKAGE } from './resolve.js';
 
 const LEAN = join(ROOT, 'lean');
@@ -112,6 +112,21 @@ export function objectsPlugin({ paper, katex }) {
           if (card.width) entry.width = tex(card.width);
           return { id: card.id, name: card.label, symbol: entry.symbol, summary: inline(card.summary) };
         });
+      }
+      // Where each object is used: the places in this paper, and a count for each other paper.
+      for (const [target, places] of usesOf(registry)) {
+        const [home, id] = target.includes(':') ? [target.slice(0, target.indexOf(':')), target.slice(target.indexOf(':') + 1)] : [PACKAGE, target];
+        const entry = info[localKey({ home, id }, paper)] ??= {};
+        for (const place of places) {
+          if (place.paper === paper || place.paper === PACKAGE) {
+            const at = place.chapter ? { chapter: place.chapter }
+              : { to: localKey(place.object.includes(':') ? { home: place.paper, id: place.object.slice(place.object.indexOf(':') + 1) }
+                : { home: PACKAGE, id: place.object }, paper) + (place.part ? '#' + place.part : '') };
+            (entry.usedBy ??= []).push(at);
+          } else {
+            (entry.elsewhere ??= {})[place.paper] = (entry.elsewhere[place.paper] ?? 0) + 1;
+          }
+        }
       }
       const relations = { subseteq: tex('\\subseteq'), le: tex('\\le') };
       return 'export default ' + JSON.stringify({ paper, packageIds: [...registry.packageIds], aliases: registry.aliases,
