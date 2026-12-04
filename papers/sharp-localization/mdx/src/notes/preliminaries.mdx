@@ -1,4 +1,8 @@
+import { paperHref } from '@reader/paperHref.js';
+
 <Place id="ch-preliminaries" />
+
+In this section we fix the setting and recall the notions used throughout the paper. Most of them are those of <a href={paperHref('free-boundary-min-max', 'preliminaries')}>[Li26, §2]</a>. Standard notions of geometric measure theory and the conventions at $\partial M$ are collected in the appendices on <Link href="#/s/gmt-appendix">geometric measure theory</Link> and on <Link href="#/s/free-boundary-appendix">free boundary conventions</Link>.
 
 Throughout the paper $(M^{n+1},g)$ is a connected, complete, noncompact Riemannian manifold with smooth nonempty <Ref to="free-boundary-min-max:notes-introduction-physical-boundary">boundary $\partial M$</Ref>, and $2\le n\le6$. We write $\intM=M\setminus\partial M$. <Ref to="free-boundary-min-max:relatively-open-convention">Open sets</Ref>, closures and topological boundaries are taken relative to $M$. Distances are measured in the intrinsic length metric $d$ of $(M,g)$, and for $D\subset M$ and $r>0$ we put
 
@@ -24,7 +28,7 @@ $$
 \Per(E;B):=\|V_E\|(B)=|D\chi_E|(B\cap\intM),\qquad \Per(E)=\|V_E\|(M),
 $$
 
-are those of the Free Boundary paper. Perimeter counts only the interior: the part of $D\chi_E$ on $\partial M$, given by the <Ref to="free-boundary-min-max:bv-trace">trace</Ref> of $\chi_E$, is discarded. The background is collected in the appendices on <Link href="#/s/gmt-appendix">geometric measure theory</Link> and on <Link href="#/s/free-boundary-appendix">free boundary conventions</Link>.
+are those of <a href={paperHref('free-boundary-min-max', 'preliminaries')}>[Li26, §2.1]</a>. Perimeter counts only the interior: the part of $D\chi_E$ on $\partial M$, given by the <Ref to="free-boundary-min-max:bv-trace">trace</Ref> of $\chi_E$, is discarded.
 
 <details className="reading-disclosure">
 <summary>Perimeter tools</summary>
@@ -39,6 +43,8 @@ are those of the Free Boundary paper. Perimeter counts only the interior: the pa
 
 <Subsection id="2-3-sweepouts-and-widths">Sweepouts and widths</Subsection>
 
+We use the filling paths and sweepouts of <a href={paperHref('free-boundary-min-max', 'preliminaries', 'sec-sweepouts')}>[Li26, §2.2]</a>, with the following conventions.
+
 <Embed id="def-paths" />
 
 <Ref to="endpoint-gap">An endpoint gap</Ref> bounds both endpoint perimeters strictly below a reference width. A uniform gap uses the same positive margin throughout a sequence.
@@ -51,7 +57,7 @@ The [notation appendix](#/s/sweepout-notation) collects the shared <Ref to="swee
 
 <Subsection id="2-4-variations-free-boundary-minimal-hypersurfaces-and-index">Variations, free boundary minimal hypersurfaces and index</Subsection>
 
-Let $\Xtan$ be the space of <Ref to="free-boundary-min-max:eq-boundary-tangent-fields">smooth compactly supported vector fields tangent to $\partial M$</Ref> along the wall, and $\varphi_s^X$ the <Ref to="free-boundary-min-max:vector-field-flow">flow</Ref> of $X\in\Xtan$. An $n$-<Ref to="free-boundary-min-max:def-varifold">varifold</Ref> $V$ of locally finite mass is <Ref to="free-boundary-min-max:def-stationary#statement.free-boundary">stationary</Ref> if its <Ref to="free-boundary-min-max:def-first-variation">first variation</Ref> $\delta V(X)$ vanishes for every $X\in\Xtan$. Its second variation along the flow is
+Let $\Xtan$ be the space of <Ref to="free-boundary-min-max:eq-boundary-tangent-fields">smooth compactly supported vector fields tangent to $\partial M$</Ref>, and $\varphi_s^X$ the <Ref to="free-boundary-min-max:vector-field-flow">flow</Ref> of $X\in\Xtan$. An $n$-<Ref to="free-boundary-min-max:def-varifold">varifold</Ref> $V$ of locally finite mass is <Ref to="free-boundary-min-max:def-stationary#statement.free-boundary">stationary</Ref> if its <Ref to="free-boundary-min-max:def-first-variation">first variation</Ref> $\delta V(X)$ vanishes for every $X\in\Xtan$. Its second variation along the flow is
 
 $$
 Q_V(X)=\int\left.\frac{d^2}{ds^2}\right|_{s=0}J_S\varphi_s^X(x)\,dV(x,S),

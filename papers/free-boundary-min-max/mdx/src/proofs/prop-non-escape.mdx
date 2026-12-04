@@ -75,7 +75,7 @@ See Figure <Link href="#/s/localization/fig-time-axis-schematic">7.2</Link>.
 </figcaption>
 </Figure>
 
-Next move the two endpoints to transverse cuts while keeping strict bounds. Let $\theta$ be as in <Ref to="lem-regularized-sweepout" />. If $t_0\leq\theta$, keep the initial filling: $\Omega_{t_0}=\Omega_0$ is disjoint from $U$, so the occupied volume and the interior slice area vanish at $t_0$. Otherwise $t_0\in(\theta,1-\theta)$, where <Ref to="lem-regularized-sweepout" />(a) gives $\mathcal H^n(\Gamma_t\cap\partial U)=0$, so the interior slice area is continuous at $t_0$. There it is at most $\frac32\eps<2\eps$ by <Ref to="eq-end-of-gt-i" view="number" />, so <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(2)</Ref> excludes $\mathcal H^{n+1}(\Omega_{t_0}\cap U)=\eps_0$, and the volume bound at $t_0$ becomes strict. By continuity of both quantities, every time slightly to the right of $t_0$ still has occupied volume below $\eps_0$ and interior slice area below $2\eps$; move $t_0$ to such a time whose level is regular and transverse to the relative face of $U$ and its edge. At the other end keep the final filling if $t_1\geq1-\theta$, since then $U\subset\Omega_{t_1}=\Omega_1$. Otherwise <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(2)</Ref> makes the bound $\mathcal H^{n+1}(U\setminus\Omega_{t_1})<\eps_0$ strict in the same way, and $t_1$ moves slightly to the left. Sard’s theorem applied also to the restrictions of the second defining function to all strata of the first cut and the face of $U$ makes all active cuts mutually transverse, including on the physical wall. A cut from a constant endpoint is redundant inside $U$ and is omitted there. Moving the endpoints inward only shrinks the interval, so <Ref to="eq-gap-on-I" view="number" /> still holds, and at the new endpoints the bounds are strict:
+Next move the two endpoints to transverse cuts while keeping strict bounds. Let $\theta$ be as in <Ref to="lem-regularized-sweepout" />. If $t_0\leq\theta$, keep the initial filling: $\Omega_{t_0}=\Omega_0$ is disjoint from $U$, so the occupied volume and the interior slice area vanish at $t_0$. Otherwise $t_0\in(\theta,1-\theta)$, where <Ref to="lem-regularized-sweepout" />(a) gives $\mathcal H^n(\Gamma_t\cap\partial U)=0$, so the interior slice area is continuous at $t_0$. There it is at most $\frac32\eps<2\eps$ by <Ref to="eq-end-of-gt-i" view="number" />, so <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(2)</Ref> excludes $\mathcal H^{n+1}(\Omega_{t_0}\cap U)=\eps_0$, and the volume bound at $t_0$ becomes strict. By continuity of both quantities, every time slightly to the right of $t_0$ still has occupied volume below $\eps_0$ and interior slice area below $2\eps$; move $t_0$ to such a time whose level is regular and transverse to the relative face of $U$ and its edge. At the other end keep the final filling if $t_1\geq1-\theta$, since then $U\subset\Omega_{t_1}=\Omega_1$. Otherwise <Ref to="lem-nested-sweepout-small-intersection">Lemma 7.2(2)</Ref> makes the bound $\mathcal H^{n+1}(U\setminus\Omega_{t_1})<\eps_0$ strict in the same way, and $t_1$ moves slightly to the left. Sard’s theorem applied also to the restrictions of the second defining function to all strata of the first cut and the face of $U$ makes all active cuts mutually transverse, including on $\partial M$. A cut from a constant endpoint is redundant inside $U$ and is omitted there. Moving the endpoints inward only shrinks the interval, so <Ref to="eq-gap-on-I" view="number" /> still holds, and at the new endpoints the bounds are strict:
 
 <Embed id="eq-endpoints-final" />
 
@@ -107,7 +107,7 @@ $$
 \Per(D)\leq \Per(U)+\Per(\Omega_{t_0};U)+\Per(\Omega_{t_1};U)<\Per(U)+4\eps .
 $$
 
-Then round $D$ inward: its corners, where the cuts meet the relative face of $U$, are transverse, also in half-charts at the physical wall, and smoothing them from the inside gives an open set $\widehat U$ with $\overline{\widehat U}\subset D$. We take $\widehat U$ close to $D$ in volume and perimeter, and in general position for $\hat f$ on its relative face and edge. Its closure, not only $\widehat U$ itself, lies in $D$, so $\widehat U$ stays away from both cuts; that gap is what puts closures in (U3), and Step 5 needs it to fit smooth sets strictly between obstacles. Then
+Then round $D$ inward: its corners, where the cuts meet the relative face of $U$, are transverse, also in Fermi half-charts at $\partial M$, and smoothing them from the inside gives an open set $\widehat U$ with $\overline{\widehat U}\subset D$. We take $\widehat U$ close to $D$ in volume and perimeter, and in general position for $\hat f$ on its relative face and edge. Its closure, not only $\widehat U$ itself, lies in $D$, so $\widehat U$ stays away from both cuts; that gap is what puts closures in (U3), and Step 5 needs it to fit smooth sets strictly between obstacles. Then
 
 <div className="paper-list" role="list">
 
@@ -157,13 +157,13 @@ $$
 
 </div>
 
-By (U3) and nestedness, $X_0:=\widehat\Omega_{t_*}\setminus\overline{\widehat U}$ belongs to $\mathcal{O}_0$ and $X_1:=\widehat\Omega_{t_*}\cup\widehat U$ belongs to $\mathcal{O}_1$. The interior boundary of either obstacle is carried, up to $\mathcal H^n$-null sets, by $(\widehat\Gamma_{t_*}\setminus\widehat U)\cup\partial_I\widehat U$. The true wall edges have zero $n$-area, so by <Ref to="lem-barU-slice-outside" /> and (U2),
+By (U3) and nestedness, $X_0:=\widehat\Omega_{t_*}\setminus\overline{\widehat U}$ belongs to $\mathcal{O}_0$ and $X_1:=\widehat\Omega_{t_*}\cup\widehat U$ belongs to $\mathcal{O}_1$. The interior boundary of either obstacle is carried, up to $\mathcal H^n$-null sets, by $(\widehat\Gamma_{t_*}\setminus\widehat U)\cup\partial_I\widehat U$. The true edges on $\partial M$ have zero $n$-area, so by <Ref to="lem-barU-slice-outside" /> and (U2),
 
 $$
 A_i\ \le\ 2\,\Per(U)+\tfrac32\,\Per(U)=\tfrac72\,\Per(U),\qquad i=0,1.
 $$
 
-The lower obstacle in each class has closure in the upper obstacle, by (U3) and the strict ordering of the regular levels $0,t_*,1$. The obstacles have transverse corner faces also on the wall. <Ref to="lem-smooth-obstacles" /> therefore supplies $\Xi_i$ strictly between the corresponding obstacles with smooth boundary $\Sigma_i=\partial\Xi_i$ such that
+The lower obstacle in each class has closure in the upper obstacle, by (U3) and the strict ordering of the regular levels $0,t_*,1$. The obstacles have transverse corner faces also on $\partial M$. <Ref to="lem-smooth-obstacles" /> therefore supplies $\Xi_i$ strictly between the corresponding obstacles with smooth boundary $\Sigma_i=\partial\Xi_i$ such that
 
 <Embed id="eq-chosen-fillings" />
 

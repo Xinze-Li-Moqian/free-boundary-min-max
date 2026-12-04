@@ -3,16 +3,16 @@
     "\\Psi_\\Sigma\\colon\\Sigma\\times(-s_0,s_0)\\to M,\\qquad \\Psi_\\Sigma(y,0)=y,": [
       "notes-morse-foliations-collar-of-a-relative-hypersurface",
       "Collar of a relative hypersurface",
-      "Flow the points of the face along a transverse vector field tangent to the wall. At collar coordinate zero each point is fixed. Fibers starting on the edge stay on the wall."
+      "Flow the points of the face along a transverse vector field tangent to $\\partial M$. At collar coordinate zero each point is fixed. Fibers starting on the edge stay on $\\partial M$."
     ],
     "\\partial M": "notes-introduction-physical-boundary",
     "\\mathcal H^n": "notes-introduction-hausdorff-area",
     "\\partial": "def-boundary-transverse",
     "n+1": "notes-preliminaries-ambient-dimension",
     "n": [
-      "notes-morse-foliations-the-dimension-of-the-wall-and-of",
+      "notes-morse-foliations-the-dimension-of-the-boundary-and-of",
       "Notation in this chapter",
-      "The dimension of the wall and of each hypersurface level."
+      "The dimension of $\\partial M$ and of each hypersurface level."
     ],
     "C^2": [
       "notes-morse-foliations-twice-continuously-differentiable-topology",
@@ -26,9 +26,9 @@
     ],
     "M": "notes-preliminaries-ambient-space",
     "\\mathcal H^n(f^{-1}(t)\\cap\\partial M)=0": [
-      "notes-morse-foliations-every-level-meets-the-wall-in-zero",
+      "notes-morse-foliations-every-level-meets-the-boundary-in-zero",
       "Notation in this chapter",
-      "Every level meets the wall in zero hypersurface area, including the exceptional wall critical points."
+      "Every level meets $\\partial M$ in zero hypersurface area, including the exceptional critical points on $\\partial M$."
     ],
     "\\Omega_t=\\{f<t\\}": [
       "notes-morse-foliations-the-time-filling-consists-of-points-strictly",
@@ -41,9 +41,9 @@
       "A <Ref to=\"def-boundary-transverse\">boundary-transverse Morse function</Ref> on the ambient manifold."
     ],
     "\\mathcal H^n(\\Gamma_t)=\\mathcal H^n(f^{-1}(t))": [
-      "notes-morse-foliations-removing-the-exceptional-points-and-the-wall",
+      "notes-morse-foliations-removing-the-exceptional-points-and-the-boundary",
       "Notation in this chapter",
-      "Removing the exceptional points and the wall changes no hypersurface area, so slice area equals level area."
+      "Removing the exceptional points and $\\partial M$ changes no hypersurface area, so slice area equals level area."
     ],
     "t": [
       "notes-morse-foliations-a-real-level-value-for-the-defining",
@@ -111,7 +111,7 @@
     "\\partial S = S\\cap\\partial M": [
       "notes-morse-foliations-its-true-boundary-is-exactly-its-intersection",
       "Notation in this chapter",
-      "Its true boundary is exactly its intersection with the physical wall."
+      "Its true boundary is exactly its intersection with $\\partial M$."
     ],
     "f|_S": [
       "notes-morse-foliations-the-function-restricted-to-the-fixed-test",
@@ -131,32 +131,32 @@
     "\\Sigma\\subset M": [
       "notes-morse-foliations-collar-base-face",
       "Collar base face",
-      "A compact two-sided relative hypersurface meeting the physical wall transversally."
+      "A compact two-sided relative hypersurface meeting $\\partial M$ transversally."
     ],
     "\\Sigma": [
       "notes-morse-foliations-a-compact-two-sided-relative-hypersurface-meeting-the",
       "Notation in this chapter",
-      "A compact two-sided relative hypersurface meeting the physical wall transversally."
+      "A compact two-sided relative hypersurface meeting $\\partial M$ transversally."
     ],
     "\\partial\\Sigma=\\Sigma\\cap\\partial M": [
       "notes-morse-foliations-the-edge-of-the-collar-base-is",
       "Notation in this chapter",
-      "The edge of the collar base is precisely its intersection with the ambient wall."
+      "The edge of the collar base is precisely its intersection with $\\partial M$."
     ],
     "X\\in\\mathfrak{X}_{\\mathrm{tan}}(M)": [
       "notes-morse-foliations-collar-vector-field",
       "Collar vector field",
-      "A <Ref to=\"notes-preliminaries-wall-tangent-variations\">wall-tangent field</Ref> transverse to the base face. Its flow gives the <Ref to=\"notes-morse-foliations-collar-of-a-relative-hypersurface\">collar</Ref>."
+      "A <Ref to=\"notes-preliminaries-boundary-tangent-variations\">field tangent to $\\partial M$</Ref> transverse to the base face. Its flow gives the <Ref to=\"notes-morse-foliations-collar-of-a-relative-hypersurface\">collar</Ref>."
     ],
     "X": [
-      "notes-morse-foliations-a-wall-tangent-field-transverse-to-the-base",
+      "notes-morse-foliations-a-boundary-tangent-field-transverse-to-the-base",
       "Notation in this chapter",
-      "A <Ref to=\"notes-preliminaries-wall-tangent-variations\">wall-tangent field</Ref> transverse to the base face. Its flow gives the <Ref to=\"notes-morse-foliations-collar-of-a-relative-hypersurface\">collar</Ref>."
+      "A <Ref to=\"notes-preliminaries-boundary-tangent-variations\">field tangent to $\\partial M$</Ref> transverse to the base face. Its flow gives the <Ref to=\"notes-morse-foliations-collar-of-a-relative-hypersurface\">collar</Ref>."
     ],
     "(\\Sigma\\cap\\partial M)\\times(-s_0,s_0)": [
       "notes-morse-foliations-flow-the-edge-throughout-the-collar-interval",
       "Notation in this chapter",
-      "Flow the edge throughout the collar interval. This product maps into the physical wall."
+      "Flow the edge throughout the collar interval. This product maps into $\\partial M$."
     ],
     "\\Psi_\\Sigma": "notes-morse-foliations-collar-of-a-relative-hypersurface",
     "s": [
@@ -182,7 +182,7 @@
     "\\Sigma\\cap\\partial M": [
       "notes-morse-foliations-the-edge-where-the-face-meets-the",
       "Notation in this chapter",
-      "The edge where the face meets the wall and where the transverse field may need to differ from the unit normal."
+      "The edge where the face meets $\\partial M$ and where the transverse field may need to differ from the unit normal."
     ],
     "\\eps'>0": [
       "notes-morse-foliations-an-arbitrary-positive-allowance-for-collar-distortion",
@@ -402,7 +402,7 @@
     "u|_{\\partial M}": [
       "proofs-lem-morse-foliation-1-restrict-the-upper-perturbation-to-the-physical",
       "In the proof of Lemma 3.2",
-      "Restrict the upper perturbation to the physical wall to control wall critical points."
+      "Restrict the upper perturbation to $\\partial M$ to control critical points on $\\partial M$."
     ],
     "u|_\\Sigma": [
       "proofs-lem-morse-foliation-1-its-restriction-to-the-terminal-face-supplies",
@@ -590,9 +590,9 @@
       "The normal second derivative tends uniformly to positive infinity at possible normal critical points as the strip narrows."
     ],
     "y\\in\\partial\\Sigma": [
-      "proofs-lem-morse-foliation-1-on-the-wall-the-base-coordinate-lies",
+      "proofs-lem-morse-foliation-1-on-the-boundary-the-base-coordinate-lies",
       "In the proof of Lemma 3.2",
-      "On the wall the base coordinate lies on the boundary of the terminal face."
+      "On $\\partial M$ the base coordinate lies on the boundary of the terminal face."
     ]
   },
   "statements/def-boundary-transverse.mdx": {
@@ -600,15 +600,15 @@
     "f\\colon M \\to \\mathbb{R}": [
       "statements-def-boundary-transverse-the-real-valued-morse-function-has-no-ambient",
       "Notation in Definition 3.1",
-      "The real-valued Morse function has no ambient critical points on the wall and has a Morse restriction there."
+      "The real-valued Morse function has no ambient critical points on $\\partial M$ and has a Morse restriction there."
     ],
     "f": "statements-def-boundary-transverse-the-real-valued-morse-function-has-no-ambient",
     "M": "notes-preliminaries-ambient-space",
     "\\partial M": "notes-introduction-physical-boundary",
     "f|_{\\partial M}": [
-      "statements-def-boundary-transverse-the-restriction-to-the-physical-wall-must",
+      "statements-def-boundary-transverse-the-restriction-to-the-boundary-must",
       "Notation in Definition 3.1",
-      "The restriction to the physical wall must be Morse on that stratum."
+      "The restriction to $\\partial M$ must be Morse."
     ],
     "\\overline D": [
       "statements-def-boundary-transverse-on-a-closed-relative-domain-the-ambient",
@@ -628,7 +628,7 @@
     "t": [
       "statements-def-boundary-transverse-singular-level-value",
       "Singular level value",
-      "A critical value either of the ambient defining function or of its restriction to the physical wall."
+      "A critical value either of the ambient defining function or of its restriction to $\\partial M$."
     ]
   },
   "statements/lem-morse-foliation-1.mdx": {

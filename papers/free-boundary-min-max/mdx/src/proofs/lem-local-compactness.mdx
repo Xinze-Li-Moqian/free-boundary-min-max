@@ -13,13 +13,13 @@ for $g_j$ converge uniformly over its support. Passing to the limit in
 the <Ref to="def-first-variation">first variation</Ref> shows that $V$ is <Ref to="def-stationary#statement.free-boundary">stationary with free boundary</Ref>.
 
 We use interior monotonicity at interior centers and the boundary
-monotonicity theorem of Li–Zhou [<Citation work="LZ17">LZ21</Citation>, Theorem 2.3] at wall centers.
+monotonicity theorem of Li–Zhou [<Citation work="LZ17">LZ21</Citation>, Theorem 2.3] at centers on $\partial M$.
 To see why the constants are uniform on $K$, take normalized interior
-coordinates or <Ref to="fermi-half-ball">Fermi coordinates</Ref> at the wall. The radial field $Y(y)=y$
+coordinates or <Ref to="fermi-half-ball">Fermi coordinates</Ref> at $\partial M$. The radial field $Y(y)=y$
 has $n$-plane divergence $n+O(|y|)$,
 and $\langle\nabla^P |y|,Y\rangle\le(1+C|y|)|y|$ for every $n$-plane
-$P$, with tangential projection of $Y$ understood. At the wall $Y$ is
-tangent to it. Write $\mu_j(A)=\mathcal H^n_{g_j}(S_j\cap A)$.
+$P$, with tangential projection of $Y$ understood. On $\partial M$, $Y$ is
+tangent to $\partial M$. Write $\mu_j(A)=\mathcal H^n_{g_j}(S_j\cap A)$.
 Testing with decreasing radial cutoffs on concentric coordinate balls gives
 
 $$
@@ -27,17 +27,17 @@ $$
 \qquad 0<r<R .
 $$
 
-For balls centered in the interior use this estimate up to the wall
-distance. The chart radii and the comparison constants can be chosen
+For balls centered in the interior use this estimate up to the distance
+to $\partial M$. The chart radii and the comparison constants can be chosen
 uniformly on $K$.
 
-Fix a small $r>0$. At a point $x_j$ on the wall the density is $1/2$,
+Fix a small $r>0$. At a point $x_j\in\partial M$ the density is $1/2$,
 so boundary monotonicity gives a lower area bound of order $r^n$.
-If $x_j$ is interior and its wall distance $d_j$ is at least $r/16$,
+If $x_j$ is interior and its distance $d_j$ to $\partial M$ is at least $r/16$,
 interior monotonicity on a ball of radius $r/32$ gives the same bound.
 If $0<d_j<r/16$, the mass of the interior ball of radius $d_j/2$ is at
-least $c d_j^n$. A ball of radius comparable to $d_j$ about a nearest wall
-point contains it. Wall-centered monotonicity propagates this bound to a
+least $c d_j^n$. A ball of radius comparable to $d_j$ about a nearest point
+of $\partial M$ contains it. Boundary monotonicity centered there propagates this bound to a
 fixed multiple of $r$. Taking the charts sufficiently small and $j$
 large yields $\mu_j(\overline B_r^{g}(x))\ge c' r^n$ for every sufficiently
 small fixed $r$. Weak convergence on compact closed balls gives
@@ -45,10 +45,10 @@ $\|V\|(\overline B_r^{g}(x))\ge\limsup_j\mu_j(\overline B_r^{g}(x))$.
 Thus every neighborhood of $x$ has positive limiting mass.
 
 The upper ratio bound also gives $\mu_j(B_r(y))\le C_K r^n$ uniformly at
-centers $y\in K$. At an interior center near the wall, first bound the
-ratio at its wall-distance scale by inclusion in a comparable wall ball,
+centers $y\in K$. At an interior center near $\partial M$, first bound the
+ratio at the scale of its distance to $\partial M$ by inclusion in a comparable Fermi half-ball,
 then use interior monotonicity at smaller scales. At larger scales use
-the wall ball directly. The upper bound passes to the limit on open balls.
+the Fermi half-ball directly. The upper bound passes to the limit on open balls.
 
 <em>Graphical convergence away from at most one point.</em>
 Pass to a further subsequence so that on each ball of a countable basis
@@ -66,7 +66,7 @@ If curvature were unbounded on a smaller ball, the product of curvature
 and distance to the relative boundary of the larger ball would tend to
 infinity along a sequence of points. Point selection and dilation by the curvature there,
 as in [<Citation work="GWZ21">GWZ21</Citation>, §3], give metrics converging smoothly on bounded
-sets to the Euclidean metric, with the wall absent or converging to a
+sets to the Euclidean metric, with the boundary absent or converging to a
 plane. Monotonicity in the larger chart gives uniform Euclidean area
 growth after dilation. The stable full-space or reflected half-space
 limit is flat by the curvature argument in the cited proofs, contrary
@@ -83,12 +83,12 @@ A transverse crossing of two interior sheets would persist for large
 $j$, and ordered tangent sheets agree by the maximum principle. At a
 common true boundary the boundary point lemma gives the same conclusion
 for ordered free boundary graphs. A true-boundary sheet cannot meet a
-sheet tangent to the wall. In wall coordinates $z\ge0$ the latter is
+sheet tangent to $\partial M$. In Fermi coordinates $z\ge0$ the latter is
 a graph $z=u(y)$ with $u\ge0$ and $Du=0$ at contact. On the approximating
 true-boundary sheet the difference $z-u_j(y)$ is nonpositive at the edge,
 positive a fixed small distance inward and has strictly positive inward
 derivative nearby. Its zero would be a transverse intersection of the
-approximants. A sheet tangent to the wall is consequently a smooth
+approximants. A sheet tangent to $\partial M$ is consequently a smooth
 interior minimal sheet in a local extension of the metric.
 
 <em>Regularity at the exceptional point.</em>
@@ -101,9 +101,9 @@ on one component lifts to all converging sheets by graphical projection.
 Its quadratic form tends to the form on the component times its positive
 sheet number. This works for normal bundles without choosing a global
 unit normal. At a false contact the approximants have no true edge on a
-smaller chart, since their tangent planes at an edge contain the wall
-normal. At a true edge the free boundary index forms converge, including
-the wall second fundamental form. Properness of the approximants makes
+smaller chart, since their tangent planes at an edge contain the unit
+normal to $\partial M$. At a true edge the free boundary index forms converge, including
+the second fundamental form of $\partial M$. Properness of the approximants makes
 these variations admissible. Negative tests in arbitrarily small
 punctured balls would give two with disjoint supports and hence two
 negative variations of the same $S_j$.
@@ -115,19 +115,19 @@ and first-eigenvalue hypotheses hold by the preceding paragraph, also
 when $n=2$ (see also Sharp [<Citation work="Sharp17">Sha17</Citation>, Theorem 2.1 and Remark 2.2]).
 
 If true edges accumulate at $p\in\partial M$, use collar
-coordinates $z\ge0$. Let $F$ be the relative closure in the wall of
+coordinates $z\ge0$. Let $F$ be the relative closure in $\partial M$ of
 these edges, together with $p$, on the working chart. Off $p$ an interior
 contact is disjoint from $F$ by local embeddedness. Enlarge the chart
-across the wall to $z\ge-b(y)$, with $b\ge0$ smooth, positive on the
+across $\partial M$ to $z\ge-b(y)$, with $b\ge0$ smooth, positive on the
 complement of $F$ and flat on $F$. Such a function is a sum of bumps
 supported in the complement with coefficients chosen for convergence in
-every $C^k$. The punctured support is now proper relative to this wall.
-The tangent space and second fundamental form of the wall are unchanged
+every $C^k$. The punctured support is now proper relative to the new boundary $\{z=-b(y)\}$.
+Its tangent space and second fundamental form agree with those of $\partial M$
 along the true edge, so orthogonality and the index form are preserved.
 Take a smaller transverse outer cut in the new half-chart. The finite
 area bound, stability and accumulation of the true edge give the
 hypotheses of [<Citation work="ACS18">ACS18</Citation>, Theorem 27]. It extends the support smoothly
-across $p$, meeting the original wall orthogonally there. Both local
+across $p$, meeting $\partial M$ orthogonally there. Both local
 removal theorems concern the unweighted embedded hypersurface.
 The punctured disk or half-disk is connected for $n\ge2$, so the
 positive integer graphical multiplicity extends across $p$ as well.
@@ -137,9 +137,9 @@ Write $S=\operatorname{spt}V$ with each component counted once. Suppose its inde
 
 First cut both sections off near the exceptional point, if it meets their supports. Use the same smooth radial cutoff in an intrinsic coordinate disk or half-disk, with coordinate radius $r$. For $n>2$ let it rise from zero to one between radii $\epsilon$ and $2\epsilon$, with gradient bounded by $C/\epsilon$. Its Dirichlet energy is $O(\epsilon^{n-2})$. For $n=2$ use a smooth function of $\log(r/\epsilon^2)/|\log\epsilon|$, zero for $r\le\epsilon^2$ and one for $r\ge\epsilon$. The gradient is bounded by $C/(r|\log\epsilon|)$ on the annulus, so its energy is $O(1/|\log\epsilon|)$. In either case the cut sections converge in $W^{1,2}$ to the original sections, by the product rule and boundedness of the sections and their derivatives on their supports. Their boundary traces converge in $L^2$ by bounded convergence, since a point has zero boundary measure for $n\ge2$. The coefficients in the <Ref to="def-morse-index">index form</Ref> are bounded there. By polarization every entry of the two-by-two matrix of $Q_g$ converges. Fix the cutoff small enough that the matrix is still negative definite.
 
-Only finitely many components meet these compact supports, by local embeddedness. On each such component divide both cut sections by the square root of its graphical multiplicity. Extend the resulting sections to smooth ambient fields supported in a relatively compact neighborhood disjoint from the touching set and exceptional point. At the true boundary use charts straightening the hypersurface and the wall simultaneously. Extend the field coefficients constantly in the transverse coordinate parallel to the wall there, and patch by a partition of unity. This gives extensions tangent to the wall. On each approximant take their normal projections for $g_j$. These are admissible sections on every sheet, also when the normal bundle is nontrivial.
+Only finitely many components meet these compact supports, by local embeddedness. On each such component divide both cut sections by the square root of its graphical multiplicity. Extend the resulting sections to smooth ambient fields supported in a relatively compact neighborhood disjoint from the touching set and exceptional point. At the true boundary use charts straightening the hypersurface and $\partial M$ simultaneously. Extend the field coefficients constantly in the transverse coordinate parallel to $\partial M$ there, and patch by a partition of unity. This gives extensions tangent to $\partial M$. On each approximant take their normal projections for $g_j$. These are admissible sections on every sheet, also when the normal bundle is nontrivial.
 
-The supports lie in one compact region where the metrics converge smoothly up to the wall. In graphical coordinates the projections and their first covariant derivatives converge sheet by sheet, as do the curvatures and the induced area measures. In half-charts the boundary graphs converge smoothly on the wall, including their induced measures and the wall second fundamental forms for $g_j$. Thus the bulk and boundary integrals of each polarized entry converge to the sums of their sheet limits. The sheet count cancels the two inverse square-root factors on each component. The limiting matrix is exactly the negative definite matrix of the two cut sections on the unweighted support. Hence for all large $j$ their projections span a negative definite plane on $S_j$, contrary to its index bound. Extension by zero from any component shows that its index also is at most one.
+The supports lie in one compact region where the metrics converge smoothly up to $\partial M$. In graphical coordinates the projections and their first covariant derivatives converge sheet by sheet, as do the curvatures and the induced area measures. In half-charts the boundary graphs converge smoothly on $\partial M$, including their induced measures and the second fundamental forms of $\partial M$ for $g_j$. Thus the bulk and boundary integrals of each polarized entry converge to the sums of their sheet limits. The sheet count cancels the two inverse square-root factors on each component. The limiting matrix is exactly the negative definite matrix of the two cut sections on the unweighted support. Hence for all large $j$ their projections span a negative definite plane on $S_j$, contrary to its index bound. Extension by zero from any component shows that its index also is at most one.
 
 For each relatively compact open $D\subset M$, lower semicontinuity
 gives $\|V\|(D)\le\liminf_j\mu_j(D)\le H$. Exhaustion gives

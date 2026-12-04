@@ -160,7 +160,7 @@
     "\\mathcal K_{\\mathrm{fix}}=\\{(V,m)\\in\\mathcal{K}:m\\leq 5\\Per(U)\\allowbreak\\text{ or }V\\text{ is stationary }\\allowbreak\\text{with free boundary}\\}": [
       "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
       "Inactive or stationary pairs",
-      "The flow fixes a <Ref to=\"proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss\">pair</Ref> if its recorded mass is at most five times the domain perimeter or its varifold is <Ref to=\"def-stationary#statement.free-boundary\">stationary with free boundary</Ref>. The latter condition tests all <Ref to=\"notes-preliminaries-wall-tangent-variations\">wall-tangent fields</Ref>, including the fields used for <Ref to=\"def-stationary#statement.interior\">interior stationarity</Ref>."
+      "The flow fixes a <Ref to=\"proofs-prop-pt-minimizing-pairs-recording-possible-mass-loss\">pair</Ref> if its recorded mass is at most five times the domain perimeter or its varifold is <Ref to=\"def-stationary#statement.free-boundary\">stationary with free boundary</Ref>. The latter condition tests all <Ref to=\"notes-preliminaries-boundary-tangent-variations\">fields tangent to $\\partial M$</Ref>, including the fields used for <Ref to=\"def-stationary#statement.interior\">interior stationarity</Ref>."
     ],
     "\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs"
   },
@@ -288,7 +288,7 @@
     "(V,m)\\in\\mathcal K\\setminus\\mathcal K_{\\mathrm{fix}}": [
       "proofs-prop-pt-minimizing-an-active-pair-has-mass-coordinate-above",
       "Choosing a field outside the fixed set",
-      "Both alternatives in the <Ref to=\"proofs-prop-pt-minimizing-inactive-or-stationary-pairs\">definition of the fixed set</Ref> fail. The recorded mass exceeds the threshold and <Ref to=\"def-stationary#statement.free-boundary\">free boundary stationarity</Ref> fails, so at least one <Ref to=\"notes-preliminaries-wall-tangent-variations\">admissible field</Ref> has nonzero first variation. Its <Ref to=\"first-variation-choice-of-sign\">sign can be chosen</Ref> to decrease area."
+      "Both alternatives in the <Ref to=\"proofs-prop-pt-minimizing-inactive-or-stationary-pairs\">definition of the fixed set</Ref> fail. The recorded mass exceeds the threshold and <Ref to=\"def-stationary#statement.free-boundary\">free boundary stationarity</Ref> fails, so at least one <Ref to=\"notes-preliminaries-boundary-tangent-variations\">admissible field</Ref> has nonzero first variation. Its <Ref to=\"first-variation-choice-of-sign\">sign can be chosen</Ref> to decrease area."
     ],
     "m>5\\Per(U)": [
       "tightening-mass-above-cutoff",
@@ -297,7 +297,7 @@
     ],
     "V": "proofs-prop-pt-minimizing-the-varifold-in-the-pair-whose-first",
     "\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",
-    "X": "notes-preliminaries-wall-tangent-variations",
+    "X": "notes-preliminaries-boundary-tangent-variations",
     "\\partial M": "notes-introduction-physical-boundary",
     "\\delta V(X)\\ne 0": [
       "first-variation-choice-of-sign",

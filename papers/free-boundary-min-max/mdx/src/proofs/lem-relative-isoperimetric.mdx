@@ -1,11 +1,11 @@
-Cover $U\cap\operatorname{int}(M)$ by finitely many connected coordinate patches $U_i$, each bi-Lipschitz to an open Euclidean ball. Such a cover is obtained by taking interior balls and boundary charts of $\overline U$: a smooth face gives a half-ball, and its transverse intersection with the physical boundary gives a quarter-ball. Their interiors are bi-Lipschitz to balls. The connected interior has a connected overlap graph. Indeed paths in $U$ can be moved off the physical wall in local collars. Maggi’s Euclidean ball inequality [<Citation work="Mag12">Mag12</Citation>, Proposition 12.37], transported by the charts, gives
+Cover $U\cap\operatorname{int}(M)$ by finitely many connected coordinate patches $U_i$, each bi-Lipschitz to an open Euclidean ball. Such a cover is obtained by taking interior balls and boundary charts of $\overline U$: a smooth face gives a half-ball, and its transverse intersection with the physical boundary gives a quarter-ball. Their interiors are bi-Lipschitz to balls. The connected interior has a connected overlap graph. Indeed paths in $U$ can be moved off $\partial M$ in local collars. Maggi’s Euclidean ball inequality [<Citation work="Mag12">Mag12</Citation>, Proposition 12.37], transported by the charts, gives
 
 $$
 \min\{|U_i\cap E|,|U_i\setminus E|\}^{n/(n+1)}
 \le C_i\,\Per(E;U_i).
 $$
 
-All patches here are open in the interior, so this estimate charges neither a wall face nor a chart face.
+All patches here are open in the interior, so this estimate charges neither the free boundary part nor a chart face.
 
 Choose $\delta>0$ less than half the volume of every nonempty overlap and every patch. If $\Per(E;U)$ is sufficiently small, the minority phase in each patch has volume less than $\delta$. Adjacent patches then have the same majority phase, since their overlap cannot be covered by two minorities. Summing the minority volumes and using $(\sum_i v_i)^{n/(n+1)}\le\sum_i v_i^{n/(n+1)}$ gives <Ref to="eq-rel-isoperimetric" view="number" />. For perimeters above this fixed threshold the bound follows by increasing $c(U)$, since the left side is at most $(|U|/2)^{n/(n+1)}$.
 <span className="qed">□</span>

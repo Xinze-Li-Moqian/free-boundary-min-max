@@ -12,7 +12,7 @@
       "Take the boundary of the domain in the topology of the ambient manifold. Its part in the ambient interior is the <Ref to=\"good-set-interior-face\">interior face</Ref>."
     ],
     "M": "notes-abstract-ambient-manifold",
-    "\\card{good-set-wall-face}{\\partial_F U}=\\overline U\\cap\\partial M": "good-set-wall-face",
+    "\\card{good-set-free-boundary-part}{\\partial_F U}=\\overline U\\cap\\partial M": "good-set-free-boundary-part",
     "\\mathcal H^n": [
       "notes-introduction-hausdorff-area",
       "Hausdorff area",
@@ -45,11 +45,11 @@
       "The pair consists of the complete noncompact <Ref to=\"notes-abstract-ambient-manifold\">ambient manifold</Ref> and its <Ref to=\"riemannian-metric\">Riemannian metric</Ref>."
     ],
     "2\\le n\\le6": "notes-abstract-dimension-range",
-    "\\overline U\\cap\\partial M\\ne\\varnothing": "notes-abstract-wall-contact",
+    "\\overline U\\cap\\partial M\\ne\\varnothing": "notes-abstract-boundary-contact",
     "(\\Sigma,\\partial\\Sigma)\\subset(M,\\partial M)": [
       "statements-thm-main-embedded-pair",
       "Embedded pair",
-      "The hypersurface lies in the ambient manifold and its boundary lies on the physical boundary. <Ref to=\"def-almost-proper\">Almost proper embedding</Ref> allows an interior point to touch the wall."
+      "The hypersurface lies in the ambient manifold and its boundary lies on the physical boundary. <Ref to=\"def-almost-proper\">Almost proper embedding</Ref> allows an interior point to touch $\\partial M$."
     ],
     "U\\subset M": "def-good-set",
     "\\overline U": "notes-abstract-closure-of-the-good-set",
@@ -214,8 +214,8 @@
     "\\Sigma": "good-set-surface",
     "\\partial\\Sigma": "good-set-surface-boundary"
   },
-  "objects/good-set-wall-face.mdx": {
-    "\\partial_F U=\\overline U\\cap\\partial M": "good-set-wall-face",
+  "objects/good-set-free-boundary-part.mdx": {
+    "\\partial_F U=\\overline U\\cap\\partial M": "good-set-free-boundary-part",
     "\\mathcal H^n": "notes-introduction-hausdorff-area",
     "\\overline U": "notes-abstract-closure-of-the-good-set"
   },

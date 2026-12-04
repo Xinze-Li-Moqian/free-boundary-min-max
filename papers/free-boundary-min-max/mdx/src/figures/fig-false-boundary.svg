@@ -73,7 +73,7 @@
 </g>
 </g>
 </g>
-<g data-object='interior-wall-tangency'>
+<g data-object='interior-boundary-tangency'>
 <g stroke='#777b82'>
 <g stroke-width='0.48'>
 <path d='M4.83691 0C4.83691 2.67139 2.67139 4.83691 0 4.83691S-4.83691 2.67139-4.83691 0S-2.67139-4.83691 0-4.83691S4.83691-2.67139 4.83691 0ZM0 0' fill='none'/>

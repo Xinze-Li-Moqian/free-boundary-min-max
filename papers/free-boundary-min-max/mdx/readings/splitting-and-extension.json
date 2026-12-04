@@ -70,7 +70,7 @@
     "h": [
       "statements-lem-ring-interpolation-ring-height-function",
       "Ring height function",
-      "A smooth Morse function near the ring, in general position on the wall, the faces and their edges."
+      "A smooth Morse function near the ring, in general position on $\\partial M$, the faces and their edges."
     ],
     "0\\leq\\psi\\leq1": [
       "statements-lem-ring-interpolation-every-prescribed-smooth-weight-lies-between-zero",

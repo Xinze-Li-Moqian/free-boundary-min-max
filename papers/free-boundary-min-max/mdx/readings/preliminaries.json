@@ -17,7 +17,7 @@
     "\\partial D:=\\overline D\\setminus D": [
       "notes-preliminaries-boundary-relative-to-the-manifold",
       "Boundary relative to the manifold",
-      "For this open filling take its closure in the manifold and remove the filling itself. The boundary in this convention excludes the open trace on the physical wall."
+      "For this open filling take its closure in the manifold and remove the filling itself. The boundary in this convention excludes the open trace on $\\partial M$."
     ],
     "\\mathcal{H}^n(\\partial D)=\\mathcal{H}^n(\\partial_I D) = \\mathbf{M}(\\partial_I D),": [
       "notes-preliminaries-area-of-a-smooth-relative-boundary",
@@ -120,7 +120,7 @@
     "\\mathfrak X_c(M)": [
       "notes-preliminaries-compactly-supported-vector-fields",
       "Compactly supported vector fields",
-      "Smooth sections of the tangent bundle with compact support in the manifold. Wall tangency is an additional condition for <Ref to=\"notes-preliminaries-wall-tangent-variations\">free boundary variations</Ref>."
+      "Smooth sections of the tangent bundle with compact support in the manifold. Tangency to $\\partial M$ is an additional condition for <Ref to=\"notes-preliminaries-boundary-tangent-variations\">free boundary variations</Ref>."
     ],
     "TM": [
       "notes-preliminaries-tangent-bundle",
@@ -178,9 +178,9 @@
       "The indicator equals one on the filling and zero off it. Its class in the integral norm depends only on the <Ref to=\"fillings-modulo-null-sets\">filling</Ref>."
     ],
     "D\\cap\\partial M": [
-      "notes-preliminaries-open-trace-on-the-wall",
-      "Open trace on the wall",
-      "For a relatively open domain these wall points belong to the domain itself. The relative topological boundary lies outside the domain."
+      "notes-preliminaries-open-trace-on-the-boundary",
+      "Open trace on $\\partial M$",
+      "For a relatively open domain these points of $\\partial M$ belong to the domain itself. The relative topological boundary lies outside the domain."
     ],
     "\\partial D": "notes-preliminaries-boundary-relative-to-the-manifold",
     "D": [
@@ -191,12 +191,12 @@
     "\\partial(\\partial D)=\\partial D\\cap\\partial M": [
       "notes-preliminaries-edge-of-a-smooth-relative-domain",
       "Edge of a smooth relative domain",
-      "The boundary of its boundary hypersurface consists exactly of its intersection with the physical wall."
+      "The boundary of its boundary hypersurface consists exactly of its intersection with $\\partial M$."
     ],
     "\\partial D\\cap\\partial M=\\varnothing": [
       "notes-preliminaries-empty-edge",
       "Empty edge",
-      "The relative boundary is allowed to miss the physical wall entirely."
+      "The relative boundary is allowed to miss $\\partial M$ entirely."
     ],
     "\\mathcal{R}_k(M;\\mathbb{Z}_2)": [
       "notes-preliminaries-rectifiable-chains",
@@ -208,7 +208,7 @@
     "\\partial\\llrr{E}": [
       "notes-preliminaries-full-boundary-current",
       "Full boundary current",
-      "Apply the current boundary operator to the <Ref to=\"notes-preliminaries-filling-current\">filling current</Ref>. Its interior and wall parts are distinguished in <Ref to=\"def-boundary-decomposition\">the boundary decomposition</Ref>."
+      "Apply the current boundary operator to the <Ref to=\"notes-preliminaries-filling-current\">filling current</Ref>. Its interior part and its part on $\\partial M$ are distinguished in <Ref to=\"def-boundary-decomposition\">the boundary decomposition</Ref>."
     ],
     "\\tau \\in \\mathbf{Z}_n(M, \\partial M;\\mathbb{Z}_2)": "def-relative-cycle",
     "A": [
@@ -227,11 +227,11 @@
       "Ambient interior",
       "Remove the physical boundary from the manifold."
     ],
-    "\\partial_F D = \\overline{D} \\cap \\partial M": "good-set-wall-face",
+    "\\partial_F D = \\overline{D} \\cap \\partial M": "good-set-free-boundary-part",
     "\\partial D\\cap\\partial M": [
       "notes-preliminaries-edge-of-the-relative-face",
       "Edge of the relative face",
-      "The intersection of the relative boundary with the physical wall. For these transverse piecewise smooth faces its hypersurface area is zero."
+      "The intersection of the relative boundary with $\\partial M$. For these transverse piecewise smooth faces its hypersurface area is zero."
     ],
     "\\mathcal S(U)": [
       "notes-preliminaries-sweepout-class",
@@ -295,14 +295,9 @@
     ],
     "\\Sigma": "statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have",
     "(\\Tr{M}\\chi_E)\\nu_{\\partial M}\\,\\mathcal H^n\\llcorner\\partial M": [
-      "zero-extension-wall-term",
-      "Wall term of the zero extension",
-      "Multiplying wall area by the <Ref to=\"bv-trace\">interior trace</Ref> and the inward wall normal gives the wall restriction of the <Ref to=\"indicator-distributional-derivative\">distributional derivative</Ref>. The <Ref to=\"def-boundary-decomposition\">interior boundary</Ref> omits it."
-    ],
-    "(U, \\partial_F U)": [
-      "statements-def-sweepout-the-domain-together-with-its-closed-wall",
-      "Notation in Definition 2.9",
-      "The domain together with its closed wall face is the pair being swept."
+      "zero-extension-boundary-term",
+      "Boundary term of the zero extension on $\\partial M$",
+      "Multiplying the area measure of $\\partial M$ by the <Ref to=\"bv-trace\">interior trace</Ref> and the inward unit normal to $\\partial M$ gives the restriction to $\\partial M$ of the <Ref to=\"indicator-distributional-derivative\">distributional derivative</Ref>. The <Ref to=\"def-boundary-decomposition\">interior boundary</Ref> omits it."
     ]
   },
   "statements/def-F-metric.mdx": {
@@ -364,7 +359,7 @@
     "\\partial \\llrr{E} = \\partial_I E + \\partial_F E,": [
       "statements-def-boundary-decomposition-splitting-the-boundary-current",
       "Splitting the boundary current",
-      "Restrict the full mod-two boundary current to the ambient interior and to the physical wall. Adding these two restrictions recovers the full current. Only the interior term enters the <Ref to=\"def-relative-perimeter\">relative perimeter</Ref>."
+      "Restrict the full mod-two boundary current to the interior of $M$ and to $\\partial M$. Adding these two restrictions recovers the full current. Only the interior term enters the <Ref to=\"def-relative-perimeter\">relative perimeter</Ref>."
     ],
     "E \\subset M": "notes-preliminaries-caccioppoli-set",
     "\\mass{(\\partial\\llrr{E})} < \\infty": "statements-prop-cacc-cycle-the-full-boundary-current-of-the-filling",
@@ -380,14 +375,14 @@
     ],
     "\\partial M": "notes-introduction-physical-boundary",
     "\\partial_F E := \\partial \\llrr{E} \\llcorner \\partial M": [
-      "statements-def-boundary-decomposition-wall-boundary-current",
-      "Wall boundary current",
-      "Restrict the full boundary of the zero-extended filling to the physical wall."
+      "statements-def-boundary-decomposition-free-boundary-current",
+      "Boundary current on $\\partial M$",
+      "Restrict the full boundary of the zero-extended filling to $\\partial M$."
     ],
     "\\overline{\\partial^*E} \\cap \\partial M": [
       "statements-def-boundary-decomposition-this-intersection-contains-the-support-of-the",
       "Notation in Definition B.6",
-      "This intersection contains the support of the wall part. It may include edge points of zero hypersurface area."
+      "This intersection contains the support of the part on $\\partial M$. It may include edge points of zero hypersurface area."
     ],
     "E": "notes-preliminaries-caccioppoli-set",
     "\\partial_I E": "statements-def-boundary-decomposition-interior-boundary-current",
@@ -467,12 +462,12 @@
     "a": [
       "statements-def-nested-sweepout-the-initial-height-must-be-regular-for",
       "Notation in Definition 2.14",
-      "The initial height must be regular for the function and its restriction to the wall."
+      "The initial height must be regular for the function and its restriction to $\\partial M$."
     ],
     "b": [
       "statements-def-nested-sweepout-the-final-height-must-be-regular-for",
       "Notation in Definition 2.14",
-      "The final height must be regular for the function and its restriction to the wall."
+      "The final height must be regular for the function and its restriction to $\\partial M$."
     ],
     "f": [
       "statements-def-nested-sweepout-one-proper-real-valued-boundary-transverse-morse-function-bounded",
@@ -572,7 +567,7 @@
     "\\mathbf{Z}_n(A, B;\\mathbb{Z}_2) := \\mathcal{Z}_n(A, B;\\mathbb{Z}_2) / \\mathcal{Z}_n(B, B;\\mathbb{Z}_2).": [
       "statements-def-relative-cycle-relative-cycle-quotient",
       "Relative cycle quotient",
-      "Identify two <Ref to=\"statements-def-relative-cycle-relative-cycle-representatives\">representatives</Ref> when their difference is supported in the second set. Each resulting class has a <Ref to=\"def-canonical-rep\">canonical representative</Ref> for the manifold and its wall."
+      "Identify two <Ref to=\"statements-def-relative-cycle-relative-cycle-representatives\">representatives</Ref> when their difference is supported in the second set. Each resulting class has a <Ref to=\"def-canonical-rep\">canonical representative</Ref> for the pair $(M,\\partial M)$."
     ],
     "A \\supset B": [
       "statements-def-relative-cycle-the-first-set-supports-the-current-and",
@@ -616,17 +611,17 @@
     "\\partial_I E \\llcorner \\partial M = 0": [
       "statements-def-relative-perimeter-the-interior-boundary-current-has-zero-restriction",
       "Notation in Definition 2.2",
-      "The interior boundary current has zero restriction to the physical wall, as required of the canonical representative."
+      "The interior boundary current has zero restriction to $\\partial M$, as required of the canonical representative."
     ],
     "\\partial_F E \\in \\mathcal{Z}_n(\\partial M, \\partial M; \\Z_2)": [
-      "statements-def-relative-perimeter-the-wall-part-is-a-relative-cycle",
+      "statements-def-relative-perimeter-the-boundary-part-is-a-relative-cycle",
       "Notation in Definition 2.2",
-      "The wall part is a relative cycle carried by the wall and disappears in the relative quotient."
+      "The part on $\\partial M$ is a relative cycle carried by $\\partial M$ and disappears in the relative quotient."
     ],
     "\\begin{aligned}\n\\Per(E)&:=\\mathbf M(\\partial_I E)=\\|V_E\\|(M),\\\\\n\\Per(E;B)&:=\\|V_E\\|(B)=|D\\chi_E|(B\\cap\\operatorname{int}(M)).\n\\end{aligned}": [
       "statements-def-relative-perimeter-relative-perimeter-and-restriction",
       "Relative perimeter and restriction",
-      "Evaluate the <Ref to=\"def-varifold\">mass measure</Ref> of the interior boundary varifold on any Borel set. On open sets this agrees with the mass of the restricted interior current. The <Ref to=\"def-boundary-decomposition\">wall part</Ref> contributes zero."
+      "Evaluate the <Ref to=\"def-varifold\">mass measure</Ref> of the interior boundary varifold on any Borel set. On open sets this agrees with the mass of the restricted interior current. The <Ref to=\"def-boundary-decomposition\">part on $\\partial M$</Ref> contributes zero."
     ],
     "B\\subset M": [
       "perimeter-borel-set",
@@ -717,18 +712,18 @@
     "(M^{n+1}, g)": "statements-thm-main-ambient-riemannian-manifold",
     "B_R(x)\\subset M": "notes-preliminaries-open-metric-ball",
     "U \\subset M": "def-good-set",
-    "\\overline U\\cap\\partial M\\neq\\varnothing": "notes-abstract-wall-contact"
+    "\\overline U\\cap\\partial M\\neq\\varnothing": "notes-abstract-boundary-contact"
   },
   "statements/prop-cacc-cycle.mdx": {
     "\\partial\\llrr{E} \\in \\mathcal{Z}_n(M, \\partial M;\\Z_2)": [
       "statements-prop-cacc-cycle-cycle-of-a-filling",
       "Cycle of a filling",
-      "The boundary of the mod-two current carried by a finite-perimeter filling is a <Ref to=\"def-relative-cycle\">relative cycle representative</Ref> in the manifold with its physical wall."
+      "The boundary of the mod-two current carried by a finite-perimeter filling is a <Ref to=\"def-relative-cycle\">relative cycle representative</Ref> in the pair $(M,\\partial M)$."
     ],
     "\\abs{D\\chi_E}(M_{\\mathrm{ext}}) = \\mass{(\\partial\\llrr{E})}.": [
       "statements-prop-cacc-cycle-variation-equals-boundary-mass",
       "Variation equals boundary mass",
-      "The total variation of the indicator extended by zero to the ambient extension equals the mass of the entire boundary current, including any contribution on the wall."
+      "The total variation of the indicator extended by zero to the ambient extension equals the mass of the entire boundary current, including any contribution on $\\partial M$."
     ],
     "2": "rmk-Z2",
     "E \\subset M": "notes-preliminaries-caccioppoli-set",
@@ -765,7 +760,7 @@
     "T: [0,1] \\to \\mathcal{Z}_n(M, \\partial M;\\mathbb{Z}_2), \\quad t \\mapsto \\partial\\llrr{\\Omega_t}": [
       "statements-prop-sweepout-cycle-boundary-map-of-a-sweepout",
       "Boundary map of a sweepout",
-      "Send each time to the full mod-two boundary current of its filling. Passing to its <Ref to=\"def-relative-cycle\">relative class</Ref> discards the wall contribution."
+      "Send each time to the full mod-two boundary current of its filling. Passing to its <Ref to=\"def-relative-cycle\">relative class</Ref> discards the contribution of $\\partial M$."
     ],
     "\\lim_{r \\to 0} \\sup_{t \\in [0,1]} \\|[T_t]\\|(B_r(x)) = 0 \\quad \\text{for every } x \\in M.": [
       "statements-prop-sweepout-cycle-no-concentration-of-cycle-mass",
@@ -807,9 +802,9 @@
     "\\partial M": "notes-introduction-physical-boundary",
     "E": "notes-preliminaries-filling-domain",
     "\\mathcal H^n(\\partial M\\cap\\overline E)<\\infty": [
-      "statements-rem-free-boundary-cost-the-part-of-the-wall-in-the",
+      "statements-rem-free-boundary-cost-the-part-of-the-boundary-in-the",
       "Notation in Remark 2.3",
-      "The part of the wall in the closure of this bounded filling has finite hypersurface area."
+      "The part of $\\partial M$ in the closure of this bounded filling has finite hypersurface area."
     ],
     "M_{\\mathrm{ext}}": "notes-preliminaries-boundaryless-extension",
     "\\Per(E)": "def-relative-perimeter",
@@ -922,12 +917,12 @@
     "\\varrho|_{\\partial M}": [
       "proofs-lem-good-set-existence-restrict-the-smoothed-distance-to-the-physical",
       "In the proof of Lemma 2.18",
-      "Restrict the smoothed distance to the physical wall to impose regularity there as well."
+      "Restrict the smoothed distance to $\\partial M$ to impose regularity there as well."
     ],
     "R-1>\\rho_0+\\dist(x,\\partial M)": [
       "proofs-lem-good-set-existence-the-chosen-radius-is-large-enough-to",
       "In the proof of Lemma 2.18",
-      "The chosen radius is large enough to include the test ball and reach the physical wall."
+      "The chosen radius is large enough to include the test ball and reach $\\partial M$."
     ],
     "U": [
       "proofs-lem-good-set-existence-the-component-of-the-selected-strict-sublevel",
@@ -959,7 +954,7 @@
       "In the proof of Lemma 2.18",
       "The component defining the domain contains the entire test ball."
     ],
-    "\\overline U\\cap\\partial M\\neq\\varnothing": "notes-abstract-wall-contact",
+    "\\overline U\\cap\\partial M\\neq\\varnothing": "notes-abstract-boundary-contact",
     "W_\\partial(U)\\geq C_I": [
       "proofs-lem-good-set-existence-every-relative-sweepout-must-pay-at-least",
       "In the proof of Lemma 2.18",
@@ -1002,7 +997,7 @@
     "U\\cap\\operatorname{int}(M)": [
       "proofs-lem-relative-isoperimetric-the-part-of-the-domain-off-the",
       "In the proof of Lemma B.7",
-      "The part of the domain off the ambient wall, covered by interior and boundary patches."
+      "The part of the domain off $\\partial M$, covered by interior and boundary patches."
     ],
     "U_i": [
       "proofs-lem-relative-isoperimetric-a-member-of-the-finite-patch-cover",
@@ -1061,7 +1056,7 @@
     "\\operatorname{spt}(\\partial(\\partial\\llrr{E})) = \\varnothing \\subset \\partial M": [
       "proofs-prop-cacc-cycle-the-zero-current-has-empty-support-so",
       "In the proof of Proposition B.3",
-      "The zero current has empty support, so its support lies on the wall as required."
+      "The zero current has empty support, so its support lies on $\\partial M$ as required."
     ],
     "\\partial\\llrr{E} \\in \\mathcal{Z}_n(M, \\partial M; \\Z_2)": "statements-prop-cacc-cycle-cycle-of-a-filling",
     "M_{\\mathrm{ext}}": "notes-preliminaries-boundaryless-extension",
@@ -1181,7 +1176,7 @@
     "U\\cap\\{f=t\\}\\cap\\operatorname{int}(M)": [
       "proofs-prop-width-inequalities-the-moving-level-contributes-the-portion-inside",
       "In the proof of Proposition 2.16",
-      "The moving level contributes the portion inside the domain and off the ambient wall."
+      "The moving level contributes the portion inside the domain and off $\\partial M$."
     ],
     "\\partial_I U\\cap\\{f<t\\}": [
       "proofs-prop-width-inequalities-the-fixed-face-contributes-the-portion-below",
@@ -1403,23 +1398,23 @@
     "p \\in (\\Sigma \\setminus \\partial\\Sigma) \\cap \\partial M": [
       "statements-def-almost-proper-false-boundary-point",
       "False boundary point",
-      "An interior point of the <Ref to=\"statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have\">hypersurface</Ref> lying on the <Ref to=\"notes-introduction-physical-boundary\">physical wall</Ref>. Its <Ref to=\"interior-wall-tangency\">tangent space agrees with the wall tangent space</Ref> here. See <Ref to=\"fig-boundary-behavior\">Figure 2.2(b)</Ref>."
+      "An interior point of the <Ref to=\"statements-def-almost-proper-the-embedded-hypersurface-whose-interior-may-have\">hypersurface</Ref> lying on the <Ref to=\"notes-introduction-physical-boundary\">boundary $\\partial M$</Ref>. Its <Ref to=\"interior-boundary-tangency\">tangent space agrees with the tangent space of $\\partial M$</Ref> here. See <Ref to=\"fig-boundary-behavior\">Figure 2.2(b)</Ref>."
     ],
     "\\partial M": "notes-introduction-physical-boundary",
     "\\Sigma\\cap\\partial M=\\partial\\Sigma": [
-      "statements-def-almost-proper-for-a-proper-embedding-the-wall-contact",
+      "statements-def-almost-proper-for-a-proper-embedding-the-boundary-contact",
       "Properly embedded hypersurface",
-      "Only <Ref to=\"true-hypersurface-boundary-point\">true boundary points</Ref> meet the physical wall. The inclusion must also be a <Ref to=\"proper-hypersurface-inclusion\">proper map</Ref>, which is automatic for a compact hypersurface. <Ref to=\"fig-boundary-behavior\">Figure 2.2</Ref> illustrates the two kinds of wall contact."
+      "Only <Ref to=\"true-hypersurface-boundary-point\">true boundary points</Ref> meet $\\partial M$. The inclusion must also be a <Ref to=\"proper-hypersurface-inclusion\">proper map</Ref>, which is automatic for a compact hypersurface. <Ref to=\"fig-boundary-behavior\">Figure 2.2</Ref> illustrates the two kinds of contact with $\\partial M$."
     ],
     "T_p\\Sigma=T_p\\partial M": [
-      "interior-wall-tangency",
+      "interior-boundary-tangency",
       "Tangency at an interior touching point",
-      "At this <Ref to=\"statements-def-almost-proper-false-boundary-point\">false boundary point</Ref>, the two tangent spaces are the same unoriented plane. The hypersurface stays on the interior side of the wall. See <Ref to=\"fig-boundary-behavior\">Figure 2.2(b)</Ref>."
+      "At this <Ref to=\"statements-def-almost-proper-false-boundary-point\">false boundary point</Ref>, the two tangent spaces are the same unoriented plane. The hypersurface stays on the interior side of $\\partial M$. See <Ref to=\"fig-boundary-behavior\">Figure 2.2(b)</Ref>."
     ],
     "\\Sigma\\hookrightarrow M": [
       "proper-hypersurface-inclusion",
       "Proper inclusion",
-      "The inverse image of each compact subset of the ambient manifold must be compact in the hypersurface. This is automatic when the hypersurface is compact. The local drawing in <Ref to=\"fig-boundary-behavior\">Figure 2.2</Ref> depicts wall contact."
+      "The inverse image of each compact subset of the ambient manifold must be compact in the hypersurface. This is automatic when the hypersurface is compact. The local drawing in <Ref to=\"fig-boundary-behavior\">Figure 2.2</Ref> depicts contact with $\\partial M$."
     ]
   },
   "statements/def-canonical-rep.mdx": {
@@ -1427,12 +1422,12 @@
     "T \\in \\tau": [
       "statements-def-canonical-rep-the-unique-member-of-the-relative-class",
       "Notation in Definition B.4",
-      "The unique member of the relative class having zero mass on the physical wall."
+      "The unique member of the relative class having zero mass on $\\partial M$."
     ],
     "T \\llcorner \\partial M = 0": [
-      "statements-def-canonical-rep-restricting-the-canonical-current-to-the-wall",
+      "statements-def-canonical-rep-restricting-the-canonical-current-to-the-boundary",
       "Notation in Definition B.4",
-      "Restricting the canonical current to the wall gives the zero current."
+      "Restricting the canonical current to $\\partial M$ gives the zero current."
     ],
     "S": [
       "statements-def-canonical-rep-any-representative-of-this-same-relative-class",
@@ -1459,12 +1454,12 @@
     "S\\in\\tau": [
       "statements-def-mass-equivalence-class-an-arbitrary-representative-of-the-relative-class",
       "Notation in Definition B.5",
-      "An arbitrary representative of the relative class may include additional mass carried on the wall."
+      "An arbitrary representative of the relative class may include additional mass carried on $\\partial M$."
     ],
     "\\mathbf M(\\tau)=\\inf_{S\\in\\tau}\\mathbf M(S)": [
       "statements-def-mass-equivalence-class-the-infimum-of-all-representative-masses-equals",
       "Notation in Definition B.5",
-      "The infimum of all representative masses equals the canonical mass because the interior and wall mass measures are mutually singular."
+      "The infimum of all representative masses equals the canonical mass because the mass measures on $\\operatorname{int}(M)$ and on $\\partial M$ are mutually singular."
     ]
   },
   "statements/def-stationary.mdx": {
@@ -1472,7 +1467,7 @@
   },
   "parts/def-stationary/free-boundary.mdx": {
     "\\delta V(X) = 0": "statements-def-stationary-the-first-variation-must-vanish-on-every",
-    "X \\in \\mathfrak{X}_{\\mathrm{tan}}(M)": "notes-preliminaries-wall-tangent-variations"
+    "X \\in \\mathfrak{X}_{\\mathrm{tan}}(M)": "notes-preliminaries-boundary-tangent-variations"
   },
   "statements/def-sweepout.mdx": {
     "U": "notes-preliminaries-sweepout-domain"
@@ -1766,31 +1761,31 @@
       "Interior stationarity uses <Ref to=\"notes-preliminaries-compactly-supported-vector-fields\">compactly supported smooth fields</Ref> supported away from the physical boundary."
     ]
   },
-  "objects/notes-preliminaries-wall-tangent-variations.mdx": {
+  "objects/notes-preliminaries-boundary-tangent-variations.mdx": {
     "M": "notes-abstract-ambient-manifold"
   },
   "equations/eq-boundary-tangent-fields.mdx": {
     "\\mathfrak X_{\\mathrm{tan}}(M):=\n\\{X\\in\\mathfrak X_c(M): X(x)\\in T_x(\\partial M)\n\\text{ for every }x\\in\\partial M\\}.\\tag{2.1}": [
       "eq-boundary-tangent-fields",
       "Boundary-tangent vector fields",
-      "See the <Ref to=\"notes-preliminaries-wall-tangent-variations\">definition</Ref> and the <Ref to=\"fig-boundary-tangent-fields\">two field values in Figure 2.1</Ref>."
+      "See the <Ref to=\"notes-preliminaries-boundary-tangent-variations\">definition</Ref> and the <Ref to=\"fig-boundary-tangent-fields\">two field values in Figure 2.1</Ref>."
     ]
   },
-  "objects/wall-field-boundary-point.mdx": {
-    "x\\in\\card{notes-introduction-physical-boundary}{\\partial M}": "wall-field-boundary-point"
+  "objects/tangent-field-boundary-point.mdx": {
+    "x\\in\\card{notes-introduction-physical-boundary}{\\partial M}": "tangent-field-boundary-point"
   },
-  "objects/wall-field-interior-point.mdx": {
-    "y\\in\\card{notes-preliminaries-ambient-interior}{\\operatorname{int}(M)}": "wall-field-interior-point"
+  "objects/tangent-field-interior-point.mdx": {
+    "y\\in\\card{notes-preliminaries-ambient-interior}{\\operatorname{int}(M)}": "tangent-field-interior-point"
   },
-  "objects/wall-field-boundary-value.mdx": {
-    "X(x)\\in T_x(\\partial M)": "wall-field-boundary-value"
+  "objects/tangent-field-boundary-value.mdx": {
+    "X(x)\\in T_x(\\partial M)": "tangent-field-boundary-value"
   },
-  "objects/wall-field-interior-value.mdx": {
-    "X(y)\\in T_yM": "wall-field-interior-value"
+  "objects/tangent-field-interior-value.mdx": {
+    "X(y)\\in T_yM": "tangent-field-interior-value"
   },
-  "objects/wall-field-boundary-tangent-space.mdx": {
-    "T_x(\\partial M)": "wall-field-boundary-tangent-space",
-    "x": "wall-field-boundary-point"
+  "objects/tangent-field-boundary-tangent-space.mdx": {
+    "T_x(\\partial M)": "tangent-field-boundary-tangent-space",
+    "x": "tangent-field-boundary-point"
   },
   "objects/free-boundary-morse-index.mdx": {
     "\\Sigma": [
@@ -1816,7 +1811,7 @@
     "\\Sigma\\setminus\\bigl(\\operatorname{int}(\\Sigma)\\cap\\partial M\\bigr)": [
       "morse-index-proper-subset",
       "Proper subset for the index",
-      "Remove the <Ref to=\"morse-index-touching-set\">interior touching set</Ref> from the hypersurface. Compact support in this complement allows a test section to reach the true boundary, where the surface meets the wall orthogonally."
+      "Remove the <Ref to=\"morse-index-touching-set\">interior touching set</Ref> from the hypersurface. Compact support in this complement allows a test section to reach the true boundary, where the surface meets $\\partial M$ orthogonally."
     ]
   },
   "contexts/morse-index-setup.mdx": {
@@ -1824,17 +1819,17 @@
     "v": [
       "morse-index-test-section",
       "Admissible normal section",
-      "A smooth section of the normal line bundle, with compact support in the <Ref to=\"morse-index-proper-subset\">proper subset</Ref>. At a true boundary point its value is tangent to the wall. A <Ref to=\"morse-index-robin-condition\">Robin condition</Ref> enters only when solving for Jacobi eigenfields."
+      "A smooth section of the normal line bundle, with compact support in the <Ref to=\"morse-index-proper-subset\">proper subset</Ref>. At a true boundary point its value is tangent to $\\partial M$. A <Ref to=\"morse-index-robin-condition\">Robin condition</Ref> enters only when solving for Jacobi eigenfields."
     ],
     "N=-\\nu_{\\partial M}": [
       "morse-index-outward-normal",
-      "Outward wall normal",
-      "The paper uses the inward unit normal elsewhere. Reversing it here fixes the sign of the wall term."
+      "Outward unit normal to $\\partial M$",
+      "The paper uses the inward unit normal elsewhere. Reversing it here fixes the sign of the boundary term."
     ],
     "\\mathrm{II}_{\\partial M}(Y,Z)=\\langle\\nabla_Y N,Z\\rangle": [
-      "morse-index-wall-form",
-      "Second fundamental form of the wall",
-      "Differentiate the <Ref to=\"morse-index-outward-normal\">outward unit normal</Ref> along the wall. Its quadratic value enters the second variation with a minus sign."
+      "morse-index-boundary-second-fundamental-form",
+      "Second fundamental form of $\\partial M$",
+      "Differentiate the <Ref to=\"morse-index-outward-normal\">outward unit normal</Ref> along $\\partial M$. Its quadratic value enters the second variation with a minus sign."
     ],
     "\\nabla^\\perp": [
       "morse-index-normal-connection",
@@ -1861,7 +1856,7 @@
     "d\\sigma_g": [
       "morse-index-boundary-measure",
       "Measure on the true boundary",
-      "Integrate the wall term over the true boundary with its induced measure. When the boundary is empty the integral is zero."
+      "Integrate the boundary term over the true boundary with its induced measure. When the boundary is empty the integral is zero."
     ]
   },
   "objects/morse-index-touching-set.mdx": {
@@ -1871,7 +1866,7 @@
     "\\begin{aligned}\nQ_g(v,v)={}&\\int_\\Sigma\n  \\bigl(|\\nabla^\\perp v|^2-\\operatorname{Ric}_g(v,v)-|A_\\Sigma|^2|v|^2\\bigr)\\,d\\mu_g\\\\\n &-\\int_{\\partial\\Sigma}\\mathrm{II}_{\\partial M}(v,v)\\,d\\sigma_g .\n\\end{aligned}\\tag{2.2}": [
       "morse-index-second-variation",
       "Second variation of area",
-      "The bulk integral compares the normal derivative with the <Ref to=\"morse-index-ricci\">ambient Ricci curvature</Ref> and the <Ref to=\"morse-index-surface-form\">curvature of the hypersurface</Ref>. The <Ref to=\"morse-index-wall-form\">wall form</Ref>, computed with the <Ref to=\"morse-index-outward-normal\">outward normal</Ref>, accounts for the sliding boundary. <Ref to=\"def-morse-index\">Definition 2.6</Ref> tests the sign of this form on spaces of admissible sections."
+      "The bulk integral compares the normal derivative with the <Ref to=\"morse-index-ricci\">ambient Ricci curvature</Ref> and the <Ref to=\"morse-index-surface-form\">curvature of the hypersurface</Ref>. The <Ref to=\"morse-index-boundary-second-fundamental-form\">second fundamental form of $\\partial M$</Ref>, computed with the <Ref to=\"morse-index-outward-normal\">outward normal</Ref>, accounts for the sliding boundary. <Ref to=\"def-morse-index\">Definition 2.6</Ref> tests the sign of this form on spaces of admissible sections."
     ]
   },
   "objects/free-boundary-minimal-hypersurface.mdx": {
@@ -1885,7 +1880,7 @@
     "p\\in\\partial\\Sigma": [
       "true-hypersurface-boundary-point",
       "True boundary point",
-      "Here the point belongs to the boundary of the hypersurface as a manifold. It lies on the <Ref to=\"notes-introduction-physical-boundary\">physical wall</Ref>. The <Ref to=\"free-boundary-orthogonality\">orthogonal contact</Ref> in panel (a) is the free boundary configuration."
+      "Here the point belongs to the boundary of the hypersurface as a manifold. It lies on the <Ref to=\"notes-introduction-physical-boundary\">boundary $\\partial M$</Ref>. The <Ref to=\"free-boundary-orthogonality\">orthogonal contact</Ref> in panel (a) is the free boundary configuration."
     ]
   },
   "objects/statements-def-almost-proper-a-smooth-hypersurface-together-with-its-own.mdx": {
@@ -1903,7 +1898,7 @@
     "(\\Sigma, \\partial\\Sigma) \\subset (M, \\partial M)": [
       "statements-def-almost-proper-embed-the-hypersurface-pair-in-the-ambient",
       "Notation in Definition 2.5",
-      "Embed the hypersurface pair in the ambient pair, with interior wall contact permitted under the stated tangency condition."
+      "Embed the hypersurface pair in the ambient pair, with interior touching points permitted under the stated tangency condition."
     ]
   },
   "../../../../notation/fillings/filling-distance.mdx": {
@@ -2005,12 +2000,12 @@
     "Y": [
       "gauss-green-test-field",
       "Gauss–Green test field",
-      "A smooth field with compact support in the boundaryless extension. Its normal component on the physical wall may be nonzero."
+      "A smooth field with compact support in the boundaryless extension. Its normal component on $\\partial M$ may be nonzero."
     ],
     "\\int_E\\operatorname{div}Y\\,d\\operatorname{Vol}\n=-\\int\\langle Y,dD\\chi_E\\rangle .": [
       "gauss-green-flux",
       "Flux of the zero-extended filling",
-      "Integrating divergence over the filling pairs the test field with the <Ref to=\"outward-gauss-green-measure\">outward normal measure</Ref>, including the trace on the wall."
+      "Integrating divergence over the filling pairs the test field with the <Ref to=\"outward-gauss-green-measure\">outward normal measure</Ref>, including the trace on $\\partial M$."
     ]
   }
 }

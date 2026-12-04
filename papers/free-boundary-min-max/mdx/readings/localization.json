@@ -204,12 +204,12 @@
     "Y(y)=y": [
       "proofs-lem-local-compactness-radial-test-field",
       "Radial test field",
-      "In normalized coordinates the vector field is the position vector. In wall charts it is tangent to the straightened wall."
+      "In normalized coordinates the vector field is the position vector. In boundary charts it is tangent to the straightened boundary $\\partial M$."
     ],
     "Y": [
       "proofs-lem-local-compactness-in-normalized-coordinates-the-vector-field-is",
       "In the proof of Lemma 7.12",
-      "In normalized coordinates the vector field is the position vector. In wall charts it is tangent to the straightened wall."
+      "In normalized coordinates the vector field is the position vector. In boundary charts it is tangent to the straightened boundary $\\partial M$."
     ],
     "n": [
       "proofs-lem-local-compactness-the-dimension-of-the-tangent-planes-in",
@@ -256,32 +256,32 @@
     "d_j": [
       "proofs-lem-local-compactness-distance-of-the-marked-model-point-from",
       "In the proof of Lemma 7.12",
-      "Distance of the marked model point from the physical wall."
+      "Distance of the marked model point from $\\partial M$."
     ],
     "r/16": [
-      "proofs-lem-local-compactness-wall-distance-threshold-separating-the-two-interior-center-cases",
+      "proofs-lem-local-compactness-boundary-distance-threshold-separating-the-two-interior-center-cases",
       "In the proof of Lemma 7.12",
-      "Wall-distance threshold separating the two interior-center cases."
+      "Threshold for the distance to $\\partial M$ separating the two interior-center cases."
     ],
     "r/32": [
-      "proofs-lem-local-compactness-interior-test-radius-when-wall-distance-is",
+      "proofs-lem-local-compactness-interior-test-radius-when-boundary-distance-is",
       "In the proof of Lemma 7.12",
-      "Interior test radius when wall distance is at least one sixteenth of the fixed radius."
+      "Interior test radius when the distance to $\\partial M$ is at least one sixteenth of the fixed radius."
     ],
     "0<d_j<r/16": [
-      "proofs-lem-local-compactness-for-a-positive-wall-distance-below-the",
+      "proofs-lem-local-compactness-for-a-positive-boundary-distance-below-the",
       "In the proof of Lemma 7.12",
-      "For a positive wall distance below the threshold, first use a smaller interior ball and then propagate at the wall."
+      "For a positive distance to $\\partial M$ below the threshold, first use a smaller interior ball and then propagate at $\\partial M$."
     ],
     "d_j/2": [
-      "proofs-lem-local-compactness-half-the-distance-to-the-wall-gives",
+      "proofs-lem-local-compactness-half-the-distance-to-the-boundary-gives",
       "In the proof of Lemma 7.12",
-      "Half the distance to the wall gives a ball to which interior monotonicity applies."
+      "Half the distance to $\\partial M$ gives a ball to which interior monotonicity applies."
     ],
     "c d_j^n": [
       "proofs-lem-local-compactness-interior-monotonicity-supplies-this-lower-bound-proportional",
       "In the proof of Lemma 7.12",
-      "Interior monotonicity supplies this lower bound proportional to wall distance to the hypersurface dimension."
+      "Interior monotonicity supplies this lower bound proportional to the distance to $\\partial M$ raised to the hypersurface dimension."
     ],
     "\\mu_j(\\overline B_r^{g}(x))\\ge c' r^n": [
       "proofs-lem-local-compactness-on-every-sufficiently-small-fixed-closed-ball",
@@ -305,19 +305,19 @@
     ],
     "S_j": "statements-lem-local-compactness-model-hypersurfaces",
     "z\\ge0": [
-      "proofs-lem-local-compactness-in-straightened-wall-coordinates-the-manifold-occupies",
+      "proofs-lem-local-compactness-in-straightened-boundary-coordinates-the-manifold-occupies",
       "In the proof of Lemma 7.12",
-      "In straightened wall coordinates the manifold occupies the nonnegative side of the normal coordinate."
+      "In Fermi coordinates the manifold occupies the nonnegative side of the normal coordinate."
     ],
     "z=u(y)": [
-      "proofs-lem-local-compactness-the-wall-tangent-sheet-is-written-as-a",
+      "proofs-lem-local-compactness-the-boundary-tangent-sheet-is-written-as-a",
       "In the proof of Lemma 7.12",
-      "The wall-tangent sheet is written as a height graph over the wall coordinates."
+      "The sheet tangent to $\\partial M$ is written as a height graph over the coordinates on $\\partial M$."
     ],
     "u\\ge0": [
       "proofs-lem-local-compactness-its-height-stays-nonnegative-on-the-manifold",
       "In the proof of Lemma 7.12",
-      "Its height stays nonnegative on the manifold side of the wall."
+      "Its height stays nonnegative on the manifold side of $\\partial M$."
     ],
     "Du=0": [
       "proofs-lem-local-compactness-the-derivative-of-the-graph-height-vanishes",
@@ -342,17 +342,17 @@
     "p\\in\\partial M": [
       "proofs-lem-local-compactness-if-the-exceptional-point-belongs-to-the",
       "In the proof of Lemma 7.12",
-      "If the exceptional point belongs to the physical wall, the boundary chart argument applies."
+      "If the exceptional point lies on $\\partial M$, the boundary chart argument applies."
     ],
     "F": [
       "proofs-lem-local-compactness-closed-true-edge-set",
       "Closed true-edge set",
-      "Take the relative closure of the accumulating true edges in the wall, together with the exceptional point, on the working chart."
+      "Take the relative closure of the accumulating true edges on $\\partial M$, together with the exceptional point, on the working chart."
     ],
     "z\\ge-b(y)": [
-      "proofs-lem-local-compactness-enlarge-the-wall-chart-to-the-side",
+      "proofs-lem-local-compactness-enlarge-the-boundary-chart-to-the-side",
       "In the proof of Lemma 7.12",
-      "Enlarge the wall chart to the side above the graph of the negative bump function."
+      "Enlarge the boundary chart to the side above the graph of the negative bump function."
     ],
     "b\\ge0": [
       "proofs-lem-local-compactness-the-bump-is-nonnegative-positive-away-from",
@@ -720,12 +720,12 @@
     "O_j\\subset M": [
       "contexts-exhaustion-identified-regions",
       "Identified regions",
-      "These relatively open subsets contain every fixed compact set eventually and are identified with regions of the models, matching their walls."
+      "These relatively open subsets contain every fixed compact set eventually and are identified with regions of the models, matching their boundaries."
     ],
     "O_j": [
       "contexts-exhaustion-these-relatively-open-subsets-contain-every-fixed",
       "Notation in the setup",
-      "These relatively open subsets contain every fixed compact set eventually and are identified with regions of the models, matching their walls."
+      "These relatively open subsets contain every fixed compact set eventually and are identified with regions of the models, matching their boundaries."
     ],
     "M": [
       "contexts-exhaustion-the-underlying-manifold-of-the-limit-metric",
@@ -1018,9 +1018,9 @@
     ],
     "\\overline U": "notes-abstract-closure-of-the-good-set",
     "B_i": [
-      "proofs-lem-nested-sweepout-small-intersection-coordinate-balls-or-wall-half-balls-in-the",
+      "proofs-lem-nested-sweepout-small-intersection-coordinate-balls-or-fermi-half-balls-in-the",
       "In the proof of Lemma 7.2",
-      "Coordinate balls or wall half-balls in the finite cover of a neighborhood of the domain."
+      "Coordinate balls or Fermi half-balls in the finite cover of a neighborhood of the domain."
     ],
     "r_i": [
       "proofs-lem-nested-sweepout-small-intersection-the-base-radius-of-the-indexed-coordinate",
@@ -1661,9 +1661,9 @@
       "Both obstacle boundaries are carried up to zero area by the outside slice together with the rounded interior face."
     ],
     "n": [
-      "proofs-prop-non-escape-the-wall-edges-have-zero-area-in",
+      "proofs-prop-non-escape-the-boundary-edges-have-zero-area-in",
       "In the proof of Proposition 7.1",
-      "The wall edges have zero area in the hypersurface dimension."
+      "The true edges on $\\partial M$ have zero area in the hypersurface dimension."
     ],
     "0,t_*,1": [
       "proofs-prop-non-escape-the-three-regular-levels-are-strictly-ordered",
@@ -2170,7 +2170,7 @@
     "|T|": [
       "proofs-thm-prescribed-realization-canonical-boundary-varifold",
       "Canonical boundary varifold",
-      "Form the rectifiable varifold of the unique <Ref to=\"def-canonical-rep\">representative</Ref> with no mass on the physical wall."
+      "Form the rectifiable varifold of the unique <Ref to=\"def-canonical-rep\">representative</Ref> with no mass on $\\partial X$."
     ],
     "\\mathbf M(\\partial_I E)=\\Per_k(E)": [
       "proofs-thm-prescribed-realization-the-mass-of-the-projected-relative-class",
@@ -2244,7 +2244,7 @@
     "\\mathcal F": [
       "proofs-thm-prescribed-realization-relative-flat-distance",
       "Relative flat distance",
-      "Use flat decompositions in the compact manifold modulo chains carried by its wall."
+      "Use flat decompositions in the compact manifold modulo chains carried by its boundary $\\partial X$."
     ],
     "X": "notes-appendix-compact-ambient-manifold",
     "\\mathbf M": [
@@ -2291,7 +2291,7 @@
     "Q_{S,T}": [
       "proofs-thm-prescribed-realization-small-filling",
       "Small filling",
-      "A top-dimensional filling of the difference of the two cycles modulo the physical wall, chosen with the stated flat-distance mass control."
+      "A top-dimensional filling of the difference of the two cycles modulo $\\partial X$, chosen with the stated flat-distance mass control."
     ],
     "C_X\\mathcal F(S-T)": [
       "proofs-thm-prescribed-realization-upper-bound-for-the-mass-of-the",
@@ -2977,9 +2977,9 @@
     "r": "proofs-thm-prescribed-realization-radius-of-a-local-relative-flat-ball",
     "\\mathcal R": "realization-metric-set",
     "N=\\partial X": [
-      "proofs-thm-prescribed-realization-the-constraint-hypersurface-is-the-physical-wall",
+      "proofs-thm-prescribed-realization-the-constraint-hypersurface-is-the-boundary",
       "In the proof of Theorem 7.9",
-      "The constraint hypersurface is the physical wall of the original compact manifold in its closed double."
+      "The constraint hypersurface is the boundary $\\partial X$ of the original compact manifold, inside its closed double."
     ],
     "Y": [
       "proofs-thm-prescribed-realization-smooth-closed-double-of-the-original-manifold",
@@ -3002,8 +3002,8 @@
       "The true source boundary of the embedded hypersurface, held fixed by the contact-removing perturbation."
     ],
     "F_t": [
-      "proofs-thm-prescribed-realization-flow-used-to-move-interior-wall-contacts",
-      "Flow used to move interior wall contacts",
+      "proofs-thm-prescribed-realization-flow-used-to-move-interior-touching-points",
+      "Flow used to move interior touching points",
       "Use an outward-pointing field supported away from the true edge. Its inverse moves the old contact points inward."
     ],
     "(F_t^*g,F_t^{-1}S)": [
@@ -3154,12 +3154,12 @@
     "p\\in\\partial X": [
       "proofs-thm-prescribed-realization-when-the-point-lies-on-the-constraint",
       "In the proof of Theorem 7.9",
-      "At a point on the physical wall, choose a chart that straightens the wall before testing stationarity."
+      "At a point of $\\partial X$, choose a boundary chart that straightens $\\partial X$ before testing stationarity."
     ],
     "Y_r(z)=\\chi(|z|/r)z": [
       "proofs-thm-prescribed-realization-radial-cutoff-test",
       "Radial cutoff test",
-      "Multiply the radial position vector by a smooth cutoff at radius scale r. It is wall tangent in straightened coordinates and has identity derivative at the center."
+      "Multiply the radial position vector by a smooth cutoff at radius scale r. It is tangent to $\\partial X$ in straightened coordinates and has identity derivative at the center."
     ],
     "\\chi=1": [
       "proofs-thm-prescribed-realization-the-cutoff-equals-one-near-the-origin",

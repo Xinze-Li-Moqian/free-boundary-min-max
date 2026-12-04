@@ -97,8 +97,8 @@ test('formatted math inside a citation has its own target and keeps both surroun
 });
 
 test('aligned rows keep separate operands in a numbered equation card', () => {
-  const index = compileComponents([['v', 'normal-section'], ['H', 'wall-form']], options);
+  const index = compileComponents([['v', 'normal-section'], ['H', 'boundary-form']], options);
   const math = tex`\begin{aligned}Q(v,v)&=v\\ &-H\end{aligned}\tag{2.3}`;
   const bound = bindComponents(math, index, {...options, displayMode: true});
-  assert.equal(bound, math.replaceAll('v', tex`{\objref{normal-section}{v}}`).replace('-H', tex`-{\objref{wall-form}{H}}`));
+  assert.equal(bound, math.replaceAll('v', tex`{\objref{normal-section}{v}}`).replace('-H', tex`-{\objref{boundary-form}{H}}`));
 });

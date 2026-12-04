@@ -12,8 +12,8 @@
     ],
     "U": "def-good-set",
     "\\overline U\\cap\\partial M\\ne\\varnothing": [
-      "notes-abstract-wall-contact",
-      "Wall contact",
+      "notes-abstract-boundary-contact",
+      "Contact with $\\partial M$",
       "The closure of the <Ref to=\"def-good-set\">good set</Ref> contains at least one point on the physical boundary of the ambient manifold."
     ],
     "\\overline U": [
