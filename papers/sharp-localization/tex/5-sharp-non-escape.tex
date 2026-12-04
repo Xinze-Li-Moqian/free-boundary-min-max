@@ -9,9 +9,9 @@ For the component $C$ chosen in Proposition~\ref{prop:target}, there exists $\et
 \]
 \end{theorem}
 
-We first test the local area against a cutoff equal to one on $\overline C$. If each slice crossing the width has too little local area, a segment of the sweepout that changes the phase in $C$ lies below the width. The caps below complete this segment to a competing sweepout. Their cost must fit inside the saving $\Win(C)-\Per(C)$.
+We first test the local area against a cutoff equal to one on $\overline C$. If each slice crossing the width has too little local area, a segment of the sweepout that changes the phase in $C$ lies below the width. The monotone filling paths below complete this segment to a competing sweepout. Their cost must fit inside the saving $\Win(C)-\Per(C)$.
 
-\subsection{Endpoint caps with volume control}
+\subsection{Completing the sweepout at both ends}
 
 Cutting a set $E$ along $\partial_I C$ creates the part of $\partial_I C$ on which the traces of $E$ do not jump; its area can be as large as $\mathcal H^n(\partial_I C)$. The following estimate shows that, up to an arbitrarily small error, this new area is paid for by the perimeter of $E$ inside $C$, which is removed at the same time.
 
@@ -31,7 +31,7 @@ The integral of $a$ over $J_e$ is at most $e$, which proves~\eqref{eq:trace-esti
 \end{proof}
 
 
-\begin{proposition}[Caps]\label{prop:caps}
+\begin{proposition}[Monotone filling paths with volume-dependent height bounds]\label{prop:monotone-filling-paths}
 For every $q>0$ there is $\kappa_q<\infty$, depending only on $C$, $g$ and $q$, such that every Caccioppoli set $E$ admits
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item a decreasing admissible path from $E$ to $E\setminus C$, changing only in $E\cap C$, of height at most $\Per(E)+\kappa_q\Vol(E\cap C)+q$;
@@ -145,12 +145,12 @@ where $\eta>0$ is the constant~\eqref{eq:constants}, which does not depend on $\
 \begin{proof}
 Suppose not, and let $a<c$, $d$ and $D$ be given by Lemma~\ref{lem:low-core} (Figure~\ref{fig:low-core}).
 
-\emph{Step 1: $\Win(D)\ge\Win(C)$.} Since $D\subset C$, Proposition~\ref{prop:caps}(b) applied to $D$ gives an increasing path from $D$ to $C$ inside $C$ of height at most
+\emph{Step 1: $\Win(D)\ge\Win(C)$.} Since $D\subset C$, Proposition~\ref{prop:monotone-filling-paths}(b) applied to $D$ gives an increasing path from $D$ to $C$ inside $C$ of height at most
 \[
 \Per(D)+\kappa_{q_0}\Vol(C\setminus D)+q_0
 \le \Per(C)+4q_0<\Win(C),
 \]
-by~\eqref{eq:low-core} and~\eqref{eq:constants-inequalities}. Concatenating inside sweepouts of $D$ with this cap gives inside sweepouts of $C$. Hence $\Win(C)\le\max\{\Win(D),\Per(C)+4q_0\}$, and therefore $\Win(D)\ge\Win(C)$.
+by~\eqref{eq:low-core} and~\eqref{eq:constants-inequalities}. Concatenating inside sweepouts of $D$ with this path gives inside sweepouts of $C$. Hence $\Win(C)\le\max\{\Win(D),\Per(C)+4q_0\}$, and therefore $\Win(D)\ge\Win(C)$.
 
 \emph{Step 2: the core is ordinary for $D$.} Apply Proposition~\ref{prop:monotonization} to the restriction of the path to $[a,c]$ with error $d/8$. The resulting monotone path $\{\Xi_t\}$ has height at most $W(C)-7d/8$, and $\Xi_0\subset\Omega_a$, $\Omega_c\subset\Xi_1$. Since $D\cap\Omega_a=\varnothing$ and $D\subset\Omega_c$, it is ordinary for $D$.
 
@@ -159,16 +159,16 @@ by~\eqref{eq:low-core} and~\eqref{eq:constants-inequalities}. Concatenating insi
 \Per(E_\pm)\le W(C)-\frac{7d}8+\Per(D)-\Win(D)\le W(C)-\frac{7d}8-(\Win(C)-\Per(C))+2\eta .
 \]
 
-\emph{Step 4: caps.} Since $E_-\cap C\subset C\setminus D$ and $C\setminus E_+\subset C\setminus D$, both volumes are at most $2v_0$. Proposition~\ref{prop:caps} with $q=q_0$ gives a decreasing path from $E_-$ to $E_-\setminus C$ and an increasing path from $E_+$ to $E_+\cup C$, both of height at most
+\emph{Step 4: completing both ends.} Since $E_-\cap C\subset C\setminus D$ and $C\setminus E_+\subset C\setminus D$, both volumes are at most $2v_0$. Proposition~\ref{prop:monotone-filling-paths} with $q=q_0$ gives a decreasing path from $E_-$ to $E_-\setminus C$ and an increasing path from $E_+$ to $E_+\cup C$, both of height at most
 \[
 \begin{aligned}
-\max\{\text{cap heights}\}
+\max\{\text{heights of the two paths}\}
 &\le W(C)-7d/8-(\Win(C)-\Per(C))+4q_0\\
 &< W(C)-\frac{\Win(C)-\Per(C)}2 .
 \end{aligned}
 \]
 
-\emph{Step 5: contradiction.} Traverse the first cap backwards, then the path from $E_-$ to $E_+$, then the second cap. The result starts at $E_-\setminus C$, which is disjoint from $C$, ends at $E_+\cup C$, which contains $C$, satisfies the endpoint bound of Definition~\ref{def:good-class}, and has height strictly below $W(C)$ since each of the three pieces does. It is a sweepout of $C$ below $W(C)$, contradicting Corollary~\ref{cor:good-width}.
+\emph{Step 5: contradiction.} Reverse the path from $E_-$ to $E_-\setminus C$ and prepend it to the path from $E_-$ to $E_+$, then append the path from $E_+$ to $E_+\cup C$. The result starts at $E_-\setminus C$, which is disjoint from $C$, ends at $E_+\cup C$, which contains $C$, satisfies the endpoint bound of Definition~\ref{def:good-class}, and has height strictly below $W(C)$ since each of the three pieces does. It is a sweepout of $C$ below $W(C)$, contradicting Corollary~\ref{cor:good-width}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{cor:closed-non-escape}]
@@ -176,7 +176,7 @@ Choose $\chi_j\in C_c(M;[0,1])$ equal to one on $\overline C$ and supported in $
 \end{proof}
 
 \begin{remark}\label{remark:4-15}
-In~\cite[Lemma~7.2(3)]{Li-I}, as in~\cite[\S7]{CL20}, the sets that almost miss or almost fill $U$ are pushed off or over $U$ at the cost of the full area of $\partial_IU$. With that cost the argument closes only if the width exceeds a large multiple of $\mathbf M(\partial_IU)$. Proposition~\ref{prop:caps} replaces this cost by $\kappa_{q_0}$ times a small volume, and Lemma~\ref{lem:paired-ends} with Step~1 of the proof of Proposition~\ref{thm:non-escape} supplies the strict gap $(\Win(C)-\Per(C))$ that absorbs the remaining errors.
+In~\cite[Lemma~7.2(3)]{Li-I}, as in~\cite[\S7]{CL20}, the sets that almost miss or almost fill $U$ are pushed off or over $U$ at the cost of the full area of $\partial_IU$. With that cost the argument closes only if the width exceeds a large multiple of $\mathbf M(\partial_IU)$. Proposition~\ref{prop:monotone-filling-paths} replaces this cost by $\kappa_{q_0}$ times a small volume, and Lemma~\ref{lem:paired-ends} with Step~1 of the proof of Proposition~\ref{thm:non-escape} supplies the strict gap $(\Win(C)-\Per(C))$ that absorbs the remaining errors.
 \end{remark}
 
 \subsection{Localized almost-minimizing selection}\label{sec:localized-selection}

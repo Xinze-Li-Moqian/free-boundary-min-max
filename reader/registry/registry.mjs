@@ -2,7 +2,7 @@
 // gathered from its sources into one table, with every reference between objects.
 //
 // An object has a global id: a package object keeps its bare id (`path-interval`), a paper
-// object is `paper:id` (`sharp-localization:prop-caps`). A reference is written relative to
+// object is `paper:id` (`sharp-localization:prop-monotone-filling-paths`). A reference is written relative to
 // the file that contains it and is resolved here by the same rule the reader uses.
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';

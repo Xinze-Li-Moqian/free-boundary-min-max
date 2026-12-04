@@ -1,11 +1,11 @@
 export const meta = {label: "Constants for sharp non-escape"};
 
-<Place id="cap-error-tolerance" />First reserve part of the gap between the <Ref to="inside-width">inside width</Ref> and the perimeter of $U$ for the error in completing each end. Take
+<Place id="path-error-tolerance" />First reserve part of the gap between the <Ref to="inside-width">inside width</Ref> and the perimeter of $U$ for the error in completing each end. Take
 $$
-\card{cap-error-tolerance}{q_0}=\frac{\card{inside-width}{\Win(U)}-\Per(U)}{64}.
+\card{path-error-tolerance}{q_0}=\frac{\card{inside-width}{\Win(U)}-\Per(U)}{64}.
 $$
 
-<Place id="phase-volume-threshold" />Fixing $\card{cap-error-tolerance}{q_0}$ determines the coefficient $c(U,g,q_0)$ in <Ref to="prop-caps">Proposition <Ref to="prop-caps" view="number" /> (Caps)</Ref>. Choose the volume threshold $v_0$ so that, whenever the cap changes at most $2v_0$ of volume, its volume term costs at most $q_0$. Take
+<Place id="phase-volume-threshold" />Fixing $\card{path-error-tolerance}{q_0}$ determines the coefficient $c(U,g,q_0)$ in <Ref to="prop-monotone-filling-paths" />. Choose the volume threshold $v_0$ so that, whenever a filling path from <Ref to="prop-monotone-filling-paths" /> changes at most $2v_0$ of volume, its volume term costs at most $q_0$. Take
 $$
 \card{phase-volume-threshold}{v_0}=\min\left\{\frac{\Vol(U)}8,\frac{q_0}{2(c(U,g,q_0)+1)}\right\}.
 $$

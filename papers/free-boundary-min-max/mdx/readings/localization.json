@@ -1291,8 +1291,8 @@
       "For each of the two <Ref to=\"proofs-prop-non-escape-initial-obstacle-class\">obstacle classes</Ref> take the infimum of interior boundary masses of its competitors. The <Ref to=\"proofs-prop-non-escape-final-obstacle-class\">final class</Ref> uses the opposite side of the cut."
     ],
     "A_i\\ \\le\\ 2\\,\\Per(U)+\\tfrac32\\,\\Per(U)=\\tfrac72\\,\\Per(U),\\qquad i=0,1.": [
-      "proofs-prop-non-escape-upper-bound-for-cap-infima",
-      "Upper bound for cap infima",
+      "proofs-prop-non-escape-upper-bound-for-the-perimeter-infima",
+      "Upper bound for the perimeter infima",
       "For either obstacle class the outside-slice cost and the rounded-face cost sum to at most seven halves of the original interior face mass."
     ],
     "\\mathring\\Omega_0=\\Xi_0,\\qquad\\mathring\\Omega_1=\\widehat\\Omega_1,\\qquad\\max_t\\mathcal{H}^n(\\mathring\\Gamma_t)\\leq W_{\\mathrm{good}}(U)-2\\delta .": [
@@ -1303,12 +1303,12 @@
     "\\check\\Omega_0\\subset\\Xi_0,\\qquad\\check\\Omega_1=\\Xi_1,\\qquad\\max_t\\mathcal{H}^n(\\check\\Gamma_t)\\leq W_{\\mathrm{good}}(U)-\\delta,\\qquad\\mathcal{H}^n(\\check\\Gamma_0)\\leq\\mathcal{H}^n(\\Sigma_0)+\\delta .": [
       "proofs-prop-non-escape-second-extended-family",
       "Second extended family",
-      "The second extension begins inside the initial obstacle and ends at the final obstacle. Its height is at most the good width minus the tolerance and its initial area is at most the first cap area plus the tolerance."
+      "The second extension begins inside the initial obstacle and ends at the final obstacle. Its height is at most the good width minus the tolerance and its initial area is at most the boundary area of the first chosen filling plus the tolerance."
     ],
     "\\tfrac72\\,\\Per(U)+2\\delta+\\Per(U)+\\eps_1<5\\,\\Per(U).": [
       "proofs-prop-non-escape-endpoint-perimeter-budget",
       "Endpoint perimeter budget",
-      "Adding the cap bound, both smoothing errors and the local-change cost gives strictly less than five times the interior face mass, as required for a <Ref to=\"def-good-sweepout\">good sweepout</Ref>."
+      "Adding the perimeter bound for the chosen fillings, both smoothing errors and the local-change cost gives strictly less than five times the interior face mass, as required for a <Ref to=\"def-good-sweepout\">good sweepout</Ref>."
     ],
     "\\eps_0": "eq-value-of-eps0",
     "\\eps": "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
@@ -1676,29 +1676,29 @@
       "A smooth near-minimizer chosen strictly between the obstacles in its respective class."
     ],
     "\\Sigma_i=\\partial\\Xi_i": [
-      "proofs-prop-non-escape-the-smooth-cap-is-the-relative-boundary",
+      "proofs-prop-non-escape-the-smooth-relative-boundary-of-that-near-minimizing",
       "In the proof of Proposition 7.1",
-      "The smooth cap is the relative boundary of that near-minimizing filling."
+      "The smooth relative boundary of that near-minimizing filling."
     ],
     "\\Xi_0\\subset\\Xi_1": [
-      "proofs-prop-non-escape-the-initial-smooth-cap-filling-lies-inside",
+      "proofs-prop-non-escape-the-first-chosen-filling-lies-inside-the-second",
       "In the proof of Proposition 7.1",
-      "The initial smooth cap filling lies inside the final one."
+      "The first chosen filling lies inside the second."
     ],
     "\\Xi_0\\cap\\overline{\\widehat U}=\\varnothing": [
-      "proofs-prop-non-escape-the-initial-cap-filling-misses-even-the",
+      "proofs-prop-non-escape-the-first-chosen-filling-misses-even-the",
       "In the proof of Proposition 7.1",
-      "The initial cap filling misses even the closure of the <Ref to=\"proofs-prop-non-escape-rounded-interior-domain\">rounded domain</Ref>."
+      "The first chosen filling misses even the closure of the <Ref to=\"proofs-prop-non-escape-rounded-interior-domain\">rounded domain</Ref>."
     ],
     "\\widehat U\\subset\\Xi_1": [
-      "proofs-prop-non-escape-the-final-cap-filling-contains-the-rounded",
+      "proofs-prop-non-escape-the-second-chosen-filling-contains-the-rounded",
       "In the proof of Proposition 7.1",
-      "The final cap filling contains the rounded domain."
+      "The second chosen filling contains the rounded domain."
     ],
     "\\overline{\\Xi_0}\\subset\\{\\hat f\\leq t_*\\}\\subset\\widehat\\Omega_1": [
-      "proofs-prop-non-escape-the-initial-cap-closure-is-in-the",
+      "proofs-prop-non-escape-the-closure-of-the-first-chosen-filling-is",
       "In the proof of Proposition 7.1",
-      "The initial cap closure is in the closed comparison sublevel, itself inside the final strict sublevel."
+      "The closure of the first chosen filling is in the closed comparison sublevel, itself inside the final strict sublevel."
     ],
     "t_*<1": [
       "proofs-prop-non-escape-the-interior-comparison-time-is-strictly-below",
@@ -1711,14 +1711,14 @@
       "Use the replacement tolerance for the error in each endpoint extension."
     ],
     "\\Xi_0": [
-      "proofs-prop-non-escape-use-the-initial-cap-filling-as-the",
+      "proofs-prop-non-escape-use-the-first-chosen-filling-as-the",
       "In the proof of Proposition 7.1",
-      "Use the initial cap filling as the prescribed obstacle in part II of the <Ref to=\"lem-extension\">extension lemma</Ref>."
+      "Use the first chosen filling as the prescribed obstacle in part II of the <Ref to=\"lem-extension\">extension lemma</Ref>."
     ],
     "\\widehat\\Omega_0\\subset\\Xi_0": [
       "proofs-prop-non-escape-the-original-nested-initial-filling-lies-inside",
       "In the proof of Proposition 7.1",
-      "The original nested initial filling lies inside the initial cap filling."
+      "The original nested initial filling lies inside the first chosen filling."
     ],
     "E": [
       "proofs-prop-non-escape-a-finite-perimeter-competitor-subject-to-the-active",
@@ -1728,39 +1728,39 @@
     "\\widehat\\Omega_0\\subset E\\subset\\Xi_0": [
       "proofs-prop-non-escape-every-competitor-for-the-first-extension-contains",
       "In the proof of Proposition 7.1",
-      "Every competitor for the first extension contains the initial nested filling and lies inside the initial cap filling."
+      "Every competitor for the first extension contains the initial nested filling and lies inside the first chosen filling."
     ],
     "\\mathcal{H}^n(\\Sigma_0)<\\mathbf{M}(\\partial_I E)+\\delta/4": [
-      "proofs-prop-non-escape-the-chosen-initial-cap-area-is-strictly",
+      "proofs-prop-non-escape-the-boundary-area-of-the-first-chosen-filling",
       "In the proof of Proposition 7.1",
-      "The chosen initial cap area is strictly below every such competitor perimeter plus a quarter tolerance."
+      "The boundary area of the first chosen filling is strictly below every such competitor perimeter plus a quarter tolerance."
     ],
     "\\overline{\\Xi_0}\\subset\\widehat\\Omega_1": [
       "proofs-prop-non-escape-the-terminal-filling-stays-fixed-because-it",
       "In the proof of Proposition 7.1",
-      "The terminal filling stays fixed because it contains the closure of the prescribed <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">initial cap filling</Ref>."
+      "The terminal filling stays fixed because it contains the closure of the prescribed <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">first chosen filling</Ref>."
     ],
     "\\{\\mathring\\Omega_t\\}_{t\\in[0,1]}": "proofs-prop-non-escape-first-extended-family",
     "\\{\\mathring\\Omega_t\\}": "proofs-prop-non-escape-first-extended-family",
     "\\Xi_1": [
-      "proofs-prop-non-escape-use-the-final-cap-filling-as-the",
+      "proofs-prop-non-escape-use-the-second-chosen-filling-as-the",
       "In the proof of Proposition 7.1",
-      "Use the final cap filling as the terminal obstacle in part I of the <Ref to=\"lem-extension\">extension lemma</Ref>."
+      "Use the second chosen filling as the terminal obstacle in part I of the <Ref to=\"lem-extension\">extension lemma</Ref>."
     ],
     "\\Xi_1\\subset\\widehat\\Omega_1=\\mathring\\Omega_1": [
-      "proofs-prop-non-escape-this-cap-filling-lies-inside-the-common",
+      "proofs-prop-non-escape-this-second-chosen-filling-lies-inside-the-common",
       "In the proof of Proposition 7.1",
-      "This <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">cap filling</Ref> lies inside the common terminal filling before the second extension."
+      "This <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">second chosen filling</Ref> lies inside the common terminal filling before the second extension."
     ],
     "\\Xi_1\\subset E\\subset\\widehat\\Omega_1": [
-      "proofs-prop-non-escape-every-competitor-between-the-final-cap-filling",
+      "proofs-prop-non-escape-every-competitor-between-the-second-chosen-filling",
       "In the proof of Proposition 7.1",
-      "Every competitor between the final cap filling and the nested final filling belongs to the final obstacle class."
+      "Every competitor between the second chosen filling and the nested final filling belongs to the final obstacle class."
     ],
     "\\mathring\\Omega_0=\\Xi_0\\subset\\Xi_1": [
       "proofs-prop-non-escape-the-first-extended-path-begins-inside-the",
       "In the proof of Proposition 7.1",
-      "The first extended path begins inside the <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">final cap filling</Ref>."
+      "The first extended path begins inside the <Ref to=\"proofs-prop-non-escape-a-smooth-near-minimizer-chosen-strictly-between-the\">second chosen filling</Ref>."
     ],
     "\\{\\check\\Omega_t\\}_{t\\in[0,1]}": "proofs-prop-non-escape-second-extended-family",
     "\\{\\check\\Omega_t\\}": "proofs-prop-non-escape-second-extended-family",
@@ -1916,11 +1916,11 @@
       "The supremum of nested slice area inside the rounded domain, plus three halves of the original face mass and the error, must reach the good width. The proof constructs a good sweepout to obtain this bound."
     ]
   },
-  "equations/eq-caps.mdx": {
+  "equations/eq-chosen-fillings.mdx": {
     "\\mathcal{H}^n(\\Sigma_i)\\ <\\ A_i+\\delta/4,\\qquad i=0,1.\\tag{7.13}": [
-      "eq-caps",
-      "Near-minimizing smooth caps",
-      "For each obstacle class the chosen smooth cap has area strictly below its perimeter infimum plus one quarter of the tolerance. No minimizing cap is required."
+      "eq-chosen-fillings",
+      "Near-minimizing smooth fillings",
+      "For each obstacle class the chosen smooth filling has boundary area strictly below the perimeter infimum of the class plus one quarter of the tolerance. No minimizer is required."
     ]
   },
   "proofs/lem-regularized-sweepout.mdx": {

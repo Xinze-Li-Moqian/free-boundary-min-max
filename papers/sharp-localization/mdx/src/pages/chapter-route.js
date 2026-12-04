@@ -3,6 +3,9 @@ import {placements} from 'virtual:sharp-numbering';
 const objectAliases = {
   'not-target': 'prop-target',
   'lem-augmented': 'claim-sharp-finite-time',
+  'prop-caps': 'prop-monotone-filling-paths',
+  'claim-non-escape-end-caps': 'claim-non-escape-end-paths',
+  'cap-error-tolerance': 'path-error-tolerance',
 };
 
 export const canonicalObjectId = id => objectAliases[id] ?? id;
@@ -29,7 +32,10 @@ const movedPlaces = {
   '3-3-monotonization': ['sweepout-constructions', '3-4-monotonization'],
   '4-1-the-target-and-the-level': ['introduction', 'reduction-to-a-connected-target'],
   '3-3-choosing-the-target-component': ['introduction', 'reduction-to-a-connected-target'],
-  '4-2-endpoint-caps-with-volume-control': ['sharp-non-escape', '5-1-endpoint-caps-with-volume-control'],
+  '4-2-endpoint-caps-with-volume-control': ['sharp-non-escape', '5-1-completing-the-sweepout-at-both-ends'],
+  '5-1-endpoint-caps-with-volume-control': ['sharp-non-escape', '5-1-completing-the-sweepout-at-both-ends'],
+  'paired-cap-heights': ['sharp-non-escape', 'paired-path-heights'],
+  'cap-height-inside-width': ['sharp-non-escape', 'path-height-inside-width'],
   '2-3-paths-and-widths': ['preliminaries', '2-3-sweepouts-and-widths'],
   '3-5-paired-ends-and-the-good-class': ['sweepout-constructions', '3-5-paired-ends-and-the-endpoint-gap'],
   '4-3-paired-ends-and-the-good-class': ['sweepout-constructions', '3-5-paired-ends-and-the-endpoint-gap'],

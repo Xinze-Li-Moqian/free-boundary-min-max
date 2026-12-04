@@ -119,11 +119,11 @@
   {"rule": "perimeter-in-region",
    "name": "FBMinMax.VarifoldWeights.per_eq_weight",
    "card": "slice-varifold"},
-  {"rule": "sharp-localization:prop-caps",
-   "name": "FBMinMax.Sharp.caps",
+  {"rule": "sharp-localization:prop-monotone-filling-paths",
+   "name": "FBMinMax.Sharp.monotoneFillingPaths",
    "card": "monotone-path-interval"},
-  {"rule": "sharp-localization:prop-caps",
-   "name": "FBMinMax.Sharp.caps",
+  {"rule": "sharp-localization:prop-monotone-filling-paths",
+   "name": "FBMinMax.Sharp.monotoneFillingPaths",
    "card": "path-height"}],
  "symbols":
  {"sweeps-out": "\\mathcal S_I(U)",
@@ -245,8 +245,9 @@
    "name": "FBMinMax.VarifoldWeights.per_eq_weight",
    "card": "perimeter-in-region"}],
  "stated":
- [{"name": "FBMinMax.Sharp.caps", "card": "sharp-localization:prop-caps"}],
- "skipped": ["FBMinMax.Sharp.caps"],
+ [{"name": "FBMinMax.Sharp.monotoneFillingPaths",
+   "card": "sharp-localization:prop-monotone-filling-paths"}],
+ "skipped": ["FBMinMax.Sharp.monotoneFillingPaths"],
  "realized":
  [{"instance": "FBMinMax.Euclidean.instFillingModel", "field": "per"},
   {"instance": "FBMinMax.Euclidean.instFillingModel", "field": "per_mono"},
@@ -365,6 +366,6 @@
   {"name": "FBMinMax.sliceVarifold",
    "fields": ["Varifold", "boundaryCycle", "varifoldOf"],
    "card": "slice-varifold"},
-  {"name": "FBMinMax.Sharp.caps",
+  {"name": "FBMinMax.Sharp.monotoneFillingPaths",
    "fields": ["HasCommonCompactSupport", "vol"],
-   "card": "sharp-localization:prop-caps"}]}
+   "card": "sharp-localization:prop-monotone-filling-paths"}]}

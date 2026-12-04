@@ -1,12 +1,12 @@
 import { Derivation, Step, From, Bound, Reason } from '../components/Derivation.jsx';
 
-Set $I=[0,1]$. Since $D\subseteq U$, fix one increasing cap $\Omega_D^U\in\card{path-interval}{[D,U]_I^{\mathrm{mon}}}$ from <Ref to="prop-caps">Caps (b)</Ref>. It starts at $D$, ends at $U$ and changes only $U\setminus D$. <Place id="cap-height-inside-width" />Its height satisfies
+Set $I=[0,1]$. Since $D\subseteq U$, fix one monotone filling path $\Omega_D^U\in\card{monotone-path-interval}{[D,U]_I^{\mathrm{mon}}}$ from $D$ to $U$, given by <Ref to="prop-monotone-filling-paths" />(b) with $E=D$. It starts at $D$, ends at $U$ and changes only $U\setminus D$. <Place id="path-height-inside-width" />Its height satisfies
 
 <Derivation>
 <Step>
 <From>$\card{path-height}{\mathcal H(\Omega_D^U)}$</From>
 <Bound>$\Per(D)$ ${}+c(U,g,q_0)\Vol(U\setminus D)$ ${}+q_0$</Bound>
-<Reason><Ref to="prop-caps">Caps (b)</Ref></Reason>
+<Reason><Ref to="prop-monotone-filling-paths" />(b)</Reason>
 </Step>
 <Step>
 <Bound>$\Per(U)$ ${}+2\eta$ ${}+c(U,g,q_0)\Vol(U\setminus D)$ ${}+q_0$</Bound>
@@ -18,11 +18,11 @@ Set $I=[0,1]$. Since $D\subseteq U$, fix one increasing cap $\Omega_D^U\in\card{
 </Step>
 <Step>
 <Bound>$\Per(U)$ ${}+4q_0$</Bound>
-<Reason><Ref to="eq-constants-inequalities">cap budget <Ref to="eq-constants-inequalities" view="number" /></Ref></Reason>
+<Reason><Ref to="eq-constants-inequalities">height budget <Ref to="eq-constants-inequalities" view="number" /></Ref></Reason>
 </Step>
 <Step>
 <Bound relation="=">$\Per(U)$ ${}+\frac{\Win(U)-\Per(U)}{16}$</Bound>
-<Reason><Ref to="cap-error-tolerance">choice of $q_0$</Ref></Reason>
+<Reason><Ref to="path-error-tolerance">choice of $q_0$</Ref></Reason>
 </Step>
 <Step>
 <Bound relation="<">$\Win(U)$</Bound>
@@ -30,7 +30,7 @@ Set $I=[0,1]$. Since $D\subseteq U$, fix one increasing cap $\Omega_D^U\in\card{
 </Step>
 </Derivation>
 
-For every $\Omega_\varnothing^D\in[\varnothing,D]_I$, first sweep from $\varnothing$ to $D$ inside $D$, then follow the fixed cap from $D$ to $U$. Both pieces meet at the filling $D$ and stay inside $U$. Thus
+For every $\Omega_\varnothing^D\in[\varnothing,D]_I$, first sweep from $\varnothing$ to $D$ inside $D$, then follow the fixed path from $D$ to $U$. Both pieces meet at the filling $D$ and stay inside $U$. Thus
 $$
 [\varnothing,D]_I\star\{\Omega_D^U\}\subseteq[\varnothing,U]_I.
 $$
@@ -52,4 +52,4 @@ Only the first piece varies in the infimum.
 </Step>
 </Derivation>
 
-Since the fixed cap has height strictly below $W_{\mathrm{in}}(U)$, the first term gives $W_{\mathrm{in}}(D)\ge W_{\mathrm{in}}(U)$.
+Since the fixed path has height strictly below $W_{\mathrm{in}}(U)$, the first term gives $W_{\mathrm{in}}(D)\ge W_{\mathrm{in}}(U)$.

@@ -7,7 +7,7 @@ of the same object.
 ## Ids
 
 - A notation package object has a bare id: `path-interval`.
-- A paper object is `paper:id`: `sharp-localization:prop-caps`.
+- A paper object is `paper:id`: `sharp-localization:prop-monotone-filling-paths`.
 - A reference without a paper names a package object if one has that id, and otherwise an
   object of the paper it is written in. `resolve.js` holds this rule; the registry and the
   reader both use it.

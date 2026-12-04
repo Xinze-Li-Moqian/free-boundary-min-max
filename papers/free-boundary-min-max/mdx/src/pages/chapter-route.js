@@ -14,6 +14,7 @@ const previousDefinitions = {
   'statements-thm-prescribed-realization-prescribed-filling-class': 'def-filling-path-class',
   'proofs-thm-prescribed-realization-strong-distance': 'filling-distance',
   'proofs-thm-prescribed-realization-add-symmetric-difference-volume-of-the-fillings-to': 'filling-distance',
+  'eq-caps': 'eq-chosen-fillings',
 };
 
 export function canonicalObjectId(id) {

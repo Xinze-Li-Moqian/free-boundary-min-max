@@ -402,7 +402,7 @@ There exists $t_*\in(0,1)$, which is not a singular time of $\hat f$ and is a re
     which is stronger than the claim.
 \end{proof}
 
-\medskip\noindent\textbf{Step 5: caps of small area.}
+\medskip\noindent\textbf{Step 5: choosing fillings with small perimeter.}
 Let $t_*$ be as in Lemma~\ref{lem:barU-slice-outside}, and consider the two classes of finite-perimeter competitors below. Inclusions in these classes are understood up to volume zero.
 \begin{equation*}
     \begin{split}
@@ -417,7 +417,7 @@ By (U3) and nestedness, $X_0:=\widehat\Omega_{t_*}\setminus\overline{\widehat U}
   A_i\ \le\ 2\,\Per(U)+\tfrac32\,\Per(U)=\tfrac72\,\Per(U),\qquad i=0,1.
 \end{equation*}
 The lower obstacle in each class has closure in the upper obstacle, by (U3) and the strict ordering of the regular levels $0,t_*,1$. The obstacles have transverse corner faces also on the wall. Lemma~\ref{lem:smooth-obstacles} therefore supplies $\Xi_i$ strictly between the corresponding obstacles with smooth boundary $\Sigma_i=\partial\Xi_i$ such that
-\begin{equation}\label{eq:caps}
+\begin{equation}\label{eq:chosen-fillings}
   \mathcal{H}^n(\Sigma_i)\ <\ A_i+\delta/4,\qquad i=0,1.
 \end{equation}
 Note that $\Xi_0\subset\Xi_1$, that $\Xi_0\cap\overline{\widehat U}=\varnothing$ and $\widehat U\subset\Xi_1$, and that $\overline{\Xi_0}\subset\{\hat f\leq t_*\}\subset\widehat\Omega_1$ because $t_*<1$.
@@ -425,7 +425,7 @@ Note that $\Xi_0\subset\Xi_1$, that $\Xi_0\cap\overline{\widehat U}=\varnothing$
 \medskip\noindent\textbf{Step 6: a good sweepout of small height.}
 We apply the extension lemma (Lemma~\ref{lem:extension}) twice, with $\eps=\delta$.
 
-First, part~II applies to the nested family $\{\widehat\Omega_t\}$ and the set $\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $E$ with $\widehat\Omega_0\subset E\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I E)+\delta/4$ by~\eqref{eq:caps}. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\mathring\Omega_t\}_{t\in[0,1]}$ with
+First, part~II applies to the nested family $\{\widehat\Omega_t\}$ and the set $\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $E$ with $\widehat\Omega_0\subset E\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I E)+\delta/4$ by~\eqref{eq:chosen-fillings}. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\mathring\Omega_t\}_{t\in[0,1]}$ with
 \[
 \mathring\Omega_0=\Xi_0,\qquad\mathring\Omega_1=\widehat\Omega_1,\qquad\max_t\mathcal{H}^n(\mathring\Gamma_t)\leq W_{\mathrm{good}}(U)-2\delta .
 \]
@@ -433,24 +433,24 @@ Second, part~I applies to $\{\mathring\Omega_t\}$ and the set $\Xi_1$: indeed $\
 \[
 \check\Omega_0\subset\Xi_0,\qquad\check\Omega_1=\Xi_1,\qquad\max_t\mathcal{H}^n(\check\Gamma_t)\leq W_{\mathrm{good}}(U)-\delta,\qquad\mathcal{H}^n(\check\Gamma_0)\leq\mathcal{H}^n(\Sigma_0)+\delta .
 \]
-In particular $\check\Omega_0\cap\widehat U=\varnothing$ and $\widehat U\subset\check\Omega_1$, and by~\eqref{eq:caps} both $\mathcal{H}^n(\check\Gamma_0)$ and $\mathcal{H}^n(\check\Gamma_1)$ are at most $\frac72\,\Per(U)+2\delta$.
+In particular $\check\Omega_0\cap\widehat U=\varnothing$ and $\widehat U\subset\check\Omega_1$, and by~\eqref{eq:chosen-fillings} both $\mathcal{H}^n(\check\Gamma_0)$ and $\mathcal{H}^n(\check\Gamma_1)$ are at most $\frac72\,\Per(U)+2\delta$.
 
-It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. For fillings $A$ and $B$ we write $\Omega_A^B$ for a continuous path of fillings from $A$ to $B$, so that its time reversal is a path $\Omega_B^A$; $\star$ joins two paths when the first ends where the second starts, and $\mathcal H(\cdot)$ is the largest slice area along a path. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(A), applied to $\check\Omega_0$, gives a path $\Omega_{\check\Omega_0}^{\Xi^-}$ from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(B), applied to $\check\Omega_1$, gives a path $\Omega_{\check\Omega_1}^{\Xi^+}$ from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by Lemma~\ref{lem:nested-sweepout-small-intersection}(1) and~\eqref{eq:choice-of-delta}, all the sets in these two caps have relative perimeter less than
+It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. For fillings $A$ and $B$ we write $\Omega_A^B$ for a continuous path of fillings from $A$ to $B$, so that its time reversal is a path $\Omega_B^A$; $\star$ joins two paths when the first ends where the second starts, and $\mathcal H(\cdot)$ is the largest slice area along a path. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(A), applied to $\check\Omega_0$, gives a path $\Omega_{\check\Omega_0}^{\Xi^-}$ from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(B), applied to $\check\Omega_1$, gives a path $\Omega_{\check\Omega_1}^{\Xi^+}$ from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by Lemma~\ref{lem:nested-sweepout-small-intersection}(1) and~\eqref{eq:choice-of-delta}, all the sets in these two paths have relative perimeter less than
 \[
 \tfrac72\,\Per(U)+2\delta+\Per(U)+\eps_1<5\,\Per(U).
 \]
-Write the nested family as $\check\Omega_{\check\Omega_0}^{\check\Omega_1}$, from $\check\Omega_0$ to $\check\Omega_1$. Reversed, the first cap runs from $\Xi^-$ to $\check\Omega_0$, where the nested family starts, and the second cap starts at $\check\Omega_1$, where the nested family ends. So the three paths join at $\check\Omega_0$ and at $\check\Omega_1$:
+Write the nested family as $\check\Omega_{\check\Omega_0}^{\check\Omega_1}$, from $\check\Omega_0$ to $\check\Omega_1$. The reverse of the first path runs from $\Xi^-$ to $\check\Omega_0$, where the nested family starts, and the second path starts at $\check\Omega_1$, where the nested family ends. So the three paths join at $\check\Omega_0$ and at $\check\Omega_1$:
 \[
 \Omega_{\Xi^-}^{\check\Omega_0}\star\check\Omega_{\check\Omega_0}^{\check\Omega_1}\star\Omega_{\check\Omega_1}^{\Xi^+} .
 \]
-The union of the three compact supports is compact. The smooth outer fillings miss and contain $U$, respectively. Insert constant intervals at both ends to preserve the bound $5\Per(U)$ throughout those intervals. Call the resulting good sweepout of $U$ simply $\Omega$. The height of a joined path is the largest of the heights of its pieces, and constant end intervals add nothing, so by the two extensions and the cap bounds
+The union of the three compact supports is compact. The smooth outer fillings miss and contain $U$, respectively. Insert constant intervals at both ends to preserve the bound $5\Per(U)$ throughout those intervals. Call the resulting good sweepout of $U$ simply $\Omega$. The height of a joined path is the largest of the heights of its pieces, and constant end intervals add nothing, so by the two extensions and the perimeter bound for both paths
 \begin{align*}
 \mathcal H(\Omega)
 &=\max\bigl\{\mathcal H(\Omega_{\Xi^-}^{\check\Omega_0}),\ \mathcal H(\check\Omega_{\check\Omega_0}^{\check\Omega_1}),\ \mathcal H(\Omega_{\check\Omega_1}^{\Xi^+})\bigr\}\\
 &\leq\max\bigl\{W_{\mathrm{good}}(U)-\delta,\ 5\,\Per(U)\bigr\}
 =W_{\mathrm{good}}(U)-\delta .
 \end{align*}
-The last equality is the one place where the quantitative hypothesis on the good set enters: through~\eqref{eq:width-chain} it gives $W_{\mathrm{good}}(U)\geq10\,\Per(U)$, and with $\delta<\frac1{10}\Per(U)$ from~\eqref{eq:choice-of-delta} the caps' bound $5\,\Per(U)$ stays below $W_{\mathrm{good}}(U)-\delta$. This compares total areas with the width. It is a different estimate from the relative isoperimetric one, Lemma~\ref{lem:nested-sweepout-small-intersection}(2), which Step~1 used to bound the interior slice area from below when $U$ is neither almost empty nor almost full.
+The last equality is the one place where the quantitative hypothesis on the good set enters: through~\eqref{eq:width-chain} it gives $W_{\mathrm{good}}(U)\geq10\,\Per(U)$, and with $\delta<\frac1{10}\Per(U)$ from~\eqref{eq:choice-of-delta} the height bound $5\,\Per(U)$ of the two paths stays below $W_{\mathrm{good}}(U)-\delta$. This compares total areas with the width. It is a different estimate from the relative isoperimetric one, Lemma~\ref{lem:nested-sweepout-small-intersection}(2), which Step~1 used to bound the interior slice area from below when $U$ is neither almost empty nor almost full.
 
 Hence $\mathcal H(\Omega)\le W_{\mathrm{good}}(U)-\delta$. This contradicts the definition of $W_{\mathrm{good}}(U)$ and completes the proof of Proposition~\ref{prop:non-escape}. \qed
 

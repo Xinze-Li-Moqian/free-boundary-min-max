@@ -30,7 +30,7 @@ declaration's constants through this library. -/
 def modelFields (env : Environment) (root : Name) : Array String := Id.run do
   let assumed := fun (c : Name) =>
     ([`FBMinMax.SweepoutConditions, `FBMinMax.FillingCurrents, `FBMinMax.VarifoldWeights,
-        `FBMinMax.Sharp.CapsSetting].any
+        `FBMinMax.Sharp.VolumeSetting].any
         (·.isPrefixOf c) || c == `FBMinMax.FillingModel.per_mono) &&
       (env.getProjectionFnInfo? c).isSome
   let mut seen : NameSet := {}

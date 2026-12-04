@@ -2,21 +2,21 @@
 
 <Embed id="cor-closed-non-escape" />
 
-We first test the local area against a cutoff equal to one on $\overline U$. If each slice crossing the width has too little local area, a segment of the sweepout that changes the phase in $U$ lies below the width. The caps below complete this segment to a competing sweepout. Their cost must fit inside the saving $\card{inside-width}{\Win(U)}-\Per(U)$.
+We first test the local area against a cutoff equal to one on $\overline U$. If each slice crossing the width has too little local area, a segment of the sweepout that changes the phase in $U$ lies below the width. The monotone filling paths below complete this segment to a competing sweepout. Their cost must fit inside the saving $\card{inside-width}{\Win(U)}-\Per(U)$.
 
-<Subsection id="5-1-endpoint-caps-with-volume-control">Endpoint caps with volume control</Subsection>
+<Subsection id="5-1-completing-the-sweepout-at-both-ends">Completing the sweepout at both ends</Subsection>
 
 Cutting a set $E$ along $\partial_I U$ creates the part of $\partial_I U$ on which both <Ref to="free-boundary-min-max:bv-trace">traces</Ref> of $\chi_E$ are one; its area can be as large as $\mathcal H^n(\partial_I U)$. When $\Vol(E\cap U)$ is small, the <Ref to="free-boundary-min-max:def-relative-perimeter">relative perimeter of $E$ in $U$</Ref> pays for this new area up to a prescribed error.
 
 <Embed id="lem-trace-estimate" />
 
-<Embed id="prop-caps" />
+<Embed id="prop-monotone-filling-paths" />
 
 <Embed id="remark-4-7" />
 
 <Subsection id="5-2-phase-transition-and-the-width-contradiction">Phase transition and the width contradiction</Subsection>
 
-The <Ref to="prop-caps">caps</Ref> of §5.1 can complete a path from a filling that almost misses $U$ to one that almost fills it. The first cap removes what lies in $U$ at the start, and the second adds what is missing at the end. Suppose non-escape fails for a sweepout satisfying the <Ref to="def-good-class">endpoint bound</Ref>. We will find such a transition strictly below the width, with enough room at its ends to attach both caps.
+The <Ref to="prop-monotone-filling-paths">monotone filling paths</Ref> of §5.1 can complete a path from a filling that almost misses $U$ to one that almost fills it. At the start, a path from $E$ to $E\setminus U$ removes what lies in $U$; at the end, a path from $E$ to $E\cup U$ adds what is missing. Suppose non-escape fails for a sweepout satisfying the <Ref to="def-good-class">endpoint bound</Ref>. We will find such a transition strictly below the width, with enough room at its ends to attach both paths.
 
 If $\Omega_t$ fills at least $v_0$ of the volume of $U$ and leaves at least $v_0$ unfilled, <Ref to="lem-mixed-phase" /> gives a positive lower bound for its <Ref to="free-boundary-min-max:def-relative-perimeter">relative perimeter in $U$</Ref>. Since $0\le\chi\le1$ and $\chi=1$ on $\overline U$,
 $$

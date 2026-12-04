@@ -92,7 +92,7 @@ Indeed the open cells contribute the appropriate samples' boundary measures and 
               \node[black, left] at (1.2,5) {$B_1'$};
               \node[hlcol, below] at (2,-0.3) {\large $G_0$};
 
-              % === PANEL 2: Omega_{s_j^1}' (remove B_1' cap E{\setminus}F) ===
+              % === PANEL 2: Omega_{s_j^1}' (remove B_1' intersect E{\setminus}F) ===
               \begin{scope}[xshift=7cm]
 
               % Fill E{\setminus}F (peach)
@@ -110,7 +110,7 @@ Indeed the open cells contribute the appropriate samples' boundary measures and 
                 (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
                 .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0)
                 -- (5,0) -- (5,9) -- cycle;
-              % Remove hatching from B_1' cap E{\setminus}F
+              % Remove hatching from B_1' intersect E{\setminus}F
               \begin{scope}
                 \clip (2.5,4.5) circle (1.3);
                 \fill[white]
@@ -169,7 +169,7 @@ Indeed the open cells contribute the appropriate samples' boundary measures and 
 
               \end{scope}
 
-              % === PANEL 3: Omega_{s_j^2}' (add B_1' cap F{\setminus}E) ===
+              % === PANEL 3: Omega_{s_j^2}' (add B_1' intersect F{\setminus}E) ===
               \begin{scope}[xshift=14cm]
 
               % Fill E{\setminus}F (peach)
@@ -187,7 +187,7 @@ Indeed the open cells contribute the appropriate samples' boundary measures and 
                 (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
                 .. controls (3.2,3.5) and (3.8,1.5) .. (3.5,0)
                 -- (5,0) -- (5,9) -- cycle;
-              % Remove hatching from B_1' cap E{\setminus}F
+              % Remove hatching from B_1' intersect E{\setminus}F
               \begin{scope}
                 \clip (2.5,4.5) circle (1.3);
                 \fill[white]
@@ -197,7 +197,7 @@ Indeed the open cells contribute the appropriate samples' boundary measures and 
                   (0.5,9) .. controls (0.8,7) and (1.8,5.5) .. (2.5,4.5)
                   .. controls (3,5.5) and (3.2,7) .. (3.5,9) -- cycle;
               \end{scope}
-              % Add hatching in B_1' cap F{\setminus}E
+              % Add hatching in B_1' intersect F{\setminus}E
               \begin{scope}
                 \clip (2.5,4.5) circle (1.3);
                 \fill[pattern=north east lines, pattern color=hatchcol]

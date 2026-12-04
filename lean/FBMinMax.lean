@@ -6,4 +6,4 @@ import FBMinMax.Filling.Sweepout
 import FBMinMax.Filling.Slices
 import FBMinMax.Euclidean.Perimeter
 import FBMinMax.Euclidean.Slices
-import FBMinMax.Sharp.Caps
+import FBMinMax.Sharp.MonotoneFillingPaths

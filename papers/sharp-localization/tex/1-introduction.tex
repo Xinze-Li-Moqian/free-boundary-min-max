@@ -61,14 +61,14 @@ The proof of Proposition~\ref{prop:target} selects a component $C$ of $U$ for wh
 \paragraph{Pull-tight.} Pull-tight fixes the endpoints and makes each near-width limit stationary. A second deformation excludes critical states with ambient index at least two. Both steps use the endpoint gap and precede the selection of a slice near $C$.
 
 \paragraph{Completing nearly full or nearly empty fillings.}
-When $E$ is completed to $E\cup C$, new boundary can appear on $\partial_I C$, and the old boundary inside $C$ disappears. The trace inequality of Lemma~\ref{lem:trace-estimate} compares these two contributions. Proposition~\ref{prop:caps} then gives an admissible path to $E\cup C$ of height at most
+When $E$ is completed to $E\cup C$, new boundary can appear on $\partial_I C$, and the old boundary inside $C$ disappears. The trace inequality of Lemma~\ref{lem:trace-estimate} compares these two contributions. Proposition~\ref{prop:monotone-filling-paths} then gives an admissible path to $E\cup C$ of height at most
 \[
 \Per(E)+\kappa_q\Vol(C\setminus E)+q,
 \]
 with $\kappa_q$ depending only on $C$, $g$ and $q>0$. The corresponding path to $E\setminus C$ costs at most $\kappa_q\Vol(E\cap C)+q$ above $\Per(E)$. Fixing $q$ first and then taking the changed volume sufficiently small brings both costs within the saving from the paired-ends construction.
 
 \paragraph{Selecting a localized critical slice.}
-If all slices of perimeter at least $W(C)$ carried very little area near $\overline C$, the part of a sweepout satisfying the endpoint bound of Definition~\ref{def:good-class} that fills most of $C$ would lie strictly below $W(C)$. The endpoint construction and the cap estimates would turn that part into a sweepout of $C$ of height below $W(C)$. This proves non-escape at level $W(C)$ (Theorem~\ref{cor:closed-non-escape}). The almost-minimizing selection uses deformations supported either away from $\overline C$ or inside $N_r(C)$, so that non-escape can be reapplied to the deformed sweepout (Proposition~\ref{prop:selection}).
+If all slices of perimeter at least $W(C)$ carried very little area near $\overline C$, the part of a sweepout satisfying the endpoint bound of Definition~\ref{def:good-class} that fills most of $C$ would lie strictly below $W(C)$. The endpoint construction and the height bounds of Proposition~\ref{prop:monotone-filling-paths} would turn that part into a sweepout of $C$ of height below $W(C)$. This proves non-escape at level $W(C)$ (Theorem~\ref{cor:closed-non-escape}). The almost-minimizing selection uses deformations supported either away from $\overline C$ or inside $N_r(C)$, so that non-escape can be reapplied to the deformed sweepout (Proposition~\ref{prop:selection}).
 
 \paragraph{Regularity and the limit.}
 Appendix~\ref{app:norm-bridge} passes from almost-minimizing paths of sets to relative cycles, and Section~\ref{ch:regularity} describes the use of free boundary replacement theory in local charts. For each $r>0$ this gives a regular hypersurface meeting $\overline{N_r(C)}$. A local compactness argument as $r\downarrow0$ produces the component meeting $\overline U$ (see the \hyperref[ch:proof]{proof of Theorem~\ref*{thm:main}}). All these min-max steps use the original metric $g$.

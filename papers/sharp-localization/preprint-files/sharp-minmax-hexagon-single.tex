@@ -305,14 +305,14 @@ Two auxiliary widths distinguish the path classes. For a target $D$, $\Win(D)$ u
 The direct min-max argument takes place at level $L$. Its good class consists of ordinary paths of $C$ whose endpoints have perimeter at most $L-\Delta/2$. The endpoints may vary across the class. Lemma~\ref{lem:paired-ends} and Corollary~\ref{cor:good-width} show that imposing this endpoint bound preserves the width $L$.
 
 \paragraph{Completing nearly full or nearly empty fillings.}
-When $E$ is completed to $E\cup C$, new boundary can appear on $\partial_I C$, and the old boundary inside $C$ disappears. The trace inequality of Lemma~\ref{lem:trace-estimate} compares these two contributions. Proposition~\ref{prop:caps} then gives an admissible path to $E\cup C$ of height at most
+When $E$ is completed to $E\cup C$, new boundary can appear on $\partial_I C$, and the old boundary inside $C$ disappears. The trace inequality of Lemma~\ref{lem:trace-estimate} compares these two contributions. Proposition~\ref{prop:monotone-filling-paths} then gives an admissible path to $E\cup C$ of height at most
 \[
 \Per(E)+\kappa_q\Vol(C\setminus E)+q,
 \]
 with $\kappa_q$ depending only on $C$, $g$ and $q>0$. The corresponding path to $E\setminus C$ costs at most $\kappa_q\Vol(E\cap C)+q$ above $\Per(E)$. Fixing $q$ first and then taking the changed volume sufficiently small brings both costs within the positive gap $\Delta$.
 
 \paragraph{Selecting a localized critical slice.}
-If all slices of perimeter at least $L$ carried very little area near $\overline C$, the part of a good path that fills most of $C$ would lie strictly below $L$. The endpoint construction and the cap estimates would turn that part into a good path of height below $L$. This proves non-escape at level $L$ (Theorem~\ref{thm:non-escape}). In the subsequent pull-tight, an augmented state $(V,a)$ records both the local varifold limit $V$ and the limiting total perimeter $a$. The almost-minimizing selection uses deformations supported either away from $\overline C$ or inside $N_r(C)$, so that non-escape can be reapplied to the deformed path (Proposition~\ref{prop:selection}).
+If all slices of perimeter at least $L$ carried very little area near $\overline C$, the part of a good path that fills most of $C$ would lie strictly below $L$. The endpoint construction and the height bounds of Proposition~\ref{prop:monotone-filling-paths} would turn that part into a good path of height below $L$. This proves non-escape at level $L$ (Theorem~\ref{thm:non-escape}). In the subsequent pull-tight, an augmented state $(V,a)$ records both the local varifold limit $V$ and the limiting total perimeter $a$. The almost-minimizing selection uses deformations supported either away from $\overline C$ or inside $N_r(C)$, so that non-escape can be reapplied to the deformed path (Proposition~\ref{prop:selection}).
 
 \paragraph{Regularity and the limit.}
 The one-parameter deformation in Section~\ref{ch:index} gives the index bound. Appendix~\ref{app:norm-bridge} passes from almost-minimizing paths of sets to relative cycles, and Section~\ref{ch:regularity} describes the use of free boundary replacement theory in local charts. For each $r>0$ this gives a regular hypersurface meeting $\overline{N_r(C)}$. A local compactness argument as $r\downarrow0$ produces the component meeting $\overline U$ (Section~\ref{ch:proof}). All these min-max steps use the original metric $g$.
@@ -486,7 +486,7 @@ Every point of every intermediate set carries the value of $\chi_E$ or of $\chi_
 \emph{Continuity.} Since no level of $\phi$ charges $\mu_E$, $\mu_F$, the faces or $\partial M$, the restrictions of $|\partial_IE|$ and $|\partial_IF|$ to the moving half-spaces vary continuously, the moving interface varies continuously by Lemma~\ref{lem:generic-slicing}, and the pieces on fixed faces vary by dominated convergence. This gives weak continuity of the varifolds, and $L^1$-continuity is clear.
 \end{proof}
 
-The next lemma is the form in which interpolation enters the cap estimate of Section~\ref{ch:non-escape}. There the old set $E$ is arbitrary, and its perimeter may concentrate. The point is that the old perimeter is counted only once.
+The next lemma is the form in which interpolation enters the height bounds of Proposition~\ref{prop:monotone-filling-paths} in Section~\ref{ch:non-escape}. There the old set $E$ is arbitrary, and its perimeter may concentrate. The point is that the old perimeter is counted only once.
 
 \begin{lemma}[Domination interpolation]\label{lem:domination}
 Let $K'\subset M$ be compact, let $\nu$ be a finite Radon measure on $M$ without atoms, and let $e>0$. There is $B=B(K',\nu,e)<\infty$ with the following property. If $E,F$ are Caccioppoli sets with $E\subset F$ or $F\subset E$, $E\triangle F\subset K'$, and
@@ -594,7 +594,7 @@ S=\partial_IC,\qquad b=L-\Delta/2 .
 Then $0<\Delta/2\le b<L$.
 \end{notation}
 
-\subsection{Endpoint caps with volume control}
+\subsection{Completing the sweepout at both ends}
 
 Cutting a set $E$ along $S$ creates the part of $S$ on which the traces of $E$ do not jump; its area can be as large as $\mathcal H^n(S)$. The following estimate shows that, up to an arbitrarily small error, this new area is paid for by the perimeter of $E$ inside $C$, which is removed at the same time.
 
@@ -614,7 +614,7 @@ The integral of $a$ over $J_e$ is at most $e$, which proves~\eqref{eq:trace-esti
 \end{proof}
 
 
-\begin{proposition}[Caps]\label{prop:caps}
+\begin{proposition}[Monotone filling paths with volume-dependent height bounds]\label{prop:monotone-filling-paths}
 For every $q>0$ there is $\kappa_q<\infty$, depending only on $C$, $g$ and $q$, such that every Caccioppoli set $E$ admits
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item a decreasing admissible path from $E$ to $E\setminus C$, changing only in $E\cap C$, of height at most $\Per(E)+\kappa_q\Vol(E\cap C)+q$;
@@ -771,11 +771,11 @@ where $\eta>0$ is the constant~\eqref{eq:constants}, which does not depend on $\
 \begin{proof}
 Suppose not, and let $a<c$, $d$ and $D$ be given by Lemma~\ref{lem:low-core} (Figure~\ref{fig:low-core}).
 
-\emph{Step 1: $\Win(D)\ge I$.} Since $D\subset C$, Proposition~\ref{prop:caps}(b) applied to $D$ gives an increasing path from $D$ to $C$ inside $C$ of height at most
+\emph{Step 1: $\Win(D)\ge I$.} Since $D\subset C$, Proposition~\ref{prop:monotone-filling-paths}(b) applied to $D$ gives an increasing path from $D$ to $C$ inside $C$ of height at most
 \[
 \Per(D)+\kappa\Vol(C\setminus D)+q_0\le A+2\eta+p\le A+\frac{\Delta}{16}<A+\Delta=I ,
 \]
-by~\eqref{eq:low-core} and~\eqref{eq:constants-inequalities}. Concatenating inside paths of $D$ with this cap gives inside paths of $C$. Hence $I\le\max\{\Win(D),A+\Delta/16\}$, and therefore $\Win(D)\ge I$.
+by~\eqref{eq:low-core} and~\eqref{eq:constants-inequalities}. Concatenating inside paths of $D$ with this path gives inside paths of $C$. Hence $I\le\max\{\Win(D),A+\Delta/16\}$, and therefore $\Win(D)\ge I$.
 
 \emph{Step 2: the core is ordinary for $D$.} Apply Proposition~\ref{prop:monotonization} to the restriction of the path to $[a,c]$ with error $d/8$. The resulting nested path $\{\Xi_t\}$ has height at most $L-7d/8$, and $\Xi_0\subset\Omega_a$, $\Omega_c\subset\Xi_1$. Since $D\cap\Omega_a=\varnothing$ and $D\subset\Omega_c$, it is ordinary for $D$.
 
@@ -784,12 +784,12 @@ by~\eqref{eq:low-core} and~\eqref{eq:constants-inequalities}. Concatenating insi
 \Per(E_\pm)\le L-\frac{7d}8+\Per(D)-\Win(D)\le L-\frac{7d}8-\Delta+2\eta .
 \]
 
-\emph{Step 4: caps.} Since $E_-\cap C\subset C\setminus D$ and $C\setminus E_+\subset C\setminus D$, both volumes are at most $2v_0$. Proposition~\ref{prop:caps} with $q=q_0$ gives a decreasing path from $E_-$ to $E_-\setminus C$ and an increasing path from $E_+$ to $E_+\cup C$, both of height at most
+\emph{Step 4: completing both ends.} Since $E_-\cap C\subset C\setminus D$ and $C\setminus E_+\subset C\setminus D$, both volumes are at most $2v_0$. Proposition~\ref{prop:monotone-filling-paths} with $q=q_0$ gives a decreasing path from $E_-$ to $E_-\setminus C$ and an increasing path from $E_+$ to $E_+\cup C$, both of height at most
 \[
 L-\frac{7d}8-\Delta+2\eta+p\le L-\frac{7d}8-\frac{15\Delta}{16}<L-\frac{\Delta}2=b .
 \]
 
-\emph{Step 5: contradiction.} Traverse the first cap backwards, then the path from $E_-$ to $E_+$, then the second cap. The result starts at $E_-\setminus C$, which is disjoint from $C$, ends at $E_+\cup C$, which contains $C$, has endpoint perimeters below $b$, and has height at most $\max\{L-3d/4,b\}<L$. It is a good path below $L$, contradicting Corollary~\ref{cor:good-width}.
+\emph{Step 5: contradiction.} Reverse the path from $E_-$ to $E_-\setminus C$ and prepend it to the path from $E_-$ to $E_+$, then append the path from $E_+$ to $E_+\cup C$. The result starts at $E_-\setminus C$, which is disjoint from $C$, ends at $E_+\cup C$, which contains $C$, has endpoint perimeters below $b$, and has height at most $\max\{L-3d/4,b\}<L$. It is a good path below $L$, contradicting Corollary~\ref{cor:good-width}.
 \end{proof}
 
 
@@ -802,7 +802,7 @@ Choose $\chi_j\in C_c(M;[0,1])$ equal to one on $\overline C$ and supported in $
 \end{proof}
 
 \begin{remark}
-In~\cite[\S6]{Li-I}, as in~\cite[\S7]{CL20}, the sets that almost miss or almost fill $U$ are pushed off or over $U$ at the cost of the full area of $\partial_IU$. With that cost the argument closes only if the width exceeds a large multiple of $\mathbf M(\partial_IU)$. Proposition~\ref{prop:caps} replaces this cost by $\kappa_{q_0}$ times a small volume, and Lemma~\ref{lem:paired-ends} with Step~1 supplies the strict gap $\Delta$ that absorbs the remaining errors.
+In~\cite[\S6]{Li-I}, as in~\cite[\S7]{CL20}, the sets that almost miss or almost fill $U$ are pushed off or over $U$ at the cost of the full area of $\partial_IU$. With that cost the argument closes only if the width exceeds a large multiple of $\mathbf M(\partial_IU)$. Proposition~\ref{prop:monotone-filling-paths} replaces this cost by $\kappa_{q_0}$ times a small volume, and Lemma~\ref{lem:paired-ends} with Step~1 supplies the strict gap $\Delta$ that absorbs the remaining errors.
 \end{remark}
 \section{Min-max in the good class}\label{ch:min-max}
 
