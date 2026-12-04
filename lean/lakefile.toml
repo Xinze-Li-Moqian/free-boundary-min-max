@@ -9,3 +9,10 @@ rev = "9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52"
 
 [[lean_lib]]
 name = "FBMinMax"
+
+# TauCeti supplies the Euclidean perimeter, reduced boundary and De Giorgi's representation
+# for the concrete model. Pinned to a commit built on the same Mathlib as above.
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "2fd91cca44bba7b675a88bee3d65519aaa5baa24"

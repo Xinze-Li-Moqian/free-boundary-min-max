@@ -3,7 +3,8 @@ import FBMinMax
 /-!
 Write `notation-tex.json` for the reader: the TeX symbol of every card declared with
 `card_symbol`, the rendered statement of every theorem whose docstring names a card, and the
-abstract model fields each such declaration rests on.
+abstract model fields each such declaration rests on, and the fields that a concrete model in
+`FBMinMax.Euclidean` realizes with Lean's standard axioms only.
 Statements that use a constant without a TeX template are listed as skipped instead.
 
 Run from `lean/` with `lake env lean scripts/Export.lean`.
@@ -47,6 +48,31 @@ def modelFields (env : Environment) (root : Name) : Array String := Id.run do
       if (`FBMinMax).isPrefixOf c then stack := stack.push c
   return out.qsort (· < ·)
 
+/-- The abstract classes a concrete model can realize. -/
+def abstractClasses : List Name :=
+  [`FBMinMax.FillingModel, `FBMinMax.SweepoutConditions, `FBMinMax.FillingCurrents,
+    `FBMinMax.VarifoldWeights]
+
+/-- Fields realized by a concrete instance in `FBMinMax.Euclidean`: every field of a class that
+has such an instance using only Lean's standard axioms, paired with the instance. -/
+def realizedFields : MetaM (Array (String × String)) := do
+  let env ← getEnv
+  let standard := [``propext, ``Classical.choice, ``Quot.sound]
+  let modules := env.header.moduleNames
+  let mut out := #[]
+  for i in [0:modules.size] do
+    unless (`FBMinMax.Euclidean).isPrefixOf modules[i]! do continue
+    for name in env.header.moduleData[i]!.constNames do
+      unless ← isInstance name do continue
+      let some info := env.find? name | continue
+      let some cls ← forallTelescope info.type fun _ body ↦ pure body.getAppFn.constName? | continue
+      unless abstractClasses.contains cls do continue
+      unless (← collectAxioms name).all standard.contains do continue
+      let some struct := getStructureInfo? env cls | continue
+      for field in struct.fieldNames do
+        out := out.push (toString field, toString name)
+  return out
+
 #eval show MetaM Unit from do
   let env ← getEnv
   let mut statements : Array Json := #[]
@@ -72,8 +98,11 @@ def modelFields (env : Environment) (root : Name) : Array String := Id.run do
             [("card", card), ("name", toString name), ("tex", tex)]
       | none => skipped := skipped.push (toString name)
   let symbols := (symbolExt.getState env).toList.map fun (card, tex) => (card, Json.str tex)
+  let realized := (← realizedFields).map fun (field, inst) ↦
+    Json.mkObj [("field", field), ("instance", inst)]
   let out := Json.mkObj
     [("symbols", Json.mkObj symbols), ("statements", Json.arr statements),
-     ("assumptions", Json.arr assumptions), ("skipped", Json.arr skipped)]
+     ("assumptions", Json.arr assumptions), ("realized", Json.arr realized),
+     ("skipped", Json.arr skipped)]
   IO.FS.writeFile "notation-tex.json" (out.pretty ++ "\n")
-  IO.println s!"{symbols.length} symbols, {statements.size} statements, {assumptions.size} assumption records, {skipped.size} skipped"
+  IO.println s!"{symbols.length} symbols, {statements.size} statements, {assumptions.size} assumption records, {realized.size} realized fields, {skipped.size} skipped"

@@ -13,10 +13,13 @@ const bareId = id => id.slice(id.indexOf(':') + 1);
 export function LeanMark({ id }) {
   const lean = leanCards[relativeObjectId(useContext(CurrentObject), id)];
   if (!lean) return null;
-  const fields = notation.assumptions[bareId(id)];
-  const tip = 'Formalized in Lean: ' + lean.map(d => d.name.replace(/^FBMinMax\./, '')).join(', ')
-    + (fields ? '. Rests on the abstract model fields ' + fields.join(', ') + '.' : '. Proved from the definitions alone.');
-  return <span className={'lean-mark' + (fields ? ' lean-mark-assumed' : '')} tabIndex="0" role="img" aria-label={tip} data-tip={tip}>⊢</span>;
+  const fields = notation.assumptions[bareId(id)] ?? [];
+  const open = fields.filter(field => !notation.realized[field]);
+  const realized = fields.filter(field => notation.realized[field]);
+  const tip = 'Formalized in Lean: ' + lean.map(d => d.name.replace(/^FBMinMax\./, '')).join(', ') + '. '
+    + (open.length ? 'Rests on the abstract model fields ' + open.join(', ') + '. ' : fields.length ? '' : 'Proved from the definitions alone. ')
+    + (realized.length ? 'Realized in the Euclidean model through TauCeti: ' + realized.map(field => field + ' (' + notation.realized[field] + ')').join(', ') + '.' : '');
+  return <span className={'lean-mark' + (open.length ? ' lean-mark-assumed' : '')} tabIndex="0" role="img" aria-label={tip} data-tip={tip}>⊢</span>;
 }
 
 export function NotationIndex({ only, headings = true }) {

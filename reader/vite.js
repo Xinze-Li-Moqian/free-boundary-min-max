@@ -84,6 +84,8 @@ function notationIndex(root, katex, leanTexFile) {
       const symbols = {}, owners = {}, ids = [], statements = {}, widths = {};
       const lean = existsSync(leanTexFile) ? JSON.parse(readFileSync(leanTexFile, 'utf8')) : {symbols: {}, statements: []};
       this.addWatchFile(leanTexFile);
+      const realized = {};
+      for (const {field, instance} of lean.realized ?? []) realized[field] = instance.replace(/^FBMinMax\./, '');
       const assumptions = {};
       for (const {card, fields} of lean.assumptions ?? []) assumptions[card] = [...new Set([...(assumptions[card] ?? []), ...fields])].sort();
       for (const {card, name, tex: source} of lean.statements) {
@@ -103,7 +105,7 @@ function notationIndex(root, katex, leanTexFile) {
         });
       }
       const relations = {subseteq: tex('\\subseteq'), le: tex('\\le')};
-      return 'export default ' + JSON.stringify({categories, symbols, owners, ids, statements, widths, relations, assumptions});
+      return 'export default ' + JSON.stringify({categories, symbols, owners, ids, statements, widths, relations, assumptions, realized});
     },
   };
 }
