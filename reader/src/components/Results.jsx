@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react';
 import { CurrentObject, useContentId } from './ContentScope.jsx';
 import { getObject, getSetup, getStatementPart, relativeObjectId } from '../paperObjects.js';
+import { CardButton } from './CardView.jsx';
 
 export function Part({ of, name }) {
   const owner = useContext(CurrentObject);
@@ -15,12 +16,16 @@ export function Setup({ id }) {
 }
 
 export function Statement({ id, outlineId, children: outline }) {
+  const owner = useContext(CurrentObject);
   const { Body, meta, Proof, label, part } = getObject(id);
   if (part === 'body') throw Error('Expected a statement: ' + id);
   const place = useContentId(id), proofPlace = useContentId('proof-' + id);
   return (
     <section id={place} className="note-def" data-kind={meta.kind}>
-      <div className="statement-body"><Body /></div>
+      <div className="statement-body">
+        {!owner && <CardButton id={id} />}
+        <Body />
+      </div>
       {Proof && (meta.proofSection ? <ProofLink id={id} outlineId={outlineId}>{outline}</ProofLink> : <details className="statement-proof" id={proofPlace}>
         <summary aria-label={'Proof of ' + label}>Proof</summary>
         <div className="proof-body"><Proof /></div>

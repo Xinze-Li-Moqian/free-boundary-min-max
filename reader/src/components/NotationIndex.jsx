@@ -4,19 +4,28 @@ import leanCards from 'virtual:lean-cards';
 import { getObject, relativeObjectId } from '../paperObjects.js';
 import { CurrentObject } from './ContentScope.jsx';
 import { Ref } from './ReadingCard.jsx';
+import { CardButton } from './CardView.jsx';
 import './notation.css';
 
 // Notation cards are owned by one paper's namespace; the package itself uses bare ids.
 const bareId = id => id.slice(id.indexOf(':') + 1);
 
 // Formalized cards carry a mark; the status comes from the Lean sources, not from the card.
+// Lean data is keyed by bare ids, or by `paper:id` for a paper's own statements.
+const lookup = (table, id) => table[bareId(id)] ?? table[__PAPER__ + ':' + bareId(id)];
+
 export function LeanMark({ id }) {
   const lean = leanCards[relativeObjectId(useContext(CurrentObject), id)];
   if (!lean) return null;
-  const fields = notation.assumptions[bareId(id)] ?? [];
+  const names = lean.map(d => d.name.replace(/^FBMinMax\./, '')).join(', ');
+  if (lookup(notation.stated, id)) {
+    const tip = 'The statement is formalized in Lean (' + names + '); its proof is left as sorry.';
+    return <span className="lean-mark lean-mark-assumed" tabIndex="0" role="img" aria-label={tip} data-tip={tip}>⊢</span>;
+  }
+  const fields = lookup(notation.assumptions, id) ?? [];
   const open = fields.filter(field => !notation.realized[field]);
   const realized = fields.filter(field => notation.realized[field]);
-  const tip = 'Formalized in Lean: ' + lean.map(d => d.name.replace(/^FBMinMax\./, '')).join(', ') + '. '
+  const tip = 'Formalized in Lean: ' + names + '. '
     + (open.length ? 'Rests on the abstract model fields ' + open.join(', ') + '. ' : fields.length ? '' : 'Proved from the definitions alone. ')
     + (realized.length ? 'Realized in the Euclidean model through TauCeti: ' + realized.map(field => field + ' (' + notation.realized[field] + ')').join(', ') + '.' : '');
   return <span className={'lean-mark' + (open.length ? ' lean-mark-assumed' : '')} tabIndex="0" role="img" aria-label={tip} data-tip={tip}>⊢</span>;
@@ -34,7 +43,7 @@ export function NotationIndex({ only, headings = true }) {
               <span className="notation-name">{name}</span>
               <span dangerouslySetInnerHTML={{ __html: summary }} />
             </div>
-            <LeanMark id={id} />
+            <CardButton id={id} inline />
           </div>)}
       </div>
       {category.chains && <Chains chains={category.chains} rule={category.chainRule} />}
@@ -98,4 +107,22 @@ export function Conventions({ children }) {
 
 export function Remarks({ children }) {
   return <div className="notation-block"><span className="notation-block-title">Remarks</span>{children}</div>;
+}
+
+// The Lean declarations of a card, with their source. A proposition defined in Lean but not
+// proved is labelled as a formalized statement.
+export function LeanSource({ id }) {
+  const lean = leanCards[id];
+  if (!lean) return null;
+  const stated = lookup(notation.stated, id);
+  return <details className="reading-disclosure" data-part="lean">
+    <summary>lean{stated && <span className="lean-stated"> · statement only</span>}</summary>
+    <div>
+      {stated && <p className="lean-stated-note">The statement is formalized in Lean; its proof is left as <code>sorry</code>.</p>}
+      {lean.map(({ name, html, file, line, href }) => <div className="reading-lean" key={name}>
+        <div className="reading-lean-code" dangerouslySetInnerHTML={{ __html: html }} />
+        <a href={href} target="_blank" rel="noreferrer">{file}:{line}</a>
+      </div>)}
+    </div>
+  </details>;
 }

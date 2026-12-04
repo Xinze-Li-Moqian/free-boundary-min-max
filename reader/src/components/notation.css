@@ -45,3 +45,11 @@
 .notation-relation { margin: 0 .45em; color: var(--muted); }
 .lean-mark-assumed { opacity: .5; animation: none; }
 .notation-chains-title { display: flex; align-items: baseline; gap: .4rem; }
+.lean-stated { color: var(--muted); font-family: inherit; font-size: .9em; }
+.lean-stated-note { margin: .3rem 0 .6rem; color: var(--muted); font-size: .85em; }
+.statement-body { position: relative; }
+.card-view-button { position: absolute; top: .6em; right: .7em; line-height: 0; }
+.card-view-button a { display: inline-block; padding: 2px; color: var(--muted); opacity: .55; text-decoration: none; }
+.card-view-button a:is(:hover, :focus-visible) { color: var(--link); opacity: 1; }
+.card-view-button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.card-view-button.card-view-inline { position: static; align-self: start; padding-top: .15rem; }

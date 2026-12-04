@@ -22,7 +22,7 @@ open scoped ENNReal
 
 namespace FBMinMax
 
-/-- Card: `fillings-modulo-null-sets`, `sweepout-classes`.
+/-- Card: `filling`.
 The perimeter of a filling measured in a region, monotone in the region. -/
 class FillingModel (F R : Type*) [PartialOrder F] [TopologicalSpace F] [Preorder R] where
   /-- `Per_g(E; r)`: the perimeter of the filling `E` measured in the region `r`. -/

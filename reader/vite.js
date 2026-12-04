@@ -27,7 +27,7 @@ function leanDeclarations(root) {
       if (!lines[i].trimStart().startsWith('/--')) continue;
       let end = i;
       while (!lines[end].includes('-/')) end++;
-      const ids = lines.slice(i, end + 1).join(' ').match(/Card:((?:\s*`[\w-]+`,?)+)/)?.[1].match(/[\w-]+/g);
+      const ids = lines.slice(i, end + 1).join(' ').match(/Card:((?:\s*`[\w:-]+`,?)+)/)?.[1].match(/[\w:-]+/g);
       const line = end + 1 + lines.slice(end + 1).findIndex(l => l.trim());
       const name = lines[line].match(declaration)?.[1]
         ?? owner + '.' + lines[line].match(/^\s+([\w']+)\s*:/)?.[1];
@@ -55,10 +55,13 @@ function leanCards(root, paper, notationRoot) {
       const {codeToHtml} = await import('shiki');
       // Notation cards belong to the shared package, so every paper uses their bare ids.
       const upstream = new Set(readdirSync(notationRoot, {recursive: true}).filter(f => f.endsWith('.mdx')).map(f => f.split('/').pop().slice(0, -4)));
-      const prefix = card => paper === leanPaper || upstream.has(card) ? '' : leanPaper + ':';
+      // A card named `paper:id` belongs to that paper; a bare id is a package or Free Boundary card.
+      const key = card => card.includes(':')
+        ? card.startsWith(paper + ':') ? card.slice(paper.length + 1) : card
+        : paper === leanPaper || upstream.has(card) ? card : leanPaper + ':' + card;
       const cards = {};
       for (const [card, list] of Object.entries(leanDeclarations(root))) {
-        cards[prefix(card) + card] = await Promise.all(list.map(async ({code, ...entry}) =>
+        cards[key(card)] = await Promise.all(list.map(async ({code, ...entry}) =>
           ({...entry, html: await codeToHtml(code, {lang: 'lean4', theme: 'github-dark-dimmed'})})));
       }
       return 'export default ' + JSON.stringify(cards);
@@ -86,6 +89,8 @@ function notationIndex(root, katex, leanTexFile) {
       this.addWatchFile(leanTexFile);
       const realized = {};
       for (const {field, instance} of lean.realized ?? []) realized[field] = instance.replace(/^FBMinMax\./, '');
+      const stated = {};
+      for (const {card, name} of lean.stated ?? []) (stated[card] ??= []).push(name.replace(/^FBMinMax\./, ''));
       const assumptions = {};
       for (const {card, fields} of lean.assumptions ?? []) assumptions[card] = [...new Set([...(assumptions[card] ?? []), ...fields])].sort();
       for (const {card, name, tex: source} of lean.statements) {
@@ -105,7 +110,7 @@ function notationIndex(root, katex, leanTexFile) {
         });
       }
       const relations = {subseteq: tex('\\subseteq'), le: tex('\\le')};
-      return 'export default ' + JSON.stringify({categories, symbols, owners, ids, statements, widths, relations, assumptions, realized});
+      return 'export default ' + JSON.stringify({categories, symbols, owners, ids, statements, widths, relations, assumptions, realized, stated});
     },
   };
 }

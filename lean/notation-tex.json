@@ -116,7 +116,9 @@
   {"tex": "\\Per_g(E;R)=\\lVert V_{E}\\rVert_g(R)",
    "name": "FBMinMax.VarifoldWeights.per_eq_weight",
    "card": "perimeter-in-region"}],
- "skipped": [],
+ "stated":
+ [{"name": "FBMinMax.Sharp.caps", "card": "sharp-localization:prop-caps"}],
+ "skipped": ["FBMinMax.Sharp.caps"],
  "realized":
  [{"instance": "FBMinMax.Euclidean.instFillingModel", "field": "per"},
   {"instance": "FBMinMax.Euclidean.instFillingModel", "field": "per_mono"},
@@ -234,4 +236,7 @@
    "card": "geometric-slice"},
   {"name": "FBMinMax.sliceVarifold",
    "fields": ["Varifold", "boundaryCycle", "varifoldOf"],
-   "card": "slice-varifold"}]}
+   "card": "slice-varifold"},
+  {"name": "FBMinMax.Sharp.caps",
+   "fields": ["HasCommonCompactSupport", "vol"],
+   "card": "sharp-localization:prop-caps"}]}

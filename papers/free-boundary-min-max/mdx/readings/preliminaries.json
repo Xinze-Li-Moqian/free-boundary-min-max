@@ -2015,9 +2015,9 @@
       "Embed the hypersurface pair in the ambient pair, with interior wall contact permitted under the stated tangency condition."
     ]
   },
-  "objects/filling-distance.mdx": {
+  "../../../../notation/fillings/filling-distance.mdx": {
     "E,F": "notes-preliminaries-caccioppoli-set",
-    "\\mathbf F(E,F):=\\objref{fillings-modulo-null-sets}{\\operatorname{Vol}(E\\triangle F)}+\\objref{def-F-metric}{\\mathbf F\\bigl(V_E,V_F\\bigr)}.": "filling-distance",
+    "\\mathbf F(E,F):=\\objref{filling}{\\operatorname{Vol}(E\\triangle F)}+\\objref{free-boundary-min-max:def-F-metric}{\\mathbf F\\bigl(V_E,V_F\\bigr)}.": "filling-distance",
     "\\mathcal F": "proofs-thm-prescribed-realization-relative-flat-distance"
   },
   "parts/def-annular-almost-minimizing/open-set.mdx": {

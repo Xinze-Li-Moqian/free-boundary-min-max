@@ -1,0 +1,9 @@
+export const meta = {"kind": "Concept", "label": "Distance between fillings", "section": "sweepout-notation", "entry": "notation", "order": 3, "symbol": "\\mathbf F(E,F)", "summary": "The volume of the symmetric difference plus the $\\mathbf F$ distance of the boundary varifolds."};
+
+For fillings $E,F$ in the background metric, set
+
+$$
+\mathbf F(E,F):=\objref{filling}{\operatorname{Vol}(E\triangle F)}+\objref{free-boundary-min-max:def-F-metric}{\mathbf F\bigl(V_E,V_F\bigr)}.
+$$
+
+The first term measures the symmetric difference in volume. The second compares the interior boundary varifolds. On finite-volume fillings of finite perimeter, convergence in this distance is precisely the convergence in <Ref to="free-boundary-min-max:def-sweepout#statement.continuity">(sw2)</Ref>. Zhou [<Citation work="Zho20">Zho20</Citation>, §1, Notations] uses the flat norm of the difference of the top-dimensional filling currents and the varifold distance of their boundaries on a closed manifold. Here the boundary varifolds are relative to the physical wall. A filling and its complement have the same mod-two relative boundary, so the flat distance $\mathcal F$ between the boundary cycles alone cannot distinguish them.

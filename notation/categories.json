@@ -1,5 +1,9 @@
 [
   {
+    "id": "fillings",
+    "title": "Fillings"
+  },
+  {
     "id": "paths",
     "title": "Paths"
   },

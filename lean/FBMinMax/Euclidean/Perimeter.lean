@@ -42,7 +42,7 @@ abbrev Caccioppoli := {s : Set E // IsCaccioppoli E s}
   r s t := s.1 =ᵐ[volume] t.1
   iseqv := ⟨fun _ ↦ by rfl, fun h ↦ h.symm, fun h₁ h₂ ↦ h₁.trans h₂⟩
 
-/-- Card: `fillings-modulo-null-sets`. Fillings: Caccioppoli sets of `E` up to Lebesgue-null
+/-- Card: `filling`. Fillings: Caccioppoli sets of `E` up to Lebesgue-null
 sets. -/
 def Filling := Quotient (nullSetoid E)
 

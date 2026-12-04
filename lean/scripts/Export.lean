@@ -29,7 +29,8 @@ and the monotonicity of the perimeter, found by following the
 declaration's constants through this library. -/
 def modelFields (env : Environment) (root : Name) : Array String := Id.run do
   let assumed := fun (c : Name) =>
-    ([`FBMinMax.SweepoutConditions, `FBMinMax.FillingCurrents, `FBMinMax.VarifoldWeights].any
+    ([`FBMinMax.SweepoutConditions, `FBMinMax.FillingCurrents, `FBMinMax.VarifoldWeights,
+        `FBMinMax.Sharp.CapsSetting].any
         (·.isPrefixOf c) || c == `FBMinMax.FillingModel.per_mono) &&
       (env.getProjectionFnInfo? c).isSome
   let mut seen : NameSet := {}
@@ -78,6 +79,7 @@ def realizedFields : MetaM (Array (String × String)) := do
   let mut statements : Array Json := #[]
   let mut skipped : Array Json := #[]
   let mut assumptions : Array Json := #[]
+  let mut stated : Array Json := #[]
   let modules := env.header.moduleNames
   for i in [0:modules.size] do
     unless (`FBMinMax).isPrefixOf modules[i]! do continue
@@ -90,6 +92,10 @@ def realizedFields : MetaM (Array (String × String)) := do
         for card in cards do
           assumptions := assumptions.push <| Json.mkObj
             [("card", card), ("name", toString name), ("fields", toJson fields)]
+      -- A theorem resting on `sorry` is formalized as a statement, without its proof.
+      if (← collectAxioms name).contains ``sorryAx then
+        for card in cards do
+          stated := stated.push <| Json.mkObj [("card", card), ("name", toString name)]
       let some (.thmInfo info) := env.find? name | continue
       match ← statementTex info.type with
       | some tex =>
@@ -103,6 +109,7 @@ def realizedFields : MetaM (Array (String × String)) := do
   let out := Json.mkObj
     [("symbols", Json.mkObj symbols), ("statements", Json.arr statements),
      ("assumptions", Json.arr assumptions), ("realized", Json.arr realized),
+     ("stated", Json.arr stated),
      ("skipped", Json.arr skipped)]
   IO.FS.writeFile "notation-tex.json" (out.pretty ++ "\n")
   IO.println s!"{symbols.length} symbols, {statements.size} statements, {assumptions.size} assumption records, {realized.size} realized fields, {skipped.size} skipped"
