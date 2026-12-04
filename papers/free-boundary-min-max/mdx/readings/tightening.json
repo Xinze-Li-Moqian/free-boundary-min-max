@@ -433,9 +433,7 @@
     "-D(V,m,T(V,m))": "proofs-prop-pt-minimizing-positive-mass-lost-by-flowing-the-pair"
   },
   "statements/claim-tightening-deformed-sweepouts.mdx": {
-    "\\{\\Omega_t^j\\}_t": "tightening-original-sweepout",
     "C": "proofs-prop-pt-minimizing-the-fixed-mass-ceiling-in-the-compact",
-    "\\{\\widetilde\\Omega_t^j\\}_t": "tightening-deformed-sweepout",
     "j": "proofs-prop-pt-minimizing-index-of-the-chosen-good-sweepout-and",
     "1/(2j)": "proofs-prop-pt-minimizing-the-cutoff-is-zero-within-half-the",
     "\\mathcal K_{\\mathrm{fix}}": "proofs-prop-pt-minimizing-inactive-or-stationary-pairs",

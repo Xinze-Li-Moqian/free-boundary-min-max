@@ -2,11 +2,11 @@ import { Derivation, Step, From, Bound, Reason } from '@reader/components/Deriva
 
 import figure5 from '../figures/fig-time-axis-schematic.svg?paper-image';
 
-Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of <Ref to="lem-nested-sweepout-small-intersection" />, and suppose that <Ref to="prop-non-escape" /> fails for this $\eps$: there is a good sweepout $\br{\Omega_t}$ of $U$, with slices $\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_t}$, such that
+Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of <Ref to="lem-nested-sweepout-small-intersection" />, and suppose that <Ref to="prop-non-escape" /> fails for this $\eps$: there is $\card{proofs-prop-non-escape-original-good-sweepout}{\br{\Omega_t}}\in\card{good-sweepout-class}{\mathcal S^{\mathrm{good}}(U)}$, with slices $\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_t}$, such that
 
 <Embed id="eq-contradiction-hyp" />
 
-We shall construct a good sweepout of $U$ whose slices all have area at most $W_{\mathrm{good}}(U)-\delta$ for some $\delta>0$, contradicting the definition of $W_{\mathrm{good}}(U)$. The construction occupies Steps 0–6 below.
+We shall construct a <Ref to="good-sweepout-class">good sweepout</Ref> of $U$ whose slices all have area at most $W_{\mathrm{good}}(U)-\delta$ for some $\delta>0$, contradicting the definition of $W_{\mathrm{good}}(U)$. The construction occupies Steps 0–6 below.
 
 <strong>Step 0: a tolerance version of <Ref to="eq-contradiction-hyp" view="number" />.</strong>
 We claim that there exist $\delta_0>0$ and $\sigma_0>0$ such that
@@ -21,7 +21,7 @@ $$
 
 Letting $\rho\to0$ gives $\mathcal{H}^n(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_t}\cap\overline U)\geq\eps$, contradicting <Ref to="eq-contradiction-hyp" view="number" />.
 
-Now apply <Ref to="lem-regularized-sweepout" /> to $\br{\Omega_t}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\card{proofs-prop-non-escape-regularized-sweepout}{\{\widetilde\Omega_t\}}$, with slices $\card{proofs-prop-non-escape-regularized-slice}{\widetilde\Gamma_t}$. Let $t$ be a time with $\mathcal{H}^n(\card{proofs-prop-non-escape-regularized-slice}{\widetilde\Gamma_t})\geq W_{\mathrm{good}}(U)-\delta_0$, and let $s$ be the time that <Ref to="lem-regularized-sweepout" />(b) assigns to $t$, so that the original slice $\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_s}$ satisfies
+Now apply <Ref to="lem-regularized-sweepout" /> to $\br{\Omega_t}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting member of $\card{good-sweepout-class}{\mathcal S^{\mathrm{good}}(U)}$ by $\card{proofs-prop-non-escape-regularized-sweepout}{\{\widetilde\Omega_t\}}$, with slices $\card{proofs-prop-non-escape-regularized-slice}{\widetilde\Gamma_t}$. Let $t$ be a time with $\mathcal{H}^n(\card{proofs-prop-non-escape-regularized-slice}{\widetilde\Gamma_t})\geq W_{\mathrm{good}}(U)-\delta_0$, and let $s$ be the time that <Ref to="lem-regularized-sweepout" />(b) assigns to $t$, so that the original slice $\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_s}$ satisfies
 
 $$
 \mathcal{H}^n(\card{proofs-prop-non-escape-regularized-slice}{\widetilde\Gamma_t})\leq\mathcal{H}^n(\card{proofs-prop-non-escape-a-slice-of-the-original-good-sweepout}{\Gamma_s})+\delta_0
@@ -178,7 +178,7 @@ $$
 \Omega_{\Xi^-}^{\check\Omega_0}\star\check\Omega
 \star\Omega_{\check\Omega_1}^{\Xi^+}.
 $$
-The union of the three compact supports is compact. The smooth outer fillings miss and contain $U$, respectively. Insert constant intervals at both ends to preserve the bound $5\Per(U)$ throughout those intervals. Call the resulting member of $\mathcal S^{\mathrm{good}}(U)$ simply $\Omega$. Its height satisfies
+The union of the three compact supports is compact. The smooth outer fillings miss and contain $U$, respectively. Insert constant intervals at both ends to preserve the bound $5\Per(U)$ throughout those intervals. Call the resulting member of $\card{good-sweepout-class}{\mathcal S^{\mathrm{good}}(U)}$ simply $\Omega$. Its height satisfies
 
 <Derivation>
 <Step>

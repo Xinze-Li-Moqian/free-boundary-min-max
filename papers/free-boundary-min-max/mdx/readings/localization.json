@@ -812,7 +812,6 @@
       "Every good sweepout has a single time when the total slice area is at least the <Ref to=\"def-good-sweepout\">good width</Ref> and the area in the closed domain is at least the positive constant attached to the domain."
     ],
     "U": "def-good-set",
-    "\\br{\\Omega_t}": "def-sweepout",
     "\\eps(U) > 0": "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
     "\\Gamma_{t'}": [
       "statements-prop-non-escape-the-same-slice-reaches-the-good-width",
@@ -915,7 +914,6 @@
       "Comparison for regularized slices",
       "For every new time choose one old time that controls both areas. Use the whole slice for the first estimate and the old slice inside the enlarged neighborhood for the second, with the same additive error."
     ],
-    "\\br{\\Omega_t}": "def-sweepout",
     "U": "def-good-set",
     "\\eta>0": [
       "statements-lem-regularized-sweepout-the-positive-additive-error-allowed-in-the",

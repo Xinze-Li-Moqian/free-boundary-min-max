@@ -1,4 +1,4 @@
-Here $\Per(U)=\mathbf M(\partial_IU)$. We first prove the upper bound directly for good sweepouts. Choose a nested sweepout in general position with defining function $f$ and relative height at most $W_\partial(U)+\eta$. Put $E_t=U\cap\{f<t\}$. These sets have endpoints $\varnothing$ and $U$. Up to an $\mathcal H^n$-null set their interior boundaries consist of the moving face $U\cap\{f=t\}\cap\operatorname{int}(M)$ and the fixed face $\partial_I U\cap\{f<t\}$. Indeed the intersection of the faces has zero $n$-measure at every level by general position. The perimeters thus satisfy
+Here $\Per(U)=\mathbf M(\partial_IU)$. We first prove the upper bound directly for <Ref to="good-sweepout-class">good sweepouts</Ref>. Choose a nested sweepout in general position with defining function $f$ and relative height at most $W_\partial(U)+\eta$. Put $E_t=U\cap\{f<t\}$. These sets have endpoints $\varnothing$ and $U$. Up to an $\mathcal H^n$-null set their interior boundaries consist of the moving face $U\cap\{f=t\}\cap\operatorname{int}(M)$ and the fixed face $\partial_I U\cap\{f<t\}$. Indeed the intersection of the faces has zero $n$-measure at every level by general position. The perimeters thus satisfy
 
 $$
 \Per(E_t)\leq W_\partial(U)+\eta+\Per(U) .
@@ -20,7 +20,7 @@ $$
 
 each have relative perimeter at most $2\Per(U)+2\eta$. Use <Ref to="lem-smooth-obstacles" /> to take smooth $\eta/4$-minimizers $G_0$ between $\Omega_0,B_0$ and $G_1$ between $B_1,\Omega_1$. In both cases the two obstacle faces are separated. In particular $\Per(G_i)\le 2\Per(U)+3\eta$. First apply <Ref to="lem-extension" /> II to $G_0$, preserving the final filling since $\overline{G_0}\subset\Omega_1$. Then apply I to $G_1$. The resulting family starts in $G_0$, ends at $G_1$, has height at most $W(U)+3\eta$ and initial perimeter at most $\Per(G_0)+\eta$. Each obstacle inequality follows since all its competitors lie between the original obstacles. For $4\eta<\Per(U)$ the endpoint perimeters are below $5\Per(U)$, and inserting constant end intervals gives a good sweepout. Thus $W_{\mathrm{good}}(U)\le W(U)$ on letting $\eta$ decrease to zero. For the reverse inequality apply <Ref to="path-competitor-inclusion">inclusion of competitors</Ref>:
 $$
-\mathcal S^{\mathrm{good}}(U)\subseteq\mathcal S(U)
+\card{good-sweepout-class}{\mathcal S^{\mathrm{good}}(U)}\subseteq\card{sweeps-out}{\mathcal S(U)}
 \quad\Longrightarrow\quad W(U)\le W_{\mathrm{good}}(U).
 $$
 
