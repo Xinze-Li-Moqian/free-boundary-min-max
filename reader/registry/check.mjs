@@ -57,7 +57,9 @@ for (const { scope, tex, id, local, source } of readingKeys) {
     scopes.set(scope, { text, formulas: formulasOf(text) });
   }
   const { text, formulas } = scopes.get(scope);
-  if (formulas.has(tex.trim()) || (local && text.includes(local)) || (id && opened.has(id))) continue;
+  // An equation's reading shows the equation, so it must be the equation, whoever cites it.
+  const isEquation = scope.startsWith('equations/');
+  if (formulas.has(tex.trim()) || (!isEquation && ((local && text.includes(local)) || (id && opened.has(id))))) continue;
   errors.push({ kind: 'stale-reading', reference: tex, in: source + ' › ' + scope });
 }
 
@@ -102,6 +104,8 @@ const symbols = symbolsOf(registry);
 const VIEWS = new Set(['label', 'name', 'number', 'symbol']);
 const checkCards = (tex, source) => {
   for (const { id, display } of cardsIn(tex)) {
+    // A link cannot hold another link in a typeset formula: write the two cards side by side.
+    if (display?.includes('\\card{')) errors.push({ kind: 'card-inside-card', reference: id, in: source });
     const symbol = symbols[id.replace(/^.*:/, '')];
     if (display === undefined && !symbol) errors.push({ kind: 'no-symbol-view', reference: id, in: source });
     if (display !== undefined && symbol && display.replace(/\s/g, '') === symbol.replace(/\s/g, '')) {

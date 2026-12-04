@@ -487,7 +487,7 @@
   "notes/localization.mdx": {
     "\\overline U": "notes-abstract-closure-of-the-good-set",
     "M": "notes-preliminaries-ambient-space",
-    "a_U(t) := \\mathcal{H}^n(\\Gamma_t\\cap U) = \\Per(\\Omega_t;U),\n\\qquad\nv_U(t) := \\mathcal{H}^{n+1}(\\Omega_t\\cap U),\\qquad t\\in[0,1].": [
+    "t\\longmapsto \\mathcal H^n(\\Gamma_t\\cap U)=\\Per(\\Omega_t;U),\n\\qquad\nt\\longmapsto \\mathcal H^{n+1}(\\Omega_t\\cap U).": [
       "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
       "Area and volume inside the domain",
       "At each sweepout time the first function measures the area of the <Ref to=\"notes-preliminaries-sweepout-slice\">slice</Ref> inside the open domain, equivalently the localized <Ref to=\"def-relative-perimeter\">perimeter</Ref>. The second measures the volume occupied there by the filling."
@@ -496,8 +496,6 @@
     "W_{\\mathrm{good}}(U)": "def-good-sweepout",
     "\\eps(U)": "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
     "\\br{\\Omega_t}": "def-sweepout",
-    "v_U": "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
-    "a_U": "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
     "\\Gamma_t": "notes-preliminaries-sweepout-slice",
     "\\Per(U)=\\mathbf M(\\partial_I U)>0": [
       "notes-no-escape-to-infinity-interior-face-mass",
@@ -505,12 +503,12 @@
       "The <Ref to=\"def-relative-perimeter\">relative perimeter</Ref> of the fixed good set is the mass of its interior face and is strictly positive."
     ],
     "\\overline{U}": "notes-abstract-closure-of-the-good-set",
-    "v_U(0)=0": [
+    "\\mathcal H^{n+1}(\\Omega_0\\cap U)=0": [
       "notes-no-escape-to-infinity-initially-the-filling-occupies-zero-volume-inside",
       "Notation in this chapter",
       "Initially the filling occupies zero volume inside the open domain."
     ],
-    "v_U(1)=\\mathcal{H}^{n+1}(U)": [
+    "\\mathcal H^{n+1}(\\Omega_1\\cap U)=\\mathcal{H}^{n+1}(U)": [
       "notes-no-escape-to-infinity-finally-the-filling-occupies-the-entire-domain",
       "Notation in this chapter",
       "Finally the filling occupies the entire domain volume."
@@ -525,7 +523,7 @@
       "Notation in this chapter",
       "If the slice gives the relative boundary zero area, its area inside the open domain is continuous at this time."
     ],
-    "a_U(0)=a_U(1)=0": [
+    "\\mathcal H^n(\\Gamma_0\\cap U)=\\mathcal H^n(\\Gamma_1\\cap U)=0": [
       "notes-no-escape-to-infinity-both-endpoint-slices-have-zero-area-in",
       "Notation in this chapter",
       "Both endpoint slices have zero area in the open domain."
@@ -909,50 +907,48 @@
     ]
   },
   "statements/lem-regularized-sweepout.mdx": {
-    "\\mathcal{H}^n(\\Gamma_t') \\leq \\mathcal{H}^n(\\Gamma_s)+\\eta\n\\qquad\\text{and}\\qquad\n\\mathcal{H}^n(\\Gamma_t'\\cap\\overline U) \\leq \\mathcal{H}^n\\bigl(\\Gamma_s\\cap N_\\sigma(U)\\bigr)+\\eta.": [
+    "\\begin{aligned}\n\\mathcal H^n(\\widetilde\\Gamma_t)\n&\\le \\mathcal H^n(\\Gamma_s)+\\eta,\\\\\n\\mathcal H^n(\\widetilde\\Gamma_t\\cap\\overline U)\n&\\le \\mathcal H^n(\\Gamma_s\\cap N_\\sigma(U))+\\eta.\n\\end{aligned}": [
       "statements-lem-regularized-sweepout-comparison-for-regularized-slices",
       "Comparison for regularized slices",
       "For every new time choose one old time that controls both areas. Use the whole slice for the first estimate and the old slice inside the enlarged neighborhood for the second, with the same additive error."
     ],
     "U": "def-good-set",
-    "\\eta>0": [
+    "\\eta": [
       "statements-lem-regularized-sweepout-the-positive-additive-error-allowed-in-the",
       "Notation in Lemma 7.3",
       "The positive additive error allowed in the two simultaneous area comparisons."
     ],
-    "\\sigma>0": [
+    "\\sigma": [
       "statements-lem-regularized-sweepout-radius-of-the-open-comparison-neighborhood-for",
       "Notation in Lemma 7.3",
       "Radius of the open comparison neighborhood for the original slice."
     ],
-    "\\br{\\Omega_t'}": [
+    "\\widetilde\\Omega": [
       "statements-lem-regularized-sweepout-a-new-good-sweepout-with-constant-endpoint",
-      "Notation in Lemma 7.3",
-      "A new good sweepout with constant endpoint intervals and finitely many nested middle pieces."
+      "Regularized sweepout",
+      "The regularized sweepout has the same endpoint fillings as the original path and is constant near both endpoints. On each piece of the middle interval, either the path or its <Ref to=\"path-reversal\">time reversal</Ref> is a <Ref to=\"def-nested-sweepout\">nested family</Ref>. For each regularized slice, a single slice of the original path gives both area bounds in part (b)."
     ],
-    "\\theta\\in(0,\\frac12)": [
+    "\\theta\\in(0,\\tfrac12)": [
       "statements-lem-regularized-sweepout-endpoint-collar-length",
       "Endpoint collar length",
       "A positive length strictly smaller than one half leaves room for the middle of the path."
     ],
-    "\\Omega_t'=\\Omega_0": [
+    "\\widetilde\\Omega_t=\\Omega_0": [
       "statements-lem-regularized-sweepout-the-regularized-path-stays-equal-to-the",
       "Notation in Lemma 7.3",
       "The regularized path stays equal to the original initial filling on the entire initial time collar."
     ],
-    "t\\in[0,\\theta]": "statements-lem-regularized-sweepout-the-regularized-path-stays-equal-to-the",
-    "\\Omega_t'=\\Omega_1": [
+    "\\widetilde\\Omega_t=\\Omega_1": [
       "statements-lem-regularized-sweepout-the-regularized-path-stays-equal-to-the-original-final-filling-on-the-entire-final-time-collar",
       "Notation in Lemma 7.3",
       "The regularized path stays equal to the original final filling on the entire final time collar."
     ],
-    "t\\in[1-\\theta,1]": "statements-lem-regularized-sweepout-the-regularized-path-stays-equal-to-the-original-final-filling-on-the-entire-final-time-collar",
     "[\\theta,1-\\theta]": [
       "statements-lem-regularized-sweepout-the-closed-middle-interval-carries-the-finitely",
       "Notation in Lemma 7.3",
       "The closed middle interval carries the finitely many reparametrized Morse pieces."
     ],
-    "\\mathcal{H}^n(\\Gamma_t'\\cap\\partial U)=0": [
+    "\\mathcal H^n(\\widetilde\\Gamma_t\\cap\\partial U)=0": [
       "statements-lem-regularized-sweepout-every-open-middle-slice-gives-the-relative-boundary",
       "Notation in Lemma 7.3",
       "Every open-middle slice gives the relative boundary of the domain zero hypersurface area."
@@ -1264,12 +1260,12 @@
       "Closed neighborhood in a slice limit",
       "Fix a positive neighborhood radius. Upper semicontinuity on its closure bounds the limiting slice area there from below by the limsup along the selected times, which is at least the localization threshold."
     ],
-    "S := \\bigl\\{t\\in[0,1] : a_U(t) < \\tfrac32\\eps\\bigr\\}\\ni 0,1 .": [
+    "S := \\bigl\\{t\\in[0,1] : \\mathcal H^n(\\Gamma_t\\cap U) < \\tfrac32\\eps\\bigr\\}\\ni 0,1 .": [
       "proofs-prop-non-escape-times-with-small-interior-area",
       "Times with small interior area",
       "Collect exactly the times for which the <Ref to=\"notes-no-escape-to-infinity-area-and-volume-inside-the-domain\">area inside the open domain</Ref> is strictly below three halves of the chosen threshold. Both endpoints belong."
     ],
-    "S_- := \\br{t\\in S : v_U(t)<\\eps_0}\\ni 0,\n\\qquad\nS_+ := \\br{t\\in S : v_U(t)>\\mathcal{H}^{n+1}(U)-\\eps_0}\\ni 1 .": [
+    "\\begin{aligned}\nS_-&:=\\bigl\\{t\\in S:\\mathcal H^{n+1}(\\Omega_t\\cap U)<\\eps_0\\bigr\\}, &&0\\in S_-,\\\\\nS_+&:=\\bigl\\{t\\in S:\\mathcal H^{n+1}(U\\setminus\\Omega_t)<\\eps_0\\bigr\\}, &&1\\in S_+.\n\\end{aligned}": [
       "proofs-prop-non-escape-small-and-large-volume-times",
       "Small and large volume times",
       "Within the small-area times distinguish fillings occupying less than the volume threshold from those leaving less than that threshold empty. The initial and final times belong to the respective classes."
@@ -1326,10 +1322,8 @@
     "\\br{\\widetilde\\Omega_t}": [
       "proofs-prop-non-escape-regularized-sweepout",
       "Regularized sweepout",
-      "The good sweepout that <Ref to=\"lem-regularized-sweepout\" /> gives for the original sweepout, with the height tolerance and neighborhood radius of Step 0. From <Ref to=\"eq-large-slices-small-inside\" view=\"number\" /> on, the proof writes it plainly."
+      "Apply <Ref to=\"lem-regularized-sweepout\">Lemma 7.3</Ref> with $\\eta=\\delta_0$ and $\\sigma=\\sigma_0$. The resulting <Ref to=\"statements-lem-regularized-sweepout-a-new-good-sweepout-with-constant-endpoint\">regularized sweepout</Ref> is denoted by $\\widetilde\\Omega$ through <Ref to=\"eq-large-slices-small-inside\" view=\"number\" /> and by $\\Omega$ thereafter."
     ],
-    "v_U": "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
-    "a_U": "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
     "\\mathcal H^n": "notes-introduction-hausdorff-area",
     "\\eps=\\eps(U)": "proofs-lem-nested-sweepout-small-intersection-localization-area-threshold",
     "\\eps_1": "statements-lem-nested-sweepout-small-intersection-cutting-allowance",
@@ -1446,26 +1440,11 @@
       "In the proof of Proposition 7.1",
       "The interior area lies below three halves of the threshold at each such time."
     ],
-    "v_U(t)": "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
-    "[\\eps_0,\\mathcal{H}^{n+1}(U)-\\eps_0]": [
-      "proofs-prop-non-escape-the-closed-range-of-occupied-volumes-for",
-      "In the proof of Proposition 7.1",
-      "The closed range of occupied volumes for which both phases have at least threshold volume."
-    ],
+    "\\mathcal H^{n+1}(\\Omega_t\\cap U)": "notes-no-escape-to-infinity-area-and-volume-inside-the-domain",
     "S=S_-\\sqcup S_+": [
       "proofs-prop-non-escape-the-small-area-times-split-disjointly-according-to",
       "In the proof of Proposition 7.1",
       "The small-area times split disjointly according to which phase has small volume."
-    ],
-    "t_0\\in\\overline{S_-}": [
-      "proofs-prop-non-escape-the-first-cut-time-can-be-approached",
-      "In the proof of Proposition 7.1",
-      "The first cut time can be approached by times with small occupied volume and small area."
-    ],
-    "t_1\\in\\overline{S_+}": [
-      "proofs-prop-non-escape-the-second-cut-time-can-be-approached",
-      "In the proof of Proposition 7.1",
-      "The second cut time can be approached by times with small unoccupied volume and small area."
     ],
     "t_0<t_1": [
       "proofs-prop-non-escape-the-first-cut-strictly-precedes-the-second",
@@ -1484,23 +1463,18 @@
     ],
     "t\\in(t_0,t_1)": "proofs-prop-non-escape-the-open-transition-interval-excludes-both-cut",
     "S": "proofs-prop-non-escape-times-with-small-interior-area",
-    "a_U\\geq\\frac32\\eps": [
+    "\\mathcal H^n(\\Gamma_t\\cap\\overline U)\\geq\\mathcal H^n(\\Gamma_t\\cap U)\\geq\\frac32\\eps>\\eps": [
       "proofs-prop-non-escape-every-time-strictly-between-the-cuts-has",
       "In the proof of Proposition 7.1",
-      "Every time strictly between the cuts has interior area at least three halves of the localization threshold."
+      "Every time strictly between the cuts has interior slice area at least three halves of the localization threshold, so its area in the closed domain exceeds that threshold."
     ],
-    "a_U\\geq\\frac32\\varepsilon": "proofs-prop-non-escape-every-time-strictly-between-the-cuts-has",
+    "\\mathcal H^n(\\Gamma_t\\cap U)\\geq\\frac32\\varepsilon": "proofs-prop-non-escape-every-time-strictly-between-the-cuts-has",
     "\\mathcal{H}^n(\\Gamma_t)<W_{\\mathrm{good}}(U)-\\delta_0": [
       "proofs-prop-non-escape-throughout-the-open-interval-total-area-is",
       "In the proof of Proposition 7.1",
       "Throughout the open interval total area is strictly below the good width minus the height tolerance."
     ],
-    "t\\mapsto\\mathcal{H}^n(\\Gamma_t)": [
-      "proofs-prop-non-escape-total-slice-area-is-continuous-in-time",
-      "In the proof of Proposition 7.1",
-      "Total slice area is continuous in time, allowing the upper bound to extend to the closed interval."
-    ],
-    "B=\\{t:\\ v_U(t)\\in[\\varepsilon_0,\\ \\mathcal{H}^{n+1}(U)-\\varepsilon_0]\\}": [
+    "B=\\{t:\\ \\mathcal H^{n+1}(\\Omega_t\\cap U)\\in[\\varepsilon_0,\\ \\mathcal{H}^{n+1}(U)-\\varepsilon_0]\\}": [
       "proofs-prop-non-escape-intermediate-volume-times",
       "Intermediate volume times",
       "The occupied volume and the remaining volume are each at least the volume threshold."
@@ -1510,7 +1484,7 @@
       "In the proof of Proposition 7.1",
       "The occupied volume and the remaining volume are each at least the volume threshold."
     ],
-    "a_U>2\\varepsilon": [
+    "\\mathcal H^n(\\Gamma_t\\cap U)>2\\varepsilon": [
       "proofs-prop-non-escape-the-interior-slice-area-at-these-intermediate",
       "In the proof of Proposition 7.1",
       "The interior slice area at these intermediate volumes strictly exceeds twice the area threshold."
@@ -1525,7 +1499,7 @@
       "In the proof of Proposition 7.1",
       "The total slice area reaches the good width minus the height tolerance."
     ],
-    "a_U<\\varepsilon": [
+    "\\mathcal H^n(\\Gamma_t\\cap U)<\\varepsilon": [
       "proofs-prop-non-escape-at-a-high-total-area-time-the",
       "In the proof of Proposition 7.1",
       "At a high total area time the inside area is strictly below the localization threshold."
@@ -1535,12 +1509,12 @@
       "In the proof of Proposition 7.1",
       "No high total area time can also have intermediate occupied volume."
     ],
-    "v_U(t_0)\\le\\varepsilon_0": [
+    "\\mathcal H^{n+1}(\\Omega_{t_0}\\cap U)\\le\\varepsilon_0": [
       "proofs-prop-non-escape-at-the-first-cut-the-occupied-volume",
       "In the proof of Proposition 7.1",
       "At the first cut the occupied volume is at most the lower threshold."
     ],
-    "v_U(t_1)\\ge \\mathcal{H}^{n+1}(U)-\\varepsilon_0": [
+    "\\mathcal H^{n+1}(U\\setminus\\Omega_{t_1})\\le\\varepsilon_0": [
       "proofs-prop-non-escape-at-the-second-cut-the-unoccupied-volume",
       "In the proof of Proposition 7.1",
       "At the second cut the unoccupied volume is at most the same threshold."
@@ -1574,17 +1548,6 @@
       "proofs-prop-non-escape-first-cut-time-moved-slightly-inward-when",
       "In the proof of Proposition 7.1",
       "First cut time, moved slightly inward when transversality requires it."
-    ],
-    "v_U(t_0)<\\eps_0": [
-      "proofs-prop-non-escape-after-adjusting-the-first-cut-the-occupied",
-      "In the proof of Proposition 7.1",
-      "After adjusting the first cut the occupied volume stays strictly below the threshold."
-    ],
-    "v_U<\\eps_0": "proofs-prop-non-escape-after-adjusting-the-first-cut-the-occupied",
-    "a_U<2\\eps": [
-      "proofs-prop-non-escape-the-adjusted-cut-has-inside-area-strictly",
-      "In the proof of Proposition 7.1",
-      "The adjusted cut has inside area strictly below twice the area threshold."
     ],
     "t_1\\geq1-\\theta": [
       "proofs-prop-non-escape-if-the-second-cut-falls-in-the",
@@ -1624,7 +1587,7 @@
       "Rounded interior domain",
       "Round the transverse corners of the cut region inward. Its closure stays strictly inside that region and its volume is close to the original good-set volume."
     ],
-    "D=(U\\cap\\Omega_{t_1})\\setminus\\overline{\\Omega_{t_0}}": [
+    "D=(U\\cap\\Omega_{t_1})\\setminus\\overline{\\Omega_{t_0}} .": [
       "proofs-prop-non-escape-cut-region",
       "Cut region",
       "Intersect the domain with the later endpoint filling and remove the closure of the earlier endpoint filling."
@@ -1634,12 +1597,12 @@
       "In the proof of Proposition 7.1",
       "Intersect the domain with the later endpoint filling and remove the closure of the earlier endpoint filling."
     ],
-    "|U\\setminus D|<2\\eps_0": [
+    "\\mathcal H^{n+1}(U\\setminus D)\\le\\mathcal H^{n+1}(U\\setminus\\Omega_{t_1})+\\mathcal H^{n+1}(\\Omega_{t_0}\\cap U)<2\\eps_0 ,": [
       "proofs-prop-non-escape-less-than-twice-the-threshold-volume-of",
       "In the proof of Proposition 7.1",
-      "Less than twice the threshold volume of the original domain is missing from the cut region."
+      "The part of the domain outside the cut region is at most the volume still empty at the second cut plus the volume filled at the first, less than twice the volume threshold."
     ],
-    "\\Per(D)\\leq \\Per(U)+a_U(t_0)+a_U(t_1)<\\Per(U)+4\\eps": [
+    "\\Per(D)\\leq \\Per(U)+\\Per(\\Omega_{t_0};U)+\\Per(\\Omega_{t_1};U)<\\Per(U)+4\\eps .": [
       "proofs-prop-non-escape-its-perimeter-is-at-most-the-original",
       "In the proof of Proposition 7.1",
       "Its perimeter is at most the original face cost plus both endpoint cuts, strictly less than that cost plus four area thresholds."
@@ -1673,11 +1636,6 @@
       "proofs-prop-non-escape-the-final-replacement-filling-contains-the-entire",
       "In the proof of Proposition 7.1",
       "The final replacement filling contains the entire closed <Ref to=\"proofs-prop-non-escape-rounded-interior-domain\">rounded domain</Ref>."
-    ],
-    "\\overline{\\widehat\\Omega_0}\\subset\\overline{\\Omega_{t_0}}": [
-      "proofs-prop-non-escape-the-closure-of-the-initial-replacement-lies",
-      "In the proof of Proposition 7.1",
-      "The closure of the initial replacement lies in the closure of the <Ref to=\"proofs-prop-non-escape-transition-interval\">first endpoint filling</Ref>."
     ],
     "\\overline{\\widehat U}\\subset D\\subset\\Omega_{t_1}\\subset\\widehat\\Omega_1": [
       "proofs-prop-non-escape-the-rounded-closure-lies-inside-the-cut",
@@ -1752,7 +1710,7 @@
       "In the proof of Proposition 7.1",
       "Use the replacement tolerance for the error in each endpoint extension."
     ],
-    "D=\\Xi_0": [
+    "\\Xi_0": [
       "proofs-prop-non-escape-use-the-initial-cap-filling-as-the",
       "In the proof of Proposition 7.1",
       "Use the initial cap filling as the prescribed obstacle in part II of the <Ref to=\"lem-extension\">extension lemma</Ref>."
@@ -1784,7 +1742,7 @@
     ],
     "\\{\\mathring\\Omega_t\\}_{t\\in[0,1]}": "proofs-prop-non-escape-first-extended-family",
     "\\{\\mathring\\Omega_t\\}": "proofs-prop-non-escape-first-extended-family",
-    "D=\\Xi_1": [
+    "\\Xi_1": [
       "proofs-prop-non-escape-use-the-final-cap-filling-as-the",
       "In the proof of Proposition 7.1",
       "Use the final cap filling as the terminal obstacle in part I of the <Ref to=\"lem-extension\">extension lemma</Ref>."
@@ -1910,14 +1868,14 @@
     ]
   },
   "equations/eq-large-slices-small-inside.mdx": {
-    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-regularized-slice}{\\widetilde\\Gamma_t}) \\geq W_{\\mathrm{good}}(U)-\\delta_0 \\quad\\Longrightarrow\\quad a_U(t)\\leq\\mathcal{H}^n(\\card{proofs-prop-non-escape-regularized-slice}{\\widetilde\\Gamma_t}\\cap\\overline U) < \\eps .\\tag{7.6}": [
+    "\\mathcal{H}^n(\\card{proofs-prop-non-escape-regularized-slice}{\\widetilde\\Gamma_t}) \\geq {W_{\\mathrm{good}}(U)-\\delta_0} \\quad\\Longrightarrow\\quad \\mathcal{H}^n(\\card{proofs-prop-non-escape-regularized-slice}{\\widetilde\\Gamma_t}\\cap\\overline U) < \\eps .\\tag{7.6}": [
       "eq-large-slices-small-inside",
       "Large regularized slices",
-      "If the regularized area is at least the good width minus one height tolerance, the area in the closed domain is strictly below the localization threshold. The <Ref to=\"notes-no-escape-to-infinity-area-and-volume-inside-the-domain\">open-domain area</Ref> is at most the closed-domain area."
+      "If the regularized area is at least the good width minus one height tolerance, the area in the closed domain is strictly below the localization threshold."
     ]
   },
   "equations/eq-end-of-gt-i.mdx": {
-    "v_U(t_0)\\le \\eps_0,\\qquad v_U(t_1)\\ge \\mathcal{H}^{n+1}(U)-\\eps_0,\\qquad a_U(t_0),\\,a_U(t_1)\\leq\\tfrac32\\eps .\\tag{7.7}": [
+    "\\begin{gathered}\n\\mathcal H^{n+1}(\\Omega_{t_0}\\cap U)\\le \\eps_0,\\qquad \\mathcal H^{n+1}(U\\setminus\\Omega_{t_1})\\le \\eps_0,\\\\\n\\mathcal H^n(\\Gamma_{t_i}\\cap U)\\leq\\tfrac32\\eps\\quad (i=0,1).\n\\end{gathered}\\tag{7.7}": [
       "eq-end-of-gt-i",
       "Initial endpoint estimates",
       "At the first time at most the threshold volume is occupied, and at the second at most that volume remains empty. At each endpoint the interior slice area is at most three halves of the area threshold."
@@ -1931,7 +1889,7 @@
     ]
   },
   "equations/eq-endpoints-final.mdx": {
-    "v_U(t_0)<\\eps_0,\\qquad v_U(t_1)>\\mathcal{H}^{n+1}(U)-\\eps_0,\\qquad a_U(t_0),\\,a_U(t_1)<2\\eps .\\tag{7.9}": [
+    "\\begin{gathered}\n\\mathcal H^{n+1}(\\Omega_{t_0}\\cap U)<\\eps_0,\\qquad \\mathcal H^{n+1}(U\\setminus\\Omega_{t_1})<\\eps_0,\\\\\n\\mathcal H^n(\\Gamma_{t_i}\\cap U)<2\\eps\\quad (i=0,1).\n\\end{gathered}\\tag{7.9}": [
       "eq-endpoints-final",
       "Regular endpoint cuts",
       "After moving the cuts into transverse position the first occupied volume and the second unoccupied volume are both strictly below the threshold. Each endpoint area inside the domain is strictly below twice the area threshold."
@@ -1980,22 +1938,22 @@
       "In the proof of Lemma 7.3",
       "Take the relative boundary as the fixed hypersurface for transversality."
     ],
-    "\\br{\\Omega''_t}_{t\\in[0,1]}": [
+    "\\br{\\Omega'_t}_{t\\in[0,1]}": [
       "proofs-lem-regularized-sweepout-the-preliminary-piecewise-nested-replacement-before-inserting",
       "In the proof of Lemma 7.3",
       "The preliminary piecewise nested replacement before inserting constant endpoint intervals."
     ],
-    "\\Omega''_0=\\Omega_0": [
+    "\\Omega'_0=\\Omega_0": [
       "proofs-lem-regularized-sweepout-the-preliminary-replacement-retains-the-original-initial",
       "In the proof of Lemma 7.3",
       "The preliminary replacement retains the original initial filling."
     ],
-    "\\Omega''_1=\\Omega_1": [
+    "\\Omega'_1=\\Omega_1": [
       "proofs-lem-regularized-sweepout-the-preliminary-replacement-retains-the-original-terminal",
       "In the proof of Lemma 7.3",
       "The preliminary replacement retains the original terminal filling."
     ],
-    "\\mathcal{H}^n(\\Gamma_t''\\cap\\partial U)=0": [
+    "\\mathcal{H}^n(\\Gamma'_t\\cap\\partial U)=0": [
       "proofs-lem-regularized-sweepout-the-intermediate-slice-gives-the-domain-boundary",
       "In the proof of Lemma 7.3",
       "The intermediate slice gives the domain boundary zero hypersurface area."
@@ -2006,19 +1964,19 @@
       "This zero-area property is imposed at all strictly interior times."
     ],
     "\\theta\\in(0,\\frac12)": "statements-lem-regularized-sweepout-endpoint-collar-length",
-    "\\Omega'_t:=\\Omega_0": [
+    "\\widetilde\\Omega_t:=\\Omega_0": [
       "proofs-lem-regularized-sweepout-freeze-the-original-initial-filling-throughout-the",
       "In the proof of Lemma 7.3",
       "Freeze the original initial filling throughout the closed initial parameter collar."
     ],
     "[0,\\theta]": "proofs-lem-regularized-sweepout-freeze-the-original-initial-filling-throughout-the",
-    "\\Omega'_t:=\\Omega_1": [
+    "\\widetilde\\Omega_t:=\\Omega_1": [
       "proofs-lem-regularized-sweepout-freeze-the-original-terminal-filling-throughout-the",
       "In the proof of Lemma 7.3",
       "Freeze the original terminal filling throughout the closed terminal parameter collar."
     ],
     "[1-\\theta,1]": "proofs-lem-regularized-sweepout-freeze-the-original-terminal-filling-throughout-the",
-    "\\Omega'_t:=\\Omega''_{(t-\\theta)/(1-2\\theta)}": [
+    "\\widetilde\\Omega_t:=\\Omega'_{(t-\\theta)/(1-2\\theta)}": [
       "proofs-lem-regularized-sweepout-rescale-the-middle-time-affinely-to-the",
       "In the proof of Lemma 7.3",
       "Rescale the middle time affinely to the unit interval and evaluate the <Ref to=\"lem-preliminary-modification\">preliminary replacement</Ref> at that time."

@@ -176,7 +176,10 @@ export function linkReadings() {
         const record = records.get(file.path.split(prefix).at(-1).slice(0,-4));
         if (tex === record?.tex) return jsx('ReadingExpression', {}, [node]);
       }
-      const item = bindings.get(key(path, tex));
+      // The annotation shows a copied formula as plain TeX; a reading is keyed by the formula as
+      // written, with its \card references. Look a formula up under either.
+      const written = [...(file.data?.plainMath ?? [])].filter(([, plain]) => plain === tex).map(([w]) => w);
+      const item = [tex, ...written].map(t => bindings.get(key(path, t))).find(Boolean);
       if (!item) return;
 
       const mode = classes.includes('katex-display') ? 'display' : 'inline';

@@ -2,25 +2,50 @@ export const meta = {"kind": "Lemma", "number": "7.3", "section": "localization"
 
 <Title>Lemma 7.3 (Regularization).</Title>
 
-Let $\br{\Omega_t}\in\card{def-good-sweepout}{\mathcal S^{\mathrm{good}}(U)}$ and let $\eta>0$, $\sigma>0$. Then there exist $\br{\Omega_t'}\in\card{def-good-sweepout}{\mathcal S^{\mathrm{good}}(U)}$ and $\theta\in(0,\frac12)$ such that:
+Let $\Omega\in\card{def-good-sweepout}{\mathcal S^{\mathrm{good}}(U)}$, and let $\card{statements-lem-regularized-sweepout-the-positive-additive-error-allowed-in-the}{\eta},\card{statements-lem-regularized-sweepout-radius-of-the-open-comparison-neighborhood-for}{\sigma}>0$. There exist a <Ref to="def-good-sweepout">good sweepout</Ref> $\card{statements-lem-regularized-sweepout-a-new-good-sweepout-with-constant-endpoint}{\widetilde\Omega}\in\card{def-good-sweepout}{\mathcal S^{\mathrm{good}}(U)}$ and a number $\theta\in(0,\tfrac12)$ with the following properties. Write $\Gamma_t$ and $\widetilde\Gamma_t$ for the <Ref to="geometric-slice">slices</Ref> of $\Omega$ and $\card{statements-lem-regularized-sweepout-a-new-good-sweepout-with-constant-endpoint}{\widetilde\Omega}$, respectively.
 
 <div className="paper-list" role="list">
 
 <div role="listitem">
 
-<span className="item-label">(a)</span>  $\Omega_t'=\Omega_0$ for $t\in[0,\theta]$ and $\Omega_t'=\Omega_1$ for $t\in[1-\theta,1]$; on $[\theta,1-\theta]$ the family is piecewise nested, i.e. there is a partition of $[\theta,1-\theta]$ on each interval of which $\br{\Omega_t'}$ or its time reversal is a nested family; and $\mathcal{H}^n(\Gamma_t'\cap\partial U)=0$ for all $t\in(\theta,1-\theta)$;
+<span className="item-label">(a)</span>  <em>Endpoints and nested pieces.</em> The regularized path is constant near each endpoint:
+
+$$
+\card{statements-lem-regularized-sweepout-a-new-good-sweepout-with-constant-endpoint}{\widetilde\Omega_t}=
+\begin{cases}
+\card{statements-lem-regularized-sweepout-the-regularized-path-stays-equal-to-the}{\Omega_0},&\card{statements-lem-regularized-sweepout-the-regularized-path-stays-equal-to-the}{0\le t\le\theta},\\
+\card{statements-lem-regularized-sweepout-the-regularized-path-stays-equal-to-the-original-final-filling-on-the-entire-final-time-collar}{\Omega_1},&\card{statements-lem-regularized-sweepout-the-regularized-path-stays-equal-to-the-original-final-filling-on-the-entire-final-time-collar}{1-\theta\le t\le1}.
+\end{cases}
+$$
+
+There is a finite partition of $[\theta,1-\theta]$ such that, on each subinterval $J$ of the partition, either $\card{statements-lem-regularized-sweepout-a-new-good-sweepout-with-constant-endpoint}{\widetilde\Omega}\card{path-restriction}{|_J}$ or its <Ref to="path-reversal">time reversal</Ref> is a <Ref to="def-nested-sweepout">nested family</Ref>. Moreover,
+
+$$
+\card{statements-lem-regularized-sweepout-every-open-middle-slice-gives-the-relative-boundary}{\mathcal H^n(\widetilde\Gamma_t\cap\partial U)=0}
+\qquad\text{for every }\card{statements-lem-regularized-sweepout-the-middle-time-lies-strictly-between-the}{t\in(\theta,1-\theta)}.
+$$
 
 </div>
 
 <div role="listitem">
 
-<span className="item-label">(b)</span>  for every $t\in[0,1]$ there exists $s\in[0,1]$ such that
+<span className="item-label">(b)</span>  <em>Comparison with the original sweepout.</em> For each $t\in[0,1]$, there is an $s\in[0,1]$ for which both estimates hold:
 
 $$
-\mathcal{H}^n(\Gamma_t') \leq \mathcal{H}^n(\Gamma_s)+\eta
-\qquad\text{and}\qquad
-\mathcal{H}^n(\Gamma_t'\cap\overline U) \leq \mathcal{H}^n\bigl(\Gamma_s\cap N_\sigma(U)\bigr)+\eta.
+\begin{aligned}
+\mathcal H^n(\widetilde\Gamma_t)
+&\le \mathcal H^n(\Gamma_s)+\eta,\\
+\mathcal H^n(\widetilde\Gamma_t\cap\overline U)
+&\le \mathcal H^n(\Gamma_s\cap N_\sigma(U))+\eta.
+\end{aligned}
 $$
 
 </div>
 </div>
+
+<details>
+<summary>Regularized sweepout</summary>
+
+<Embed id="statements-lem-regularized-sweepout-a-new-good-sweepout-with-constant-endpoint" />
+
+</details>

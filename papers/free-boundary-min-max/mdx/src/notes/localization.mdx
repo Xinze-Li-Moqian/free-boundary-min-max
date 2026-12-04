@@ -24,15 +24,15 @@ The first ingredient provides the constant $\eps(U)$ together with two auxiliary
 
 ### 7.1.2. Regularization of a good sweepout.
 
-For a sweepout $\br{\Omega_t}$ of $U$ we consider the two functions
+For a sweepout $\br{\Omega_t}$ of $U$ consider the interior slice area and the occupied volume along the path
 
 $$
-a_U(t) := \mathcal{H}^n(\Gamma_t\cap U) = \Per(\Omega_t;U),
+t\longmapsto \mathcal H^n(\Gamma_t\cap U)=\Per(\Omega_t;U),
 \qquad
-v_U(t) := \mathcal{H}^{n+1}(\Omega_t\cap U),\qquad t\in[0,1].
+t\longmapsto \mathcal H^{n+1}(\Omega_t\cap U).
 $$
 
-By <Ref to="def-sweepout#statement.continuity">(sw2)</Ref>, $v_U$ is continuous with $v_U(0)=0$ and $v_U(1)=\mathcal{H}^{n+1}(U)$, while $a_U$ is lower semicontinuous (because $U$ is open) and is continuous at every $t$ with $\mathcal{H}^n(\Gamma_t\cap\partial U)=0$. Moreover $a_U(0)=a_U(1)=0$, since $\Omega_0$ and $\Omega_1$ are open with $\Omega_0\cap U=\varnothing$ and $U\subset\Omega_1$. The fillings $\Omega_t$ are Caccioppoli sets and the slices $\Gamma_t$ are their reduced interior boundaries. The next lemma replaces the middle of the sweepout by finitely many Morse pieces, with smooth slices at regular times. Its area estimates allow an additive $\eta$ and compare the new area in $\overline U$ with the old area in $N_\sigma(U)$ at the same comparison time.
+By <Ref to="def-sweepout#statement.continuity">(sw2)</Ref>, the occupied volume is continuous in $t$ with $\mathcal H^{n+1}(\Omega_0\cap U)=0$ and $\mathcal H^{n+1}(\Omega_1\cap U)=\mathcal{H}^{n+1}(U)$, while the interior slice area is lower semicontinuous in $t$ (because $U$ is open) and is continuous at every $t$ with $\mathcal{H}^n(\Gamma_t\cap\partial U)=0$. Moreover $\mathcal H^n(\Gamma_0\cap U)=\mathcal H^n(\Gamma_1\cap U)=0$, since $\Omega_0$ and $\Omega_1$ are open with $\Omega_0\cap U=\varnothing$ and $U\subset\Omega_1$. The fillings $\Omega_t$ are Caccioppoli sets and the slices $\Gamma_t$ are their reduced interior boundaries. The next lemma replaces the middle of the sweepout by finitely many Morse pieces, with smooth slices at regular times. Its area estimates allow an additive $\eta$ and compare the new area in $\overline U$ with the old area in $N_\sigma(U)$ at the same comparison time.
 
 <Embed id="lem-regularized-sweepout" />
 

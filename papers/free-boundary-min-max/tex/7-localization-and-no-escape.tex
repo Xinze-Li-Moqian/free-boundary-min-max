@@ -180,74 +180,100 @@ The terminal set is $\Omega'\setminus\overline{U^+}$ or $\Omega'\cup U^+$ up to 
 
 \subsubsection{Regularization of a good sweepout}
 
-For a sweepout $\br{\Omega_t}$ of $U$ we consider the two functions
+For a sweepout $\br{\Omega_t}$ of $U$ consider the interior slice area and the occupied volume along the path
 \begin{equation*}
-    a_U(t) := \mathcal{H}^n(\Gamma_t\cap U) = \Per(\Omega_t;U),
-    \qquad
-    v_U(t) := \mathcal{H}^{n+1}(\Omega_t\cap U),\qquad t\in[0,1].
+    t\longmapsto \mathcal H^n(\Gamma_t\cap U)=\Per(\Omega_t;U),
+\qquad
+t\longmapsto \mathcal H^{n+1}(\Omega_t\cap U).
 \end{equation*}
-By~\ref{sw:continuity}, $v_U$ is continuous with $v_U(0)=0$ and $v_U(1)=\mathcal{H}^{n+1}(U)$, while $a_U$ is lower semicontinuous (because $U$ is open) and is continuous at every $t$ with $\mathcal{H}^n(\Gamma_t\cap\partial U)=0$. Moreover $a_U(0)=a_U(1)=0$, since $\Omega_0$ and $\Omega_1$ are open with $\Omega_0\cap U=\varnothing$ and $U\subset\Omega_1$. The fillings $\Omega_t$ are Caccioppoli sets and the slices $\Gamma_t$ are their reduced interior boundaries. The next lemma replaces the middle of the sweepout by finitely many Morse pieces, with smooth slices at regular times. Its area estimates allow an additive $\eta$ and compare the new area in $\overline U$ with the old area in $N_\sigma(U)$ at the same comparison time.
+By~\ref{sw:continuity}, the occupied volume is continuous in $t$ with $\mathcal H^{n+1}(\Omega_0\cap U)=0$ and $\mathcal H^{n+1}(\Omega_1\cap U)=\mathcal{H}^{n+1}(U)$, while the interior slice area is lower semicontinuous in $t$ (because $U$ is open) and is continuous at every $t$ with $\mathcal{H}^n(\Gamma_t\cap\partial U)=0$. Moreover $\mathcal H^n(\Gamma_0\cap U)=\mathcal H^n(\Gamma_1\cap U)=0$, since $\Omega_0$ and $\Omega_1$ are open with $\Omega_0\cap U=\varnothing$ and $U\subset\Omega_1$. The fillings $\Omega_t$ are Caccioppoli sets and the slices $\Gamma_t$ are their reduced interior boundaries. The next lemma replaces the middle of the sweepout by finitely many Morse pieces, with smooth slices at regular times. Its area estimates allow an additive $\eta$ and compare the new area in $\overline U$ with the old area in $N_\sigma(U)$ at the same comparison time.
 
 \begin{lemma}[Regularization]\label{lem:regularized-sweepout}
-    Let $\br{\Omega_t}$ be a good sweepout of $U$ and let $\eta>0$, $\sigma>0$. Then there exist a good sweepout $\br{\Omega_t'}$ of $U$ and $\theta\in(0,\frac12)$ such that:
+    Let $\Omega$ be a good sweepout of $U$, and let $\eta,\sigma>0$. There exist a good sweepout $\widetilde\Omega$ of $U$ and a number $\theta\in(0,\tfrac12)$ with the following properties. Write $\Gamma_t$ and $\widetilde\Gamma_t$ for the slices of $\Omega$ and $\widetilde\Omega$, respectively.
     \begin{enumerate}
-        \item[(a)] $\Omega_t'=\Omega_0$ for $t\in[0,\theta]$ and $\Omega_t'=\Omega_1$ for $t\in[1-\theta,1]$; on $[\theta,1-\theta]$ the family is piecewise nested, i.e.\ there is a partition of $[\theta,1-\theta]$ on each interval of which $\br{\Omega_t'}$ or its time reversal is a nested family; and $\mathcal{H}^n(\Gamma_t'\cap\partial U)=0$ for all $t\in(\theta,1-\theta)$;
-        \item[(b)] for every $t\in[0,1]$ there exists $s\in[0,1]$ such that
-        \begin{equation*}
-            \mathcal{H}^n(\Gamma_t') \leq \mathcal{H}^n(\Gamma_s)+\eta
-            \qquad\text{and}\qquad
-            \mathcal{H}^n(\Gamma_t'\cap\overline U) \leq \mathcal{H}^n\bigl(\Gamma_s\cap N_\sigma(U)\bigr)+\eta.
-        \end{equation*}
+        \item[(a)] \emph{Endpoints and nested pieces.} The regularized path is constant near each endpoint:
+        \[
+        \widetilde\Omega_t=
+        \begin{cases}
+        \Omega_0,&0\le t\le\theta,\\
+        \Omega_1,&1-\theta\le t\le1.
+        \end{cases}
+        \]
+        There is a finite partition of $[\theta,1-\theta]$ such that, on each subinterval $J$ of the partition, either $\widetilde\Omega|_J$ or its time reversal is a nested family. Moreover,
+        \[
+        \mathcal H^n(\widetilde\Gamma_t\cap\partial U)=0
+        \qquad\text{for every }t\in(\theta,1-\theta).
+        \]
+        \item[(b)] \emph{Comparison with the original sweepout.} For each $t\in[0,1]$, there is an $s\in[0,1]$ for which both estimates hold:
+        \[
+        \begin{aligned}
+        \mathcal H^n(\widetilde\Gamma_t)
+        &\le \mathcal H^n(\Gamma_s)+\eta,\\
+        \mathcal H^n(\widetilde\Gamma_t\cap\overline U)
+        &\le \mathcal H^n(\Gamma_s\cap N_\sigma(U))+\eta.
+        \end{aligned}
+        \]
     \end{enumerate}
 \end{lemma}
 \begin{proof}
-    Apply Lemma~\ref{lem:preliminary-modification} to $\br{\Omega_t}$ with tolerance $\eta$, $C=\overline U$, the given $\sigma$, and $S=\partial U$, and denote the resulting family by $\br{\Omega_t''}_{t\in[0,1]}$. It is piecewise nested, $\Omega_0''=\Omega_0$, $\Omega_1''=\Omega_1$, its two estimates give (b), and $\mathcal{H}^n(\Gamma_t''\cap\partial U)=0$ for $t\in(0,1)$. Fix $\theta\in(0,\frac12)$ and let $\Omega_t':=\Omega_0$ on $[0,\theta]$, $\Omega_t':=\Omega_1$ on $[1-\theta,1]$, and $\Omega'_t:=\Omega''_{(t-\theta)/(1-2\theta)}$ on $[\theta,1-\theta]$. This is a sweepout of $U$, and it is good because it is constant near $t=0$ and $t=1$ and $\Per(\Omega_0),\Per(\Omega_1)\leq 5\,\Per(U)$. Property~(b) holds on the two constant intervals with $s=0$ and $s=1$.
+    Apply Lemma~\ref{lem:preliminary-modification} to $\br{\Omega_t}$ with tolerance $\eta$, $C=\overline U$, the given $\sigma$, and $S=\partial U$, and denote the resulting family by $\br{\Omega'_t}_{t\in[0,1]}$, with slices $\Gamma'_t$. It is piecewise nested, $\Omega'_0=\Omega_0$, $\Omega'_1=\Omega_1$, it satisfies the two estimates of~(b) in place of $\widetilde\Omega$, and $\mathcal{H}^n(\Gamma'_t\cap\partial U)=0$ for $t\in(0,1)$. Fix $\theta\in(0,\frac12)$ and let $\widetilde\Omega_t:=\Omega_0$ on $[0,\theta]$, $\widetilde\Omega_t:=\Omega_1$ on $[1-\theta,1]$, and $\widetilde\Omega_t:=\Omega'_{(t-\theta)/(1-2\theta)}$ on $[\theta,1-\theta]$. This $\widetilde\Omega$ is a sweepout of $U$, and it is good because it is constant near $t=0$ and $t=1$ and $\Per(\Omega_0),\Per(\Omega_1)\leq 5\,\Per(U)$. On the middle interval the slices of $\widetilde\Omega$ are those of $\Omega'$ at the rescaled times, so~(b) holds there with the times $s$ given for $\Omega'$; on the two constant intervals it holds with $s=0$ and $s=1$.
 \end{proof}
 
 \subsubsection{Proof of Proposition~\ref{prop:non-escape}}
 
-Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of Lemma~\ref{lem:nested-sweepout-small-intersection}, and suppose that Proposition~\ref{prop:non-escape} fails for this $\eps$: there is a good sweepout $\br{\Omega_t^\flat}$ of $U$, with slices $\Gamma_t^\flat$, such that
+Let $\eps=\eps(U)$, $\eps_0$, $\eps_1$ be the constants of Lemma~\ref{lem:nested-sweepout-small-intersection}, and suppose that Proposition~\ref{prop:non-escape} fails for this $\eps$: there is a good sweepout $\br{\Omega_t}$ of $U$, with slices $\Gamma_t$, such that
 \begin{equation}\label{eq:contradiction-hyp}
-    \mathcal{H}^n(\Gamma_t^\flat) \geq W_{\mathrm{good}}(U) \quad\Longrightarrow\quad \mathcal{H}^n(\Gamma_t^\flat\cap \overline{U}) < \eps .
+    \mathcal{H}^n(\Gamma_t) \geq W_{\mathrm{good}}(U) \quad\Longrightarrow\quad \mathcal{H}^n(\Gamma_t\cap \overline{U}) < \eps .
 \end{equation}
 We shall construct a good sweepout of $U$ whose slices all have area at most $W_{\mathrm{good}}(U)-\delta$ for some $\delta>0$, contradicting the definition of $W_{\mathrm{good}}(U)$. The construction occupies Steps~0--6 below.
 
 \medskip\noindent\textbf{Step 0: a tolerance version of~\eqref{eq:contradiction-hyp}.}
 We claim that there exist $\delta_0>0$ and $\sigma_0>0$ such that
 \begin{equation}\label{eq:contradiction-hyp-tol}
-    \mathcal{H}^n(\Gamma_t^\flat) \geq W_{\mathrm{good}}(U)-2\delta_0 \quad\Longrightarrow\quad \mathcal{H}^n\bigl(\Gamma_t^\flat\cap N_{\sigma_0}(U)\bigr) < \eps-2\delta_0 .
+    \mathcal{H}^n(\Gamma_t) \geq W_{\mathrm{good}}(U)-2\delta_0 \quad\Longrightarrow\quad \mathcal{H}^n\bigl(\Gamma_t\cap N_{\sigma_0}(U)\bigr) < \eps-2\delta_0 .
 \end{equation}
-Otherwise there are $t_k\in[0,1]$ with $\mathcal{H}^n(\Gamma_{t_k}^\flat)\geq W_{\mathrm{good}}(U)-\frac1k$ and $\mathcal{H}^n(\Gamma_{t_k}^\flat\cap N_{1/k}(U))\geq\eps-\frac1k$. Passing to a subsequence, $t_k\to t$. By~\ref{sw:continuity} the varifolds $|\Gamma^\flat_{t_k}|$ converge to $|\Gamma_t^\flat|$ and the masses converge, so $\mathcal{H}^n(\Gamma_t^\flat)\geq W_{\mathrm{good}}(U)$; and since mass is upper semicontinuous on compact sets under varifold convergence, for every $\rho>0$
+Otherwise there are $t_k\in[0,1]$ with $\mathcal{H}^n(\Gamma_{t_k})\geq W_{\mathrm{good}}(U)-\frac1k$ and $\mathcal{H}^n(\Gamma_{t_k}\cap N_{1/k}(U))\geq\eps-\frac1k$. Passing to a subsequence, $t_k\to t$. By~\ref{sw:continuity} the varifolds $|\Gamma_{t_k}|$ converge to $|\Gamma_t|$ and the masses converge, so $\mathcal{H}^n(\Gamma_t)\geq W_{\mathrm{good}}(U)$; and since mass is upper semicontinuous on compact sets under varifold convergence, for every $\rho>0$
 \[
-\mathcal{H}^n\bigl(\Gamma_t^\flat\cap\overline{N_\rho(U)}\bigr) \geq \limsup_{k\to\infty}\mathcal{H}^n\bigl(\Gamma_{t_k}^\flat\cap\overline{N_\rho(U)}\bigr)\geq\eps .
+\mathcal{H}^n\bigl(\Gamma_t\cap\overline{N_\rho(U)}\bigr) \geq \limsup_{k\to\infty}\mathcal{H}^n\bigl(\Gamma_{t_k}\cap\overline{N_\rho(U)}\bigr)\geq\eps .
 \]
-Letting $\rho\to0$ gives $\mathcal{H}^n(\Gamma_t^\flat\cap\overline U)\geq\eps$, contradicting~\eqref{eq:contradiction-hyp}.
+Letting $\rho\to0$ gives $\mathcal{H}^n(\Gamma_t\cap\overline U)\geq\eps$, contradicting~\eqref{eq:contradiction-hyp}.
 
-Now apply Lemma~\ref{lem:regularized-sweepout} to $\br{\Omega_t^\flat}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\br{\Omega_t}$, with slices $\Gamma_t$. If $\mathcal{H}^n(\Gamma_t)\geq W_{\mathrm{good}}(U)-\delta_0$, then the parameter $s$ of Lemma~\ref{lem:regularized-sweepout}(b) satisfies $\mathcal{H}^n(\Gamma_s^\flat)\geq W_{\mathrm{good}}(U)-2\delta_0$, and~\eqref{eq:contradiction-hyp-tol} gives
+Now apply Lemma~\ref{lem:regularized-sweepout} to $\br{\Omega_t}$ with $\eta=\delta_0$ and $\sigma=\sigma_0$, and denote the resulting good sweepout by $\{\widetilde\Omega_t\}$, with slices $\widetilde\Gamma_t$. Let $t$ be a time with $\mathcal{H}^n(\widetilde\Gamma_t)\geq W_{\mathrm{good}}(U)-\delta_0$, and let $s$ be the time that Lemma~\ref{lem:regularized-sweepout}(b) assigns to $t$, so that the original slice $\Gamma_s$ satisfies
+\[
+\mathcal{H}^n(\widetilde\Gamma_t)\leq\mathcal{H}^n(\Gamma_s)+\delta_0
+\qquad\text{and}\qquad
+\mathcal{H}^n(\widetilde\Gamma_t\cap\overline U)\leq\mathcal{H}^n\bigl(\Gamma_s\cap N_{\sigma_0}(U)\bigr)+\delta_0 .
+\]
+The first inequality gives $\mathcal{H}^n(\Gamma_s)\geq W_{\mathrm{good}}(U)-2\delta_0$, so~\eqref{eq:contradiction-hyp-tol} at time $s$ gives $\mathcal{H}^n\bigl(\Gamma_s\cap N_{\sigma_0}(U)\bigr)<\eps-2\delta_0$, and the second inequality turns this into an estimate for the regularized slices:
 \begin{equation}\label{eq:large-slices-small-inside}
-    \mathcal{H}^n(\Gamma_t) \geq W_{\mathrm{good}}(U)-\delta_0 \quad\Longrightarrow\quad a_U(t)\leq\mathcal{H}^n(\Gamma_t\cap\overline U) < \eps .
+    \mathcal{H}^n(\widetilde\Gamma_t) \geq W_{\mathrm{good}}(U)-\delta_0 \quad\Longrightarrow\quad \mathcal{H}^n(\widetilde\Gamma_t\cap\overline U) < \eps .
 \end{equation}
+For the rest of the proof, we write $\Omega_t$ and $\Gamma_t$ for the regularized sweepout and its slices.
 
 \medskip\noindent\textbf{Step 1: choice of the interval $[t_0,t_1]$.}
-Consider the set of times at which the slice has little area inside $U$,
+Consider the times at which the slice has little area inside $U$,
 \[
-S := \bigl\{t\in[0,1] : a_U(t) < \tfrac32\eps\bigr\}\ni 0,1 .
+S := \bigl\{t\in[0,1] : \mathcal H^n(\Gamma_t\cap U) < \tfrac32\eps\bigr\}\ni 0,1 .
 \]
-By the contrapositive of Lemma~\ref{lem:nested-sweepout-small-intersection}(2), applied to $\Omega'=\Omega_t$, for $t\in S$ the volume $v_U(t)$ does not lie in $[\eps_0,\mathcal{H}^{n+1}(U)-\eps_0]$. Hence $S=S_-\sqcup S_+$, where
+For $t\in S$ the interior slice area is below $2\eps$, so by the contrapositive of Lemma~\ref{lem:nested-sweepout-small-intersection}(2), applied to the filling $\Omega_t$, at least one of the two parts of $U$, the part filled by $\Omega_t$ and the part it leaves empty, has volume less than $\eps_0$. Since $\eps_0<\frac14\mathcal H^{n+1}(U)$, only one of them can. Hence $S=S_-\sqcup S_+$, where
 \[
-S_- := \br{t\in S : v_U(t)<\eps_0}\ni 0,
-\qquad
-S_+ := \br{t\in S : v_U(t)>\mathcal{H}^{n+1}(U)-\eps_0}\ni 1 .
+\begin{alignedat}{2}
+S_-&:=\bigl\{t\in S:\mathcal H^{n+1}(\Omega_t\cap U)<\eps_0\bigr\}, &\qquad& 0\in S_-,\\
+S_+&:=\bigl\{t\in S:\mathcal H^{n+1}(U\setminus\Omega_t)<\eps_0\bigr\}, && 1\in S_+.
+\end{alignedat}
 \]
 Let
 \[
 t_1 := \inf S_+,\qquad t_0 := \sup\bigl(S_-\cap[0,t_1]\bigr).
 \]
-Since $t_0\in\overline{S_-}$ and $t_1\in\overline{S_+}$, continuity of $v_U$ and lower semicontinuity of $a_U$ give
+Then $t_0$ lies in the closure of $S_-$ and $t_1$ in the closure of $S_+$. The occupied volume is continuous in $t$, so the two volume bounds pass to these limits as non-strict inequalities; the interior slice area is lower semicontinuous, so the area bound passes to them as well:
 \begin{equation}\label{eq:end-of-gt-i}
-    v_U(t_0)\le \eps_0,\qquad v_U(t_1)\ge \mathcal{H}^{n+1}(U)-\eps_0,\qquad a_U(t_0),\,a_U(t_1)\leq\tfrac32\eps .
+    \begin{gathered}
+\mathcal H^{n+1}(\Omega_{t_0}\cap U)\le \eps_0,\qquad \mathcal H^{n+1}(U\setminus\Omega_{t_1})\le \eps_0,\\
+\mathcal H^n(\Gamma_{t_i}\cap U)\leq\tfrac32\eps\quad (i=0,1).
+\end{gathered}
 \end{equation}
-In particular $t_0<t_1$, because $\eps_0<\frac12\mathcal{H}^{n+1}(U)$. By construction the open interval $(t_0,t_1)$ contains no point of $S$, that is, $a_U\geq\frac32\eps$ on $(t_0,t_1)$; by~\eqref{eq:large-slices-small-inside} this forces $\mathcal{H}^n(\Gamma_t)<W_{\mathrm{good}}(U)-\delta_0$ for $t\in(t_0,t_1)$, and by continuity of $t\mapsto\mathcal{H}^n(\Gamma_t)$,
+In particular $t_0<t_1$: at $t_0$ the occupied volume is at most $\eps_0$, at $t_1$ it is at least $\mathcal H^{n+1}(U)-\eps_0$, and $\eps_0<\frac12\mathcal{H}^{n+1}(U)$. No time in the open interval $(t_0,t_1)$ belongs to $S$: it lies below $\inf S_+$, and above the last time of $S_-$ before $t_1$. So $\mathcal H^n(\Gamma_t\cap\overline U)\geq\mathcal H^n(\Gamma_t\cap U)\geq\frac32\eps>\eps$ for $t\in(t_0,t_1)$, and~\eqref{eq:large-slices-small-inside} forces $\mathcal{H}^n(\Gamma_t)<W_{\mathrm{good}}(U)-\delta_0$ there. The total slice area is continuous in $t$, so on the closed interval the bound holds non-strictly:
 \begin{equation}\label{eq:gap-on-I}
     \max_{t\in[t_0,t_1]}\mathcal{H}^n(\Gamma_t)\leq W_{\mathrm{good}}(U)-\delta_0 .
 \end{equation}
@@ -285,27 +311,30 @@ See Figure~\ref{fig:time-axis-schematic}.
     \node[hlcol] at (7.0,0.55) {$I'$};
 
     % --- Conditions with arrows ---
-    \node at (3.0,1.6) {$v_U(t_0)\le \varepsilon_0$};
+    \node at (3.0,1.6) {$\mathcal H^{n+1}(\Omega_{t_0}\cap U)\le \varepsilon_0$};
     \draw[-{Stealth}, thick] (4.0,1.4) -- (5.0,0.15);
 
-    \node at (9.0,1.6) {$v_U(t_1)\ge \mathcal{H}^{n+1}(U)-\varepsilon_0$};
+    \node at (9.0,1.6) {$\mathcal H^{n+1}(U\setminus\Omega_{t_1})\le\varepsilon_0$};
     \draw[-{Stealth}, thick] (9.0,1.3) -- (9.0,0.15);
 
     % --- Legend ---
     \fill[fillB] (0.3,-2.5) rectangle (0.7,-2.2);
     \node[anchor=west, bindB, font=\small] at (0.8,-2.35)
-      {$B=\{t: v_U(t)\in[\varepsilon_0,\,\mathcal{H}^{n+1}(U)-\varepsilon_0]\}$};
+      {$B$: intermediate volume};
     \fill[fillA] (7.3,-2.5) rectangle (7.7,-2.2);
     \node[anchor=west, bindA, font=\small] at (7.8,-2.35)
       {$A=\{\mathcal{H}^n(\Gamma_t)\ge W_{\mathrm{good}}(U)-\delta_0\}$};
   \end{tikzpicture}
-  \caption{Time-axis schematic for Step~1. The blue bands show $B=\{t:\ v_U(t)\in[\varepsilon_0,\ \mathcal{H}^{n+1}(U)-\varepsilon_0]\}$, on which $a_U>2\varepsilon$; the red band shows $A=\{t:\ \mathcal{H}^n(\Gamma_t)\ge W_{\mathrm{good}}(U)-\delta_0\}$, on which $a_U<\varepsilon$, so that $A\cap B=\varnothing$. The interval $I=[t_0,t_1]$ satisfies $v_U(t_0)\le\varepsilon_0$, $v_U(t_1)\ge \mathcal{H}^{n+1}(U)-\varepsilon_0$ and $a_U\geq\frac32\varepsilon$ in its interior; it contains a component $I'$ of $B$ along which $v_U$ crosses from $\varepsilon_0$ to $\mathcal{H}^{n+1}(U)-\varepsilon_0$, and its interior is disjoint from $A$.}
+  \caption{Time-axis schematic for Step~1. The blue bands show $B=\{t:\ \mathcal H^{n+1}(\Omega_t\cap U)\in[\varepsilon_0,\ \mathcal{H}^{n+1}(U)-\varepsilon_0]\}$, on which $\mathcal H^n(\Gamma_t\cap U)>2\varepsilon$; the red band shows $A=\{t:\ \mathcal{H}^n(\Gamma_t)\ge W_{\mathrm{good}}(U)-\delta_0\}$, on which $\mathcal H^n(\Gamma_t\cap U)<\varepsilon$, so that $A\cap B=\varnothing$. The interval $I=[t_0,t_1]$ satisfies $\mathcal H^{n+1}(\Omega_{t_0}\cap U)\le\varepsilon_0$, $\mathcal H^{n+1}(U\setminus\Omega_{t_1})\le\varepsilon_0$ and $\mathcal H^n(\Gamma_t\cap U)\geq\frac32\varepsilon$ in its interior; it contains a component $I'$ of $B$ along which the occupied volume crosses from $\varepsilon_0$ to $\mathcal{H}^{n+1}(U)-\varepsilon_0$, and its interior is disjoint from $A$.}
   \label{fig:time-axis-schematic}
 \end{figure}
 
-The two endpoint cuts can be taken in transverse position. Let $\theta$ be as in Lemma~\ref{lem:regularized-sweepout}. If $t_0\leq\theta$, keep the initial filling, which is disjoint from $U$. Otherwise $a_U$ is continuous at $t_0$, and \eqref{eq:end-of-gt-i} and Lemma~\ref{lem:nested-sweepout-small-intersection}(2) imply $v_U(t_0)<\eps_0$. Move $t_0$ slightly to the right inside the interval, retaining $v_U<\eps_0$ and $a_U<2\eps$, and choose a regular level transverse to the relative face of $U$ and its edge. At the other end retain the final filling if $t_1\geq1-\theta$. Otherwise move $t_1$ slightly to the left in the same way. Sard's theorem applied also to the restrictions of the second defining function to all strata of the first cut and the face of $U$ makes all active cuts mutually transverse, including on the physical wall. A cut from a constant endpoint is redundant inside $U$ and is omitted there. Thus \eqref{eq:gap-on-I} still holds and
+Next move the two endpoints to transverse cuts while keeping strict bounds. Let $\theta$ be as in Lemma~\ref{lem:regularized-sweepout}. If $t_0\leq\theta$, keep the initial filling: $\Omega_{t_0}=\Omega_0$ is disjoint from $U$, so the occupied volume and the interior slice area vanish at $t_0$. Otherwise $t_0\in(\theta,1-\theta)$, where Lemma~\ref{lem:regularized-sweepout}(a) gives $\mathcal H^n(\Gamma_t\cap\partial U)=0$, so the interior slice area is continuous at $t_0$. There it is at most $\frac32\eps<2\eps$ by~\eqref{eq:end-of-gt-i}, so Lemma~\ref{lem:nested-sweepout-small-intersection}(2) excludes $\mathcal H^{n+1}(\Omega_{t_0}\cap U)=\eps_0$, and the volume bound at $t_0$ becomes strict. By continuity of both quantities, every time slightly to the right of $t_0$ still has occupied volume below $\eps_0$ and interior slice area below $2\eps$; move $t_0$ to such a time whose level is regular and transverse to the relative face of $U$ and its edge. At the other end keep the final filling if $t_1\geq1-\theta$, since then $U\subset\Omega_{t_1}=\Omega_1$. Otherwise Lemma~\ref{lem:nested-sweepout-small-intersection}(2) makes the bound $\mathcal H^{n+1}(U\setminus\Omega_{t_1})<\eps_0$ strict in the same way, and $t_1$ moves slightly to the left. Sard's theorem applied also to the restrictions of the second defining function to all strata of the first cut and the face of $U$ makes all active cuts mutually transverse, including on the physical wall. A cut from a constant endpoint is redundant inside $U$ and is omitted there. Moving the endpoints inward only shrinks the interval, so~\eqref{eq:gap-on-I} still holds, and at the new endpoints the bounds are strict:
 \begin{equation}\label{eq:endpoints-final}
-    v_U(t_0)<\eps_0,\qquad v_U(t_1)>\mathcal{H}^{n+1}(U)-\eps_0,\qquad a_U(t_0),\,a_U(t_1)<2\eps .
+    \begin{gathered}
+\mathcal H^{n+1}(\Omega_{t_0}\cap U)<\eps_0,\qquad \mathcal H^{n+1}(U\setminus\Omega_{t_1})<\eps_0,\\
+\mathcal H^n(\Gamma_{t_i}\cap U)<2\eps\quad (i=0,1).
+\end{gathered}
 \end{equation}
 
 \medskip\noindent\textbf{Step 2: nested replacement.}
@@ -321,13 +350,25 @@ Applying Proposition~\ref{prop:nested-sweepout} to the family $\br{\Omega_t}_{t\
 \end{equation}
 
 \medskip\noindent\textbf{Step 3: the shrunken set $\widehat U$.}
-Set $D=(U\cap\Omega_{t_1})\setminus\overline{\Omega_{t_0}}$. If an endpoint cut is redundant, its omission gives the same open set inside $U$. By \eqref{eq:endpoints-final}, $|U\setminus D|<2\eps_0$. The relative faces of $D$ lie on those of $U$ or on one of the two cuts in $U$, so $\Per(D)\leq \Per(U)+a_U(t_0)+a_U(t_1)<\Per(U)+4\eps$. Round the transverse corners inward, including in half-charts at the physical wall, to obtain $\overline{\widehat U}\subset D$. Choose this approximation close in volume and perimeter, and in general position for $\hat f$ on its relative face and edge. Then
+First cut $U$ along the two endpoint slices: keep what is filled at time $t_1$ and remove the closed filling at time $t_0$,
+\[
+D=(U\cap\Omega_{t_1})\setminus\overline{\Omega_{t_0}} .
+\]
+An omitted cut from a constant endpoint changes nothing inside $U$. The slice $\Gamma_{t_0}$ has no volume, so by~\eqref{eq:endpoints-final} the part of $U$ outside $D$ is small,
+\[
+\mathcal H^{n+1}(U\setminus D)\le\mathcal H^{n+1}(U\setminus\Omega_{t_1})+\mathcal H^{n+1}(\Omega_{t_0}\cap U)<2\eps_0 ,
+\]
+and since the relative faces of $D$ lie on that of $U$ or on one of the two cuts inside $U$,
+\[
+\Per(D)\leq \Per(U)+\Per(\Omega_{t_0};U)+\Per(\Omega_{t_1};U)<\Per(U)+4\eps .
+\]
+Then round $D$ inward: its corners, where the cuts meet the relative face of $U$, are transverse, also in half-charts at the physical wall, and smoothing them from the inside gives an open set $\widehat U$ with $\overline{\widehat U}\subset D$. We take $\widehat U$ close to $D$ in volume and perimeter, and in general position for $\hat f$ on its relative face and edge. Its closure, not only $\widehat U$ itself, lies in $D$, so $\widehat U$ stays away from both cuts; that gap is what puts closures in (U3), and Step~5 needs it to fit smooth sets strictly between obstacles. Then
 \begin{enumerate}
-  \item[(U1)] $\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$;
+  \item[(U1)] $\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$, as $\widehat U$ is close to $D$ in volume;
   \item[(U2)] $\mathbf{M}(\partial_I\widehat U)\leq \Per(U)+4\eps+\delta\leq\frac32\,\Per(U)$, by Lemma~\ref{lem:nested-sweepout-small-intersection}(1) and~\eqref{eq:choice-of-delta};
   \item[(U3)] $\overline{\widehat\Omega_0}\cap\overline{\widehat U}=\varnothing$ and $\overline{\widehat U}\subset\widehat\Omega_1$.
 \end{enumerate}
-Indeed $\overline{\widehat\Omega_0}\subset\overline{\Omega_{t_0}}$ and $\overline{\widehat U}\subset D\subset\Omega_{t_1}\subset\widehat\Omega_1$. Hence $\{\widehat\Omega_t\}$ sweeps out $\widehat U$.
+Indeed, by~\eqref{eq:nested-replacement} the closure of $\widehat\Omega_0$ lies in $\overline{\Omega_{t_0}}$, which $D$ avoids, so $\overline{\widehat\Omega_0}$ and $\overline{\widehat U}\subset D$ are disjoint; and $\overline{\widehat U}\subset D\subset\Omega_{t_1}\subset\widehat\Omega_1$, again by~\eqref{eq:nested-replacement}. In particular $\widehat U\subset\widehat\Omega_1\setminus\widehat\Omega_0$, the endpoint condition of Definition~\ref{def:sweepout}: the nested family $\{\widehat\Omega_t\}$ sweeps out $\widehat U$.
 
 \medskip\noindent\textbf{Step 4: a slice with little area outside $\widehat U$.}
 
@@ -342,7 +383,7 @@ There exists $t_*\in(0,1)$, which is not a singular time of $\hat f$ and is a re
     \begin{equation}\label{eq:Wg-vs-L}
         W_{\mathrm{good}}(U)\leq A_{\widehat U}+\tfrac32\,\Per(U)+\delta .
     \end{equation}
-    Use the clipped family $\widehat U\cap\{\hat f<t\}$. By (U3) it goes from the empty set to $\widehat U$. The argument of \eqref{eq:direct-good-upper} gives continuity of the fillings and boundary varifolds and bounds every perimeter by $A_{\widehat U}+\Per(\widehat U)\leq A_{\widehat U}+3\Per(U)/2$. By (U1) we may apply Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(B) to $\Omega'=\widehat U$: there is a continuous family from $\widehat U$ to a set $\Xi_1\supset U$ with smooth boundary, through sets of relative perimeter less than
+    Use the clipped family $\widehat U\cap\{\hat f<t\}$. By (U3) it goes from the empty set to $\widehat U$. The argument of \eqref{eq:direct-good-upper} gives continuity of the fillings and boundary varifolds and bounds every perimeter by $A_{\widehat U}+\Per(\widehat U)\leq A_{\widehat U}+3\Per(U)/2$. By (U1) we may apply Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(B) to $\widehat U$: there is a continuous family from $\widehat U$ to a set $\Xi_1\supset U$ with smooth boundary, through sets of relative perimeter less than
     \[
     \mathbf{M}(\partial_I\widehat U)+\Per(U)+\eps_1\leq\tfrac{13}{5}\,\Per(U).
     \]
@@ -365,11 +406,11 @@ There exists $t_*\in(0,1)$, which is not a singular time of $\hat f$ and is a re
 Let $t_*$ be as in Lemma~\ref{lem:barU-slice-outside}, and consider the two classes of finite-perimeter competitors below. Inclusions in these classes are understood up to volume zero.
 \begin{equation*}
     \begin{split}
-        &\mathcal{O}_0:=\br{\Omega': \widehat{\Omega}_0\subset \Omega'\subset \widehat{\Omega}_{t_*}\setminus \overline{\widehat{U}}},\\
-        &\mathcal{O}_1:=\br{\Omega': \widehat{\Omega}_{t_*}\cup \widehat{U}\subset \Omega'\subset \widehat{\Omega}_1},
+        &\mathcal{O}_0:=\br{E: \widehat{\Omega}_0\subset E\subset \widehat{\Omega}_{t_*}\setminus \overline{\widehat{U}}},\\
+        &\mathcal{O}_1:=\br{E: \widehat{\Omega}_{t_*}\cup \widehat{U}\subset E\subset \widehat{\Omega}_1},
     \end{split}
     \qquad
-    A_i:=\inf\br{\mathbf{M}(\partial_I\Omega') : \Omega'\in\mathcal{O}_i},\quad i=0,1.
+    A_i:=\inf\br{\mathbf{M}(\partial_IE) : E\in\mathcal{O}_i},\quad i=0,1.
 \end{equation*}
 By (U3) and nestedness, $X_0:=\widehat\Omega_{t_*}\setminus\overline{\widehat U}$ belongs to $\mathcal{O}_0$ and $X_1:=\widehat\Omega_{t_*}\cup\widehat U$ belongs to $\mathcal{O}_1$. The interior boundary of either obstacle is carried, up to $\mathcal H^n$-null sets, by $(\widehat\Gamma_{t_*}\setminus\widehat U)\cup\partial_I\widehat U$. The true wall edges have zero $n$-area, so by Lemma~\ref{lem:barU-slice-outside} and (U2),
 \begin{equation*}
@@ -384,25 +425,34 @@ Note that $\Xi_0\subset\Xi_1$, that $\Xi_0\cap\overline{\widehat U}=\varnothing$
 \medskip\noindent\textbf{Step 6: a good sweepout of small height.}
 We apply the extension lemma (Lemma~\ref{lem:extension}) twice, with $\eps=\delta$.
 
-First, part~II applies to the nested family $\{\widehat\Omega_t\}$ and $\Omega=\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $\Omega'$ with $\widehat\Omega_0\subset\Omega'\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I\Omega')+\delta/4$ by~\eqref{eq:caps}. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\widetilde\Omega_t\}_{t\in[0,1]}$ with
+First, part~II applies to the nested family $\{\widehat\Omega_t\}$ and the set $\Xi_0$: indeed $\widehat\Omega_0\subset\Xi_0$, and every $E$ with $\widehat\Omega_0\subset E\subset\Xi_0$ belongs to $\mathcal{O}_0$, so $\mathcal{H}^n(\Sigma_0)<\mathbf{M}(\partial_I E)+\delta/4$ by~\eqref{eq:caps}. Since $\overline{\Xi_0}\subset\widehat\Omega_1$, we obtain a nested family $\{\mathring\Omega_t\}_{t\in[0,1]}$ with
 \[
-\widetilde\Omega_0=\Xi_0,\qquad\widetilde\Omega_1=\widehat\Omega_1,\qquad\max_t\mathcal{H}^n(\widetilde\Gamma_t)\leq W_{\mathrm{good}}(U)-2\delta .
+\mathring\Omega_0=\Xi_0,\qquad\mathring\Omega_1=\widehat\Omega_1,\qquad\max_t\mathcal{H}^n(\mathring\Gamma_t)\leq W_{\mathrm{good}}(U)-2\delta .
 \]
-Second, part~I applies to $\{\widetilde\Omega_t\}$ and $\Omega=\Xi_1$: indeed $\Xi_1\subset\widehat\Omega_1=\widetilde\Omega_1$, and every $\Omega'$ with $\Xi_1\subset\Omega'\subset\widehat\Omega_1$ belongs to $\mathcal{O}_1$. Since moreover $\widetilde\Omega_0=\Xi_0\subset\Xi_1$, we obtain a nested family $\{\check\Omega_t\}_{t\in[0,1]}$ with
+Second, part~I applies to $\{\mathring\Omega_t\}$ and the set $\Xi_1$: indeed $\Xi_1\subset\widehat\Omega_1=\mathring\Omega_1$, and every $E$ with $\Xi_1\subset E\subset\widehat\Omega_1$ belongs to $\mathcal{O}_1$. Since moreover $\mathring\Omega_0=\Xi_0\subset\Xi_1$, we obtain a nested family $\{\check\Omega_t\}_{t\in[0,1]}$ with
 \[
 \check\Omega_0\subset\Xi_0,\qquad\check\Omega_1=\Xi_1,\qquad\max_t\mathcal{H}^n(\check\Gamma_t)\leq W_{\mathrm{good}}(U)-\delta,\qquad\mathcal{H}^n(\check\Gamma_0)\leq\mathcal{H}^n(\Sigma_0)+\delta .
 \]
 In particular $\check\Omega_0\cap\widehat U=\varnothing$ and $\widehat U\subset\check\Omega_1$, and by~\eqref{eq:caps} both $\mathcal{H}^n(\check\Gamma_0)$ and $\mathcal{H}^n(\check\Gamma_1)$ are at most $\frac72\,\Per(U)+2\delta$.
 
-It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(A), applied to $\Omega'=\check\Omega_0$, gives a continuous family from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(B), applied to $\Omega'=\check\Omega_1$, gives a continuous family from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by Lemma~\ref{lem:nested-sweepout-small-intersection}(1) and~\eqref{eq:choice-of-delta}, all the sets in these two families have relative perimeter less than
+It remains to turn $\{\check\Omega_t\}$ into a sweepout of $U$. For fillings $A$ and $B$ we write $\Omega_A^B$ for a continuous path of fillings from $A$ to $B$, so that its time reversal is a path $\Omega_B^A$; $\star$ joins two paths when the first ends where the second starts, and $\mathcal H(\cdot)$ is the largest slice area along a path. By (U1), $\mathcal{H}^{n+1}(\check\Omega_0\cap U)\leq\mathcal{H}^{n+1}(U\setminus\widehat U)<2\eps_0$ and $\mathcal{H}^{n+1}(\check\Omega_1\cap U)>\mathcal{H}^{n+1}(U)-2\eps_0$. Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(A), applied to $\check\Omega_0$, gives a path $\Omega_{\check\Omega_0}^{\Xi^-}$ from $\check\Omega_0$ to a set $\Xi^-$ with smooth boundary and $\Xi^-\cap U=\varnothing$, and Lemma~\ref{lem:nested-sweepout-small-intersection}(3)(B), applied to $\check\Omega_1$, gives a path $\Omega_{\check\Omega_1}^{\Xi^+}$ from $\check\Omega_1$ to a set $\Xi^+\supset U$ with smooth boundary; by Lemma~\ref{lem:nested-sweepout-small-intersection}(1) and~\eqref{eq:choice-of-delta}, all the sets in these two caps have relative perimeter less than
 \[
 \tfrac72\,\Per(U)+2\delta+\Per(U)+\eps_1<5\,\Per(U).
 \]
-Running the first family backwards, then $\{\check\Omega_t\}$, then the second family, and making the result constant near the two endpoints, we obtain a sweepout of $U$ from $\Xi^-$ to $\Xi^+$. It is a good sweepout, and all of its slices have area at most
+Write the nested family as $\check\Omega_{\check\Omega_0}^{\check\Omega_1}$, from $\check\Omega_0$ to $\check\Omega_1$. Reversed, the first cap runs from $\Xi^-$ to $\check\Omega_0$, where the nested family starts, and the second cap starts at $\check\Omega_1$, where the nested family ends. So the three paths join at $\check\Omega_0$ and at $\check\Omega_1$:
 \[
-\max\bigl\{W_{\mathrm{good}}(U)-\delta,\ 5\,\Per(U)\bigr\}=W_{\mathrm{good}}(U)-\delta ,
+\Omega_{\Xi^-}^{\check\Omega_0}\star\check\Omega_{\check\Omega_0}^{\check\Omega_1}\star\Omega_{\check\Omega_1}^{\Xi^+} .
 \]
-where we used $W_{\mathrm{good}}(U)\geq10\,\Per(U)$ from~\eqref{eq:width-chain} and~\eqref{eq:choice-of-delta}. This contradicts the definition of $W_{\mathrm{good}}(U)$ and completes the proof of Proposition~\ref{prop:non-escape}. \qed
+The union of the three compact supports is compact. The smooth outer fillings miss and contain $U$, respectively. Insert constant intervals at both ends to preserve the bound $5\Per(U)$ throughout those intervals. Call the resulting good sweepout of $U$ simply $\Omega$. The height of a joined path is the largest of the heights of its pieces, and constant end intervals add nothing, so by the two extensions and the cap bounds
+\begin{align*}
+\mathcal H(\Omega)
+&=\max\bigl\{\mathcal H(\Omega_{\Xi^-}^{\check\Omega_0}),\ \mathcal H(\check\Omega_{\check\Omega_0}^{\check\Omega_1}),\ \mathcal H(\Omega_{\check\Omega_1}^{\Xi^+})\bigr\}\\
+&\leq\max\bigl\{W_{\mathrm{good}}(U)-\delta,\ 5\,\Per(U)\bigr\}
+=W_{\mathrm{good}}(U)-\delta .
+\end{align*}
+The last equality is the one place where the quantitative hypothesis on the good set enters: through~\eqref{eq:width-chain} it gives $W_{\mathrm{good}}(U)\geq10\,\Per(U)$, and with $\delta<\frac1{10}\Per(U)$ from~\eqref{eq:choice-of-delta} the caps' bound $5\,\Per(U)$ stays below $W_{\mathrm{good}}(U)-\delta$. This compares total areas with the width. It is a different estimate from the relative isoperimetric one, Lemma~\ref{lem:nested-sweepout-small-intersection}(2), which Step~1 used to bound the interior slice area from below when $U$ is neither almost empty nor almost full.
+
+Hence $\mathcal H(\Omega)\le W_{\mathrm{good}}(U)-\delta$. This contradicts the definition of $W_{\mathrm{good}}(U)$ and completes the proof of Proposition~\ref{prop:non-escape}. \qed
 
 \subsubsection*{A localized stationary limit}\hypertarget{sec:localized-stationary-limit}{}
 
