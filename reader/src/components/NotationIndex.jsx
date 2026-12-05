@@ -30,9 +30,9 @@ export function NotationIndex({ appendix = 'notation', only, headings = true }) 
       <div className="notation-rows">
         {category.entries.map(({ id, name, symbol, summary }) =>
           <div className="notation-row" key={id} id={headings ? id : undefined} data-embed={id}>
-            <Ref to={id}>{symbol ? <span className="notation-symbol" dangerouslySetInnerHTML={{ __html: symbol }} /> : <span className="notation-symbol notation-symbol-name">{name}</span>}</Ref>
+            <Ref to={id}>{symbol ? <span className="notation-symbol" dangerouslySetInnerHTML={{ __html: symbol }} /> : <span className="notation-symbol notation-symbol-name" dangerouslySetInnerHTML={{ __html: name }} />}</Ref>
             <div className="notation-text">
-              {symbol && <span className="notation-name">{name}</span>}
+              {symbol && <span className="notation-name" dangerouslySetInnerHTML={{ __html: name }} />}
               <span dangerouslySetInnerHTML={{ __html: summary }} />
             </div>
             <CardButton id={id} inline />

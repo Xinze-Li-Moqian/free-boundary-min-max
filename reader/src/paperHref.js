@@ -5,17 +5,18 @@ export const READERS = [
   { id: 'sharp-localization', path: '/papers/sharp-localization', title: 'Sharp Localized Min-Max' },
   { id: 'foundations', path: '/foundations', title: 'Foundations' },
 ];
-export const WORKSPACE = '/math/';
+export const WORKSPACE = '/math';
 
 // Inside the workspace (the personal site, or its local server), follow the current deployment.
 // A standalone reader links to the published copy.
+const inside = (path, page) => path === page || path.startsWith(page + '/');
 export const inWorkspace = () => globalThis.location?.protocol !== 'file:'
-  && [WORKSPACE, ...READERS.map(r => r.path + '/')].some(prefix => globalThis.location?.pathname.startsWith(prefix));
+  && [WORKSPACE, ...READERS.map(r => r.path)].some(page => inside(globalThis.location?.pathname ?? '', page));
 const origin = () => inWorkspace() ? '' : 'https://lixinze.xyz';
 
 export const workspaceHref = () => origin() + WORKSPACE;
 
 export function paperHref(paper, chapter, place) {
   const path = READERS.find(r => r.id === paper)?.path ?? '/papers/' + paper;
-  return origin() + path + '/' + (chapter ? '#/s/' + chapter : '') + (place ? '/' + place : '');
+  return origin() + path + (chapter ? '#/s/' + chapter : '') + (place ? '/' + place : '');
 }

@@ -1,4 +1,4 @@
-// One local server for the whole workspace: the front page at /math/, each paper at the address it
+// One local server for the whole workspace: the front page at /math, each paper at the address it
 // has on the personal site, and the foundations, so that every link between them stays local.
 //
 //   node workspace/server.mjs [port]
@@ -23,17 +23,18 @@ const servers = await Promise.all(readers.map(async reader => ({
 
 http.on('request', (req, res) => {
   const path = req.url.split('?')[0];
-  if (path === '/' || path === WORKSPACE.slice(0, -1)) {
+  if (path === '/') {
     res.writeHead(302, {location: WORKSPACE}).end();
     return;
   }
-  if (path === WORKSPACE || path === WORKSPACE + 'index.html') {
+  if (path === WORKSPACE || path === WORKSPACE + '/' || path === WORKSPACE + '/index.html') {
     res.writeHead(200, {'content-type': 'text/html; charset=utf-8'}).end(homePage());
     return;
   }
   for (const {reader, vite} of servers) {
-    if (path === reader.path) { res.writeHead(301, {location: reader.path + '/'}).end(); return; }
-    if (path.startsWith(reader.path + '/')) {
+    // The site serves a reader without the trailing slash; Vite serves it under its base.
+    if (path === reader.path) req.url = reader.path + '/' + req.url.slice(path.length);
+    if (req.url.startsWith(reader.path + '/')) {
       vite.middlewares(req, res, () => res.writeHead(404).end());
       return;
     }
@@ -43,5 +44,5 @@ http.on('request', (req, res) => {
 
 http.listen(port, () => {
   console.log(`Workspace  http://localhost:${port}${WORKSPACE}`);
-  for (const {reader} of servers) console.log(`  ${reader.title.padEnd(30)} http://localhost:${port}${reader.path}/`);
+  for (const {reader} of servers) console.log(`  ${reader.title.padEnd(30)} http://localhost:${port}${reader.path}`);
 });

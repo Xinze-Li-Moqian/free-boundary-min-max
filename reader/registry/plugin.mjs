@@ -114,7 +114,7 @@ export function objectsPlugin({ paper, katex }) {
           const entry = info[card.id] ??= {};
           entry.symbol = tex(lean.symbols?.[card.id] ?? card.symbol);
           if (card.width) entry.width = tex(card.width);
-          return { id: card.id, order: card.order, name: card.label, symbol: entry.symbol, summary: inline(card.summary) };
+          return { id: card.id, order: card.order, name: inline(card.label), symbol: entry.symbol, summary: inline(card.summary) };
         });
         // A paper's own object can be a row too, when its meta names a place in the appendix: the
         // row is a view of that object, not a second card for it.
@@ -125,7 +125,7 @@ export function objectsPlugin({ paper, katex }) {
           const entry = info[id] ??= {};
           const symbol = lean.symbols?.[key.slice(key.indexOf(':') + 1)] ?? row.symbol;
           if (symbol) entry.symbol = tex(symbol);
-          rows.push({ id, order: row.order, name: row.name, symbol: entry.symbol, summary: inline(row.summary) });
+          rows.push({ id, order: row.order, name: inline(row.name), symbol: entry.symbol, summary: inline(row.summary) });
         }
         category.entries = rows.sort((a, b) => a.order - b.order).map(({ order, ...row }) => row);
       }
