@@ -49,6 +49,10 @@
   color: var(--link);
 }
 .docs-side select { display: none; }
+.docs-workspace { margin: 0 0 1.75rem; }
+.docs-workspace .docs-home { margin: 0 0 .5rem; }
+.docs-workspace ul { margin: 0; padding: 0; list-style: none; }
+.docs-side .docs-workspace li a { display: block; padding: .26rem .65rem; font-size: .92rem; }
 .docs-toc { display: grid; }
 .docs-toc a {
   padding: .3rem .6rem;
@@ -80,7 +84,8 @@
     border-bottom: 1px solid var(--rule);
   }
   .docs-home, .docs-side .nav-label { margin: 0; }
-  .docs-side .docs-home + .nav-label, .docs-side ol { display: none; }
+  .docs-workspace { margin: 0; }
+  .docs-side .nav-label, .docs-side ol, .docs-workspace ul { display: none; }
   .docs-side select {
     display: block;
     min-width: 0;

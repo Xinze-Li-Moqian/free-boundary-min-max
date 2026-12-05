@@ -2,6 +2,8 @@ import { revealPlace } from './places.js';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ReadingProvider } from '../components/ReadingCard.jsx';
 import { Icon } from '../components/Icon.jsx';
+import { notation } from '../paperObjects.js';
+import { READERS, paperHref, workspaceHref } from '../paperHref.js';
 import { SECTIONS } from '@paper/notes/index.js';
 import fontSource from '../fonts/cm-super-source.zip?url&inline';
 
@@ -22,10 +24,9 @@ const slug = (text) =>
 
 function Sidebar({ current }) {
   const contents = SECTIONS.filter(section => section.inContents !== false);
-  const onPersonalSite = window.location.pathname.startsWith('/papers/');
   return (
     <nav className="docs-side" aria-label="Paper contents">
-      {onPersonalSite && <a className="docs-home" href="/" aria-label="Home"><Icon name="arrow-left" /> Home</a>}
+      <Workspace />
       <span className="nav-label">Contents</span>
       <ol>
         {contents.map(section => (
@@ -45,6 +46,22 @@ function Sidebar({ current }) {
         ))}
       </select>
     </nav>
+  );
+}
+
+// The other readers of the workspace, so that a reader can move between them.
+function Workspace() {
+  return (
+    <div className="docs-workspace">
+      <a className="docs-home" href={workspaceHref()}><Icon name="arrow-left" /> Workspace</a>
+      <ul>
+        {READERS.map(reader => (
+          <li key={reader.id}>
+            <a href={paperHref(reader.id)} aria-current={reader.id === notation.paper ? 'page' : undefined}>{reader.title}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

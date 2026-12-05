@@ -105,7 +105,9 @@ export function objectsPlugin({ paper, katex }) {
       for (const entry of Object.values(info)) entry.rules?.sort((a, b) => (position[a] ?? Infinity) - (position[b] ?? Infinity));
       for (const category of categories) {
         const directory = join(ROOT, PACKAGE, category.id);
-        this.addWatchFile(directory);
+        // Vite's dev server resolves every watched path as an import of this module, and a
+        // directory does not resolve, so watch the card files themselves.
+        for (const file of filesOf(directory)) this.addWatchFile(join(directory, file));
         const cards = filesOf(directory)
           .map(file => ({ id: file.slice(0, -4), ...metaOf(readFileSync(join(directory, file), 'utf8')) }));
         const rows = cards.filter(card => card.entry === 'notation').map(card => {

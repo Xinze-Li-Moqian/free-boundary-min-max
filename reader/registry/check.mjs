@@ -6,7 +6,7 @@
 
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { buildRegistry, referencesIn, resolve, symbolsOf, PACKAGE, PAPERS, ROOT } from './registry.mjs';
+import { buildRegistry, referencesIn, resolve, symbolsOf, PACKAGE, PAPERS, READERS, ROOT } from './registry.mjs';
 import { cardsIn } from './card-math.mjs';
 import { termCards } from '../../papers/free-boundary-min-max/mdx/build/term-cards.js';
 
@@ -25,8 +25,8 @@ const counts = { references: 0, card: 0, link: 0 };
 
 function checkReference(to, home, source) {
   counts.references++;
-  // A package file is shown in both papers, so it must resolve in both.
-  for (const paper of home === PACKAGE ? PAPERS : [home]) {
+  // A package file is shown in every reader, so it must resolve in each.
+  for (const paper of home === PACKAGE ? READERS : [home]) {
     const result = resolve(registry, to, home, paper);
     if (result.status === 'setup') continue;   // a setup shown in place
     if (result.status === 'card' || result.status === 'link') counts[result.status]++;

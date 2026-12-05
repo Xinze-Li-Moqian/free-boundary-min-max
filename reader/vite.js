@@ -42,7 +42,9 @@ export function paperReader(paperUrl, {katex, plugins = [], remark = [], rehype 
         remarkPlugins: [remarkGfm, remarkMath, cardMath, selfReferences, summaryIcons, ...remark],
         rehypePlugins: [[rehypeKatex, katex], ...rehype],
       })},
-      react(), viteSingleFile(),
+      // The single file is what a build ships; in development it would pin the base to './', and
+      // the workspace server serves each reader under its own path.
+      react(), {...viteSingleFile(), apply: 'build'},
     ],
   });
 }

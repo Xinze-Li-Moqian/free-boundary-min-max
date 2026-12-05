@@ -5,13 +5,16 @@
   "scripts": {
     "check": "node reader/registry/check.mjs",
     "test": "node --test reader/registry/registry.test.mjs papers/sharp-localization/mdx/build/numbering.test.js",
-    "start": "npm --prefix papers/free-boundary-min-max start",
-    "dev": "npm --prefix papers/free-boundary-min-max run dev",
-    "build": "npm run build:free-boundary && npm run build:sharp",
+    "build:workspace": "node workspace/build.mjs",
+    "start": "node workspace/server.mjs",
+    "dev": "node workspace/server.mjs",
+    "build": "npm run build:free-boundary && npm run build:sharp && npm run build:foundations",
     "preview": "npm --prefix papers/free-boundary-min-max run preview",
     "start:sharp": "npm --prefix papers/sharp-localization start",
     "build:free-boundary": "npm --prefix papers/free-boundary-min-max run build",
-    "build:sharp": "npm --prefix papers/sharp-localization run build"
+    "build:sharp": "npm --prefix papers/sharp-localization run build",
+    "build:foundations": "npm --prefix foundations run build",
+    "start:free-boundary": "npm --prefix papers/free-boundary-min-max start"
   },
   "dependencies": {
     "@mdx-js/react": "^3.1.1",

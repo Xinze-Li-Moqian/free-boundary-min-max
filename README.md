@@ -1,11 +1,14 @@
 # Free boundary min-max papers
 
-| Web reader | Authoritative MDX source | Run locally |
-| --- | --- | --- |
-| [Free Boundary Min-Max Theory in Complete Riemannian Manifolds](https://lixinze.xyz/papers/free-boundary-min-max) | [MDX](papers/free-boundary-min-max/mdx/) · [Chapters](papers/free-boundary-min-max/mdx/src/notes/) | `npm start` |
-| [A Sharp Localized Min-Max Theorem for Free Boundary Minimal Hypersurfaces](https://lixinze.xyz/papers/sharp-localization) | [MDX](papers/sharp-localization/mdx/) · [Chapters](papers/sharp-localization/mdx/src/notes/) | `npm run start:sharp` |
+The papers and the foundations they share form one workspace: a front page at `/math/`, each paper at the address it has on the personal site, and the foundations at `/foundations/`.
 
-Run `npm ci` once at the repository root, then use either command above. `npm run build` builds both readers. Open `papers/<paper>/mdx/dist/index.html` to read a build offline.
+| Web reader | Authoritative MDX source | Run alone |
+| --- | --- | --- |
+| [Free Boundary Min-Max Theory in Complete Riemannian Manifolds](https://lixinze.xyz/papers/free-boundary-min-max) | [MDX](papers/free-boundary-min-max/mdx/) · [Chapters](papers/free-boundary-min-max/mdx/src/notes/) | `npm run start:free-boundary` |
+| [A Sharp Localized Min-Max Theorem for Free Boundary Minimal Hypersurfaces](https://lixinze.xyz/papers/sharp-localization) | [MDX](papers/sharp-localization/mdx/) · [Chapters](papers/sharp-localization/mdx/src/notes/) | `npm run start:sharp` |
+| Foundations: geometric measure theory, free boundary conventions, sweepouts | [MDX](foundations/mdx/) · [Chapters](foundations/mdx/src/notes/) · cards in [notation/](notation/) | `npm --prefix foundations start` |
+
+Run `npm ci` once at the repository root. `npm start` serves the whole workspace at http://localhost:5173/math/, so links between the papers and the foundations stay local. `npm run build` builds each reader as a single file in its `mdx/dist/`, to read offline; `npm run build:workspace` lays all of them out in `workspace/dist/` as the site serves them.
 
 ## Editing the papers
 

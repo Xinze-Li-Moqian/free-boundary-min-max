@@ -1,5 +1,6 @@
 // The object registry: every mathematical object of the notation package and of both papers,
-// gathered from its sources into one table, with every reference between objects.
+// gathered from its sources into one table, with every reference between objects. The foundations
+// reader owns no objects: it shows the package, and the paper objects the package names.
 //
 // An object has a global id: a package object keeps its bare id (`path-interval`), a paper
 // object is `paper:id` (`sharp-localization:prop-monotone-filling-paths`). A reference is written relative to
@@ -14,6 +15,8 @@ import { localTermCandidates } from '../../papers/free-boundary-min-max/mdx/buil
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export { PACKAGE };
 export const PAPERS = ['free-boundary-min-max', 'sharp-localization'];
+export const FOUNDATIONS = 'foundations';
+export const READERS = [...PAPERS, FOUNDATIONS];
 const SOURCE = 'free-boundary-min-max';
 const DIRECTORIES = ['statements', 'equations', 'objects', 'contexts', 'proofs', 'parts', 'notes', 'summaries', 'figures'];
 
@@ -110,10 +113,13 @@ export function buildRegistry() {
     }
   }
 
+  // The foundations reader's chapters.
+  for (const file of mdxFiles(join(ROOT, FOUNDATIONS, 'mdx/src/notes'))) files.push({ path: file, home: FOUNDATIONS, text: read(file) });
+
   const aliases = Object.fromEntries(PAPERS.map(paper => [paper, aliasesOf(paper)]));
   const packageIds = new Set([...objects.values()].filter(r => r.home === PACKAGE).map(r => r.id));
   const registry = { objects, files, bindings, readingKeys, problems, aliases, packageIds };
-  registry.borrowed = Object.fromEntries(PAPERS.map(paper => [paper,
+  registry.borrowed = Object.fromEntries(READERS.map(paper => [paper,
     Object.fromEntries(PAPERS.filter(other => other !== paper).map(other => [other, borrowedBy(registry, paper, other)]))]));
   return registry;
 }
@@ -187,6 +193,7 @@ export function symbolsOf(registry) {
 
 // Where a source file sits in the documents: the object or the chapter its text belongs to.
 function placeOf(path, home) {
+  if (home === FOUNDATIONS) return null;
   const parts = relative(ROOT, path).split('/');
   if (home === PACKAGE) return parts.length === 3 ? { object: parts[2].slice(0, -4) } : null;
   const [dir, ...rest] = parts.slice(4);
